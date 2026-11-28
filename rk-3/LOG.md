@@ -496,3 +496,50 @@ STP 0.040, EBx2P 0.004. Summary of the three set-ups:
 By the Giacalone et al. (2021) scheme (validated: FPP < 0.015 and NFPP < 0.001; likely planet: FPP < 0.5 and
 NFPP < 0.001), TIC 334984451.01 is a **likely planet**, not a validated one. The residual FPP is dominated by
 "planet transiting an unresolved companion", which AO or speckle imaging would test.
+
+## 20. Shards 12-15 own-photometry batch; a second survivor: TIC 449671564 = L 37-12 (18:40-19:10)
+
+Own-photometry batch on the new shortlist entries: TIC 229948495 (out-of-sample 215 +- 296 vs 6,069), 8547150,
+50473166, 219013069, 335949902, 219466625, 156073035, 441590732 rejected (in-sample depths far below the search
+depth and/or inconsistent); 233535694 photometry failed. Two signals survived and were examined in full.
+
+**TIC 116021389** (49.227 d, Tmag 14.18, R 0.33 R_sun, 0.90-d rotator with 5,400 ppm spots): four TESS-SPOC
+transits 4,433-11,965 ppm (mean 9,216 +- 1,103), our photometry 11,473 / 7,048 / 1,552 / 10,930 ppm, QLP
+5,831 +- 1,424 (4.1 sigma, -2.7 vs expected). Prewhitening SNR 8.36 -> 7.02. Phase-0.5 brightening -3.0 sigma
+and odd/even 2.1 sigma (one odd event). Would be ~3.4 R_earth in the conservative HZ (0.38 S_earth). Kept as a
+**weak candidate**: faint, very active host and only four events.
+
+**TIC 449671564 = L 37-12** (Gaia DR3 5201488661435528960; 2MASS J10480103-7634158; TIC Teff 3,422 K;
+Tmag 11.49; Kmag 9.14; southern sky, Dec -76.6):
+- 8 TESS-SPOC transits (S11, 12, 37, 38, 39, 64, 65, 66; 2019-2023), 980 +- 131 ppm (7.5 sigma); odd/even
+  0.04 sigma; phase-0.5 -1.4 sigma; centroid/background shifts < 0.3 sigma. Per-transit depths 1,532, 794,
+  1,098, 181, 770, 207, 1,189, 1,915 ppm (chi2 17 for 7 dof: S38 and S64 show little).
+- **Independent two-minute SPOC data: 882 +- 139 ppm (6.4 sigma, 7 events)**, QLP 734 +- 166 (4.4 sigma).
+- Our TESScut photometry: 6 of 9 events positive at 2-4 sigma, but S38 gives a -2,459 ppm brightening;
+  Sector 93 (out of sample) is unusable (target peak only ~160 e/s, 9.6% point scatter; the same method works
+  for TOI-700 in S93).
+- Pixel location (two sectors with amplitude SNR > 2): 0.0 +- 5.1 E, -10.5 +- 4.9 N arcsec; target chi2 4.6,
+  nearest faint neighbour (G 18.84, 11.3 arcsec, would need a 28% eclipse) chi2 12.3, others >= 17.6.
+- Two-minute MCMC (1,998 points, 7 transits): P = 24.27818 +- 0.0002 d, Rp/R* = 0.0265 +- 0.0025,
+  b = 0.31 (+0.33/-0.22), rho* = 4.9 (+5.6/-2.2) rho_sun (TIC 6.0), T14 = 3.0 (+0.5/-0.6) h, grazing
+  fraction 3%. Rp = **1.17 +- 0.11 R_earth** before any dilution correction.
+- **The host is almost certainly a binary:** Gaia RUWE 16.9, astrometric excess noise 2.22 mas (6,135 sigma),
+  epoch-RV amplitude 14.2 km/s over 22 transits (chi2 p = 0.0047). Gaia DR3 parallax 26.97 +- 0.19 mas (37 pc;
+  the error is underestimated given the RUWE), whereas the TIC distance is 56.6 pc. A single-star photometric
+  distance from G and BP-RP is ~35 pc.
+- Planet size and irradiation by scenario (Mann et al. 2015/2019 relations from M_Ks):
+
+| distance | host | R* | Rp | S (S_earth) | HZ position |
+|---|---|---:|---:|---:|---|
+| 37 pc | single | 0.40 | 1.30 | 1.38 | optimistic HZ (RV edge at 22.9 d) |
+| 37 pc | each of an equal pair | 0.31 | 1.40 | 0.99 | optimistic HZ, at the conservative edge (25.5 d) |
+| 56.6 pc | single | 0.55 | 1.76 | 2.05 | too hot |
+| 56.6 pc | each of an equal pair | 0.43 | 1.95 | 1.48 | at the optimistic inner edge |
+
+- Novelty: SIMBAD calls it L 37-12, a high-proper-motion star with 7 references, all stellar catalogues and target
+  lists (it is in the TESS Habitable Zone Star Catalog, Kaltenegger et al. 2019, and the Bioverse sample); no TOI,
+  CTOI, confirmed planet, SPOC TCE at this period (one unrelated single-sector TCE at 17.45 d in S64), ExoFOP
+  follow-up or web mention.
+- TRICERATOPS (two-minute data, eight TESS-SPOC apertures, nothing cleared) is running. Its priors assume the
+  field binary fraction, whereas Gaia indicates a companion here, so companion scenarios are under-weighted and
+  its FPP should be read as a lower bound.
