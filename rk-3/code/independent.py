@@ -62,11 +62,15 @@ def read_lc(prod):
         return kind, t[ok], f[ok] / np.nanmedian(f[ok])
 
 
-def test(tic, P, T0, dur_h, out, sigma_p=0.0, min_sector=82, plot=True):
-    """Return (per-event DataFrame, summary dict) for one ephemeris."""
+def test(tic, P, T0, dur_h, out, sigma_p=0.0, min_sector=82, plot=True, provenances=("SPOC", "TESS-SPOC", "QLP"),
+         max_sector=200):
+    """Return (per-event DataFrame, summary dict) for one ephemeris.
+    With provenances=("SPOC", "QLP") and min_sector=1, max_sector=81 this is the alternate-reduction test: the
+    same epochs as the search but other extractions (two-minute pixels, QLP apertures and detrending)."""
     dur = dur_h / 24
     prods = [p for p in mast_products(tic, min_sector) if p["dataURL"].endswith(".fits") and
-             ("_lc.fits" in p["dataURL"] or "_llc.fits" in p["dataURL"]) and "fast-lc" not in p["dataURL"]]
+             ("_lc.fits" in p["dataURL"] or "_llc.fits" in p["dataURL"]) and "fast-lc" not in p["dataURL"]
+             and p["provenance_name"] in provenances and p["sequence_number"] <= max_sector]
     rng = np.random.default_rng(tic % 2**32)
     results, panels = [], []
     for prod in sorted(prods, key=lambda p: (p["sequence_number"], p["provenance_name"])):

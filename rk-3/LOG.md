@@ -233,3 +233,17 @@ Shards 00-03 (1,272 stars with >= 6 sectors).
 - First independent results (from the pre-edge-check shortlist): TIC 441807873 (62.85 d, expected 1,385 ppm)
   measured 115 +- 385 ppm in QLP Sectors >= 82, 3.3 sigma below expectation; TIC 391554433 -404 +- 736 ppm;
   TIC 278776514 -555 +- 483 ppm. None of these reproduces.
+
+## 13. Alternate-reduction test (17:35)
+
+Many shortlisted stars have no TESS light curve after Sector 81 (TESS-SPOC FFI products end near Sector 86;
+QLP covers Tmag <= 13.5; two-minute data exist only for selected targets). For these, `independent.py` now has an
+alternate-reduction mode: the same Sector 1-81 epochs measured in SPOC two-minute light curves and QLP FFI light
+curves, which use different pixels/cadence or different apertures and detrending from the TESS-SPOC FFI data the
+search used. Validation on TOI-700 d with the search ephemeris: SPOC 674 +- 47 ppm (14.4 sigma, 18 events),
+QLP 573 +- 56 ppm (10.3 sigma, 17 events). A dip present only in the TESS-SPOC FFI reduction is a processing
+artefact.
+
+Independent-sector results so far (Sectors >= 82): TIC 355651712 expected 14,951 ppm, measured 756 +- 1,505
+(9.4 sigma below expectation); TIC 441810113 expected 664 ppm, measured -491 +- 322 (TESS-SPOC); TIC 441807873
+expected 1,385 ppm, measured 115 +- 385. 11 of 14 shortlisted signals have no light curve after Sector 81.
