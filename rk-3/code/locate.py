@@ -76,10 +76,15 @@ def main():
         ok = np.isfinite(t) & (q == 0) & np.isfinite(cube.reshape(len(t), -1)).all(1)
         t, cube = t[ok], cube[ok]
         if field is None:
-            field = gaia_field(ra0, de0, 60)
-            g0 = field.phot_g_mean_mag[field.sep < 6].min()
-            tgt = field[(field.sep < 6) & (field.phot_g_mean_mag == g0)].iloc[0]
+            field = gaia_field(ra0, de0, 90)
+            # the TIC/TP position is at epoch J2000; move Gaia (J2016) positions back by proper motion to match
+            pmr = field.pmra.fillna(0) / 3.6e6 / np.cos(np.radians(field.dec)); pmd = field.pmdec.fillna(0) / 3.6e6
+            sep2000 = np.hypot((field.ra - 16 * pmr - ra0) * np.cos(np.radians(de0)), field.dec - 16 * pmd - de0) * 3600
+            cand = field[(sep2000 < 4) & (field.phot_g_mean_mag < 18)]
+            tgt = (cand if len(cand) else field).sort_values("phot_g_mean_mag").iloc[0]
+            g0 = tgt.phot_g_mean_mag
             field = field[field.phot_g_mean_mag < g0 + 7].reset_index(drop=True)
+            field["sep"] = np.hypot((field.ra - tgt.ra) * np.cos(np.radians(tgt.dec)), field.dec - tgt.dec) * 3600
         D, noise = diff_with_noise(t, cube, P, T0, dur, rng)
         if D is None:
             print("S", s, "no usable transits"); continue

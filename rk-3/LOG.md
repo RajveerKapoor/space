@@ -321,3 +321,45 @@ two-minute and QLP data) fails at pixel and variability level:
   Verdict: rotation alias, rejected.
 - The prewhitening test is now part of `vet_batch.py` for every star with a rotation period < 5 d
   (flag: SNR after prewhitening < 75% of before).
+
+## 16. Shards 00-07 triage with prewhitening; two more survivors (17:30-17:45)
+
+After adding the prewhitening flag, 15 of 186 screened signals in shards 00-07 pass every automatic check.
+Independent tests and inspection:
+
+| TIC | P (d) | expected ppm | Sectors >= 82 (predicted events) | Sectors 1-81 other reductions | verdict |
+|---|---:|---:|---|---|---|
+| 317846468 | 30.4949 | 932 | **QLP S85+S86: 755 +- 194 (3.9 sigma, -0.9 vs expected)** | SPOC 966 +- 155; QLP 498 +- 86 | **survives; out-of-sample prediction recovered** |
+| 232973380 | 38.4449 | 3,325 | no data | QLP 2,466 +- 372 (6.6 sigma); SPOC 2,262 +- 699 | survives (host is a 1.1" binary) |
+| 230125061 | 42.6130 | 4,266 | -2,868 +- 962 (3 events) | 2,105 +- 604 (3.5 sigma) | refuted out of sample |
+| 229650375 | 103.74 | 1,419 | -2,790 +- 470 (1 event) | - | refuted |
+| 395326726 | 42.918 | 842 | -186 +- 128 (2 events) | - | refuted; 3 of 4 events at gaps |
+| 8547142 | 16.077 | 9,242 | no data | QLP 12 +- 1,636 | refuted; events at gaps |
+| 441810113 | 50.983 | 664 | S85: -491 +- 322 (1 event) | QLP 481 +- 86, SPOC 463 +- 161 | **low confidence**: conservative-HZ, ~1.1 R_earth, 15 transits all positive, survives prewhitening (7.34 -> 6.98/6.33) but the fold carries the star's 0.354-d rotation pattern and the single out-of-sample event shows no dip |
+
+**TIC 317846468** (Gaia DR3 2281683891192051968, 2MASS 23370803+7734191; M dwarf, Tmag 11.59, 53.9 pc,
+TIC Teff 3,555 K, R 0.477 R_sun; proper motion 436 mas/yr; **Gaia RUWE 6.2**; TIC contamination 12%):
+- 4 transits (S18, S24, S78, S79; 2019-2024), per-transit depths 958, 958, 575, 919 ppm (chi2_red 0.69);
+  odd/even and phase-0.5 consistent; strongest periodicity 4.2 d (162 ppm), SNR after prewhitening 6.98 vs 7.38.
+- **Out-of-sample:** the Sector 1-81 ephemeris predicted transits at BTJD 3628.70 (S85) and 3659.19 (S86);
+  QLP measured 762 +- 282 and 749 +- 266 ppm there (random-box ranks 0.02 and 0.04).
+- Pixel level: free-position location is low-S/N (0.2-2.7 per sector); the multi-source fit (`pixfit.py`, now
+  with proper-motion-aware target matching) gives 770 +- 490 ppm on the target and excludes the G = 15.5 neighbour
+  at 29 arcsec (needs ~1.1%, measures -0.40 +- 0.22%) and the bright G = 12.0 star at 60 arcsec; the G = 15.7
+  star at 39 arcsec is disfavoured at 2.5 sigma.
+- MCMC: P = 30.4948 +- 0.0004 d, Rp/R* = 0.028 +- 0.0025, **Rp = 1.46 +- 0.12 R_earth** (undiluted), insolation
+  1.50 S_earth (at the optimistic recent-Venus inner edge). **Caveat:** free-density fit rho* = 1.2 (+0.7/-0.6)
+  rho_sun vs 4.3 from the TIC: the 4.9-h transit is too long for a central transit of this star (eccentric orbit,
+  e >~ 0.4, or a blend). RUWE 6.2 suggests an unresolved companion, which would dilute the transit and could
+  host it.
+- Novelty: no entry in any catalogue in Section 3; no SIMBAD/literature check yet beyond the catalogues.
+
+**TIC 232973380** (Gaia DR3 1686225433383640448; Tmag 12.94; TIC distance 92 pc):
+- Gaia resolves **two stars 1.12 arcsec apart** with G = 14.69 and 14.86, identical parallaxes (11.10 and
+  11.07 mas) and common proper motion: a physical M-dwarf binary (~100 AU projected).
+- 4 transits (S15, S22, S47, S74): 3,939, 3,181, 2,851, 1,265 ppm; dip source -1.8 +- 1.8 E, +2.9 +- 1.9 N arcsec,
+  consistent with the pair (chi2 3.4 and 2.0) and excluding every other source within 90 arcsec (chi2 > 600).
+- The TESS depth is diluted by the companion (factor ~1.9-2.2), so the true depth is ~6,000-7,000 ppm and the
+  planet radius roughly 3-3.5 R_earth around a ~0.4 R_sun star; with each star carrying about half the combined
+  luminosity, insolation is ~0.45-0.5 S_earth, inside the conservative HZ. A temperate sub-Neptune, if real.
+- No TESS light curve after Sector 81.
