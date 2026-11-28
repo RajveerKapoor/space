@@ -543,3 +543,10 @@ Tmag 11.49; Kmag 9.14; southern sky, Dec -76.6):
 - TRICERATOPS (two-minute data, eight TESS-SPOC apertures, nothing cleared) is running. Its priors assume the
   field binary fraction, whereas Gaia indicates a companion here, so companion scenarios are under-weighted and
   its FPP should be read as a lower bound.
+- TRICERATOPS on L 37-12, first attempt: every scenario returned the same probability (1/27; "FPP" 0.889,
+  "NFPP" 0.444, identical in all three runs). This is a failure, not a result: the TIC row has **no parallax** for
+  this star (its DR2 astrometry is binary-perturbed), so TRICERATOPS' priors were NaN. A `--plx` option was added
+  and the analysis rerun with the Gaia DR3 parallax (26.97 mas) and with the TIC distance (17.68 mas) to bracket
+  the distance ambiguity. The two faint neighbours TRICERATOPS considers capable of the signal are TIC 449669948
+  (Tmag 18.0, 8.5 arcsec in the J2000 frame, would need a 38% eclipse) and TIC 449667717 (Tmag 17.4, 29 arcsec,
+  28%).

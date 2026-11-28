@@ -80,6 +80,10 @@ if use2min:   # SPOC two-minute PDCSAP transit windows, each normalised by a lin
     print("two-minute points:", time.size)
 target = tr.target(ID=tic, sectors=np.array(sectors), search_radius=10)
 target.calc_depths(tdepth=depth, all_ap_pixels=aps)
+plx_arg = next((float(a.split("=")[1]) for a in args if a.startswith("--plx=")), None)
+if plx_arg is not None:   # the TIC has no parallax for some binaries; TRICERATOPS needs one for its priors
+    target.update_star(tic, "plx", plx_arg)
+    print("target parallax set to", plx_arg)
 for c_ in clear:   # stars excluded as the source by the difference-image localisation (code/locate.py)
     target.stars.loc[target.stars.ID.astype(str) == c_, "tdepth"] = 0.0
     print("cleared by pixel-level localisation:", c_)
@@ -95,6 +99,6 @@ for k in range(nruns):
 fpp = np.array([r["FPP"] for r in res]); nfpp = np.array([r["NFPP"] for r in res])
 summary = dict(tic=tic, runs=res, FPP_mean=float(fpp.mean()), FPP_std=float(fpp.std()), NFPP_mean=float(nfpp.mean()),
                NFPP_std=float(nfpp.std()), sectors=sectors, depth=depth, period=P, lc="two-minute" if use2min else "30-min FFI",
-               cleared=clear, contrast_curve=cc)
+               cleared=clear, contrast_curve=cc, plx=plx_arg)
 Path(out + ".json").write_text(json.dumps(summary, indent=1))
 print(json.dumps({k: v for k, v in summary.items() if k != "runs"}))
