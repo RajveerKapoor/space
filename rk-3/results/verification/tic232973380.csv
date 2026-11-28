@@ -1,0 +1,3 @@
+sector,cycle,tmid,timing_sigma_d,coverage,depth_ppm,box_sigma_ppm,rank,aperture_px,note
+21,4.0,1873.9837630000002,0.002,0.9165352637614679,105.7294726800236,220.42134617043894,0.41914893617021276,225.0,
+48,,,,,,,,,no predicted transit with >= 60% coverage

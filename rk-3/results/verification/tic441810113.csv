@@ -1,0 +1,5 @@
+sector,note,cycle,tmid,timing_sigma_d,coverage,depth_ppm,box_sigma_ppm,rank,aperture_px
+82,no predicted transit with >= 60% coverage,,,,,,,,
+84,no predicted transit with >= 60% coverage,,,,,,,,
+85,,38.0,3632.8661999999995,0.076,0.9968936364558117,-347.41712547523815,382.8516207172874,0.788546255506608,5.0
+86,no predicted transit with >= 60% coverage,,,,,,,,

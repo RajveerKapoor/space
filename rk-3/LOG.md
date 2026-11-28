@@ -363,3 +363,61 @@ TIC Teff 3,555 K, R 0.477 R_sun; proper motion 436 mas/yr; **Gaia RUWE 6.2**; TI
   planet radius roughly 3-3.5 R_earth around a ~0.4 R_sun star; with each star carrying about half the combined
   luminosity, insolation is ~0.45-0.5 S_earth, inside the conservative HZ. A temperate sub-Neptune, if real.
 - No TESS light curve after Sector 81.
+
+## 17. Verification pass on the survivors (17:45-18:30), requested by the project owner
+
+The owner asked to let the search run and to do what is needed to verify the candidates as planets. Public data
+cannot confirm a planet (that needs radial velocities or new transit photometry), but they can test everything
+else. Steps taken:
+
+**(a) Own photometry from raw TESS images, including sectors the search never saw** (`code/tesscut_test.py`):
+15x15-pixel TESScut cutouts, background from the faintest 30% of pixels, an aperture optimised for minimum
+1-hour scatter, detrending with the predicted windows masked, depth at each predicted time calibrated against
+500 random boxes. Sector coverage from the TESScut sector service. Validation on TOI-700 d (Sectors 87-97,
+search ephemeris): **722 +- 83 ppm (8.7 sigma)**, matching SPOC two-minute 708 +- 77. (A first version with a
+fixed-threshold aperture and no proper-motion correction gave 321 +- 159 ppm; both were fixed.)
+
+**(b) Results.**
+- **TIC 317846468 - withdrawn.** Our photometry recovers the in-sample dips strongly (S18, 24, 78, 79:
+  1,094 +- 104 ppm, 10.5 sigma) but finds nothing at the three clean predicted times outside the search data:
+  S59 (2022, a sector absent from the TESS-SPOC product) +205 +- 154, S85 +238 +- 171, S86 -49 +- 162 ppm,
+  combined ~130 +- 93 ppm against ~1,000 ppm expected. S58 falls on a post-gap ramp and is unusable. The period
+  is fixed to ~0.001 d by the consecutive S78/S79 events and 55 cycles of baseline, and no dip appears within
+  +-1 d of any predicted time, so this is not an ephemeris error. The QLP "recovery" in S85/S86 (2.7 sigma per
+  event) is not confirmed by the more sensitive photometry. Most likely explanation: four unrelated dip-like
+  events that the box search aligned (the look-elsewhere effect with only four events).
+- **TIC 232973380 - downgraded to weak.** The star fell in a CCD gap in S21 (two thirds of the cutout is
+  off-silicon; the tool now detects this) and S48 has no predicted transit, so there is no out-of-sample test.
+  Our photometry of the in-sample events gives 4,484 +- 642 (S15), 13,533 +- 685 (S22, an event at a segment
+  edge), 1,245 +- 471 (S47) and 559 +- 619 ppm (S74): the non-edge depths are mutually inconsistent
+  (chi2 ~23 for 2 dof), so the signal rests largely on one event.
+- **TIC 441810113 - rejected.** Out of sample (S85) -347 +- 383 ppm; in sample our photometry gives 1,124
+  (S48), 144 (S57) and 5,760 +- 425 ppm (S74, a segment-edge event).
+- **TIC 334984451 - strengthened.** Our photometry gives a dip at every predicted time in all eight sectors
+  (S24 2,689 +- 673; S25 2,297 +- 661; S26 2,944 +- 1,122; S51 3,092 +- 761; S53 1,120 +- 677; S78 1,436 +- 785;
+  S79 1,737 +- 646; S80 2,296 +- 819 ppm), mean **2,123 +- 261 ppm (8.1 sigma)**, mutually consistent
+  (chi2 ~6 for 7 dof), matching the search depth of 2,218 ppm. The S51 event (BTJD 2707.31) lies in a stretch
+  that the TESS-SPOC product had flagged out (gap 2704.70-2710.29, scattered light), so it was not used by the
+  search; it is consistent but sits in a noisy, scattered-light segment and is not counted as an independent
+  detection.
+
+**(c) TIC 334984451 transit shape from SPOC two-minute data** (`code/fit2min.py`; 1,123 points, 4 transits,
+free stellar density): Rp/R* = 0.0516 +- 0.0034 (**Rp = 2.48 +- 0.17 R_earth** for R* = 0.44 R_sun),
+b = 0.31 (+0.28/-0.21), rho* = 10.0 (+3.4/-4.5) rho_sun (TIC: 5.0, consistent within ~1.1 sigma),
+T14 = 2.40 (+0.25/-0.15) h, **grazing (V-shaped) solutions 0.2% of the posterior**. The two-minute fold is
+flat-bottomed with sharp ingress and egress, as expected for a planet.
+
+**(d) Additional planets in TIC 334984451:** with the 23.9-d transits masked, a 0.5-100 d search finds nothing
+above SNR 7 except an 87.33-d "signal" made of two events, 77% of it a single 4,290-ppm, 2.6-h dip at
+BTJD 2021.80 (Sector 26). Recorded as a possible single transit or systematic; not a detection.
+
+**(e) Gaia DR3 on TIC 334984451:** RUWE 1.16, astrometric excess noise 0.038 mas (1.1 sigma),
+ipd_frac_multi_peak 2%, non_single_star 0: no sign of a resolved or astrometric companion. Radial velocity
+-33.8 +- 1.2 km/s from 26 transits; for this G_RVS (12.0) Gaia used the combined-spectrum method, which
+publishes no epoch-variability statistic, so the RV cannot exclude a companion by itself.
+
+**(f) Statistical validation with TRICERATOPS** (Giacalone et al. 2021, version 1.1.0) is running: TESS-SPOC
+apertures of the seven transit sectors, the 30-min light curve, no contrast curve. Installation notes: three
+pure-Python dependencies (memoization, fbpca, oktopus) could not be built with the system setuptools and were
+copied from their source distributions; its Gaia field-star query was redirected to the ARI mirror because the
+ESA archive returned "Archive down for maintenance".
