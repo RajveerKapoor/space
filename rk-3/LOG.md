@@ -550,3 +550,25 @@ Tmag 11.49; Kmag 9.14; southern sky, Dec -76.6):
   the distance ambiguity. The two faint neighbours TRICERATOPS considers capable of the signal are TIC 449669948
   (Tmag 18.0, 8.5 arcsec in the J2000 frame, would need a 38% eclipse) and TIC 449667717 (Tmag 17.4, 29 arcsec,
   28%).
+
+## 21. Shards 16-19 (19:10-19:30)
+
+452 screened signals in shards 00-19, 37 pass the automatic flags; seven new ones were tested:
+- TIC 336587218 (35.53 d, 25,892 ppm expected): own photometry 840 +- 481 - rejected.
+- TIC 165306897 (19.19 d): 14 out-of-sample events 247 +- 532 vs 9,652 - rejected.
+- TIC 138397713 (11.67 d): in-sample 1,520 +- 557 vs 12,045 - rejected.
+- TIC 405545107 (23.99 d, 1.35 R_earth, 1.9 S_earth): in-sample chi2 828 for 5 dof (one event dominates) -
+  rejected.
+- TIC 350522259: photometry failed (empty aperture).
+- **TIC 323727443** (53.20 d, 465 ppm, 1.28 R_earth, 0.93 S_earth, Tmag 9.82, Teff 3,679 K - superficially an
+  Earth-sized HZ planet around a bright M dwarf): TESS-SPOC transits consistent (chi2_red 0.85), but our
+  photometry gives 381 +- 126, -50 +- 86, 261 +- 109, 219 +- 82 ppm (mean 166 +- 48) and QLP 158 +- 65 ppm; two
+  independent reductions agree on a depth ~1/3 of the search value. **Disfavoured** (at most a ~3-sigma hint).
+- TIC 462553616 (131.48 d, 2.5 R_earth, 0.17 S_earth): own photometry 1,829 / 2,525 / 3,784 / 430 ppm, but QLP
+  -69 +- 570 ppm over three events - rejected.
+
+**TRICERATOPS for L 37-12 with the Gaia DR3 parallax** (26.97 mas, two-minute data, nothing cleared): first runs
+FPP 0.071 and 0.064, **NFPP 0.037 and 0.028**. The NFPP comes from TIC 449669948 (Tmag 18.0, 8.5 arcsec) and
+TIC 449667717 (Tmag 17.4, 29 arcsec), which our pixel test only disfavours (Delta chi2 ~ 7.7). Clearing them needs
+seeing-limited ground photometry during a transit (the standard TESS follow-up step). L 37-12.01 therefore stays
+a **planet candidate**, not a "likely planet" (which needs NFPP < 0.001).
