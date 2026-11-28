@@ -452,3 +452,33 @@ shortlisted signal):
 - TIC 229650375: photometry failed (empty aperture); already refuted in Sectors >= 82.
 - TESScut's sector service returned a spurious sector number (1751) for one star; sector numbers >= 200 are
   now ignored.
+
+## 19. Own-photometry batch on all shortlisted signals (shards 00-11), TRICERATOPS variant A (18:15-18:40)
+
+`code/tesscut_batch.py` results (out-of-sample = TESScut sectors the search never used; in-sample = the search's
+own sectors re-measured from the raw images; depth in ppm, z relative to the depth expected from the search):
+
+| TIC | P (d) | expected | out-of-sample | in-sample (chi2/dof) | verdict |
+|---|---:|---:|---|---|---|
+| **334984451** | 23.90 | 2,564 | no unused sectors | **2,194 +- 261 (8.0/7)** | **survives** |
+| 317846468 | 30.49 | 932 | -192 +- 80 (4 events) | 1,030 +- 108 (4.0/3) | rejected (not periodic) |
+| 395326726 | 42.92 | 842 | -253 +- 167 (2) | 914 +- 116 (274/2) | rejected |
+| 230125061 | 42.61 | 4,266 | -1,023 +- 318 (3) | 305 +- 148 (106/17) | rejected |
+| 164463430 | 13.43 | 7,285 | -614 +- 287 (8) | 572 +- 207 (39/8) | rejected |
+| 355651712 | 15.44 | 14,951 | 594 +- 821 (8) | 1,814 +- 840 (44/9) | rejected |
+| 462552202 | 42.16 | 802 | -45 +- 146 (2) | 59 +- 45 (17/10) | rejected |
+| 157977802 | 31.07 | 6,069 | - | 809 +- 531 (8.7/5) | rejected (not in raw pixels) |
+| 270279681 | 37.43 | 28,504 | - | 5,060 +- 1,361 (4.8/3) | rejected |
+| 48504458 | 52.80 | 2,419 | no predicted event covered | 773 +- 179 (8.4/2) | rejected |
+| 57160643 | 30.14 | 2,814 | - | 1,885 +- 333 (32/3): S52 5,876, S78 614, S79 536 | rejected (one event) |
+| 232973380 | 38.44 | 3,325 | S21 off-detector | 4,494 +- 294 (267/3) | weak (one event + an edge event) |
+| 456889737 | 10.75 | 5,574 | - | 2,152 +- 648 (5.1/9) | unresolved, weak |
+| 193720192 | 27.91 | 3,151 | - | 2,974 +- 351 (48/5) | **rejected at pixel level**: the two strongest events (S40, S53) locate 31.5 arcsec E of the target where no catalogued star is bright enough (target chi2 141); survives prewhitening (7.74 -> 7.67), so the cause is a pixel-level systematic, not rotation |
+| 8547142, 436632331 | | | | | rejected (Section 18) |
+| 229650375, 441807873 | | | | | photometry failed (empty aperture); both already refuted |
+
+**TRICERATOPS variant A** for TIC 334984451 (two-minute SPOC light curve, 1,123 points; TIC 1270865624 cleared
+because the difference-image localisation excludes it at chi2 = 55): **FPP = 0.062 +- 0.002, NFPP = 0.000**
+(three runs). Scenarios: TP 0.802, PTP 0.137, STP 0.056, EBx2P 0.003. The remaining false-positive probability
+is almost entirely "planet transiting an unseen companion star". Variant B (adding a Gaia-based contrast curve)
+first failed because TRICERATOPS expects a comma-separated file; it was rerun.
