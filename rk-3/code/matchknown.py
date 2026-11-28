@@ -9,7 +9,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-det = pd.read_csv(sys.argv[1]); known = pd.read_csv(sys.argv[2])
+det = pd.read_csv(sys.argv[1]); known = pd.read_csv(sys.argv[2], low_memory=False)
 known = known[known.tic.isin(det.tic.unique())]
 by_tic = {t: g for t, g in known.groupby("tic")}
 ratios = np.array([1, 2, 3, 4, 5, 1 / 2, 1 / 3, 1 / 4, 1 / 5, 3 / 2, 2 / 3])
@@ -28,6 +28,15 @@ def classify(row):
         if len(hit):
             return pd.Series(dict(known_class="known-signal", known_match=";".join(hit.label.astype(str).head(4)),
                                   known_sources=",".join(sorted(set(g.source)))))
+        # integer multiples of a known short-period signal (e.g. harmonics of an eclipsing binary that the
+        # detrending did not fully remove): |P_det/P_known - n| < 0.02 for n <= 300
+        r = row.period / per.period.to_numpy()
+        n = np.round(r)
+        alias = per[(n >= 2) & (n <= 300) & (np.abs(r - n) < 0.02)]
+        if len(alias):
+            return pd.Series(dict(known_class="known-signal-alias", known_match=";".join(
+                f"{l}(P={p:.5f},n={int(round(row.period / p))})" for l, p in zip(alias.label.astype(str).head(3), alias.period.head(3))),
+                known_sources=",".join(sorted(set(g.source)))))
     srcs = set(g.source)
     cls = "ffi-tce-host" if srcs == {"SPOC-FFI-TCE"} else "known-host-other-signal"
     return pd.Series(dict(known_class=cls, known_match="", known_sources=",".join(sorted(srcs))))

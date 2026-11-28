@@ -204,3 +204,32 @@ can be rerun on it.
   (detection period within 1% of an integer multiple or divisor of one of the three strongest Lomb-Scargle
   periods). The secondary cut in `rank.py` is now two-sided. Test: TOI-700 c and d pass (flank -1.3 and
   -2.0 sigma, strongest periodicity 59 ppm); TIC 38954627 is flagged as a rotation alias.
+
+## 12. Triage of the first four tier-1 shards (17:05-17:30)
+
+Shards 00-03 (1,272 stars with >= 6 sectors).
+
+- `code/triage.py` chains: label against known signals -> screening cuts -> automated vetting -> one row per
+  distinct signal. `code/matchknown.py` now also flags **integer multiples (n <= 300) of a known short-period
+  signal**: e.g. TIC 279251651 = TOI-419 (FP, eclipsing binary at 0.40384 d) produced detections at 41.60 d
+  (= 103 x) and 13.33 d (= 33 x), harmonics of the binary that the detrending did not fully remove.
+- Rotation-alias rule tightened (|P/P_rot - n| < 0.03 and rotation amplitude >= 30% of the transit depth); the
+  1%-relative version flagged too many signals by chance.
+- Visual inspection of four "auto-pass" signals revealed two more false-positive classes, and checks for both
+  were added to `code/vet_batch.py`:
+  - **Data-edge events.** TIC 10588033 (30.95 d, 2,190 ppm, 1.7 R_earth, 0.73 S_earth - superficially an ideal
+    HZ super-Earth): three of four "transits" fall within one duration of a data gap or segment end (Sectors 52,
+    53, 79); without them the SNR is 1.5. TIC 422355010 (79.49 d, 0.42 S_earth) and TIC 153860033
+    (38.00 d, 1.03 S_earth) also rely partly on segment-end events. New flag: SNR >= 6 and >= 3 transits after
+    discarding events within max(0.3 d, duration) of an edge.
+  - **Eccentric eclipsing binaries.** TIC 350933889 (16.75 d, 3,680 ppm, 0.9 h, an SPOC FFI TCE host) has a
+    second eclipse of similar depth at phase 0.497 (1.3 h from exact half-phase), which the phase-0.5 test missed.
+    New check: the strongest box dip at any phase more than three durations from the primary (11.5 sigma here;
+    3.4 sigma for TOI-700 d). Flag if >= 5 sigma.
+- With all flags, 14 of 101 screened signals in these shards pass. The independent-sector test (Section 6) is
+  now run in batch for every passing signal (`code/indep_batch.py`), comparing the measured depth with both zero
+  and the depth expected from the search. Many of these stars have **no TESS light curve after Sector 81**, so
+  for them only the internal checks are available.
+- First independent results (from the pre-edge-check shortlist): TIC 441807873 (62.85 d, expected 1,385 ppm)
+  measured 115 +- 385 ppm in QLP Sectors >= 82, 3.3 sigma below expectation; TIC 391554433 -404 +- 736 ppm;
+  TIC 278776514 -555 +- 483 ppm. None of these reproduces.

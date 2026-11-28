@@ -8,8 +8,10 @@ For each detection the star's light curve is re-built exactly as in the search a
   chi2_red      : per-transit depth scatter relative to errors
   half_snr_a/b  : SNR in the first and second half of the transits (a real planet appears in both)
   prot, prot_amp: strongest Lomb-Scargle period (0.1-30 d) of the un-detrended, sector-normalised flux
-  rot_alias     : detection period within 1% of an integer multiple (or divisor) of one of the three strongest
-                  LS periods
+  rot_alias     : detection period within 0.03 of an integer multiple of one of the three strongest LS periods
+                  whose amplitude is >= 30% of the transit depth
+  n_edge, snr_nonedge: transits within max(0.3 d, duration) of a data gap or segment end, and the SNR without them
+  sec_scan_sigma: strongest box dip at any phase more than 3 durations from the primary (eccentric EBs)
 Usage: python vet_batch.py SHARD_DIR screened.csv OUT.csv"""
 import sys
 from pathlib import Path
@@ -43,6 +45,28 @@ def metrics(rows, P, T0, dur):
     dk, ek = np.array(dk), np.array(ek)
     mean = np.sum(dk / ek**2) / np.sum(1 / ek**2)
     chi2 = np.sum(((dk - mean) / ek) ** 2) / max(len(dk) - 1, 1)
+    # edge events: transit centre within max(0.3 d, duration) of a data gap > 0.5 d or a segment end
+    gaps = np.flatnonzero(np.diff(t) > 0.5)
+    edges = np.concatenate([[t[0]], t[gaps], t[gaps + 1], [t[-1]]])
+    edge_tol = max(0.3, dur)
+    is_edge = np.array([np.min(np.abs(edges - (T0 + k * P))) < edge_tol for k in eps])
+    ne = eps[~is_edge]
+    m_ne = intr & np.isin(ep, ne)
+    snr_ne = -np.sum(w[m_ne] * y[m_ne]) / np.sqrt(np.sum(w[m_ne])) if m_ne.any() else 0.0
+    # secondary-eclipse scan over all phases away from the primary (eccentric orbits shift the secondary)
+    phd = (((t - T0) / P + 0.5) % 1 - 0.5) * P          # days from primary
+    qd = dur
+    grid = np.arange(-P / 2 + qd, P / 2 - qd, qd / 3)
+    grid = grid[np.abs(grid) > 3 * dur]
+    best_sec, best_ph = 0.0, np.nan
+    if grid.size:
+        order = np.argsort(phd); ps, ws_, ys = phd[order], w[order], y[order]
+        cw = np.concatenate([[0], np.cumsum(ws_)]); cwy = np.concatenate([[0], np.cumsum(ws_ * ys)])
+        lo = np.searchsorted(ps, grid - qd / 2); hi = np.searchsorted(ps, grid + qd / 2)
+        sw = cw[hi] - cw[lo]; swy = cwy[hi] - cwy[lo]
+        ok_ = sw > 0
+        sn = np.where(ok_, -swy / np.sqrt(np.where(ok_, sw, 1)), 0)
+        j = int(np.argmax(sn)); best_sec, best_ph = float(sn[j]), float(grid[j] / P)
     half = len(eps) // 2
     def snr_of(sel):
         m = intr & np.isin(ep, sel)
@@ -63,17 +87,22 @@ def metrics(rows, P, T0, dur):
             break
     prots = 1 / freq[top]
     amp = np.sqrt(4 * pw[top[0]] * np.var(ff[clip]) / 2)
+    # alias if P is within 0.03 (absolute) of an integer multiple of a strong periodicity whose amplitude is at
+    # least 30% of the transit depth (a weak periodicity cannot produce the dip)
     alias = False
-    for pr in prots:
+    pw_top = pw[top]
+    for pr, p_ in zip(prots, pw_top):
+        a_ = np.sqrt(4 * p_ * np.var(ff[clip]) / 2)
         r = P / pr
-        n = np.round(r) if r >= 1 else np.round(1 / r)
-        if n >= 1 and n <= 40 and abs((r if r >= 1 else 1 / r) / n - 1) < 0.01:
+        n = np.round(r)
+        if 1 <= n <= 300 and abs(r - n) < 0.03 and a_ > 0.3 * max(-di, 1e-6):
             alias = True
     return dict(depth_local_ppm=(fl - di) * 1e6, depth_local_err=np.hypot(de, fe) * 1e6, flank_ppm=-fl * 1e6,
                 flank_sigma=-fl / fe, sec_sigma_v=-sv / se, oe_sigma_v=abs(o - ev) / np.hypot(oe, eve),
                 chi2_red=chi2, n_tr=len(eps), half_snr_a=snr_of(eps[:half]), half_snr_b=snr_of(eps[half:]),
                 prot=prots[0], prot2=prots[1], prot3=prots[2], prot_power=pw[top[0]], prot_amp_ppm=amp * 1e6,
-                rot_alias=alias)
+                rot_alias=alias, n_edge=int(is_edge.sum()), n_nonedge=int(len(ne)), snr_nonedge=float(snr_ne),
+                sec_scan_sigma=best_sec, sec_scan_phase=best_ph)
 
 
 def main():

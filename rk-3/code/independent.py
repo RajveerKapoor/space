@@ -62,10 +62,8 @@ def read_lc(prod):
         return kind, t[ok], f[ok] / np.nanmedian(f[ok])
 
 
-def main():
-    tic, P, T0, dur_h, out = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]), sys.argv[5]
-    sigma_p = float(sys.argv[sys.argv.index("--sigma-p") + 1]) if "--sigma-p" in sys.argv else 0.0
-    min_sector = int(sys.argv[sys.argv.index("--min-sector") + 1]) if "--min-sector" in sys.argv else 82
+def test(tic, P, T0, dur_h, out, sigma_p=0.0, min_sector=82, plot=True):
+    """Return (per-event DataFrame, summary dict) for one ephemeris."""
     dur = dur_h / 24
     prods = [p for p in mast_products(tic, min_sector) if p["dataURL"].endswith(".fits") and
              ("_lc.fits" in p["dataURL"] or "_llc.fits" in p["dataURL"]) and "fast-lc" not in p["dataURL"]]
@@ -108,7 +106,26 @@ def main():
             panels.append((kind, int(prod["sequence_number"]), tm, t, y))
     res = pd.DataFrame(results)
     res.to_csv(out + ".csv", index=False)
-    if len(panels):
+    summary = dict(tic=tic, n_products=len(prods))
+    if "depth_ppm" in res:
+        r = res.dropna(subset=["depth_ppm", "box_sigma_ppm"])
+        r = r[r.box_sigma_ppm > 0]
+        summary["n_events"] = int(r.tmid.nunique()) if len(r) else 0
+        for kind in ("SPOC", "TESS-SPOC", "QLP"):
+            q = r[r["product"] == kind]
+            if len(q):
+                wgt = 1 / q.box_sigma_ppm**2
+                m = float(np.sum(wgt * q.depth_ppm) / np.sum(wgt)); e = float(1 / np.sqrt(np.sum(wgt)))
+                summary.update({f"{kind}_n": len(q), f"{kind}_depth": m, f"{kind}_err": e, f"{kind}_snr": m / e})
+        # best single product (most events, then lowest error) avoids double counting the same exposures
+        best = None
+        for kind in ("SPOC", "TESS-SPOC", "QLP"):
+            if f"{kind}_n" in summary and (best is None or summary[f"{kind}_err"] < summary[f"{best}_err"]):
+                best = kind
+        if best:
+            summary.update(best_product=best, best_depth=summary[f"{best}_depth"], best_err=summary[f"{best}_err"],
+                           best_snr=summary[f"{best}_snr"])
+    if plot and len(panels):
         npan = min(len(panels), 12)
         fig, axs = plt.subplots(int(np.ceil(npan / 4)), 4, figsize=(16, 3.2 * int(np.ceil(npan / 4))), squeeze=False)
         for ax, (kind, s, tm, t, y) in zip(axs.flat, panels[:npan]):
@@ -119,13 +136,15 @@ def main():
                     [(y[m][ii == i]).mean() * 1e3 for i in range(1, 31) if np.sum(ii == i) > 2], "o-", color="C3")
             ax.axvspan(-dur_h / 2, dur_h / 2, color="C3", alpha=0.15); ax.set_title(f"{kind} S{s} {tm:.2f}", fontsize=9)
         fig.tight_layout(); fig.savefig(out + ".png", dpi=90)
-    if "depth_ppm" in res:
-        r = res.dropna(subset=["depth_ppm"])
-        for kind in sorted(r["product"].unique()):
-            q = r[r["product"] == kind]
-            w = 1 / q.box_sigma_ppm**2
-            mean = np.sum(w * q.depth_ppm) / np.sum(w); err = 1 / np.sqrt(np.sum(w))
-            print(f"{kind}: {len(q)} predicted events, mean depth {mean:.0f} +- {err:.0f} ppm ({mean/err:.1f} sigma)")
+    return res, summary
+
+
+def main():
+    tic, P, T0, dur_h, out = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]), sys.argv[5]
+    sigma_p = float(sys.argv[sys.argv.index("--sigma-p") + 1]) if "--sigma-p" in sys.argv else 0.0
+    min_sector = int(sys.argv[sys.argv.index("--min-sector") + 1]) if "--min-sector" in sys.argv else 82
+    res, summary = test(tic, P, T0, dur_h, out, sigma_p, min_sector)
+    print(json.dumps(summary, default=float))
     print(res.to_string())
 
 
