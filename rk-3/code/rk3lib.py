@@ -76,8 +76,9 @@ def bls_snr(t, y, w, freqs, dur_frac, nbin_min):
     for i in prange(nf):
         f = freqs[i]
         qmin = dur_frac[i, 0]
-        nb = max(nbin_min, int(np.ceil(3.0 / qmin)))
-        sw = np.zeros(nb); swy = np.zeros(nb)
+        nb = max(nbin_min, int(np.ceil(2.5 / qmin)))
+        mmax = max(1, int(round(dur_frac[i, nd - 1] * nb)))
+        sw = np.zeros(nb + mmax); swy = np.zeros(nb + mmax)
         for k in range(t.size):
             ph = t[k] * f
             ph -= np.floor(ph)
@@ -85,20 +86,21 @@ def bls_snr(t, y, w, freqs, dur_frac, nbin_min):
             if b >= nb:
                 b = nb - 1
             sw[b] += w[k]; swy[b] += w[k] * y[k]
+        for b in range(mmax):          # wrap-around padding instead of modulo in the inner loop
+            sw[nb + b] = sw[b]; swy[nb + b] = swy[b]
         best = 0.0; bdep = 0.0; bph = 0.0; bq = 0.0
         for j in range(nd):
             m = max(1, int(round(dur_frac[i, j] * nb)))
-            # circular running sums
             cw = 0.0; cwy = 0.0
             for b in range(m):
                 cw += sw[b]; cwy += swy[b]
             for b in range(nb):
-                if cw > 0:
+                if cw > 0.0:
                     s = -cwy / np.sqrt(cw)
                     if s > best:
                         best = s; bdep = -cwy / cw; bph = b / nb; bq = m / nb
-                cw += sw[(b + m) % nb] - sw[b]
-                cwy += swy[(b + m) % nb] - swy[b]
+                cw += sw[b + m] - sw[b]
+                cwy += swy[b + m] - swy[b]
         out_snr[i] = best; out_dep[i] = bdep; out_ph[i] = bph; out_q[i] = bq
     return out_snr, out_dep, out_ph, out_q
 

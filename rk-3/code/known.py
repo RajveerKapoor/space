@@ -3,7 +3,9 @@
 Sources (downloaded November 2026):
   TOI list (ExoFOP), CTOI list (ExoFOP), NASA Exoplanet Archive pscomppars,
   all SPOC two-minute TCE tables on MAST (single- and multi-sector runs to S108),
-  TESS-SPOC FFI DV download scripts (TIC IDs of FFI TCEs, Sectors 36+).
+  TESS-SPOC FFI DV download scripts (TIC IDs of FFI TCEs, Sectors 36+),
+  TESS EB catalogue (Prsa et al. 2022) and duotransits (Hawthorn et al. 2024) via the
+  nyu-planet-finders/reference-catalogs mirror.
 Output: known_signals.csv with tic, source, label, period [d], epoch [BTJD], depth [ppm], duration [h].
 """
 import re, sys
@@ -42,6 +44,15 @@ for f in sorted((cat / "ffidv").glob("*.sh")):
 ffi = pd.DataFrame(sorted(set(ffi)), columns=["tic", "run"])
 rows.append(pd.DataFrame(dict(tic=ffi.tic, source="SPOC-FFI-TCE", label=ffi.run, period=np.nan, epoch=np.nan,
             depth=np.nan, duration=np.nan, disposition="")))
+
+eb = pd.read_parquet(cat / "tess_eb_catalog_prsa2022.parquet")
+rows.append(pd.DataFrame(dict(tic=eb.tic_id, source="TESS-EB", label="EB-" + eb.tic_id.astype(str) + "-" + eb.signal_id.astype(str),
+            period=eb.period_d, epoch=eb.t0_btjd, depth=eb.primary_depth * 1e6, duration=eb.primary_duration_h,
+            disposition="EB morph " + eb.morphology.astype(str))))
+duo = pd.read_parquet(cat / "duotransits_hawthorn2024.parquet")
+rows.append(pd.DataFrame(dict(tic=duo.tic_id, source="DUO-H24", label="Hawthorn24-" + duo.candidate_id.astype(str),
+            period=duo.period_marg_d, epoch=duo.tc1_btjd, depth=duo.depth1_ppt * 1e3, duration=duo.duration_h,
+            disposition="duotransit")))
 
 k = pd.concat(rows, ignore_index=True)
 k = k[k.tic.notna()]

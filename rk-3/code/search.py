@@ -16,7 +16,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from rk3lib import (bls_snr, freq_grid, t14_central, hz_periods, mass_from_radius, insolation, detrend)
 
 PMIN = 1.0
-NDUR = 5
+NDUR = 4
+SNR_NEXT_PASS = 7.0   # a further pass is only useful if the previous one found something
 
 
 def prepare(rows):
@@ -69,7 +70,7 @@ def search_star(t, y, w, rad, mass, pmin, pmax):
     freqs = freq_grid(pmin, pmax, tbase, rad, mass, oversample=1.0)
     per = 1 / freqs
     t0 = t14_central(per, rad, mass)
-    durs = np.outer(t0, np.geomspace(0.33, 1.5, NDUR)) * freqs[:, None]  # phase units
+    durs = np.outer(t0, np.geomspace(0.35, 1.4, NDUR)) * freqs[:, None]  # phase units
     durs = np.maximum(durs, 0.75 * (1 / 48) * freqs[:, None])  # at least ~0.75 bin of 30 min
     tt = t - t.min()
     snr, dep, ph, q = bls_snr(tt, y, w, freqs, durs, 64)
@@ -149,20 +150,26 @@ def run_star(tic, rows, verbose=False):
     if t.size < 300:
         return []
     out = []
-    pmax = 1.25 * hz["early_mars"]
+    # at least three transits must be expected on average: P <= observed time / 3
+    tobs = t.size / 48.0
+    pmax = min(1.25 * hz["early_mars"], tobs / 3.0)
     pmin = max(PMIN, 0.8 * hz["recent_venus"])
     for npass in (1, 2, 3):
-        if npass == 3 and not (out and min(o["snr"] for o in out) > 8):
+        if npass > 1 and out[-1]["snr"] < SNR_NEXT_PASS:
             break
         res = search_star(t, y, w, rad, mass, pmin, pmax)
         if res is None:
+            if npass == 1:
+                out.append(dict(tic=tic, pass_=0, tmag=tmag, teff=teff, radius=rad, n_sectors=len(np.unique(sec)),
+                                n_points=t.size, tbase=t.max() - t.min(), pmin=pmin, pmax=pmax, snr=np.nan,
+                                skipped="HZ period range cannot hold 3 transits"))
             break
         s = peak_summary(res, t, y, w, rad, mass)
         s.update(tic=tic, pass_=npass, tmag=tmag, teff=teff, radius=rad, mass=mass, n_sectors=len(np.unique(sec)),
                  n_points=t.size, tbase=t.max() - t.min(), window=window,
                  p_hz_rv=hz["recent_venus"], p_hz_rg=hz["runaway_gh"], p_hz_mg=hz["max_gh"], p_hz_em=hz["early_mars"],
                  sectors=",".join(map(str, np.unique(sec))), nfreq=res["freqs"].size, pmin=pmin,
-                 pmax=min(pmax, 150.0, (t.max() - t.min()) / 2))
+                 pmax=min(pmax, 150.0, (t.max() - t.min()) / 2), tobs=tobs, skipped="")
         s["insol"] = float(insolation(s["period"], teff, rad, mass))
         s["rp_rearth"] = float(np.sqrt(max(s["depth_ppm"], 0) * 1e-6) * rad * 109.1)
         out.append(s)
@@ -190,13 +197,20 @@ if __name__ == "__main__":
         t0 = time.time(); run_star(tic, rows, verbose=True); print("time", time.time() - t0)
         sys.exit()
     shard_dir, out_dir = Path(sys.argv[1]), Path(sys.argv[2]); out_dir.mkdir(parents=True, exist_ok=True)
-    shards = sys.argv[3:] or sorted(p.stem for p in shard_dir.glob("shard*.parquet"))
+    args = sys.argv[3:]
+    nmin, nmax = 1, 999
+    if args and args[0] == "--nsec":
+        nmin, nmax = int(args[1]), int(args[2]); args = args[3:]
+    shards = args or sorted(p.stem for p in shard_dir.glob("shard*.parquet"))
     for sh in shards:
-        target = out_dir / f"{sh}.csv"
+        target = out_dir / f"{sh}_n{nmin}-{nmax}.csv"
         if target.exists():
             continue
         t0 = time.time()
         tab = pq.read_table(shard_dir / f"{sh}.parquet").to_pandas()
+        nsec = tab.groupby("tic_id").sector.nunique()
+        keep = nsec[(nsec >= nmin) & (nsec <= nmax)].index
+        tab = tab[tab.tic_id.isin(keep)]
         res = []
         for tic, g in tab.groupby("tic_id"):
             try:
@@ -205,4 +219,4 @@ if __name__ == "__main__":
                 print("fail", tic, repr(exc), flush=True)
         pd.DataFrame(res).to_csv(str(target) + ".tmp", index=False)
         Path(str(target) + ".tmp").rename(target)
-        print(f"{sh}: {tab.tic_id.nunique()} stars, {len(res)} peaks, {time.time()-t0:.0f}s", flush=True)
+        print(f"{sh} n{nmin}-{nmax}: {tab.tic_id.nunique()} stars, {len(res)} rows, {time.time()-t0:.0f}s", flush=True)

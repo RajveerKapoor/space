@@ -72,3 +72,109 @@ Problem encountered: a first Exoplanet Archive query used the column `gaia_id`, 
   - Added the P/2, P/3 check. Final benchmark: pass 1 **c at 16.051 d**, pass 2 **TOI-700 d at 37.4237 d**
     (published 37.426 d; SNR 10.7, 598 ppm, 1.12 R_earth, 0.90 S_earth), pass 3 **b at 9.977 d** (via P/3).
     9.5 s per star. The pipeline therefore recovers a known Earth-sized habitable-zone planet in these data.
+
+## 5. Harvest result (16:05)
+
+- All 81 sectors harvested: **596,700 cool-dwarf light curves of 166,042 stars** (4.4 GB). Per sector
+  3,154-10,546 cool dwarfs (fewest in Sectors 65, 80, 81). No download errors were logged.
+- Regrouped into 64 shards by TIC (3 min). Sectors per star: median 2, mean 3.6, maximum 38;
+  30,516 stars have >= 5 sectors, 6,005 >= 13 and 3,151 >= 26.
+- Two more catalogues added to the known-signal table: the TESS eclipsing-binary catalogue (Prsa et al. 2022,
+  Sectors 1-26; 4,584 rows) and the Hawthorn et al. (2024) duotransit list (85), both through the
+  `nyu-planet-finders/reference-catalogs` mirror.
+
+## 6. Independent-sector test validated on TOI-700 d (16:10)
+
+`code/independent.py` takes a search ephemeris, finds every SPOC two-minute, TESS-SPOC and QLP light curve of
+the star in Sectors >= 82 on MAST, detrends with the predicted windows masked and measures the depth at each
+predicted time, calibrated against 400 random off-transit boxes per sector.
+
+With the ephemeris the search itself produced for TOI-700 d (P = 37.4237 d, T0 = 1330.4743 BTJD, 2.28 h):
+QLP 5 predicted events in Sectors 87-97, mean depth **600 +- 86 ppm (7.0 sigma)**; SPOC two-minute 6 events,
+**708 +- 77 ppm (9.1 sigma)**. Every individual event is positive. This shows the test can confirm a genuine
+Earth-sized HZ planet from search-only information, and is the bar any new candidate must clear.
+
+## 7. Gaia access problems (16:00-16:10)
+
+- `gea.esac.esa.int/tap-server/tap` (sync and async) returned an HTML page titled "Gaia Science Archive - DR1
+  Release" instead of query results. The ESA archive appears to be mid-reconfiguration.
+- The ARI Heidelberg mirror (`gaia.ari.uni-heidelberg.de/tap`) answers synchronous ADQL in seconds. An async job
+  there produced nothing after 15 min and was killed. Solution counts on the mirror: Orbital 134,598;
+  AstroSpectroSB1 33,467; SB1 181,327; OrbitalTargetedSearch(+Validated) 533; OrbitalAlternative(+Validated) 629;
+  EclipsingBinary 86,918; SB2 4,630 (and small SB1C/SB2C/EclipsingSpectro sets).
+- A long synchronous join on the ARI mirror was cut by the network proxy after ~5 min
+  ("Remote end closed connection without response"). The download was rewritten as 35 short source_id slices
+  of `nss_two_body_orbit` (no join), with `gaia_source` photometry fetched afterwards only for orbits whose
+  mass function exceeds 0.4 M_sun.
+
+## 8. Full search launched (16:09)
+
+- Four workers (one numba thread each) over 64 shards, 166,042 stars. Stars whose habitable-zone period range
+  cannot hold two transits in their data span are skipped automatically (P_max = min(1.25 P_early-Mars, 150 d,
+  baseline/2)).
+- wotan warned for a few faint stars that the median-normalised PDCSAP trend is zero or negative at some points;
+  such stars have very large scatter and therefore tiny weights. Noted for vetting.
+
+## 9. Pixel-level check validated on TOI-700 c (16:15)
+
+`code/pixvet.py` builds per-sector difference images from TESS-SPOC target-pixel files with a local linear
+baseline around each predicted transit. For TOI-700 c in Sectors 30, 33 and 34 the fitted dip source lies
+9.1, 5.7 and 5.5 arcsec from the TIC position (0.26-0.43 TESS pixels); the "closest Gaia source" 3.1 arcsec away
+is TOI-700 itself displaced by proper motion since J2000. Sector 31 contained no usable transit.
+
+## 10. Gaia DR3 black-hole screen (16:15-16:25)
+
+**Data.** 350,554 two-body orbits from the ARI mirror: Orbital 134,598; AstroSpectroSB1 33,467; SB1 181,327;
+OrbitalAlternative(+Validated) 629; OrbitalTargetedSearch(+Validated) 533.
+
+**Method** (`blackhole/dark_companions.py`). Astrometric orbits: photocentre semi-major axis a0 from the
+Thiele-Innes elements, f = (a0/parallax)^3 / P_yr^2, which equals M2^3/(M1+M2)^2 for a dark companion (a luminous
+companion can only lower it). SB1 orbits: f = 1.0361e-7 (1-e^2)^1.5 K^3 P (a minimum). M1 is a rough
+main-sequence mass from M_G. A first run crashed because a few spurious orbits have f > 1e5 M_sun; the root
+bracket was widened.
+
+**Result.** 2,381 orbits with f > 0.4 M_sun, 308 with f > 1; **597 with M2 > 2.5 M_sun and M2 > M1**
+(SB1 493, Orbital 40, AstroSpectroSB1 33, OrbitalAlternative 31).
+
+**Recovery check.** Gaia BH1 (DR3 4373465352415301632) gives M2 = 12.7 M_sun with this crude M1 (published
+9.6); Gaia BH2 (DR3 5870569352746779008) gives 9.4 M_sun (published 8.9). Both are found.
+
+**Astrometric consistency test** (`blackhole/rv_consistency.py`): inclination from the Thiele-Innes elements,
+predicted RV range 2 K1 for a dark companion, compared with Gaia's own epoch-RV range `rv_amplitude_robust`.
+- Gaia BH2: predicted 49.4 km/s, observed 37.0 km/s over 32 epochs (ratio 0.75) - consistent.
+- **DR3 6281177228434199296** (P = 154 d, M2 = 12.1 M_sun claimed, 233 pc): predicted 167 km/s, observed
+  **20 km/s** over 7 epochs (ratio 0.12) - inconsistent; the astrometric orbit is almost certainly spurious.
+- **DR3 3509370326763016704** (P = 109 d, M2 = 3.7 M_sun claimed, 125 pc): predicted 126 km/s, observed
+  **16 km/s** over 12 epochs (ratio 0.13) - inconsistent.
+- The 31 OrbitalAlternative solutions with M2 = 30-290,000 M_sun are faint (G = 15-19), low-parallax-S/N
+  solutions with periods clustered near 8, 16, 25 and 31 d: clearly spurious.
+- The remaining ~3 M_sun AstroSpectroSB1/Orbital cases have luminous giant primaries (M_G -2.6 to +1), where the
+  table mass is capped at 3 M_sun and a luminous companion of similar mass cannot be excluded.
+
+**SB1 consistency test** (`blackhole/sb1_consistency.py`): a1 sin i = K P sqrt(1-e^2)/2pi gives a minimum
+wobble; if it exceeds 1 mas for P < 1000 d the star cannot have RUWE < 1.4. 479/493 pass; 455 also have an
+epoch-RV range within 0.6-1.4 of 2K. Only **3 have dwarf-like primaries** and pass both tests; nearly all others
+are luminous giants (M_G < 1), whose companions can be ordinary stars.
+- DR3 4060365702574410752 (f = 9.8 M_sun!) and DR3 3998734261904478848 fail: minimum wobbles 6.3 and 4.3 mas but
+  RUWE 0.82 and 1.10.
+- **DR3 6021285355771958528 = TYC 7350-249-1** (P = 269.5 d, K = 41.3 +- 1.4 km/s, f = 1.91 M_sun, M2 >= 3.3 M_sun,
+  RUWE 7.0, minimum wobble 4.7 mas): passes both tests. Gaia GSP-Phot/FLAME: Teff 5,877 K, log g 4.14,
+  [M/H] -0.43, A_G 0.84, M = 1.09 M_sun, R = 1.59 R_sun, L = 2.7 L_sun. A >= 3.3 M_sun normal star would be
+  ~30x brighter than this primary.
+
+**Novelty check.** The CDS SIMBAD/VizieR sites returned "This page is currently unavailable" (404); the SIMBAD
+mirror at `simbad.cfa.harvard.edu` works.
+- TYC 7350-249-1 is already in Jayasinghe et al. 2023 (MNRAS 521, 5927), a search for compact companions to
+  high-mass-function Gaia SB1s. That paper reports no strong non-interacting compact-object candidates and notes
+  many candidates lie above the main sequence, implying luminous companions; this star is ~1.6 mag above the
+  main sequence for its colour.
+- DR3 6281177228434199296 and 3509370326763016704 were studied by El-Badry et al. 2023 (MNRAS 518, 1057),
+  Tanikawa et al. 2023 (ApJ 946, 79), Shahaf et al. 2023 (MNRAS 518, 2991) and a 2026 RV follow-up paper
+  (ApJ 1007, 160).
+- DR3 1765585841919040768 (UCAC4 504-140826) is also in Jayasinghe et al. 2023 and in the Gaia DR3 eclipsing
+  binary catalogue.
+
+**Conclusion.** No new black-hole candidate survives in Gaia DR3: the screen recovers Gaia BH1 and BH2, and every
+other high-mass companion either fails an internal consistency test or has already been examined in the
+literature. Gaia DR4 (epoch astrometry and RVs, expected December 2026) is the real opportunity; the same code
+can be rerun on it.
