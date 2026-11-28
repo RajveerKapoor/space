@@ -36,6 +36,7 @@ flags = {
     "positive_local_depth": v.depth_local_ppm > 0,
     "nonedge_signal": (v.snr_nonedge >= 6) & (v.n_nonedge >= 3),
     "no_secondary_anywhere": v.sec_scan_sigma < 5,
+    "survives_prewhitening": v.snr_prewhitened.isna() | (v.snr_prewhitened >= 0.75 * v.snr_box),
 }
 for k, f in flags.items():
     v[k] = f.fillna(False).astype(bool)

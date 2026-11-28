@@ -248,7 +248,7 @@ Independent-sector results so far (Sectors >= 82): TIC 355651712 expected 14,951
 (9.4 sigma below expectation); TIC 441810113 expected 664 ppm, measured -491 +- 322 (TESS-SPOC); TIC 441807873
 expected 1,385 ppm, measured 115 +- 385. 11 of 14 shortlisted signals have no light curve after Sector 81.
 
-## 14. Alternate-reduction results and the first surviving candidate: TIC 334984451 (17:40-18:20)
+## 14. Alternate-reduction results and the first surviving candidate: TIC 334984451 (17:05-17:25)
 
 Alternate-reduction test (Sectors 1-81, SPOC two-minute and QLP; measured depth vs. search depth):
 
@@ -306,3 +306,18 @@ TIC contamination 1.0%):
 Status: **planet candidate**. It still needs (i) a transit seen from the ground or by TESS at a predicted time,
 (ii) high-resolution imaging to rule out a companion within ~2 arcsec, and (iii) radial velocities for a mass
 (a 2.2 R_earth planet of ~6 M_earth would induce ~3 m/s).
+
+## 15. TIC 172519043 is a rotation alias; prewhitening test added (17:25)
+
+TIC 172519043 (28.609 d, 1,644 ppm, 1.8 R_earth, 1.05 S_earth - inside the optimistic HZ, reproduced in SPOC
+two-minute and QLP data) fails at pixel and variability level:
+- Dip location: dominated by a Sector 45 event at the start of a data segment (amplitude SNR 11.4) placed 15.7
+  arcsec from the target (target excluded at chi2 = 76); other sectors are uninformative (amplitude SNR <= 1).
+- The star rotates in 0.5502 d (695 ppm); **28.6092 / 0.5502 = 51.996**. The automated alias rule missed it because
+  the multi-year periodogram's top peak was a neighbouring spot-evolution alias (0.54979 d -> 52.04 multiples).
+- Direct test (`code/prewhiten.py`): fitting and removing a sinusoid + two harmonics at each sector's own rotation
+  peak (transit windows masked) drops the box SNR **7.40 -> 4.08** and the depth 1,463 -> 657 ppm. The same test
+  leaves TIC 334984451 unchanged (8.06 -> 8.13) and kills TIC 38954627 (12.40 -> 3.41).
+  Verdict: rotation alias, rejected.
+- The prewhitening test is now part of `vet_batch.py` for every star with a rotation period < 5 d
+  (flag: SNR after prewhitening < 75% of before).

@@ -12,6 +12,7 @@ For each detection the star's light curve is re-built exactly as in the search a
                   whose amplitude is >= 30% of the transit depth
   n_edge, snr_nonedge: transits within max(0.3 d, duration) of a data gap or segment end, and the SNR without them
   sec_scan_sigma: strongest box dip at any phase more than 3 durations from the primary (eccentric EBs)
+  snr_prewhitened: box SNR after removing the spot modulation when the rotation period is < 5 d
 Usage: python vet_batch.py SHARD_DIR screened.csv OUT.csv"""
 import sys
 from pathlib import Path
@@ -97,7 +98,26 @@ def metrics(rows, P, T0, dur):
         n = np.round(r)
         if 1 <= n <= 300 and abs(r - n) < 0.03 and a_ > 0.3 * max(-di, 1e-6):
             alias = True
-    return dict(depth_local_ppm=(fl - di) * 1e6, depth_local_err=np.hypot(de, fe) * 1e6, flank_ppm=-fl * 1e6,
+    # prewhitening test: remove the spot modulation (sinusoid + 2 harmonics per sector at the sector's own peak
+    # within 20% of the global rotation period, transit windows masked) and re-measure the box SNR
+    snr_pw = np.nan
+    if prots[0] < 5.0:
+        f2 = f0.copy(); t_all = t0_
+        ep0 = np.round((t_all - T0) / P); intr0 = np.abs(t_all - (T0 + ep0 * P)) < 0.75 * dur
+        for s in np.unique(s0):
+            m = s0 == s; ok = m & ~intr0 & np.isfinite(f0)
+            if ok.sum() < 50:
+                continue
+            fr = np.linspace(1 / (1.2 * prots[0]), 1 / (0.8 * prots[0]), 3000)
+            p_s = 1 / fr[np.argmax(LombScargle(t_all[ok], f0[ok]).power(fr))]
+            X = lambda tt: np.vstack([np.ones(tt.size)] + [g(2 * np.pi * k * tt / p_s) for k in (1, 2, 3) for g in (np.sin, np.cos)]).T
+            c_, *_ = np.linalg.lstsq(X(t_all[ok]), f0[ok], rcond=None)
+            f2[m] = f0[m] - X(t_all[m]) @ c_ + c_[0]
+        t2, y2, w2, s2 = clean(t0_, f2, e0, s0, window)
+        e2 = np.round((t2 - T0) / P); m2 = np.abs(t2 - (T0 + e2 * P)) < dur / 2
+        snr_pw = -np.sum(w2[m2] * y2[m2]) / np.sqrt(np.sum(w2[m2])) if m2.any() else np.nan
+    snr_now = -np.sum(w[intr] * y[intr]) / np.sqrt(np.sum(w[intr]))
+    return dict(snr_box=snr_now, snr_prewhitened=snr_pw, depth_local_ppm=(fl - di) * 1e6, depth_local_err=np.hypot(de, fe) * 1e6, flank_ppm=-fl * 1e6,
                 flank_sigma=-fl / fe, sec_sigma_v=-sv / se, oe_sigma_v=abs(o - ev) / np.hypot(oe, eve),
                 chi2_red=chi2, n_tr=len(eps), half_snr_a=snr_of(eps[:half]), half_snr_b=snr_of(eps[half:]),
                 prot=prots[0], prot2=prots[1], prot3=prots[2], prot_power=pw[top[0]], prot_amp_ppm=amp * 1e6,
