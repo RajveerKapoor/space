@@ -482,3 +482,17 @@ because the difference-image localisation excludes it at chi2 = 55): **FPP = 0.0
 (three runs). Scenarios: TP 0.802, PTP 0.137, STP 0.056, EBx2P 0.003. The remaining false-positive probability
 is almost entirely "planet transiting an unseen companion star". Variant B (adding a Gaia-based contrast curve)
 first failed because TRICERATOPS expects a comma-separated file; it was rerun.
+
+**TRICERATOPS variant B** for TIC 334984451 (as A, plus the conservative Gaia-based contrast curve):
+**FPP = 0.047 +- 0.002, NFPP = 0.000** (three runs: 0.0470, 0.0440, 0.0488). Scenarios: TP 0.849, PTP 0.104,
+STP 0.040, EBx2P 0.004. Summary of the three set-ups:
+
+| set-up | FPP | NFPP |
+|---|---:|---:|
+| 30-min FFI light curve, no constraints | 0.108 +- 0.006 | 0.0024 |
+| A: two-minute data, neighbour cleared by pixel localisation | 0.062 +- 0.002 | 0 |
+| B: A + Gaia-based contrast curve | 0.047 +- 0.002 | 0 |
+
+By the Giacalone et al. (2021) scheme (validated: FPP < 0.015 and NFPP < 0.001; likely planet: FPP < 0.5 and
+NFPP < 0.001), TIC 334984451.01 is a **likely planet**, not a validated one. The residual FPP is dominated by
+"planet transiting an unresolved companion", which AO or speckle imaging would test.
