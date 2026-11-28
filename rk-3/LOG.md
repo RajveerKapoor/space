@@ -421,3 +421,34 @@ apertures of the seven transit sectors, the 30-min light curve, no contrast curv
 pure-Python dependencies (memoization, fbpca, oktopus) could not be built with the system setuptools and were
 copied from their source distributions; its Gaia field-star query was redirected to the ARI mirror because the
 ESA archive returned "Archive down for maintenance".
+
+## 18. TRICERATOPS for TIC 334984451, stellar parameters, and more own-photometry rejections (18:00-18:15)
+
+**TRICERATOPS, baseline run** (30-min TESS-SPOC light curve, seven TESS-SPOC apertures, no contrast curve,
+N = 10^6, three runs): **FPP = 0.108 +- 0.006, NFPP = 0.0024 +- 0.0001.** Validation thresholds (Giacalone et al.
+2021) are FPP < 0.015 and NFPP < 0.001, so the candidate is **not statistically validated** by this run.
+Scenario breakdown: TP (planet on target) 0.774; PTP (planet on target with an unresolved bound companion)
+0.126; **STP (planet on an unresolved companion star) 0.097**; NEB on TIC 1270865624 (the Tmag 17.4 star
+19.4 arcsec away, which would need a 26% eclipse) 0.0021; every eclipsing-binary scenario on the target < 4e-4.
+FPP is therefore dominated by "planet around an unseen companion", which only high-resolution imaging can
+remove, and NFPP entirely by the neighbour that the difference-image localisation already excluded at chi2 = 55.
+Two further variants are running: (A) two-minute SPOC light curve with that neighbour cleared by the pixel-level
+localisation; (B) as A plus a conservative Gaia-based contrast curve (0.5"/0.0, 0.7"/1.0, 1.0"/2.0, 1.5"/3.0,
+2.0"/4.0, 3.0"/5.0, 5.0"/6.0 mag), representing companions Gaia DR3 would have resolved. (B) is a sensitivity
+check, not a substitute for AO/speckle imaging.
+
+**Stellar parameters and insolation of TIC 334984451.** TIC: Teff 3,491 K, R 0.440, L 0.026 L_sun -> 1.74
+S_earth. Gaia GSP-Phot/FLAME: Teff 3,596 K, R 0.488 -> L 0.036 -> 2.4 S_earth. Mann et al. (2015) radius from
+M_Ks = 6.02: 0.44 R_sun. So the planet receives **~1.7-2.4 S_earth**, hotter than the Kopparapu et al. (2014)
+recent-Venus edge (~1.5 S_earth at this Teff); equilibrium temperature ~320-345 K for zero albedo. With
+Rp ~ 2.2-2.5 R_earth it is most likely a volatile-rich sub-Neptune: a new warm planet candidate, **not** a
+habitable-zone rocky world.
+
+**Own-photometry batch** (`code/tesscut_batch.py`; out-of-sample sectors and in-sample consistency for every
+shortlisted signal):
+- TIC 8547142 (16.08 d): in-sample -7,432 +- 699 ppm vs +9,242 expected, chi2 131 for 2 dof - rejected.
+- TIC 436632331 (23.91 d, 11,088 ppm): in-sample 2,305 +- 674 with chi2 64 for 6 dof; out-of-sample (S98)
+  -1,976 +- 2,096 - rejected.
+- TIC 229650375: photometry failed (empty aperture); already refuted in Sectors >= 82.
+- TESScut's sector service returned a spurious sector number (1751) for one star; sector numbers >= 200 are
+  now ignored.

@@ -37,7 +37,7 @@ astroquery.gaia.Gaia.launch_job = lambda q, verbose=False, **k: _AriJob(q)
 astroquery.gaia.Gaia.launch_job_async = lambda q, verbose=False, **k: _AriJob(q)
 
 tic, P, T0, dur_h, depth, out, nruns = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), sys.argv[6], int(sys.argv[7])
-sectors = [int(s) for s in sys.argv[8:]]
+sectors = [int(s) for s in sys.argv[8:] if s.isdigit()]
 dur = dur_h / 24
 aps = []
 for s in sectors:
@@ -45,6 +45,11 @@ for s in sectors:
         ap = h[2].data; c0, r0 = h[2].header["CRVAL1P"], h[2].header["CRVAL2P"]
     jj, ii = np.nonzero((ap & 2) > 0)
     aps.append(np.array([[c0 + i, r0 + j] for j, i in zip(jj, ii)]))
+args = sys.argv
+clear = [a.split("=")[1] for a in args if a.startswith("--clear=")]           # TIC IDs excluded by pixel-level localisation
+cc = next((a.split("=")[1] for a in args if a.startswith("--cc=")), None)      # contrast-curve file (arcsec, dmag)
+use2min = "--lc2min" in args
+sectors = [s for s in sectors if True]
 rows = pq.read_table(Path(__file__).resolve().parent.parent / "work" / "shards" / f"shard{tic % 64:02d}.parquet",
                      filters=[("tic_id", "=", tic)]).to_pylist()
 meta = rows[0]; rad = meta["radius"]; mass = float(mass_from_radius(rad)); hz = hz_periods(meta["teff"], rad, mass)
@@ -54,19 +59,42 @@ t, y, w, sec = clean(t, f, e, sec, window)
 ph = ((t - T0 + P / 2) % P) - P / 2
 m = np.abs(ph) < 3 * dur
 time, flux, err = ph[m], 1 + y[m], float(np.median(1 / np.sqrt(w[m])))
+exptime = 1 / 48
+if use2min:   # SPOC two-minute PDCSAP transit windows, each normalised by a line fitted out of transit
+    from astropy.io import fits as _f
+    T, F, E = [], [], []
+    for fn in sorted((Path(__file__).resolve().parent.parent / "work" / "independent_cache").glob(f"tess*-{tic:016d}-*-s_lc.fits")):
+        d = _f.open(fn)[1].data
+        tt = d["TIME"].astype(float); ff = d["PDCSAP_FLUX"].astype(float); ee = d["PDCSAP_FLUX_ERR"].astype(float)
+        ok = np.isfinite(tt) & np.isfinite(ff) & np.isfinite(ee) & (d["QUALITY"] == 0)
+        tt, ee, ff = tt[ok], ee[ok] / np.nanmedian(ff[ok]), ff[ok] / np.nanmedian(ff[ok])
+        dt = ((tt - T0 + P / 2) % P) - P / 2; nn = np.round((tt - T0) / P)
+        for k in np.unique(nn[np.abs(dt) < dur / 2]):
+            w_ = (nn == k) & (np.abs(dt) < 3 * dur); oot = w_ & (np.abs(dt) > 0.8 * dur)
+            if oot.sum() < 30:
+                continue
+            c = np.polyfit(dt[oot], ff[oot], 1)
+            T.append(dt[w_]); F.append(ff[w_] / np.polyval(c, dt[w_])); E.append(ee[w_])
+    time, flux = np.concatenate(T), np.concatenate(F); err = float(np.median(np.concatenate(E)))
+    exptime = 2 / 1440
+    print("two-minute points:", time.size)
 target = tr.target(ID=tic, sectors=np.array(sectors), search_radius=10)
 target.calc_depths(tdepth=depth, all_ap_pixels=aps)
+for c_ in clear:   # stars excluded as the source by the difference-image localisation (code/locate.py)
+    target.stars.loc[target.stars.ID.astype(str) == c_, "tdepth"] = 0.0
+    print("cleared by pixel-level localisation:", c_)
 print(target.stars[["ID", "Tmag", "ra", "dec", "mass", "rad", "Teff", "plx", "sep (arcsec)", "tdepth"]].head(12).to_string())
 res = []
 for k in range(nruns):
     target.calc_probs(time=time, flux_0=flux, flux_err_0=err, P_orb=P, N=1000000, parallel=False,
-                      exptime=1 / 48, nsamples=20, verbose=0)
+                      exptime=exptime, nsamples=20, verbose=0, contrast_curve_file=cc, filt="Vis")
     res.append(dict(run=k, FPP=float(target.FPP), NFPP=float(target.NFPP)))
     print(res[-1], flush=True)
     if k == 0:
         target.probs.to_csv(out + "_scenarios.csv", index=False)
 fpp = np.array([r["FPP"] for r in res]); nfpp = np.array([r["NFPP"] for r in res])
 summary = dict(tic=tic, runs=res, FPP_mean=float(fpp.mean()), FPP_std=float(fpp.std()), NFPP_mean=float(nfpp.mean()),
-               NFPP_std=float(nfpp.std()), sectors=sectors, depth=depth, period=P, note="no contrast curve supplied")
+               NFPP_std=float(nfpp.std()), sectors=sectors, depth=depth, period=P, lc="two-minute" if use2min else "30-min FFI",
+               cleared=clear, contrast_curve=cc)
 Path(out + ".json").write_text(json.dumps(summary, indent=1))
 print(json.dumps({k: v for k, v in summary.items() if k != "runs"}))

@@ -71,11 +71,8 @@ def photometry(fn, ra, dec):
     return t, lc / np.median(lc), ap, med, (tx, ty)
 
 
-def main():
-    a = sys.argv
-    tic, ra, dec, pmra, pmdec, P, T0, dur_h, out = int(a[1]), float(a[2]), float(a[3]), float(a[4]), float(a[5]), float(a[6]), float(a[7]), float(a[8]), a[9]
-    sig_p = float(a[a.index("--sigma-p") + 1]) if "--sigma-p" in a else 0.0
-    sectors = [int(s) for s in a[10:] if s.isdigit() and int(s) < 200 and a[a.index(s) - 1] != "--sigma-p"]
+def run(tic, ra, dec, pmra, pmdec, P, T0, dur_h, out, sectors, sig_p=0.0, plot=True):
+    """Return per-event DataFrame for the given sectors (see module docstring)."""
     dur = dur_h / 24; rng = np.random.default_rng(tic % 2**31)
     rows, panels = [], []
     for s in sectors:
@@ -119,7 +116,7 @@ def main():
         if not any(r.get("sector") == s and "cycle" in r for r in rows):
             rows.append(dict(sector=s, note="no predicted transit with >= 60% coverage"))
     res = pd.DataFrame(rows); res.to_csv(out + ".csv", index=False)
-    if panels:
+    if plot and panels:
         fig, axs = plt.subplots(1, len(panels), figsize=(4 * len(panels), 3.2), squeeze=False)
         for ax, (s, tm, t, y) in zip(axs.flat, panels):
             m = np.abs(t - tm) < 5 * dur
@@ -129,10 +126,28 @@ def main():
                     [y[m][ii == i].mean() * 1e3 for i in range(1, 31) if np.sum(ii == i) > 2], "o-", color="C3")
             ax.axvspan(-dur_h / 2, dur_h / 2, color="C3", alpha=0.15); ax.set_title(f"TESScut S{s} {tm:.2f}", fontsize=9)
         fig.tight_layout(); fig.savefig(out + ".png", dpi=90)
+    return res
+
+
+def summarize(res):
     r = res.dropna(subset=["depth_ppm"]) if "depth_ppm" in res else res.iloc[0:0]
-    if len(r):
-        w = 1 / r.box_sigma_ppm**2; m = np.sum(w * r.depth_ppm) / np.sum(w); e = 1 / np.sqrt(np.sum(w))
-        print(f"TIC {tic}: {len(r)} predicted events in unused sectors, mean depth {m:.0f} +- {e:.0f} ppm ({m/e:.1f} sigma)")
+    if not len(r):
+        return dict(n=0)
+    w = 1 / r.box_sigma_ppm**2; m = float(np.sum(w * r.depth_ppm) / np.sum(w)); e = float(1 / np.sqrt(np.sum(w)))
+    chi2 = float(np.sum(((r.depth_ppm - m) / r.box_sigma_ppm) ** 2))
+    return dict(n=len(r), depth=m, err=e, snr=m / e, chi2=chi2, dof=len(r) - 1)
+
+
+def main():
+    a = sys.argv
+    tic, ra, dec, pmra, pmdec, P, T0, dur_h, out = int(a[1]), float(a[2]), float(a[3]), float(a[4]), float(a[5]), float(a[6]), float(a[7]), float(a[8]), a[9]
+    sig_p = float(a[a.index("--sigma-p") + 1]) if "--sigma-p" in a else 0.0
+    sectors = [int(s) for s in a[10:] if s.isdigit() and int(s) < 200 and a[a.index(s) - 1] != "--sigma-p"]
+    res = run(tic, ra, dec, pmra, pmdec, P, T0, dur_h, out, sectors, sig_p)
+    sm = summarize(res)
+    if sm["n"]:
+        print(f"TIC {tic}: {sm['n']} predicted events, mean depth {sm['depth']:.0f} +- {sm['err']:.0f} ppm "
+              f"({sm['snr']:.1f} sigma), chi2 {sm['chi2']:.1f} for {sm['dof']} dof")
     print(res.round(3).to_string())
 
 
