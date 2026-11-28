@@ -178,3 +178,29 @@ mirror at `simbad.cfa.harvard.edu` works.
 other high-mass companion either fails an internal consistency test or has already been examined in the
 literature. Gaia DR4 (epoch astrometry and RVs, expected December 2026) is the real opportunity; the same code
 can be rerun on it.
+
+## 11. Search speed, a baseline bias, and the first false positive (16:25-16:50)
+
+- **Speed.** The first full launch ran at ~2.1 h per shard per worker (~34 h total). Profiling showed the box
+  search itself dominated. Changes: a second/third pass only when the previous pass reached SNR >= 7 (a pass
+  after a non-detection can only return a weaker noise peak); the longest trial period capped at one third of
+  the star's total observed time (fewer than three transits could not pass the cuts anyway); four trial durations
+  (0.35-1.4 x central duration); wrap-around padding instead of a modulo in the kernel. TOI-700 b, c, d are still
+  recovered. New estimate ~6 h for all stars, so the search runs in two tiers: stars with >= 6 sectors
+  (20,714) first, then stars with 1-5 sectors (145,328).
+- **Baseline bias found in the first shard.** TIC 38954627 (new to every catalogue; P = 7.9833 d, 8,050 ppm,
+  85 transits in 32 sectors, would be 2.0 R_earth at 1.8 S_earth) had a phase-0.5 *brightening* of -5.9 sigma.
+  Flare clipping and skewed noise leave the mean of the detrended flux away from zero, and the search measured
+  boxes against zero. Fix: re-centre every sector on its own mean after clipping (`search.py: clean`).
+  The search was restarted at 16:46 UTC with the fix; the first shard's output is kept in
+  `work/det_v1_biased/` (not used further).
+- **TIC 38954627 is stellar rotation, not a planet.** The phase-0.5 hump survived the fix. The fold shows a
+  smooth ~21-hour wave rather than a box, and passes 1-3 all return ~7.9834 d after masking. A Lomb-Scargle
+  periodogram of the un-detrended flux peaks at **0.726 d with 9,400 ppm amplitude**; 7.9833 / 0.7258 = 11.00.
+  The 0.5-1 d biweight window does not fully remove a 0.7-d spot modulation, and the box search locks onto a
+  multiple of the rotation period. Centroid and background shifts were insignificant (0.6, 0.4 and 1.1 sigma).
+- **New automated checks** (`code/vet_batch.py`): local depth against flanking windows, flank level, phase-0.5
+  box of either sign, odd/even, per-transit chi2, SNR in each half of the transits, and a rotation-alias flag
+  (detection period within 1% of an integer multiple or divisor of one of the three strongest Lomb-Scargle
+  periods). The secondary cut in `rank.py` is now two-sided. Test: TOI-700 c and d pass (flank -1.3 and
+  -2.0 sigma, strongest periodicity 59 ppm); TIC 38954627 is flagged as a rotation alias.

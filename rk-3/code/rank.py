@@ -17,7 +17,7 @@ cuts = {
     "no single transit dominates (max_single_frac<=0.5)": d.max_single_frac <= 0.5,
     "SNR without strongest transit >= 5": d.snr_without_max >= 5,
     "odd/even < 3 sigma": d.oe_sigma.fillna(0) < 3,
-    "phase-0.5 eclipse < 3 sigma": d.sec_snr.fillna(0) < 3,
+    "phase-0.5 box (dip or hump) < 3 sigma": d.sec_snr.fillna(0).abs() < 3,
     "depth < 3%": d.depth_ppm < 3e4,
 }
 m = np.ones(len(d), bool)

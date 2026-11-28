@@ -59,6 +59,13 @@ def clean(t, f, e, sec, window):
             keep[np.clip(up + k, 0, y.size - 1)] = False
         keep &= ~(m & (y < -25 * sig))  # isolated extreme negative points (cosmic/systematic)
         w[m] = 1.0 / max(sig, 1e-5) ** 2
+    # Re-centre each sector on its own mean after clipping.  Without this, skewed noise (flares, faint
+    # stars) leaves the mean above zero and every box depth is measured against the wrong baseline
+    # (found in the first shard: phase-0.5 "eclipses" of -5 sigma on active stars).
+    for s in np.unique(sec):
+        m = (sec == s) & keep
+        if m.any():
+            y[sec == s] -= np.mean(y[m])
     return t[keep], y[keep], w[keep], sec[keep]
 
 
