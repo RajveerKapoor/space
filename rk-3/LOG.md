@@ -247,3 +247,62 @@ artefact.
 Independent-sector results so far (Sectors >= 82): TIC 355651712 expected 14,951 ppm, measured 756 +- 1,505
 (9.4 sigma below expectation); TIC 441810113 expected 664 ppm, measured -491 +- 322 (TESS-SPOC); TIC 441807873
 expected 1,385 ppm, measured 115 +- 385. 11 of 14 shortlisted signals have no light curve after Sector 81.
+
+## 14. Alternate-reduction results and the first surviving candidate: TIC 334984451 (17:40-18:20)
+
+Alternate-reduction test (Sectors 1-81, SPOC two-minute and QLP; measured depth vs. search depth):
+
+| TIC | P (d) | expected ppm | best product | measured ppm | vs 0 | vs expected | verdict |
+|---|---:|---:|---|---:|---:|---:|---|
+| 334984451 | 23.899 | 2,564 | SPOC 2-min | 2,505 +- 370 | 6.8 | -0.2 | reproduced (QLP 1,405 +- 376) |
+| 172519043 | 28.609 | 1,644 | QLP | 1,228 +- 214 | 5.7 | -1.9 | reproduced (SPOC 1,384 +- 220) |
+| 441810113 | 50.983 | 664 | QLP | 481 +- 86 | 5.6 | -2.1 | reproduced, but not in its one Sector >= 82 event |
+| 355651712 | 15.438 | 14,951 | QLP | 14,538 +- 3,079 | 4.7 | -0.1 | reproduced, but **refuted at 9.4 sigma in Sectors >= 82** |
+| 165819712 | 34.400 | 4,372 | QLP | 3,373 +- 894 | 3.8 | -1.1 | weakly reproduced |
+| 193720192 | 27.914 | 3,151 | QLP | 2,351 +- 733 | 3.2 | -1.1 | weakly reproduced |
+| 456294979 | 24.099 | 2,170 | QLP | 1,184 +- 321 | 3.7 | -3.1 | partial |
+| 57160643 | 30.143 | 2,813 | QLP | 1,291 +- 382 | 3.4 | -4.0 | partial |
+| 154256770 | 38.028 | 8,078 | QLP | 8,732 +- 2,886 | 3.0 | 0.2 | one event only |
+| 405253504 | 12.768 | 2,022 | QLP | -59 +- 264 | -0.2 | -7.9 | QLP refutes (SPOC 2-min 1,805 +- 362) - conflicting |
+| 235555395 | 30.466 | 2,908 | QLP | 220 +- 335 | 0.7 | -8.0 | refuted |
+| 441807873 | 62.851 | 1,385 | QLP | 341 +- 122 | 2.8 | -8.5 | refuted |
+
+Reproduction in other reductions of the *same exposures* excludes processing artefacts but not astrophysical
+false positives (blends, stellar variability), so the reproduced signals were taken to pixel level.
+
+**Pixel-level location.** A first multi-source fit at fixed Gaia positions (`code/pixfit.py`) works for TOI-700 c
+(on-target dip 2,302 +- 266 ppm, 8.6 sigma) but is degenerate when faint neighbours lie within ~1.5 pixels: for
+TIC 334984451 it returned 83 +- 87 ppm on the target. Checking the raw aperture sums showed the dip *is* in the
+pixels (1,258-3,068 ppm per transit) and is concentrated in the core pixels (1,020-2,966 ppm within 1.5 px),
+with a negligible spatially uniform component, so the multi-source fit was misleading, not the signal.
+`code/locate.py` instead fits a single PSF at a free position to each sector's difference image, with errors from
+noise realisations at random off-transit times, and combines sectors on the sky. Validation on TOI-700 c: source
+2.7 arcsec from the target (chi2 4.8), 15-arcsec neighbours excluded (chi2 80-104).
+
+**TIC 334984451** (Gaia DR3 1364812135607228672 = 2MASS J17183140+4629437 = LAMOST J171831.39+462944.1,
+M3 V per LAMOST, 68.2 pc, Hercules; Tmag 12.51; TIC Teff 3,491 K, R 0.44 R_sun, M 0.44 M_sun; Gaia RUWE 1.16;
+TIC contamination 1.0%):
+- 7 transits in Sectors 24, 25, 26 (2020), 53 (2022), 78, 79, 80 (2024); per-transit depths 1,432-3,190 ppm,
+  chi2 3.1 for 6 dof; odd/even 0.5 sigma; phase-0.5 box 0.1 sigma; no rotation alias (strongest periodicity
+  8.6 d, 394 ppm); centroid and background shifts < 0.3 sigma.
+- Two-minute SPOC data dip at all four covered events (S24, S25, S26, S53: 1,645-3,041 ppm, each deeper than
+  every random off-transit box).
+- Dip source on the sky: -0.5 +- 2.5 arcsec E, -1.9 +- 2.6 arcsec N of the target (chi2 0.6). The only neighbour
+  within 30 arcsec bright enough to matter (G = 17.86, 19.3 arcsec, 4.2 mag fainter) is excluded at chi2 = 55.
+- MCMC (stellar-density prior from TIC): P = 23.89885 +- 0.00015 d, T0 = 2755.1066 +- 0.0042 BTJD,
+  Rp/R* = 0.046 +- 0.004, **Rp = 2.21 +- 0.20 R_earth**, b = 0.70 (+0.10/-0.16). Free-density fit:
+  rho* = 14.8 (+8.0/-6.2) rho_sun vs TIC 5.0 (1.6 sigma), b = 0.31.
+- Insolation 1.74 S_earth (TIC luminosity 0.026 L_sun); equilibrium temperature ~320 K for zero albedo, ~290 K
+  for albedo 0.3. This is slightly **inside the inner edge of the optimistic (recent-Venus) habitable zone**
+  (period 23.9 d vs 26.8 d at that edge). 3D climate models of slowly rotating planets around M dwarfs put the
+  inner edge at higher fluxes (cloud feedback), so it is a warm, near-HZ sub-Neptune rather than a temperate one.
+- Novelty: no TOI, CTOI, confirmed planet, SPOC two-minute TCE (all runs to S108), SPOC FFI TCE, TESS EB or
+  duotransit entry; ExoFOP lists no planet parameters or follow-up; SIMBAD's three references are stellar
+  catalogues/rotation studies; no web or literature hits for the TIC or Gaia ID (2026-11-28).
+- No TESS light curve after Sector 81 exists yet, so there is no out-of-sample test. Next predicted transits:
+  2026-12-05 17:28 UTC, 2026-12-29 15:02, 2027-01-22 12:37 (+- 0.3 h); full list in
+  `results/candidates/TIC334984451/predicted_transits_2026_2028.csv`.
+
+Status: **planet candidate**. It still needs (i) a transit seen from the ground or by TESS at a predicted time,
+(ii) high-resolution imaging to rule out a companion within ~2 arcsec, and (iii) radial velocities for a mass
+(a 2.2 R_earth planet of ~6 M_earth would induce ~3 m/s).
