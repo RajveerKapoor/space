@@ -1205,3 +1205,40 @@ Independent tests running.
   localisation cannot exclude, chi2 4.5) 0.046, NTP on it 0.011; NEB on TIC 1201260843 0.006. Remains a **planet
   candidate**: ~1.2 R_earth at 1.6 S_earth, supported by the background test (7 sigma in quiet transits); a
   seeing-limited image resolving the star 9.5 arcsec away during a predicted transit would decide it.
+
+### 32.1 Cleared TRICERATOPS runs: TIC 198554292 a "likely planet" in the conservative HZ; TIC 154487354 ambiguous
+
+- **TIC 198554292** with TIC 198554289 (the G 16.7 star 42 arcsec away, location chi2 174) cleared: the first two
+  attempts crashed because the proxy dropped the Sector 22 TESScut request (IndexError in `calc_depths`, as for TIC
+  198207255 in Section 26); the third succeeded with all four sectors. **FPP 0.129 +- 0.001 (runs 0.130, 0.129,
+  0.128), NFPP 0 -> "likely planet"**. Scenarios: TP 0.776 (Rp 2.85 R_earth), PTP 0.093, STP 0.066, EB at twice the
+  period 0.036 (only four transits), others < 0.014.
+- **MCMC with the TIC density prior** (rho 5.06 solar): P = 75.08145 +- 0.00059 d, T0 = 2893.4427 +- 0.0051 BTJD,
+  **b = 1.06 (+0.17/-0.13), Rp/R* = 0.16 (+0.15/-0.09), Rp = 7.7 (+7.3/-4.1) R_earth**. As for TIC 444060135, the
+  transit (1.87 h) is much shorter than a central one (~4.4 h), and with 30-minute sampling the fit cannot tell a
+  ~2.9 R_earth planet on a high-impact orbit from a larger, grazing body. The size is therefore 3.6-15 R_earth (68%)
+  in our fit vs 2.85 in TRICERATOPS's: a sub-Neptune to giant planet, not a rocky one.
+- Next predicted transits (UTC, +-0.3 h): **2026-12-20 13:43**, 2027-03-05 15:40, 2027-05-19 17:37
+  ([results/candidates/TIC198554292/](results/candidates/TIC198554292/)).
+- **TIC 154487354** with TIC 154487352 (G 16.33, 27.5 arcsec, location chi2 26) cleared: FPP 0.318 +- 0.056, NFPP 0,
+  which meets the "likely planet" numbers. But the best TP solution is a grazing body of **16.5 R_earth** (1.5 Jupiter
+  radii) on a 0.26 R_sun star, and EB at twice the period carries 0.156: a 1.2%-deep, 1.1-h dip on a mid-M dwarf
+  sampled at 30 minutes is as consistent with a grazing brown dwarf or low-mass star as with a planet. Not counted
+  as a planet candidate of interest.
+
+### 32.2 Independent tests of the Section-32 entries
+
+| TIC | expected (ppm) | own in sample | own oos | alt | S82+ | verdict |
+|---|---:|---|---|---|---|---|
+| 306739391 | 659 | 3,564 +- 63 (chi2 42,503/6) | 134 +- 97 (3) | SPOC 292 +- 84, QLP 241 +- 71 | SPOC 142 +- 158 | **refuted** |
+| 316493570 | 12,124 | 4,099 +- 605 | -431 +- 550 (11) | QLP 4,624 +- 1,594 | - | **refuted** out of sample |
+| 206355257 | 21,866 | 1,859 +- 1,023 | 1,069 +- 930 (3) | - | QLP 4,500 +- 2,690 | **refuted** |
+| 201795964 | 17,979 | 305 +- 680 | 6,127 +- 1,016 (7) | - | - | **refuted** |
+| 350516418 | 3,964 | 1,414 +- 606 | - | QLP -4,117 +- 726 | - | **refuted** |
+| 237289147 | 1,608 | 285 +- 137 (chi2 31/4) | -37 +- 295 (1) | SPOC 1,672 +- 282 (1), QLP 771 +- 173 (4) | QLP 218 +- 267, TESS-SPOC 232 +- 256, SPOC 56 +- 244 (1 transit) | **refuted out of sample** at 129.74 d (in-sample dips reproduce; the 2025 transit is absent in all four products) |
+| 318841149 | 1,090 | 982 +- 119 (chi2 234/3) | - | SPOC 250 +- 179, QLP 455 +- 141 | - | weak (inconsistent depths) |
+| 288510911 | 951 | 265 +- 135 (chi2 23/3) | - | SPOC 886 +- 178 (2), QLP 335 +- 128 | - | weak |
+| 459213881 | 3,097 | 416 +- 122 | - | QLP 1,007 +- 527 | - | weak |
+| 159856764 | 7,794 | 1,430 +- 675 | - | QLP 1,281 +- 2,357 | - | weak |
+| 261156988 | 284 | 93 +- 40 | 409 +- 92 (2) | SPOC 138 +- 37, QLP 43 +- 39 | SPOC 112 +- 88 | weak |
+| **164522302** | 10,383 | **6,355 +- 1,087 (chi2 10/6)** | -2,619 +- 2,248 (1) | **SPOC 6,342 +- 1,962 (2)**, QLP 840 +- 1,947 (6) | - | reproduced in sample; the one out-of-sample transit is negative |
