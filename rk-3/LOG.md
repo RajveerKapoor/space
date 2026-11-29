@@ -1296,3 +1296,20 @@ star at 37 arcsec), whose seven in-sample transits are all positive in our photo
   of 4,000-9,000 ppm (chi2 8.4/5), odd/even 1.7 sigma, phase-0.5 -0.15 sigma. **~2.5 R_earth at 0.93 S_earth**:
   P sits just inside the runaway-greenhouse period (21.9 d), i.e. at the inner edge of the conservative HZ / inside
   the optimistic HZ. Background test, location, TRICERATOPS and fit running.
+
+### 33.2 TIC 164522302 and TIC 52176526: validation
+
+- **TIC 164522302**, TRICERATOPS with the three rejected neighbours (TIC 164458861, 164458871, 164458872) cleared:
+  **FPP 0.075 +- 0.004, NFPP 0.00114 +- 0.00004** (TP 0.834, Rp 2.86 R_earth; PTP 0.086, STP 0.034, EB at twice the
+  period 0.032). NFPP sits just above the 0.001 "likely planet" limit: the residual comes from the faint Gaia stars
+  5-6 arcsec away that no TESS-based method can exclude. **Planet candidate** (~2.9 R_earth at 0.70 S_earth,
+  conservative HZ; on the boundary of "likely planet").
+- **TIC 52176526**:
+  - pixel location +0.2 +- 2.8 E, +7.8 +- 4.0 N arcsec (S42 and S71 with amplitude SNR > 2; S42 alone -0.3 +- 2.8 E,
+    +7.3 +- 4.1 N): target chi2 3.8; the only neighbour within 60 arcsec (G 17.41, 31 arcsec = TIC 52176525) chi2 73;
+  - background test (TESS-SPOC FFI, six transits, four quiet): **quiet raw 5,222 +- 894 ppm = SAP 5,018** - passes;
+  - **MCMC with the TIC density prior: P = 21.87321 +- 0.00033 d, T0 = 2492.9101 +- 0.0075 BTJD, b = 0.35
+    (+0.25/-0.24), Rp/R* = 0.0752 (+0.0065/-0.0059), Rp = 2.46 +- 0.20 R_earth, stellar density 10.3 +- 2.9 solar -
+    identical to the TIC value (10.3)**: the transit shape is what a planet around this star should look like;
+  - TRICERATOPS (30-min; Sectors 42, 43, 44, 71): FPP 0.060 +- 0.002, NFPP 0.019 (TP 0.827, Rp 2.50 R_earth; PTP
+    0.112, STP 0.035; NEB on TIC 52176525 0.015 + 0.0045 at twice the period). Rerun with 52176525 cleared running.
