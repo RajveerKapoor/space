@@ -1373,3 +1373,35 @@ Triage: 1,934 screened signals on stars with no matching known signal, 160 pass 
   (three transits only).
 - 9632083 (21.98 d, ~3.8 R_earth, 0.81 S_earth, Tmag 14.4): ours 4,547 +- 1,457 (3.1 sigma), QLP 3,441 +- 3,511, one
   out-of-sample transit 2,183 +- 4,256 - too weak to decide; unresolved.
+
+## 37. Tier-2 shards to 25 of 64: a rocky-sized habitable-zone signal 35 pc away (~09:05 UTC)
+
+Triage: 2,047 screened signals on stars with no matching known signal, 167 pass all automatic flags; seven new.
+Independent tests:
+
+| TIC | P (d) | expected (ppm) | own in sample | own oos | alt | S82+ | verdict |
+|---|---:|---:|---|---|---|---|---|
+| 127427358 | 7.631 | 20,148 | 405 +- 128 | 124 +- 182 (2) | SPOC 6,841 +- 2,973, QLP 4,556 +- 7,233 | QLP 9,041 +- 5,348 | **refuted** |
+| 27398487 | 22.573 | 6,764 | 4,628 +- 678 | 1,289 +- 483 (7) | QLP 4,883 +- 875 (9) | QLP -1,200 +- 1,683 | **refuted out of sample** (in-sample dips reproduce; the period predicts too little later) |
+| 458781534 | 7.562 | 9,734 | 1,357 +- 492 | -4,074 +- 659 (2) | SPOC 5,480 +- 1,596, QLP 8,728 +- 3,079 | QLP -5,191 +- 2,912 | **refuted** |
+| 57066455 | 25.444 | 18,952 | 2,930 +- 1,803 | 2,616 +- 2,407 (2) | QLP 586 +- 5,035 | QLP 4,552 +- 4,296 | **refuted** |
+| 39023838 | 18.952 | 4,025 | 3,338 +- 448 (chi2 34/4) | - | QLP 2,028 +- 745 | - | warm (1.61 S_earth); weak |
+| **219066321** | 15.345 | 8,515 | **5,302 +- 1,280** | - | **SPOC 9,624 +- 2,435 (2), QLP 4,876 +- 1,805 (4)** | - | reproduced in three reductions |
+| **306404119** | 21.485 | 3,046 | **2,331 +- 384 (chi2 3/3)** | - | **SPOC 2,462 +- 408 (4), QLP 2,651 +- 492 (3)** | - | **reproduced in three reductions, every transit** |
+
+**TIC 306404119** (2MASS J02101386+1912399; Gaia DR3 93008311364433280; G 13.97, BP-RP 2.84, **35.3 pc**, RUWE 1.08;
+TIC Teff 3,260 K, R 0.258 R_sun, Tmag 12.68; no Gaia star brighter than G 17.5 within 60 arcsec; ExoFOP empty; no
+catalogued signal):
+- P = 21.4849 d, four transits (Sectors 42, 43, 70, 71), search depth 2,808 +- 370 ppm (chi2 4.8/3), odd/even 1.0
+  sigma, phase 0.5 -1.4 sigma.
+- Every transit in every reduction: ours 2,111 / 2,029 / 1,690 / 3,611; SPOC two-minute 2,044 / 1,922 / 2,115 / 3,810;
+  QLP (S43, 70, 71) 2,964 / 2,083 / 3,001 ppm (each +- ~800).
+- At ~2,400 ppm, **Rp ~1.4 R_earth at 0.78 S_earth**: P lies between the runaway-greenhouse (18.8 d) and
+  maximum-greenhouse (51.8 d) periods - **inside the conservative habitable zone, at a size consistent with a rocky
+  planet.**
+- Background test, location, two-minute fit and TRICERATOPS (two-minute light curve) running.
+
+**TIC 219066321** (Gaia DR3 1326907266809677056; G 15.10, 43.0 pc, RUWE 1.05; nearest Gaia star G 16.29 at 21 arcsec):
+P = 15.345 d, five transits, 8,557 +- 1,138 ppm (chi2 9.0/4); ~2.0 R_earth at 0.86 S_earth (between the
+runaway-greenhouse 14.5 d and maximum-greenhouse 40.2 d periods: conservative HZ, near its inner edge). Checks to
+follow.
