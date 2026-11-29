@@ -1506,3 +1506,16 @@ Independent tests of the Section-39 entries:
   G 16.35 at 22 arcsec); TIC 246861994 = 2319145042621371520 (G 15.03, 40.5 pc, **RUWE 3.99** - likely an unresolved
   binary; only a G 19.2 star within 60 arcsec); TIC 286814620 = 3969276219388140416 (G 15.29, 52.2 pc, RUWE 1.18;
   G 17.56 star at 13.8 arcsec).
+
+### 39.1 The two hot candidates recovered out of sample (Section 38): location and TRICERATOPS
+
+- **TIC 79490453** (8.37 d, ~2.1 R_earth, 2.4 S_earth): dip at -5.6 +- 1.9 E, -2.0 +- 2.0 N arcsec over five sectors;
+  closest to the target (chi2 9.8) and rejecting every Gaia neighbour (G 18.5-21.5 at 12-22 arcsec: chi2 51-216).
+  TRICERATOPS (30-min, Sectors 1, 27, 28, 67, 68): FPP 0.199 +- 0.007, NFPP 0.137 (NEB on TIC 79490454, 23.5 arcsec,
+  0.108; on 79490452, 16.7 arcsec, 0.014). Rerun with the three rejected neighbours cleared queued.
+- **TIC 417732194** (5.31 d, ~1.6-2.0 R_earth, 4.7 S_earth, Tmag 12.3): dip at +2.3 +- 2.1 E, -2.7 +- 2.1 N arcsec, on
+  the target (chi2 2.7; neighbours chi2 >= 103). TRICERATOPS (Sectors 19, 59, 60; the first attempt crashed on a dropped
+  TESScut request and was rerun): FPP 0.477 +- 0.086, NFPP 0.003 (TP 0.435, **EB at twice the period 0.329**, STP
+  0.085, PTP 0.058, EB 0.050). The 0.7-h transit sampled at 30 min cannot separate a planet from an eclipsing binary
+  at 10.6 d with equal eclipses; the SPOC two-minute depth (1,207 +- 262) being half the FFI/QLP depth (2,308-2,970)
+  adds doubt. Rerun with the rejected neighbours cleared queued; expected to stay ambiguous.
