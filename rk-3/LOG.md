@@ -653,3 +653,18 @@ too - ignoring one broken Sector 48 measurement our photometry gives ~350 ppm ag
 own-photometry events positive, mean 6,076 +- 1,113 ppm (chi2 34.7/19); QLP 4,016 +- 2,205 (1.8 sigma, 12 events);
 Sectors >= 82 two events, TESS-SPOC 2,009 +- 3,202 - **weak, unresolved** (host too faint for a decisive test).
 Shards 00-31 + 34: 720 screened signals, 68 pass the automatic flags; 8 new entries queued for own photometry.
+
+## 24. Eight more own-photometry results; TRICERATOPS for TIC 4301086 (04:00-04:30)
+
+- TIC 124610274 (chi2 90/7, out-of-sample -1,016 +- 1,066), 219090146 (out-of-sample -422 +- 158 vs 2,684),
+  68872735 (chi2 70/2), 237208287 (17 out-of-sample events 337 +- 114 vs 2,498), 258775327 (11 out-of-sample
+  events -35 +- 448 vs 13,893): rejected. 159182492 (889 +- 253 vs 2,832, Tmag 12.8 - too shallow for dilution
+  to explain): disfavoured. 233187549 (7,919 +- 1,962 vs 20,874, Tmag 14.9) and 142429596 (chi2 54/3): weak.
+- **TRICERATOPS, TIC 4301086** (30-min light curve, six TESS-SPOC apertures, nothing cleared): FPP 0.234 +- 0.012,
+  NFPP 0.123 +- 0.013 (runs 0.248, 0.219, 0.236). Scenarios: TP 0.706 (Rp 3.13 R_earth); NEB on TIC 4301090
+  (Tmag 14.36, 20.3 arcsec, would need a 1.45% eclipse) 0.138; EBx2P 0.047; PTP 0.047; STP 0.022; SEBx2P 0.015;
+  PEBx2P 0.009; SEB 0.008. The two neighbours able to mimic the signal, TIC 4301090 and TIC 740787319 (Tmag 18.56,
+  16.2 arcsec, 53%), are excluded by the difference-image localisation (chi2 39 and 22.7), so the analysis is being
+  rerun with both cleared.
+- The first TRICERATOPS run for TIC 198207255 crashed: a MAST request was dropped by the proxy during the TESScut
+  downloads, leaving the cutout list one sector short ("list index out of range"); it is being rerun.
