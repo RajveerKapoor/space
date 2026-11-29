@@ -1102,3 +1102,26 @@ flags; two new, both faint:
   P = 13.940 d (epoch 3460.41), unrelated to our period (cycle 77.4). Our photometry 1,060 +- 738 in sample vs 17,407.
   **Refuted** (an eclipsing-binary host with a separate signal).
 Shard 58 finished at 06:18; ten tier-1 shards remain (52, 53, 55-57, 59-63).
+
+## 31. Shards 52, 53, 55, 58: thirteen entries (~06:45 UTC)
+
+Triage of 57 finished shards: 1,221 screened signals on stars with no matching known signal, 115 pass all automatic
+flags, thirteen new:
+
+| TIC | P (d) | SNR | depth (ppm) | Rp (R_earth) | S (S_earth) | Tmag | transits | note |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 453210423 | 32.521 | 9.6 | 23,016 | 4.99 | 0.62 | 14.39 | 4 | faint, deep |
+| 164525365 | 37.688 | 9.0 | 905 | 1.74 | 1.82 | 11.02 | 4 | warm |
+| 258923893 | 69.613 | 8.8 | 652 | 1.48 | 0.63 | 11.97 | 12 | chi2 97.5/11, odd/even 2.1 sigma; dominated by one S57 event next to a gap |
+| 258923893 | 136.022 | 7.4 | 1,043 | 1.74 | 0.26 | 11.97 | 7 | same star, second pass; not a harmonic of 69.61 d |
+| 154164602 | 51.268 | 8.3 | 15,716 | 2.82 | 0.21 | 14.96 | 3 | faint |
+| 293223290 | 58.418 | 8.2 | 2,723 | 3.27 | 0.82 | 12.82 | 5 | chi2 23.5/4 |
+| 154487354 | 43.328 | 8.0 | 12,377 | 3.10 | 0.27 | 14.64 | 6 | faint |
+| 232975159 | 34.081 | 7.8 | 23,006 | 2.54 | 0.20 | 15.46 | 6 | faint |
+| 356227255 | 30.678 | 7.7 | 11,048 | 2.61 | 0.35 | 14.54 | 9 | faint |
+| 117124981 | 41.259 | 7.6 | 744 | 1.58 | 1.01 | 10.37 | 3 | TESS-SPOC FFI TCE host (S71); `vet.py` fails |
+| 198554292 | 75.081 | 7.5 | 3,961 | 2.81 | 0.41 | 13.01 | 4 | four clean transits (4,646 / 4,956 / 2,954 / 2,083 ppm, chi2 6.3/3), odd/even 0.8 sigma, phase-0.5 0.0 sigma; conservative HZ |
+| 154905399 | 9.107 | 7.4 | 14,396 | 2.55 | 1.27 | 15.92 | 30 | faint |
+| 198610362 | 38.484 | 7.4 | 860 | 1.73 | 1.64 | 11.90 | 5 | warm |
+
+Independent tests running.
