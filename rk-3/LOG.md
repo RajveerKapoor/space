@@ -1156,3 +1156,46 @@ Independent tests of the Section-31 entries:
   P = 51.268 d, three transits; odd/even 2.55 sigma; P is just beyond the early-Mars period (49.3 d), so 0.21
   S_earth sits at the outer edge of the optimistic HZ; ~2.8 R_earth.
 - Background tests, pixel location and TRICERATOPS running for all three.
+
+### 31.1 Background tests, locations and TRICERATOPS for the three reproduced HZ signals (~07:00-07:35 UTC)
+
+Note: the user's usage limit paused the session between ~07:00 and 07:30 UTC; the background jobs kept running.
+
+| TIC | background test (quiet transits, raw vs SAP) | pixel location | TRICERATOPS (first run) |
+|---|---|---|---|
+| 198554292 | FFI 4 (1): raw 4,322 +- 838 = SAP 3,908; two-minute 1 (1): raw 1,515 +- 880 vs SAP 3,103 | +2.9 +- 2.9 E, +8.7 +- 3.3 N arcsec; target chi2 8.1, the only neighbour (G 16.7, 42 arcsec) chi2 174 | FPP 0.116 +- 0.008, NFPP 0.019 (NEB on TIC 198554289 = that neighbour, 0.016); TP 0.828, Rp 2.86 R_earth |
+| 154487354 | FFI 6 (2): raw 7,353 +- 1,903 = SAP 6,613 | +8.3 +- 3.9 E, +1.6 +- 3.0 N; target chi2 4.9, G 16.33 at 27.5 arcsec chi2 26 | FPP 0.594 +- 0.032, NFPP 0.405 (NEB on TIC 154487352 = the G 16.33 star, 0.295); TP 0.42 with a grazing Rp 19.9 R_earth solution |
+| 154164602 | FFI 3 (1): raw 6,000 +- 2,621 = SAP 6,567 | +17.9 +- 3.0 E, -8.7 +- 3.2 N (target chi2 42), but the three sectors disagree (S15 +30.9 E -15.6 N, S21 -4.3 E +23.9 N, S76 +5.9 E -0.6 N); no Gaia star brighter than G 21.4 within 60 arcsec, and none could make a 1.4% dip | **FPP 0.034 +- 0.002, NFPP 0** (TP 0.894, Rp 2.77 R_earth) -> "likely planet" by the numbers |
+
+- TIC 154164602: the location scatter between sectors (35 arcsec) is far larger than the formal errors (4-12 arcsec),
+  so the offset is a systematic of the method on this faint (G 16.2), isolated star; Sector 76 alone places the dip on
+  the target. No other source can produce it. But odd/even is 2.55 sigma (two odd transits, one even) and P = 51.27 d
+  is just past the early-Mars period: 0.21 S_earth, at or slightly beyond the outer edge of the optimistic HZ.
+  Classed **likely planet (with caveats: three transits, odd/even 2.6 sigma, faint host, marginal HZ)**.
+- TIC 198554292 and 154487354: the NEB stars are rejected by the localisation (chi2 174 and 26); reruns with them
+  cleared are running, plus an MCMC fit of 198554292.
+
+## 32. Tier 1 complete; shards 56, 57, 59, 61, 62 and the first tier-2 shards (~07:45 UTC)
+
+**Tier 1 (stars with >= 6 sectors) finished at ~07:40 UTC: all 64 shards searched.** The workers moved on to tier 2
+(stars with 1-5 sectors); shards 02 and 06 of tier 2 were done by 07:35.
+
+Triage of everything so far: 1,415 screened signals on stars with no matching known signal, 127 pass all automatic
+flags, twelve new:
+
+| TIC | P (d) | SNR | depth (ppm) | Rp (R_earth) | S (S_earth) | Tmag | transits | sectors | first look |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 306739391 | 98.051 | 10.2 | 659 | 1.63 | 0.66 | 11.31 | 6 | 30 | chi2 47.5/5; star has a 749-d SPOC TCE |
+| 318841149 | 35.960 | 9.4 | 1,090 | 1.94 | 1.45 | 11.45 | 4 | 6 | warm |
+| 316493570 | 15.092 | 8.9 | 12,124 | 2.87 | 1.20 | 14.56 | 5 | 4 | tier 2 |
+| 206355257 | 36.023 | 8.3 | 21,866 | 3.84 | 0.39 | 14.85 | 4 | 6 | faint, deep |
+| 459213881 | 40.355 | 7.8 | 3,097 | 2.14 | 0.72 | 13.18 | 6 | 7 | chi2 26.5/5, odd/even 2.2 sigma |
+| 159856764 | 31.228 | 7.8 | 7,794 | 2.68 | 0.51 | 14.31 | 4 | 7 | chi2 13.1/3, odd/even 2.1 sigma |
+| 201795964 | 11.765 | 7.4 | 17,979 | 2.62 | 0.83 | 15.63 | 11 | 7 | faint |
+| 261156988 | 127.085 | 7.4 | 284 | 1.16 | 0.45 | 10.55 | 8 | 34 | chi2 35.5/7; star has a 1,522-d SPOC TCE |
+| 288510911 | 129.894 | 7.3 | 951 | 1.44 | 0.25 | 11.65 | 4 | 27 | chi2 9.7/3, odd/even 2.5 sigma |
+| 350516418 | 29.963 | 7.3 | 3,964 | 3.65 | 1.78 | 12.96 | 4 | 5 | tier 2, warm |
+| **164522302** | 29.963 | 7.3 | 10,383 | 3.09 | 0.70 | 14.41 | 7 | 8 | **chi2 2.3/6, odd/even 0.4 sigma; conservative HZ** |
+| **237289147** | 129.736 | 7.3 | 1,608 | 2.34 | 0.34 | 12.00 | 3 | 24 | **chi2 2.8/2, odd/even 1.5 sigma; conservative HZ** |
+
+Independent tests running.
