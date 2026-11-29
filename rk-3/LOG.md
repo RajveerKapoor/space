@@ -1668,3 +1668,14 @@ TIC Teff 3,119 K, R 0.207 R_sun, Tmag 13.1; ExoFOP empty; no SPOC or FFI TCE):
 - **Verdict: an eclipsing binary (likely P = 25.016 d with near-equal eclipses) on TIC 178659579, diluted into the
   target's aperture.** Not in the TESS EB catalogue we used; recorded as a by-product. This is exactly the case the
   pixel-location step exists for: a signal reproduced in every reduction and in out-of-sample data, on the wrong star.
+
+## 43. The search is complete (11:30 UTC)
+
+All 64 tier-1 and all 64 tier-2 shards were finished by 11:30 UTC on 2026-11-29 (tier 1 started on 2026-11-28 and was
+interrupted once by a machine restart, Section 22).
+- Stars processed: **166,038** of the 166,042 cool dwarfs (four had no usable data).
+- **Searched: 73,546** - 20,194 with >= 6 sectors (tier 1) and 53,352 with 1-5 sectors (tier 2).
+- Skipped by design: 92,492 stars (520 in tier 1, 91,972 in tier 2) whose time coverage cannot contain three
+  transits anywhere in their habitable-zone period range (mostly single-sector stars). A planet in their HZ could
+  show at most two transits in TESS Sectors 1-81 and needs a single/duo-transit search instead.
+- Output: 194,187 detection rows (all passes), in `work/det/`.
