@@ -1199,3 +1199,9 @@ flags, twelve new:
 | **237289147** | 129.736 | 7.3 | 1,608 | 2.34 | 0.34 | 12.00 | 3 | 24 | **chi2 2.8/2, odd/even 1.5 sigma; conservative HZ** |
 
 Independent tests running.
+- **TRICERATOPS, TIC 198207255, final** (two-minute light curve, ten sectors, TIC 198207253 cleared; three runs of
+  ~55 min each, 05:47-07:53 UTC): **FPP 0.194 +- 0.004, NFPP 0.065 +- 0.001** (runs 0.199, 0.190, 0.193). Scenarios:
+  TP 0.682 (Rp 1.21 R_earth), STP 0.130, PTP 0.120; NEB on TIC 1201260842 (Tmag 18.1, 9.5 arcsec, the G 19.1 star the
+  localisation cannot exclude, chi2 4.5) 0.046, NTP on it 0.011; NEB on TIC 1201260843 0.006. Remains a **planet
+  candidate**: ~1.2 R_earth at 1.6 S_earth, supported by the background test (7 sigma in quiet transits); a
+  seeing-limited image resolving the star 9.5 arcsec away during a predicted transit would decide it.
