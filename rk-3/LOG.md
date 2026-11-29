@@ -1025,3 +1025,33 @@ ExoFOP has no TOI or CTOI for 116244652, 103808882, 207442543 or 436616370.
   6,370 +- 870 ppm (chi2 10.4/6), odd/even 0.9 sigma; ~2.45 R_earth at 0.37 S_earth (conservative HZ).
 - TIC 436616370 (63 pc, RUWE 1.04): `vet.py` fails (no out-of-transit data in one transit window); three transits
   at 2.4% depth, ~3.5 R_earth at 0.34 S_earth.
+
+### 29.1 Disk full (~05:50 UTC) and recovery
+
+The session's disk allowance ran out at about 05:50 UTC. Cause: our own-photometry TESScut cutouts
+(`work/tesscut_cache`) had grown to 41 GB, on top of the 7.4 GB of search shards and the per-sector raw downloads.
+Recovery:
+- deleted `work/lc` (the per-sector downloads already consolidated into `work/shards`; re-downloadable);
+- deleted 1,278 cutouts (35 GB) of stars no longer under consideration, keeping those within 2 arcmin of 27
+  candidate or control stars;
+- scanned every cached FITS file and removed the ones truncated during the full-disk window: 84 cutouts and 105
+  light-curve files;
+- removed one truncated line from `work/indep_alt_sap/summary.jsonl` (TIC 103808882), and one test record written
+  with "No space left on device" (TIC 116244652);
+- checked the four search outputs written around that time (shards 48, 50, 51, 54: 533, 508, 470 and 463 rows,
+  complete); the search workers did not crash;
+- reran every independent test of the nine Section-29 entries, and the background test of TIC 116244652, from
+  clean files.
+The TRICERATOPS run for TIC 198207255 (with 198207253 cleared) had crashed earlier, at 05:13, for a different
+reason - the network proxy dropped one TESScut request - and was restarted.
+
+### 29.2 TIC 468937320: TRICERATOPS without the artefact transit
+
+Two-minute light curve without Sector 7 (1,010 points), apertures of Sectors 34, 44, 45, 71: FPP 0.246 +- 0.006,
+NFPP 0.153 +- 0.003. Nearby terms: TIC 468937316 (Tmag 17.1, 19.7 arcsec; location chi2 8.1), 468937324 (Tmag 14.8,
+33.5 arcsec; chi2 50.6), 468937307 (Tmag 13.5, 66.7 arcsec; beyond the fitted field, chi2 > 100), 468937318 (Tmag
+13.2, 30.9 arcsec, the bright G 13.73 star; chi2 17.7), 760495519 (Tmag 18.5, 14.9 arcsec; chi2 0.8). With the three
+rejected by the localisation cleared (468937318, 468937324, 468937307): **FPP 0.165 +- 0.002, NFPP 0.063 +- 0.002**
+(TP 0.725 with Rp 1.36 R_earth, PTP 0.111, STP 0.095, NEB on 468937316 0.039 and on 760495519 0.011). Stays a
+**planet candidate** (NFPP > 0.001): ~1.4 R_earth at 0.38 S_earth if on the target; the two faint stars within
+20 arcsec are not excluded.
