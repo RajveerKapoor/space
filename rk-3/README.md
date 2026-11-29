@@ -148,6 +148,15 @@ Every other system implying a dark companion above 2.5 M☉ either fails an inte
 radial velocities, or the astrometric wobble the orbit requires) or has already been examined in the literature.
 Details: [LOG.md §10](LOG.md), [results/blackhole](results/blackhole/).
 
+A second search (LOG.md §47) looked at the 237,010 stars whose Gaia DR3 radial velocities vary by more than
+80 km/s but which have no orbit. It used a period-free minimum companion mass from the Roche-lobe limit, plus cuts
+for pulsators, hot stars, blended double-lined spectra, eclipsing binaries and overlapping spectra.
+- Its best candidates collapse under APOGEE's precise infrared velocities, where they exist: Gaia's summary
+  amplitudes are 1.3–90× too large, and the real minimum companion masses are 0.01–0.6 M☉.
+- No new black hole is claimed.
+- Gaia DR4 (scheduled for 2 December 2026) will provide the epoch velocities needed to do this properly; the scripts
+  are ready for it.
+
 ## How it works
 
 1. **Data.** 596,700 TESS-SPOC FFI light curves of 166,042 cool dwarfs, Sectors 1–81, from a public 30-minute-binned
