@@ -909,3 +909,15 @@ about half the depth at < 3 sigma).
   (a large moon would be the only habitable option).
 - Next predicted transits (UTC, +-0.25 h): 2027-01-02 11:01, 2027-02-08 13:54, 2027-03-17 16:47
   ([results/candidates/TIC444060135/](results/candidates/TIC444060135/)).
+
+### 27.3 TIC 260364586: TRICERATOPS with the Gaia parallax
+
+- With the Gaia DR3 parallax (16.187 mas) supplied: FPP 0.101 +- 0.018, NFPP 0.064 +- 0.005. Nearby terms: TIC
+  260364587 (Tmag 14.44, 54 arcsec; NEB 0.035), TIC 260364583 (Tmag 18.03, 16.6 arcsec; NEB 0.019), TIC 703240533
+  (Tmag 18.70, 7.4 arcsec; NEB 0.003), TIC 703240535 (Tmag 18.28, 28 arcsec; NEB 0.002).
+- The pixel localisation (Section 27) rejects 260364587 (chi2 503), 703240535 (chi2 203) and 703240533 (chi2 34),
+  but **not** 260364583 (chi2 10.8, slightly better than the target's 14.7). With the three rejected stars cleared:
+  **FPP 0.070 +- 0.002, NFPP 0.024 +- 0.002** (TP 0.750 with Rp 1.71 R_earth, PTP 0.180, STP 0.046, NEB on
+  260364583 0.022). NFPP > 0.001, so it stays a **planet candidate**: a ~1.7 R_earth planet at 1.8 S_earth if on the
+  target, or a ~11% eclipse on the faint star 16 arcsec away. Seeing-limited imaging resolving that star during a
+  predicted transit would decide it.

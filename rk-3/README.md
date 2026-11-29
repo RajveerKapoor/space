@@ -1,6 +1,6 @@
 # RK-3 · A blind search for new habitable-zone planets around cool dwarfs
 
-**Status: search running (tier 1 of 2: 41 of 64 shards done).** This page is updated as shards finish. Every step, every rejected
+**Status: search running (tier 1 of 2: 42 of 64 shards done).** This page is updated as shards finish. Every step, every rejected
 signal and every tool problem is recorded in [LOG.md](LOG.md).
 
 RK-3 searches every cool dwarf observed in TESS full-frame images during Sectors 1-81 (2018-2024) for
@@ -10,7 +10,7 @@ new. A parallel screen of Gaia DR3 orbits looks for black-hole companions.
 
 ## Result so far: planet candidates, none confirmed
 
-The search is still running (tier 1: 41 of 64 shards). These signals survive every test applied so far. **None is a
+The search is still running (tier 1: 42 of 64 shards). These signals survive every test applied so far. **None is a
 confirmed planet**: confirmation needs a transit observed from the ground at a predicted time, high-resolution
 imaging and radial velocities. "Likely planet" follows Giacalone et al. (2021): TRICERATOPS false-positive
 probability (FPP) < 0.5 and nearby-false-positive probability (NFPP) < 0.001; "validated" would need FPP < 0.015.
@@ -35,7 +35,7 @@ probability (FPP) < 0.5 and nearby-false-positive probability (NFPP) < 0.001; "v
 | [198207255](results/candidates/TIC198207255/) | 8.98704 | 1.24 ± 0.18 | 1.6 | running | Earth-sized; 75 transits; SPOC two-minute 5.4σ |
 | 405545107 | 23.9855 | ~1.35 | 1.9 | not run | Five consistent transits; SPOC and QLP reproduce it |
 | 233461728 | 28.3673 | ~2.2 | 1.7 | not run | Revealed a bias in QLP's detrended flux (Section 25 of the log) |
-| 260364586 | 14.8652 | ~1.7 | 1.8 | rerun with Gaia parallax queued | Reproduced by QLP and our photometry; host is an astrometric binary (RUWE 11.6) and the dip locates 9″ off the target |
+| 260364586 | 14.8652 | ~1.7 | 1.8 | FPP 0.070, NFPP 0.024 → candidate | Reproduced by QLP and our photometry; host is an astrometric binary (RUWE 11.6) and the dip locates 9″ off the target |
 | 201232746 | 22.6685 | ~1.6 | 1.7 | not run | Seen out of sample (2025-26) in two reductions, but at a third of the search depth |
 
 Next predicted transits (UTC, ±σ): TIC 257023960 **2026-12-10 19:24 (±1.3 h)**, 2027-01-25 00:47;
