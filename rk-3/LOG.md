@@ -1313,3 +1313,13 @@ star at 37 arcsec), whose seven in-sample transits are all positive in our photo
     identical to the TIC value (10.3)**: the transit shape is what a planet around this star should look like;
   - TRICERATOPS (30-min; Sectors 42, 43, 44, 71): FPP 0.060 +- 0.002, NFPP 0.019 (TP 0.827, Rp 2.50 R_earth; PTP
     0.112, STP 0.035; NEB on TIC 52176525 0.015 + 0.0045 at twice the period). Rerun with 52176525 cleared running.
+- **TRICERATOPS, TIC 52176526 with TIC 52176525 cleared: FPP 0.041 +- 0.002 (runs 0.040, 0.039, 0.043), NFPP 0 ->
+  "likely planet"** (TP 0.842 with Rp 2.72 R_earth, PTP 0.118, STP 0.036, every eclipsing-binary scenario < 0.003).
+  SIMBAD lists the host only as a Gaia high-proper-motion star; ExoFOP has nothing.
+- **TIC 52176526.01 is the best-characterised habitable-zone candidate of the search so far**: six transits, a
+  well-constrained radius (2.46 +- 0.20 R_earth) from a transit shape consistent with the host's catalogued density,
+  background and location tests passed, and FPP 0.04. It is a sub-Neptune-sized planet (not rocky at 2.5 R_earth by
+  the usual ~1.6-1.8 R_earth transition) at 0.93 S_earth, the inner edge of the conservative HZ. Next predicted
+  transits (UTC, +-0.7 h): **2026-11-29 12:08 (today)**, 2026-12-21 09:05, 2027-01-12 06:03, 2027-02-03 03:00
+  ([results/candidates/TIC52176526/](results/candidates/TIC52176526/)). Also: TIC 198554292 has no SIMBAD entry;
+  164522302 = UCAC4 675-067971 (PM*).
