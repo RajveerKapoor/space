@@ -642,7 +642,7 @@ TIC Teff 3,191 K, R 0.274 R_sun; RUWE 1.00; 2.44-d rotator, 6,900 ppm spots):
 - Novelty: SIMBAD's only reference is the Gaia nearby-star catalogue; ExoFOP empty; not in any list.
 - TRICERATOPS is running for both.
 
-## 23. Reruns after the CCD-edge fix; shards 28, 29, 31, 34 (03:30-04:00)
+## 23. Reruns after the CCD-edge fix; shards 28, 29, 31, 34 (2026-11-29, ~02:50 UTC)
 
 Reruns of the cases that had failed photometry: TIC 229650375, 261727257 (out-of-sample -42 +- 114 vs 3,400),
 237305238, 441807873 (out-of-sample -376 +- 151), 400130327, 350522259 (out-of-sample -1,082 +- 1,291 over 11
@@ -654,7 +654,7 @@ own-photometry events positive, mean 6,076 +- 1,113 ppm (chi2 34.7/19); QLP 4,01
 Sectors >= 82 two events, TESS-SPOC 2,009 +- 3,202 - **weak, unresolved** (host too faint for a decisive test).
 Shards 00-31 + 34: 720 screened signals, 68 pass the automatic flags; 8 new entries queued for own photometry.
 
-## 24. Eight more own-photometry results; TRICERATOPS for TIC 4301086 (04:00-04:30)
+## 24. Eight more own-photometry results; TRICERATOPS for TIC 4301086 (~03:00 UTC)
 
 - TIC 124610274 (chi2 90/7, out-of-sample -1,016 +- 1,066), 219090146 (out-of-sample -422 +- 158 vs 2,684),
   68872735 (chi2 70/2), 237208287 (17 out-of-sample events 337 +- 114 vs 2,498), 258775327 (11 out-of-sample
@@ -676,7 +676,7 @@ Shards 00-31 + 34: 720 screened signals, 68 pass the automatic flags; 8 new entr
 - The TIC 198207255 rerun failed the same way: the proxy drops the TESScut download for Sector 49 every time. It is
   rerun without Sector 49 (ten sectors of apertures).
 
-## 25. A bias in the QLP-based tests, found on TIC 233461728 (04:30-05:00)
+## 25. A bias in the QLP-based tests, found on TIC 233461728 (~03:15 UTC)
 
 **TIC 233461728** (28.367 d, Tmag 12.58, Teff 3,527 K, R 0.50 R_sun; 4.95-h transits; 1.43-d rotator): TESS-SPOC
 1,638 +- 209 ppm over 6 transits (odd/even 0.43 sigma, phase-0.5 2.5 sigma, background shift 2.6 sigma); our
@@ -700,7 +700,7 @@ rerun for every shortlisted signal, and every rejection that rested mainly on a 
 longer is being re-examined (e.g. TIC 462553616, 235555395, 456294979, 405253504). TIC 233461728 itself is now an
 open candidate (~2.2 R_earth at 1.7 S_earth, hotter than the optimistic HZ edge at 31.4 d).
 
-## 26. Reruns with raw QLP flux, a unified scorecard, and revisited signals (05:00-06:00)
+## 26. Reruns with raw QLP flux, a unified scorecard, and revisited signals (~03:30-03:50 UTC)
 
 **Validation of the raw-QLP test on TOI-700 d (Sectors 1-81): 697 +- 56 ppm (12.4 sigma, 17 events)**, vs
 573 +- 56 with QLP's detrended flux and 675 +- 47 from SPOC two-minute data.
@@ -739,3 +739,12 @@ Revisited because of the rerun:
   photometry shows a 59,000-ppm artefact): -5.5 +- 7.0 E, -8.9 +- 8.5 N arcsec, consistent with the target
   (chi2 ~1.7) and disfavouring the bright neighbour (chi2 ~21). Novel (SIMBAD: Gaia nearby stars only; ExoFOP
   empty). TRICERATOPS running.
+
+Note: the times in the headers of Sections 23-26 were first written as 03:30-06:00; the clock showed 03:53 UTC when
+Section 26 was finished, so they were corrected to approximate times after the 02:33 UTC restart.
+
+**TRICERATOPS, TIC 257023960** (30-min light curve, seven TESS-SPOC apertures without the anomalous Sector 48,
+nothing cleared): **FPP 0.067 +- 0.002, NFPP 0.017 +- 0.001** (runs 0.070, 0.065, 0.066). Scenarios: TP 0.786
+(Rp 1.74 R_earth), PTP 0.144, STP 0.052, NTP on TIC 257023961 (the Tmag 13.03, 6,142 K star 34 arcsec away, needing
+a 0.94% transit, i.e. an ~11.5 R_earth planet) 0.016, NEB on it 0.0007. The pixel localisation disfavours that star
+at chi2 ~21 (p ~ 3e-5), so a rerun with it cleared is under way.
