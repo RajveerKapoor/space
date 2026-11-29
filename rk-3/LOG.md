@@ -1579,3 +1579,26 @@ Round 15 triage (shards up to 47; 2,684 screened signals, 206 passing automatic 
   BTJD, b = 0.32 (+0.29/-0.22), Rp/R* = 0.0293 +- 0.0026, **Rp = 0.64 +- 0.06 R_earth**, stellar density 20.9 +- 5.8
   solar (TIC 21.9). The two-minute-only fit (two transits) cannot constrain the period and is not used.
 - TRICERATOPS (30-min; Sectors 20 and 47; with and without the Gaia contrast curve) running.
+
+### 40.1 GJ 3426: TRICERATOPS - a "likely planet" that reaches the validation threshold with Gaia companion limits
+
+| run | contrast curve | cleared | FPP | NFPP | TP (Rp) | PTP | STP |
+|---|---|---|---:|---:|---|---:|---:|
+| baseline | none | - | 0.046 +- 0.004 | 0.0035 | 0.890 (0.65 R_earth) | 0.069 | 0.038 |
+| B | Gaia-based | - | 0.017 +- 0.001 | 0.0038 | 0.957 (0.64) | 0.026 | 0.014 |
+| cleared | none | TIC 252947364 | **0.046 +- 0.005** | **0** | 0.870 | 0.079 | 0.051 |
+| B, cleared | Gaia-based | TIC 252947364 | **0.0142 +- 0.0006** (runs 0.0138, 0.0151, 0.0137) | **0** | 0.961 | 0.025 | 0.014 |
+
+The only nearby-false-positive term came from TIC 252947364 (Tmag 14.2, 62.5 arcsec = the G 14.61 star, location
+chi2 412). With it cleared, NFPP is 0, and with the conservative Gaia-based contrast curve the FPP is 0.0142, just
+below the Giacalone et al. (2021) validation threshold of 0.015 (one of three runs at 0.0151). Without the curve it is
+0.046 ("likely planet"). **This is not a validation**: the threshold was defined with ground-based high-resolution
+imaging, and our curve is a conservative proxy from Gaia's ability to resolve companions; the result is that GJ 3426
+needs only an AO/speckle image (to rule out a bound companion at < 1 arcsec) to be formally validated.
+
+**Summary: TIC 252947361.01 = GJ 3426 b (candidate)**: P = 14.11451 +- 0.00016 d, Rp = 0.64 +- 0.06 R_earth (between
+Mars and Venus), insolation 0.98 S_earth (optimistic habitable zone, Earth-like irradiation), host dM4.5 at 10.61 pc
+(G 12.0, Tmag 10.7, J ~8.3), four transits in two TESS sectors, every test passed. Predicted transits (UTC,
++-0.5 h): **2026-12-02 13:31, 2026-12-16 16:15, 2026-12-30 19:00, 2027-01-13 21:45**
+([results/candidates/TIC252947361/](results/candidates/TIC252947361/)). A ~650-ppm, 1.3-h transit is within reach of
+1-2 m ground-based telescopes on a J ~ 8 star.

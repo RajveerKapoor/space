@@ -26,6 +26,7 @@ probability (FPP) < 0.5 and nearby-false-positive probability (NFPP) < 0.001; "v
 | 116021389 | 49.2272 | ~3.4 | 0.38 | very active M dwarf, Tmag 14.2 | not run | Only four transits on a faint, spotted star |
 | [444060135](results/candidates/TIC444060135/) | 37.1202 | 3.2–5.2 (near-grazing) | 0.34, conservative HZ | M dwarf, 81 pc, Tmag 14.6 | FPP 0.148, NFPP 0 → likely planet | New (shard 42); gaseous, not rocky; four transits, all reproduced by our photometry |
 | 159940394 | 33.9808 | ~2.1 | 0.25, conservative HZ | M dwarf, 65 pc, Tmag 14.9 | not run | Depths scatter between reductions; weak |
+| **[252947361 = GJ 3426](results/candidates/TIC252947361/)** | 14.1145 | **0.64 ± 0.06** | **0.98, optimistic HZ** | dM4.5, **10.6 pc**, Tmag 10.7 | **FPP 0.046 (0.014 with Gaia companion limits), NFPP 0** | New (tier 2). Sub-Earth at Earth-like insolation; four transits, three reductions, background and location passed; needs one high-resolution image to be formally validated |
 | **[306404119 = LP 409-42](results/candidates/TIC306404119/)** | 21.4846 | **1.59 (+0.19/−0.17)** | **0.78, conservative HZ** | M dwarf, **35 pc**, Tmag 12.7 | **FPP 0.122–0.167, NFPP 0 → likely planet** | New (tier 2). Rocky-sized; every transit seen in three reductions; background and location tests passed |
 | [219066321](results/candidates/TIC219066321/) | 15.3448 | 2.01 (+0.21/−0.17) | 0.86, conservative HZ | M dwarf, 43 pc, Tmag 13.8 | FPP 0.105, NFPP 0 → likely planet | New (tier 2); five transits, reproduced by our photometry, SPOC two-minute and QLP |
 | [52176526](results/candidates/TIC52176526/) | 21.8732 | **2.46 ± 0.20** | 0.93, HZ inner edge | M dwarf, 70 pc, Tmag 13.8 | **FPP 0.041, NFPP 0 → likely planet** | New (tier 2); six transits; radius well constrained; transit shape matches the star; background and location tests passed |
@@ -48,7 +49,7 @@ probability (FPP) < 0.5 and nearby-false-positive probability (NFPP) < 0.001; "v
 
 Next predicted transits (UTC, ±σ): TIC 257023960 **2026-12-10 19:24 (±1.3 h)**, 2027-01-25 00:47;
 TIC 4301086 2026-12-18 10:00 (±0.4 h); L 37-12 2026-12-11 02:00 (±0.5 h); TIC 334984451 2026-12-29 15:02 (±0.3 h);
-TIC 198207255 2026-12-07 19:50 (±0.3 h); TIC 444060135 2027-01-02 11:01 (±0.25 h); TIC 198554292 2026-12-20 13:43 (±0.3 h); TIC 52176526 2026-12-21 09:05 (±0.7 h); **TIC 306404119 (LP 409-42) 2026-12-03 20:11 (±0.35 h)**. Full lists are in each candidate folder.
+TIC 198207255 2026-12-07 19:50 (±0.3 h); TIC 444060135 2027-01-02 11:01 (±0.25 h); TIC 198554292 2026-12-20 13:43 (±0.3 h); TIC 52176526 2026-12-21 09:05 (±0.7 h); **TIC 306404119 (LP 409-42) 2026-12-03 20:11 (±0.35 h)**; **TIC 252947361 (GJ 3426) 2026-12-02 13:31 (±0.5 h)**. Full lists are in each candidate folder.
 
 Every tested signal and its verdict is in [results/scorecard.csv](results/scorecard.csv) (a fixed rule over all
 independent tests) and, with the pixel-level and rotation tests that override it, in [LOG.md](LOG.md).
