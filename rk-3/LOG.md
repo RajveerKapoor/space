@@ -641,3 +641,15 @@ TIC Teff 3,191 K, R 0.274 R_sun; RUWE 1.00; 2.44-d rotator, 6,900 ppm spots):
   sub-Neptune candidate. No TESS light curve after Sector 81.
 - Novelty: SIMBAD's only reference is the Gaia nearby-star catalogue; ExoFOP empty; not in any list.
 - TRICERATOPS is running for both.
+
+## 23. Reruns after the CCD-edge fix; shards 28, 29, 31, 34 (03:30-04:00)
+
+Reruns of the cases that had failed photometry: TIC 229650375, 261727257 (out-of-sample -42 +- 114 vs 3,400),
+237305238, 441807873 (out-of-sample -376 +- 151), 400130327, 350522259 (out-of-sample -1,082 +- 1,291 over 11
+events vs 8,325), 123100183 and 441810113 are rejected; 257023960 (45.22 d, 1.8 R_earth, 0.59 S_earth) is rejected
+too - ignoring one broken Sector 48 measurement our photometry gives ~350 ppm against 2,614 expected; 441710042
+(32.04 d) weak (949 +- 282 vs 2,636).
+**TIC 233535694** (39.18 d, Tmag 14.9, R 0.19 R_sun, ~1.9 R_earth at 0.23 S_earth, near the outer HZ edge): 15 of 20
+own-photometry events positive, mean 6,076 +- 1,113 ppm (chi2 34.7/19); QLP 4,016 +- 2,205 (1.8 sigma, 12 events);
+Sectors >= 82 two events, TESS-SPOC 2,009 +- 3,202 - **weak, unresolved** (host too faint for a decisive test).
+Shards 00-31 + 34: 720 screened signals, 68 pass the automatic flags; 8 new entries queued for own photometry.
