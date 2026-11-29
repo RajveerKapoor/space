@@ -1323,3 +1323,18 @@ star at 37 arcsec), whose seven in-sample transits are all positive in our photo
   transits (UTC, +-0.7 h): **2026-11-29 12:08 (today)**, 2026-12-21 09:05, 2027-01-12 06:03, 2027-02-03 03:00
   ([results/candidates/TIC52176526/](results/candidates/TIC52176526/)). Also: TIC 198554292 has no SIMBAD entry;
   164522302 = UCAC4 675-067971 (PM*).
+
+## 34. Tier-2 shards to 14 of 64: thirteen entries, mostly warm (~08:45 UTC)
+
+Triage: 1,734 screened signals on stars with no matching known signal, 151 pass all automatic flags; thirteen new:
+447890696 (16.85 d, SNR 14.3, 15,718 ppm, ~5.0 R_earth, 1.62 S_earth), 422003717 (12.65 d, 1.57 S_earth),
+248950155 (16.20 d; TESS-SPOC FFI TCE host), 90504905 (19.57 d; **host is TOI-1234, dispositioned FP/EB at 2.27 d**),
+14007881 (10.39 d), 288554066 (13.55 d), 358582217 (18.27 d; SPOC TCEs at 692 d and 7.21 d), 464812626 (7.01 d),
+313404043 (12.97 d), **160299144** (13.98 d, ~1.8 R_earth, **0.35 S_earth**, Tmag 15.0), **438641803** (23.95 d,
+~1.7 R_earth, 0.41 S_earth, Tmag 13.6), 16273106 (13.98 d, 1.15 S_earth) and 14456905 (11.61 d).
+
+- TIC 438641803 is **not new**: its SPOC TCE from Sectors 1-39 has P = 24.2418 d and epoch 1602.04 (ours 23.9518 d,
+  1602.08) - the same dips with a period 1.2% different (and later TCEs at 23.23 and 37.13 d). The match was missed
+  because our harmonic test also requires the epochs to line up over the baseline, which a 1.2% period difference
+  breaks. Recorded as "known TCE, period unsettled".
+- Independent tests running for all thirteen.
