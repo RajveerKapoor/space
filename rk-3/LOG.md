@@ -1266,3 +1266,33 @@ new:
 Independent tests running. Also running: background test, location and TRICERATOPS for TIC 164522302 (Gaia DR3
 2106889408123919616; G 15.60, 97 pc, RUWE 1.07; two faint Gaia stars within 6 arcsec, G 21.1 and 19.6, and a G 16.23
 star at 37 arcsec), whose seven in-sample transits are all positive in our photometry (3,394 to 13,630 ppm).
+
+### 33.1 Checks of TIC 164522302 and independent tests of the Section-33 entries
+
+- **TIC 164522302** (29.963 d, conservative HZ): pixel location +0.8 +- 5.1 E, +4.6 +- 5.4 N arcsec - on the
+  target (chi2 0.8), but equally consistent with two faint Gaia stars 5-6 arcsec away (G 21.1, chi2 0.3; G 19.6,
+  chi2 0.9; TIC 1716743559 = the G 19.6 star would need a 77% eclipse); the stars at 32-37 arcsec (G 16.2-20.2) are
+  rejected (chi2 26-48). Background test impossible (every transit sits in large background swings). TRICERATOPS
+  (30-min, seven sectors): FPP 0.149 +- 0.002, NFPP 0.082 +- 0.002 (TP 0.776, Rp 2.84 R_earth; NEB on TIC 164458861
+  0.034, 164458871 0.020, 164458872 0.011 - at 35, 33 and 51 arcsec, all rejected by the location). Rerun with them
+  cleared is running.
+
+| TIC | expected (ppm) | own in sample | own oos | alt | S82+ | verdict |
+|---|---:|---|---|---|---|---|
+| 44891214 | 5,435 | 5,264 +- 765 (chi2 2/3) | 644 +- 959 (4) | SPOC 6,015 +- 1,098, QLP 3,769 +- 797 | SPOC -722 +- 1,171 (3) | **refuted out of sample** (in-sample dips reproduce in three reductions; the period predicts nothing in 2025) |
+| 60614084 | 4,883 | 44 +- 251 | 614 +- 318 (5) | SPOC 4,489 +- 723, QLP 868 +- 662 | QLP 241 +- 1,063 | **refuted** |
+| 423360896 | 14,221 | 4,389 +- 1,500 | 2,073 +- 2,028 (3) | QLP 9,150 +- 2,851 | QLP 1,261 +- 1,990 | **refuted** |
+| 394588234 | 2,366 | 906 +- 154 | -464 +- 262 (2) | SPOC 3,725 +- 553, QLP 7,336 +- 370 | QLP -981 +- 1,336 | **refuted** (eclipsing-binary host) |
+| 204590670 | 33,715 | 691 +- 479 | 339 +- 661 (4) | - | - | **refuted** |
+| 1735555 | 16,939 | 21 +- 759 | 987 +- 1,834 | SPOC 13,408 +- 2,158, QLP -12,949 +- 4,033 | QLP -1,444 +- 7,554 | inconsistent; not a candidate (and shares a known TCE event) |
+| 148654862 | 2,224 | 1,444 +- 213 (chi2 1/3) | - | SPOC 3,398 +- 497, QLP 2,808 +- 395 | - | real dips, but **already a SPOC TCE star** (same events found at 12.64, 30.10 and 19.90 d); our 18.4166 d is a new period solution, warm (1.6 S_earth) |
+| **52176526** | 4,746 | **7,455 +- 1,240 (chi2 4/5)** | - | **QLP 5,173 +- 1,357 (6)** | - | **reproduced** |
+| 113882759 | 6,090 | 2,499 +- 676 | - | QLP 2,024 +- 1,029 | - | weak; host has a separate S71 FFI TCE at 12.06 d (epoch 3244.38, 7,941 ppm) not on our ephemeris |
+| 39828558 | 7,133 | 1,205 +- 437 (chi2 37/6) | - | QLP 3,659 +- 1,584 | - | weak |
+| 293615489 | 14,777 | 3,514 +- 999 | - | QLP 2,407 +- 2,908 | - | weak |
+
+- **TIC 52176526** (Gaia DR3 32877944586807936; G 15.09, 70 pc, RUWE 1.02; Teff 3,268 K, R 0.30 R_sun; one Gaia
+  star within 60 arcsec, G 17.41 at 31 arcsec; ExoFOP empty): P = 21.873 d, six transits (S42 x2, S43, S44, S71 x2)
+  of 4,000-9,000 ppm (chi2 8.4/5), odd/even 1.7 sigma, phase-0.5 -0.15 sigma. **~2.5 R_earth at 0.93 S_earth**:
+  P sits just inside the runaway-greenhouse period (21.9 d), i.e. at the inner edge of the conservative HZ / inside
+  the optimistic HZ. Background test, location, TRICERATOPS and fit running.
