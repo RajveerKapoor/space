@@ -1571,3 +1571,11 @@ references; G 12.03, BP-RP 2.87, **parallax 94.22 +- 0.03 mas = 10.61 pc**, RUWE
 Round 15 triage (shards up to 47; 2,684 screened signals, 206 passing automatic flags): six new - 95929193 (18.60 d,
 1.21 S_earth), 302296434 (11.38 d, host has another signal), 185193573 (23.47 d, ~3.6 R_earth, 0.69 S_earth),
 337009842 (18.34 d), 444062121 (23.51 d), 44892011 (14.82 d, ~1.8 R_earth, 0.31 S_earth). Tests running.
+- **GJ 3426, checks**: pixel location -1.0 +- 3.0 E, +2.3 +- 2.9 N arcsec (S20 +6.5/+6.0, S47 -7.9/-4.5): on the target
+  (chi2 0.7); every Gaia star within 80 arcsec rejected (chi2 310-754). **Background test: TESS-SPOC FFI, all four
+  transits quiet: SAP 1,050 +- 130, raw 942 +- 128 ppm (7.4 sigma), background change 57 +- 46; SPOC two-minute,
+  both transits quiet: SAP 603 +- 177, raw 575 +- 173.** Passes.
+- **MCMC with the TIC density prior** (30-min, four transits): P = 14.11451 +- 0.00017 d, T0 = 2584.5203 +- 0.0070
+  BTJD, b = 0.32 (+0.29/-0.22), Rp/R* = 0.0293 +- 0.0026, **Rp = 0.64 +- 0.06 R_earth**, stellar density 20.9 +- 5.8
+  solar (TIC 21.9). The two-minute-only fit (two transits) cannot constrain the period and is not used.
+- TRICERATOPS (30-min; Sectors 20 and 47; with and without the Gaia contrast curve) running.
