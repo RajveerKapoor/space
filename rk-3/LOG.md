@@ -1698,3 +1698,16 @@ Round 18 (fourteen entries, shards up to 63 except 61):
 **Final triage** (all 128 shards): **3,159 screened signals on stars with no matching known signal, 244 passing all
 automatic flags** (the final shortlist). Seven new in the last triage (34940349, 4283775, 52094269, 100411133,
 61127423, 408528189, 229567103); their independent tests are the last step.
+
+### 44.1 TIC 30438054 and TIC 246861994: fits and the two-minute validation
+
+- **TIC 30438054**, TRICERATOPS on the SPOC two-minute light curve with TIC 30438050 and 30438057 cleared: **FPP 0.065
+  +- 0.002, NFPP 0.0002 -> "likely planet"** (TP 0.860, PTP 0.078, STP 0.062), agreeing with the 30-min run (FPP
+  0.053). MCMC with the TIC density prior: Rp/R* = 0.104 (+0.014/-0.011), **Rp = 1.87 (+0.25/-0.21) R_earth**, b = 0.29,
+  stellar density 25 +- 11 solar (TIC 31.5). The fitted period (7.3862, +0.0027/-0.0051 d) wanders among aliases of
+  the two in-sample sectors (S37, S64), but the search period 7.389278 d is the one whose predicted 2024-25 transits
+  were recovered (our photometry 5.0 sigma over 6, QLP 7.7 sigma over 5), which pins it to < 0.0002 d; predictions use
+  it ([results/candidates/TIC30438054/](results/candidates/TIC30438054/)).
+- **TIC 246861994**, MCMC with the TIC density prior: b = 1.06 (+0.14/-0.14), Rp = 5.2 (+2.9/-2.3) R_earth - a grazing
+  geometry, consistent with TRICERATOPS's 4.8 R_earth; with Gaia RUWE 3.99 it stays a candidate (binary host,
+  size unconstrained, not a small planet).
