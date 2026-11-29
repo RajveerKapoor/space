@@ -755,3 +755,104 @@ at chi2 ~21 (p ~ 3e-5), so a rerun with it cleared is under way.
   (+0.56/-0.29), Rp/R* = 0.046 (+0.048/-0.005), **Rp = 1.78 (+1.88/-0.19) R_earth** - the upper tail is the
   near-grazing solutions allowed by 30-minute sampling. Next predicted transits 2026-12-10 19:24 and 2027-01-25 00:47
   UTC (+-1.3 h). A variant with the Gaia-based contrast curve is running.
+- **TRICERATOPS variant B, TIC 257023960** (as above, plus the Gaia-based conservative contrast curve, which rules
+  out companions Gaia would have resolved): **FPP 0.033 +- 0.001, NFPP 5.4e-6** (runs 0.0325, 0.0344, 0.0312).
+  Still a "likely planet", not validated (FPP > 0.015): high-resolution imaging would be needed to remove the
+  remaining unresolved-companion scenarios (PTP/STP).
+
+## 27. Shards 36, 37, 39, 42: nine new shortlist entries (~04:05 UTC)
+
+Tier 1 had 41 of 64 shards done at 04:07 UTC. Triage of all finished shards: 865 screened signals on stars with no
+matching known signal, 82 passing all automatic flags, nine of them new since Section 26.
+
+| TIC | P (d) | SNR | depth (ppm) | Rp (R_earth) | S (S_earth) | Tmag | transits | catalogue status |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 38699429 | 11.718 | 28.0 | 21,408 | 2.6 | 0.65 | 15.27 | 59 | TESS-SPOC FFI TCE host |
+| 277425957 | 59.454 | 9.7 | 531 | 1.67 | 1.23 | 10.30 | 4 | none |
+| 422432426 | 34.694 | 7.9 | 3,042 | 2.75 | 1.31 | 13.15 | 5 | SPOC TCE at 11.85 d (another signal) |
+| 260364586 | 14.865 | 7.6 | 2,261 | 1.71 | 1.80 | 13.12 | 14 | none |
+| 366659242 | 26.112 | 7.5 | 4,292 | 1.48 | 0.39 | 13.09 | 6 | none |
+| 406812327 | 52.871 | 7.5 | 1,157 | 1.82 | 0.95 | 11.85 | 3 | none |
+| 201232746 | 22.669 | 7.5 | 2,738 | 2.49 | 1.72 | 12.62 | 5 | none |
+| 159940394 | 33.981 | 7.4 | 11,794 | 2.13 | 0.25 | 14.86 | 5 | none |
+| 444060135 | 37.120 | 7.3 | 15,755 | 3.30 | 0.34 | 14.57 | 4 | none |
+
+ExoFOP has no TOI, CTOI, imaging or spectroscopy for 38699429, 277425957, 366659242 or 406812327.
+
+- **TIC 38699429 is a rediscovery, not new.** The TESS-SPOC FFI data-validation report for Sectors 56-69 has a
+  TCE at P = 11.718684 +- 0.000182 d, T0 = 2970.0643 BTJD, depth 31,660 +- 3,480 ppm, b = 0.90 +- 0.47,
+  Rp/R* = 0.216 (16 of 21 expected transits observed, not flagged as an eclipsing binary). Our period (11.7183 d) is
+  the same signal. Our known-signal list held only the FFI TCE host IDs, without periods, so the match fell to the
+  "ffi-tce-host" class. It was never promoted to a TOI or CTOI. On a 0.17 R_sun, 2,914 K host this would be a
+  ~2.6-3.9 R_earth object at 0.65 S_earth, i.e. in the habitable zone of a late M dwarf, but the high impact
+  parameter (near-grazing) leaves the radius, and the planetary nature, open. Recorded as "known TCE without TOI".
+
+Independent tests of the eight others (own TESScut photometry = "own"; SPOC two-minute and raw QLP over Sectors
+1-81 = "alt"; all products in Sectors >= 82 = "S82+"):
+
+| TIC | expected (ppm) | own, in sample | own, out of sample | alt | S82+ | verdict |
+|---|---:|---|---|---|---|---|
+| 277425957 | 531 | -56 +- 49 (4) | - | SPOC 39 +- 90 (1), QLP 22 +- 62 (3) | - | **refuted** |
+| 422432426 | 3,042 | -1,258 +- 184 (5) | 39 +- 164 (7) | SPOC 1,802 +- 472, QLP 51 +- 456 | QLP -1,484 +- 630 | **refuted** |
+| 260364586 | 2,261 | **1,782 +- 308 (15)** | -421 +- 1,197 (2) | **QLP 2,370 +- 403 (11)** | QLP 1,069 +- 1,951 (1) | **reproduced** |
+| 366659242 | 4,292 | 767 +- 365 (6) | 1,320 +- 1,115 (1) | **SPOC 3,855 +- 685 (4)**, QLP 1,896 +- 908 | QLP -1,471 +- 1,619 | mixed, see below |
+| 406812327 | 1,157 | S21 675 +- 240; S41 10,344 (artefact); S60 -85 +- 204; S74 -1,678 +- 252 | - | S21 only: SPOC 1,115 +- 253, QLP 624 +- 225; S60/S74 QLP -83, -1,235 | - | **periodic signal refuted**; one real-looking event at BTJD 1891.60 |
+| 201232746 | 2,738 | 943 +- 249 (6) | **1,154 +- 206 (8)** | QLP 1,128 +- 323 (5) | **QLP 783 +- 249 (6)** | reproduced at ~1/3 of the search depth |
+| 159940394 | 11,794 | 4,596 +- 903 (5) | - | QLP 23,400 +- 4,276 (2) | - | inconsistent depths, faint (Tmag 14.9); weak |
+| 444060135 | 15,755 | (pending) | - | QLP 5,697 +- 3,253 (3) | - | weak |
+| 38699429 | 21,408 | 2,269 +- 185 (65) | **2,233 +- 282 (33)** | no products | - | known TCE; real, diluted in our aperture |
+
+- **TIC 277425957** (Tmag 10.3, the brightest new host): the two strongest SPOC-FFI events (S57, S77) both end at
+  mid-sector gaps and the in-transit depths are inconsistent (chi2 33/3); our photometry, SPOC two-minute and QLP all
+  show nothing. Systematic at orbit gaps.
+- **TIC 406812327** (52.87 d, ~1.8 R_earth at 0.95 S_earth): of the three SPOC-FFI events, only Sector 21
+  (BTJD 1891.60) is seen in other reductions (SPOC two-minute 1,115 +- 253, QLP 624 +- 225, ours 675 +- 240). The
+  Sector 60 and 74 events are absent in QLP and our photometry. Free fit: stellar density 0.76 (+1.40/-0.40) solar vs 3.39
+  expected from the TIC (transit too long for the star). Not a periodic planet candidate; the S21 dip is logged
+  as a possible single transit.
+- **TIC 201232746** (22.67 d; Gaia DR3 6521277994908662272, G 13.83, 71 pc, RUWE 1.23): every independent reduction
+  finds a dip at the predicted times, including out of sample in 2025-26 (ours 1,154 +- 206 ppm over 8 transits, one
+  of which, S96 cycle 113, sits on a ramp; QLP 783 +- 249), but at ~1,000 ppm, a third of the TESS-SPOC search depth
+  (2,738). Pixel location (four sectors with amplitude SNR > 2): +2.5 +- 3.5 E, +4.3 +- 3.6 N arcsec, consistent
+  with the target (chi2 1.9) and not the G 14.76 star 22 arcsec away (chi2 32). At ~1,000 ppm on a 0.45 R_sun star
+  this is ~1.6 R_earth at 1.7 S_earth (warmer than the HZ). Fit running.
+- **TIC 260364586** (14.87 d; Gaia DR3 503944700573352192, G 14.48, 62 pc, **RUWE 11.6**, i.e. very likely an
+  unresolved binary): reproduced by QLP (5.9 sigma, depth as predicted) and our photometry (5.8 sigma). Free fit:
+  Rp 1.70 (+0.16/-0.14) R_earth (TIC radius, undiluted), b 0.34, stellar density 2.36 (+1.73/-1.15) vs 7.57 expected
+  for the TIC star - the transit is too long for a 0.35 R_sun dwarf. Pixel location: -7.6 +- 2.3 E, -4.5 +- 2.1 N
+  arcsec, 8.8 arcsec from the target (chi2 14.8) and closer to the G 18.93 star 16 arcsec away (chi2 10.8), which
+  would need a ~14% eclipse. Real signal, host uncertain. TRICERATOPS running.
+
+### 27.1 TIC 366659242 and a new test: is the dip in the background estimate?
+
+TIC 366659242 (Gaia DR3 584505917539214592; G 14.45, **30.4 pc**, RUWE 1.05, no star brighter than G 17.4 within
+60 arcsec) would be a ~1.4 R_earth planet in the conservative HZ (0.39 S_earth). SPOC two-minute PDCSAP flux
+reproduces it (3,855 +- 685 ppm, four transits), but our photometry (767 +- 365) and QLP (1,896 +- 908) do not.
+SPOC SAP flux also shows it (3,590 +- 591), with no centroid shift (0.4 and 0.0 sigma). But SPOC's background
+estimate (SAP_BKG, ~940 e/s in the aperture, more than the star's ~700-860 e/s) **rises** during the deepest
+events (Sector 34: +3,085 ppm of the target flux; Sector 45: +8,935), and adding the background back (raw =
+SAP + SAP_BKG) cuts the depth to 1,314 +- 530 ppm. A rising background estimate over-subtracts and makes a dip.
+
+The check was turned into a tool, `code/lc2min_deep.py` (SPOC two-minute, or TESS-SPOC FFI with `--ffi`): per
+transit, depth in PDCSAP, SAP and raw flux and the in-transit change of the background estimate, each against a
+local quadratic. On the control TOI-700 d (24 two-minute transits) the background estimate *falls* in transit
+(-66 +- 13 ppm; the star's own wings leak into the background pixels) and raw >= SAP. But the white-noise errors
+of the background change are far too small: scattered light makes its residuals strongly time-correlated, and even
+for TOI-700 d 67% of transits show a background change beyond 2 sigma. The robust form of the test
+(`code/bkg_summary.py`) uses only "quiet" transits (|background change| < 3 sigma) and compares SAP and raw depth
+there. Results are in [results/verification/background_test.csv](results/verification/background_test.csv):
+
+- TOI-700 d (control): quiet two-minute transits raw 648 +- 48 ppm = SAP 648 +- 47; FFI raw 661 +- 61.
+- TIC 198207255: 47 two-minute transits, of which 29 coincide with large background swings (many in Sectors
+  15-24 and 49-55); in the 18 quiet ones **raw 4,307 +- 762 ppm (5.7 sigma) = SAP 4,212 +- 771**, background
+  change 228 +- 319. Supported.
+- L 37-12 (449671564): quiet raw 752 +- 217 (3.5 sigma). Supported.
+- TIC 4301086 (FFI, all 11 transits quiet): **raw 6,036 +- 726 ppm (8.3 sigma)**. Supported.
+- TIC 232973380 (FFI): quiet raw 2,049 +- 480 (4.3 sigma). Supported.
+- TIC 334984451 and 405545107: one quiet two-minute transit each, raw 1,700 +- 618 and 517 +- 183 (2.8 sigma).
+- TIC 366659242: quiet raw 1,842 +- 668 (two-minute) and 1,901 +- 724 (FFI), each 2.6-2.8 sigma and about half the
+  search depth. **Downgraded: the signal is concentrated in transits with background excursions; what is left in
+  quiet transits is marginal.** Not refuted; not a candidate either until more data.
+- TIC 317846468: both two-minute transits fall in large background swings; untestable this way.
+- TIC 257023960: one two-minute transit (81 +- 786), uninformative.
+- TIC 116021389 (FFI): two quiet transits, raw 23,757 +- 7,272 vs SAP 6,980 +- 1,946 - inconsistent; weak.
