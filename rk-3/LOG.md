@@ -1541,3 +1541,33 @@ Independent tests of the Section-39 entries:
     (a high-impact solution for the 0.71-h transit, much shorter than the ~2-h central duration), and Gaia's RUWE of
     3.99 says the host is very likely an unresolved binary, which TRICERATOPS's PTP/STP scenarios underweight without
     imaging. A fit is queued; classed **candidate (binary host)**.
+
+## 40. Tier-2 shards to 41-47 of 64: a sub-Earth signal on GJ 3426, 10.6 pc away (~10:30 UTC)
+
+Round 14 (shards up to 41; eleven entries). Independent tests:
+
+| TIC | P (d) | S (S_earth) | expected | own in sample | own oos | alt | S82+ | verdict |
+|---|---:|---:|---:|---|---|---|---|---|
+| **252947361 = GJ 3426** | 14.114 | 0.98 | 1,031 | **786 +- 148 (chi2 5/3)** | - | **SPOC 557 +- 161 (2), QLP 1,044 +- 128 (4)** | - | **reproduced in three reductions** |
+| 14364519 | 11.764 | 1.55 | 5,294 | 2,581 +- 724 | - | SPOC 3,656 +- 668, QLP 2,269 +- 890 | - | reproduced; warm |
+| 144146030 | 21.902 | 0.42 | 17,903 | 5,742 +- 1,174 | -1,567 +- 1,872 (1) | - | - | one out-of-sample transit absent; unresolved |
+| 241463278, 164833571, 385652257, 25246958, 321920612 | | | | | | | | **refuted** (out of sample) |
+| 336778019, 310776100, 445073198 | | | | | | | | not reproduced by our photometry; unresolved/weak |
+
+**TIC 252947361 = GJ 3426 = G 107-48 = Karmn J07076+486** (Gaia DR3 978338677527779200; SIMBAD dM4.5, 37
+references; G 12.03, BP-RP 2.87, **parallax 94.22 +- 0.03 mas = 10.61 pc**, RUWE 1.19, RV -54.9 km/s; TIC Teff
+3,247 K, R 0.20 R_sun, Tmag 10.73; no Gaia star brighter than G 18.7 within 60 arcsec):
+- P = 14.1144 d, four transits in Sectors 20 and 47 (Sector 60 had none), 929 +- 123 ppm in the search (chi2 8.7/3),
+  odd/even 1.8 sigma, phase-0.5 0.1 sigma.
+- Every reduction sees it: ours 912 / 914 / 1,106 / 312 ppm (+-266-340); QLP 1,684 / 1,233 / 550 / 594 (+-248-265);
+  SPOC two-minute (Sector 47 only) 795 / 320 (+-228).
+- **~0.67 R_earth at 0.98 S_earth**: P lies between the recent-Venus (10.3 d) and runaway-greenhouse (14.7 d) periods -
+  the optimistic habitable zone, with almost exactly Earth's insolation.
+- Novelty: not a TOI or CTOI; no SPOC or FFI TCE; not in the NASA Exoplanet Archive; it is a CARMENES input-catalogue
+  star (Karmn J07076+486), but a web search finds no planet report for GJ 3426 / G 107-48.
+- Caveats: only four transits; individual events are 1-6 sigma; the Sector 47 second transit is weak in two of three
+  reductions. Background test, location and fits running.
+
+Round 15 triage (shards up to 47; 2,684 screened signals, 206 passing automatic flags): six new - 95929193 (18.60 d,
+1.21 S_earth), 302296434 (11.38 d, host has another signal), 185193573 (23.47 d, ~3.6 R_earth, 0.69 S_earth),
+337009842 (18.34 d), 444062121 (23.51 d), 44892011 (14.82 d, ~1.8 R_earth, 0.31 S_earth). Tests running.
