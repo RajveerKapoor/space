@@ -1478,3 +1478,31 @@ Triage: 2,335 screened signals on stars with no matching known signal, 189 pass 
 - TIC 427586730 has fourteen SPOC TCEs at fourteen different periods (13.8 to 745 d) and three TESS-SPOC FFI TCE
   sectors: a light curve that keeps producing detections; ours (18.69 d) is very likely one more.
 - Independent tests running.
+
+Independent tests of the Section-39 entries:
+
+| TIC | P (d) | S (S_earth) | expected | own in sample | own oos | alt | S82+ | verdict |
+|---|---:|---:|---:|---|---|---|---|---|
+| **30438054** | 7.389 | 1.32 | 7,095 | 3,897 +- 1,198 | **5,729 +- 1,150 (6)** | SPOC 6,729 +- 1,251 (5), QLP 2,699 +- 1,387 | **QLP 7,947 +- 1,036 (5)** | **recovered out of sample** |
+| **246861994** | 15.372 | 0.84 | 8,732 | 4,179 +- 1,134 | 3,906 +- 2,200 (1) | SPOC 4,742 +- 1,912 (2), QLP 3,486 +- 2,764 | - | reproduced (modestly) |
+| **286814620** | 15.241 | 0.95 | 10,112 | 2,680 +- 675 | - | QLP 10,442 +- 2,774 (4) | - | reproduced |
+| 243205983 | 21.287 | 1.14 | 4,564 | 4,269 +- 700 (chi2 27/3) | -9,436 +- 2,841 (1) | QLP -3,710 +- 923 | - | **refuted** |
+| 427586730 | 18.691 | 1.20 | 737 | -77 +- 105 | - | SPOC 658 +- 135, QLP 144 +- 125 | - | **refuted** (a systematics-prone light curve) |
+| 455138794, 53952541, 31472102 | | | | | | | | **refuted** (53952541 is also a CTOI) |
+| 22716255, 29477162 | | 1.1-1.3 | | 10,170 +- 2,967 / 2,520 +- 855 | | - | - | faint (Tmag 15.1-15.3), warm; unresolved |
+
+- **TIC 30438054** (late M dwarf: Teff 2,993 K, R 0.164 R_sun, Tmag 14.0): P = 7.389 d lies between the recent-Venus
+  (6.8 d) and runaway-greenhouse (9.6 d) periods - **the optimistic habitable zone** - and the predicted transits are
+  recovered in data the search never used (our photometry 5,729 +- 1,150 ppm over six 2024-25 transits; QLP 7,947 +-
+  1,036 over five in Sectors >= 82). Six in-sample transits of 4,500-9,500 ppm (plus one 25,551-ppm outlier in S64;
+  chi2 19.5/5), odd/even 0.01 sigma. ~1.6 R_earth.
+- **TIC 246861994** (Teff 3,136 K, R 0.22 R_sun, Tmag 13.7): P = 15.372 d between the runaway-greenhouse (14.2 d) and
+  maximum-greenhouse (39.6 d) periods - conservative HZ; four transits of 7,500-11,500 ppm (chi2 2.0/3); ~2.2 R_earth.
+- **TIC 286814620** (Teff 3,205 K, R 0.22 R_sun, Tmag 14.0): P = 15.241 d, just inside the runaway-greenhouse period
+  (15.5 d) - optimistic HZ; six transits of 10,000-13,000 ppm and one of 2,715 (chi2 4.5/5), odd/even 0.4 sigma;
+  ~2.5 R_earth.
+- Background tests, locations and TRICERATOPS running for all three.
+- Gaia DR3: TIC 30438054 = 6141760116105495552 (G 15.45, BP-RP 3.45, **32.7 pc**, RUWE 1.02; nearest comparable star
+  G 16.35 at 22 arcsec); TIC 246861994 = 2319145042621371520 (G 15.03, 40.5 pc, **RUWE 3.99** - likely an unresolved
+  binary; only a G 19.2 star within 60 arcsec); TIC 286814620 = 3969276219388140416 (G 15.29, 52.2 pc, RUWE 1.18;
+  G 17.56 star at 13.8 arcsec).
