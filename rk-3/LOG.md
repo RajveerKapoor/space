@@ -1091,3 +1091,14 @@ rejected by the localisation cleared (468937318, 468937324, 468937307): **FPP 0.
   NTP 0.019, NEBx2P 0.017). The companion cannot be cleared - no pixel or seeing-limited method separates 1.4 arcsec -
   so this stays a **planet candidate on a bound M-dwarf pair**. Note that 0.019 of the "nearby false positive"
   probability is itself a planet (transiting the companion). Warm (1.8 S_earth if on the primary), not habitable-zone.
+
+## 30. Shards 48-51, 54: two entries, both refuted (~06:20 UTC)
+
+Triage of 53 finished shards: 1,133 screened signals on stars with no matching known signal, 102 pass all automatic
+flags; two new, both faint:
+- TIC 233085747 (8.05 d, 11,056 ppm, Tmag 15.75, 61 transits): our photometry 1,201 +- 380 in sample (chi2 177/67)
+  and 1,282 +- 1,047 out of sample (40 transits) vs 11,056 expected. **Refuted.**
+- TIC 237304566 (22.20 d, 17,407 ppm, Tmag 15.51; TESS-SPOC FFI TCE host): the S79 FFI TCE is a 5% eclipse at
+  P = 13.940 d (epoch 3460.41), unrelated to our period (cycle 77.4). Our photometry 1,060 +- 738 in sample vs 17,407.
+  **Refuted** (an eclipsing-binary host with a separate signal).
+Shard 58 finished at 06:18; ten tier-1 shards remain (52, 53, 55-57, 59-63).
