@@ -748,3 +748,10 @@ nothing cleared): **FPP 0.067 +- 0.002, NFPP 0.017 +- 0.001** (runs 0.070, 0.065
 (Rp 1.74 R_earth), PTP 0.144, STP 0.052, NTP on TIC 257023961 (the Tmag 13.03, 6,142 K star 34 arcsec away, needing
 a 0.94% transit, i.e. an ~11.5 R_earth planet) 0.016, NEB on it 0.0007. The pixel localisation disfavours that star
 at chi2 ~21 (p ~ 3e-5), so a rerun with it cleared is under way.
+- **TRICERATOPS, TIC 257023960 with TIC 257023961 cleared by the pixel localisation: FPP 0.044 +- 0.002,
+  NFPP 5e-6** (runs 0.0418, 0.0447, 0.0467). Scenarios: TP 0.806 (Rp 1.76 R_earth), PTP 0.153, STP 0.042, all
+  eclipsing-binary scenarios < 4e-5. **TIC 257023960.01 is a "likely planet"** by the Giacalone et al. (2021) scheme.
+- MCMC (30-min data, TIC density prior): P = 45.2238 +- 0.0012 d, T0 = 2395.460 +- 0.016 BTJD, b = 0.41
+  (+0.56/-0.29), Rp/R* = 0.046 (+0.048/-0.005), **Rp = 1.78 (+1.88/-0.19) R_earth** - the upper tail is the
+  near-grazing solutions allowed by 30-minute sampling. Next predicted transits 2026-12-10 19:24 and 2027-01-25 00:47
+  UTC (+-1.3 h). A variant with the Gaia-based contrast curve is running.
