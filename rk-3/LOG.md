@@ -1620,3 +1620,12 @@ Mars and Venus), insolation 0.98 S_earth (optimistic habitable zone, Earth-like 
 - **Round 15** (six entries): 95929193, 302296434 and 44892011 refuted (out of sample, or our photometry negative);
   444062121 (23.51 d, 1.63 S_earth) reproduced by our photometry (2,675 +- 368) and QLP (1,777 +- 517) - warm;
   185193573 and 337009842 not reproduced.
+
+## 41. Tier-2 shards to 52 of 64: seven entries, none survives (~10:55 UTC)
+
+Triage: 2,807 screened signals on stars with no matching known signal, 213 pass all automatic flags; seven new
+(42827245, 289936364 at 19.40 d and 10.46 d, 84336954, 366044464, 125843437, 135271855). Five are refuted (out of
+sample, or our photometry far from the expected depth; 289936364 at 10.46 d shows 35,940 +- 991 ppm with chi2
+7,863/5 in our photometry - an eclipsing binary). 84336954 (30.68 d, host with another catalogued signal): SPOC
+two-minute 26,115 +- 3,654 vs ours 2,945 +- 610 - inconsistent, not a candidate. 135271855 (12.00 d, 1.46 S_earth):
+ours 4,312 +- 1,157, QLP 16,213 +- 5,554 - warm, unresolved.
