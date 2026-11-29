@@ -1082,3 +1082,12 @@ rejected by the localisation cleared (468937318, 468937324, 468937307): **FPP 0.
   -42.4/+64.6 vs -34.8/+63.9 mas/yr): a bound M-dwarf pair ~90 au apart, unresolved by TESS. On the primary,
   ~2.65 R_earth at 1.79 S_earth (too hot for the HZ; recent-Venus period 25.2 d); on the companion, larger.
   Pixel location and background test running.
+- **TIC 219502124, location and background**: dip at -2.2 +- 5.9 E, -2.7 +- 5.9 N arcsec - on the 1.4-arcsec pair
+  (chi2 0.35 for the primary, 0.12 for the companion) and not on any other Gaia star (chi2 >= 41). TESS-SPOC FFI
+  background test: all eight transits PDCSAP 2,772 +- 238, SAP 2,599 +- 215, raw 1,733 +- 385; the one quiet transit
+  raw 2,196 +- 486 = SAP 1,786 +- 508. Passes.
+- **TRICERATOPS, TIC 219502124** (30-min, Sectors 24, 25, 50, 52, 77, 78, 79): **FPP 0.133 +- 0.002, NFPP 0.095 +-
+  0.003** (TP 0.739, PTP 0.127, STP 0.036; on the companion TIC 1200914529, Tmag 15.10 at 1.38 arcsec: NEB 0.058,
+  NTP 0.019, NEBx2P 0.017). The companion cannot be cleared - no pixel or seeing-limited method separates 1.4 arcsec -
+  so this stays a **planet candidate on a bound M-dwarf pair**. Note that 0.019 of the "nearby false positive"
+  probability is itself a planet (transiting the companion). Warm (1.8 S_earth if on the primary), not habitable-zone.

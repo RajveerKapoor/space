@@ -1,6 +1,6 @@
 # RK-3 · A blind search for new habitable-zone planets around cool dwarfs
 
-**Status: search running (tier 1 of 2: 42 of 64 shards done).** This page is updated as shards finish. Every step, every rejected
+**Status: search running (tier 1 of 2: 54 of 64 shards done).** This page is updated as shards finish. Every step, every rejected
 signal and every tool problem is recorded in [LOG.md](LOG.md).
 
 RK-3 searches every cool dwarf observed in TESS full-frame images during Sectors 1-81 (2018-2024) for
@@ -10,7 +10,7 @@ new. A parallel screen of Gaia DR3 orbits looks for black-hole companions.
 
 ## Result so far: planet candidates, none confirmed
 
-The search is still running (tier 1: 42 of 64 shards). These signals survive every test applied so far. **None is a
+The search is still running (tier 1: 54 of 64 shards). These signals survive every test applied so far. **None is a
 confirmed planet**: confirmation needs a transit observed from the ground at a predicted time, high-resolution
 imaging and radial velocities. "Likely planet" follows Giacalone et al. (2021): TRICERATOPS false-positive
 probability (FPP) < 0.5 and nearby-false-positive probability (NFPP) < 0.001; "validated" would need FPP < 0.015.
@@ -26,6 +26,8 @@ probability (FPP) < 0.5 and nearby-false-positive probability (NFPP) < 0.001; "v
 | 116021389 | 49.2272 | ~3.4 | 0.38 | very active M dwarf, Tmag 14.2 | not run | Only four transits on a faint, spotted star |
 | [444060135](results/candidates/TIC444060135/) | 37.1202 | 3.2–5.2 (near-grazing) | 0.34, conservative HZ | M dwarf, 81 pc, Tmag 14.6 | FPP 0.148, NFPP 0 → likely planet | New (shard 42); gaseous, not rocky; four transits, all reproduced by our photometry |
 | 159940394 | 33.9808 | ~2.1 | 0.25, conservative HZ | M dwarf, 65 pc, Tmag 14.9 | not run | Depths scatter between reductions; weak |
+| 468937320 | 31.5265 | ~1.4 | 0.38, conservative HZ | M dwarf, Tmag 13.0 | FPP 0.165, NFPP 0.063 → candidate | One of four transits (Sector 7) is a background artefact; three remain; two faint neighbours not excluded |
+| 116244652 = LP 278-42 | 26.2860 | ~0.6–0.8 | 0.21, outer edge (optimistic HZ) | M5V, **14.8 pc**, Tmag 12.5 | not run | Marginal: three reductions see ~1,100 ppm, but in two-minute data only two of five transits show it, both during large background swings |
 
 ### Outside the habitable zone
 
@@ -37,6 +39,7 @@ probability (FPP) < 0.5 and nearby-false-positive probability (NFPP) < 0.001; "v
 | 233461728 | 28.3673 | ~2.2 | 1.7 | not run | Revealed a bias in QLP's detrended flux (Section 25 of the log) |
 | 260364586 | 14.8652 | ~1.7 | 1.8 | FPP 0.070, NFPP 0.024 → candidate | Reproduced by QLP and our photometry; host is an astrometric binary (RUWE 11.6) and the dip locates 9″ off the target |
 | 201232746 | 22.6685 | ~1.6 | 1.7 | not run | Seen out of sample (2025-26) in two reductions, but at a third of the search depth |
+| 219502124 | 21.9411 | ~2.6 | 1.8 | FPP 0.133, NFPP 0.095 → candidate | Reproduced by our photometry and QLP at full depth; host is a bound pair 1.4″ apart, either star could host it |
 
 Next predicted transits (UTC, ±σ): TIC 257023960 **2026-12-10 19:24 (±1.3 h)**, 2027-01-25 00:47;
 TIC 4301086 2026-12-18 10:00 (±0.4 h); L 37-12 2026-12-11 02:00 (±0.5 h); TIC 334984451 2026-12-29 15:02 (±0.3 h);
