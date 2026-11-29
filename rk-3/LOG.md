@@ -1431,3 +1431,19 @@ follow.
   well-measured radius inside the conservative HZ, and the nearest such host.
 - Next predicted transits (UTC, +-0.35 h): **2026-12-03 20:11**, 2026-12-25 07:48, 2027-01-15 19:26,
   2027-02-06 07:04 ([results/candidates/TIC306404119/](results/candidates/TIC306404119/)).
+
+### 37.2 TIC 219066321: a "likely planet" of ~2.0 Earth radii in the conservative habitable zone, 43 pc
+
+- Pixel location +3.3 +- 3.6 E, -0.4 +- 3.1 N arcsec (S25, S51, S79): on the target (chi2 0.9); the G 16.29 star
+  21 arcsec away (TIC 219066323) chi2 49, the stars at 34-51 arcsec chi2 97-229.
+- Background test not possible (all transits in background swings; FFI PDCSAP 7,467 +- 1,068, SAP 6,294 +- 926).
+- MCMC with the TIC density prior: P = 15.34484 +- 0.00011 d, T0 = 2710.4613 +- 0.0042 BTJD, b = 0.44 (+0.25/-0.29),
+  Rp/R* = 0.0907 (+0.0093/-0.0076), **Rp = 2.01 (+0.21/-0.17) R_earth**, stellar density 22.0 +- 5.8 solar (TIC 21.4).
+- TRICERATOPS (30-min, Sectors 25, 51, 52, 78, 79): FPP 0.144, NFPP 0.047 (NEB on TIC 219066323 0.037). With the four
+  stars rejected by the localisation cleared (219066323, 1270331104, 219066324, 1270331105): **FPP 0.105 +- 0.002,
+  NFPP 0 -> "likely planet"** (TP 0.776 with Rp 2.08 R_earth, PTP 0.115, STP 0.089).
+- Host: Gaia DR3 1326907266809677056 (SIMBAD "XDEEP2 F2-0020", no spectral type), G 15.10, 43.0 pc, RUWE 1.05,
+  Teff 3,222 K, R 0.20 R_sun. ExoFOP empty.
+- **~2.0 R_earth at 0.86 S_earth** (P between the runaway-greenhouse 14.5 d and maximum-greenhouse 40.2 d periods:
+  conservative HZ, near its inner edge). Next predicted transits (UTC, +-0.3 h): 2026-12-08 13:09, 2026-12-23 21:26,
+  2027-01-08 05:42 ([results/candidates/TIC219066321/](results/candidates/TIC219066321/)).
