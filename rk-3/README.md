@@ -1,6 +1,6 @@
 # RK-3 · A blind search for new habitable-zone planets around cool dwarfs
 
-**Status: search running (tier 1 of 2: 37 of 64 shards done).** This page is updated as shards finish. Every step, every rejected
+**Status: search running (tier 1 of 2: 41 of 64 shards done).** This page is updated as shards finish. Every step, every rejected
 signal and every tool problem is recorded in [LOG.md](LOG.md).
 
 RK-3 searches every cool dwarf observed in TESS full-frame images during Sectors 1-81 (2018-2024) for
@@ -10,7 +10,7 @@ new. A parallel screen of Gaia DR3 orbits looks for black-hole companions.
 
 ## Result so far: planet candidates, none confirmed
 
-The search is still running (tier 1: 37 of 64 shards). These signals survive every test applied so far. **None is a
+The search is still running (tier 1: 41 of 64 shards). These signals survive every test applied so far. **None is a
 confirmed planet**: confirmation needs a transit observed from the ground at a predicted time, high-resolution
 imaging and radial velocities. "Likely planet" follows Giacalone et al. (2021): TRICERATOPS false-positive
 probability (FPP) < 0.5 and nearby-false-positive probability (NFPP) < 0.001; "validated" would need FPP < 0.015.
@@ -24,6 +24,8 @@ probability (FPP) < 0.5 and nearby-false-positive probability (NFPP) < 0.001; "v
 | [449671564 = L 37-12](results/candidates/TIC449671564/) | 24.2782 | 1.2 (undiluted) – 2.0 | 1.0–2.0, at the inner edge | M dwarf, 37–57 pc, **astrometric binary** | FPP 0.064, NFPP 0.030 | Three faint neighbours not excluded; host binarity |
 | 232973380 | 38.4449 | ~3–3.5 | ~0.5 | 1.1″ M-dwarf pair, 90 pc | not run | Rests largely on one event; host is a binary |
 | 116021389 | 49.2272 | ~3.4 | 0.38 | very active M dwarf, Tmag 14.2 | not run | Only four transits on a faint, spotted star |
+| 444060135 | 37.1203 | ~3.2 | 0.34, conservative HZ | M dwarf, 81 pc, Tmag 14.6 | queued | New (shard 42); four transits, all reproduced by our photometry; faint host |
+| 159940394 | 33.9808 | ~2.1 | 0.25, conservative HZ | M dwarf, 65 pc, Tmag 14.9 | not run | Depths scatter between reductions; weak |
 
 ### Outside the habitable zone
 
@@ -33,6 +35,8 @@ probability (FPP) < 0.5 and nearby-false-positive probability (NFPP) < 0.001; "v
 | [198207255](results/candidates/TIC198207255/) | 8.98704 | 1.24 ± 0.18 | 1.6 | running | Earth-sized; 75 transits; SPOC two-minute 5.4σ |
 | 405545107 | 23.9855 | ~1.35 | 1.9 | not run | Five consistent transits; SPOC and QLP reproduce it |
 | 233461728 | 28.3673 | ~2.2 | 1.7 | not run | Revealed a bias in QLP's detrended flux (Section 25 of the log) |
+| 260364586 | 14.8652 | ~1.7 | 1.8 | rerun with Gaia parallax queued | Reproduced by QLP and our photometry; host is an astrometric binary (RUWE 11.6) and the dip locates 9″ off the target |
+| 201232746 | 22.6685 | ~1.6 | 1.7 | not run | Seen out of sample (2025-26) in two reductions, but at a third of the search depth |
 
 Next predicted transits (UTC, ±σ): TIC 257023960 **2026-12-10 19:24 (±1.3 h)**, 2027-01-25 00:47;
 TIC 4301086 2026-12-18 10:00 (±0.4 h); L 37-12 2026-12-11 02:00 (±0.5 h); TIC 334984451 2026-12-29 15:02 (±0.3 h);
@@ -45,7 +49,10 @@ independent tests) and, with the pixel-level and rotation tests that override it
 
 | TIC | Period (d) | Would have been | Why it failed |
 |---|---:|---|---|
-| 317846468 (G 242-36) | 30.495 | 1.5 R⊕, 1.5 S⊕ | Out-of-sample depth (2022-2025) between zero and the prediction in different reductions — unresolved, not confirmed |
+| 317846468 (G 242-36) | 30.495 | 1.5 R⊕, 1.5 S⊕ | Out-of-sample depth (2022-2025) between zero and the prediction in different reductions; every in-sample transit falls in a large background swing — unresolved |
+| 366659242 | 26.112 | 1.4 R⊕ in the conservative HZ, 30 pc | SPOC two-minute data reproduce it, but its deepest transits coincide with rises in SPOC's background estimate; transits with a quiet background give half the depth at < 3σ — marginal |
+| 406812327 | 52.871 | 1.8 R⊕ at 0.95 S⊕ | Only one of three transits (Sector 21) appears in other reductions |
+| 277425957 | 59.454 | 1.7 R⊕ at 1.2 S⊕ | Transits at mid-sector gaps; absent in three other reductions |
 | 441810113 | 50.983 | 1.1 R⊕ in the conservative HZ | Fold carries the star's 0.354-d rotation; no dip out of sample; in-sample events driven by an edge event |
 | 172519043 | 28.609 | 1.8 R⊕ at 1.05 S⊕ | Exactly 52 × the 0.5502-d rotation period; SNR 7.4 → 4.1 once rotation is removed |
 | 193720192 | 27.914 | 2.4 R⊕ at 1.16 S⊕ | Strongest events locate 31″ from the target (pixel-level systematic) |
@@ -53,7 +60,8 @@ independent tests) and, with the pixel-level and rotation tests that override it
 | 350933889 | 16.750 | — | Eccentric eclipsing binary (secondary at phase 0.497) |
 | 38954627 | 7.983 | — | 11 × the 0.726-d rotation period |
 
-Every other rejection, with its evidence, is in [LOG.md](LOG.md).
+TIC 38699429 (11.72 d, 2–4 R⊕ at 0.65 S⊕) was rediscovered blind: it is an existing TESS-SPOC FFI pipeline detection
+(Sectors 56–69) that was never made a TOI. Every other rejection, with its evidence, is in [LOG.md](LOG.md).
 
 ## Black holes
 
@@ -79,9 +87,12 @@ Details: [LOG.md §10](LOG.md), [results/blackhole](results/blackhole/).
 5. **Independent tests** (`code/independent.py`). (a) Predicted transits in Sectors ≥ 82, which the search never
    used; (b) the same epochs in SPOC two-minute and QLP light curves (different pixels, cadence, apertures and
    detrending). Validated on TOI-700 d: 7-9σ and 10-14σ.
-6. **Pixel level** (`code/locate.py`, `code/pixfit.py`). Difference images locate the source of the dip on the
+6. **Background check** (`code/lc2min_deep.py`, `code/bkg_summary.py`). In transits where SPOC's background
+   estimate stays quiet, the dip must survive in raw (not background-subtracted) flux. Validated on TOI-700 d.
+7. **Pixel level** (`code/locate.py`, `code/pixfit.py`). Difference images locate the source of the dip on the
    sky against Gaia positions (validated on TOI-700 c).
-7. **Transit fits** (`code/fit.py`). batman + emcee, with and without a stellar-density prior.
+8. **Transit fits and validation** (`code/fit.py`, `code/run_triceratops.py`). batman + emcee, with and without a
+   stellar-density prior; TRICERATOPS false-positive probabilities.
 
 The intermediate products (`work/`) are not committed; all scripts run from `code/`.
 

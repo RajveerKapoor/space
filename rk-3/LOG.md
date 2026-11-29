@@ -885,3 +885,7 @@ error. Results with that definition (quiet transits only; full table in the CSV)
 Conclusion of this test: no surviving candidate is explained by background over-subtraction. TIC 366659242 is
 downgraded to "marginal" (its strongest two-minute transits coincide with background rises, and the quiet ones give
 about half the depth at < 3 sigma).
+
+- **TRICERATOPS, TIC 260364586** (first run): FPP 0.889 and NFPP 0.444 exactly (8/9 and 4/9) in all three runs -
+  the same degenerate output as L 37-12 in Section 22: the TIC entry of this astrometric binary has no parallax, so
+  every scenario gets equal weight. Rerun queued with the Gaia DR3 parallax (16.187 mas).
