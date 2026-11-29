@@ -1055,3 +1055,30 @@ rejected by the localisation cleared (468937318, 468937324, 468937307): **FPP 0.
 (TP 0.725 with Rp 1.36 R_earth, PTP 0.111, STP 0.095, NEB on 468937316 0.039 and on 760495519 0.011). Stays a
 **planet candidate** (NFPP > 0.001): ~1.4 R_earth at 0.38 S_earth if on the target; the two faint stars within
 20 arcsec are not excluded.
+
+### 29.3 Section-29 entries after the clean rerun
+
+| TIC | expected (ppm) | own in sample | own oos | alt | S82+ | verdict |
+|---|---:|---|---|---|---|---|
+| 374858540 | 2,407 | 1,294 +- 94 (chi2 479/2) | 644 +- 20 (25) | QLP -2,861 +- 1,515 | QLP -181 +- 900 | **refuted** (a variable star; inconsistent depths) |
+| 436616370 | 23,602 | 6,824 +- 1,482 (3) | -2,028 +- 2,204 (2) | QLP 611 +- 3,043 | QLP -3,226 +- 2,978 | **refuted** |
+| 233120620 | 5,078 | - | 3,995 +- 206 (20) | SPOC 3,822 +- 491, QLP 2,126 +- 616 | QLP 18,415 +- 1,791, TESS-SPOC -6,364 +- 910 | **refuted** (out-of-sample depths contradict; star has a SPOC TCE at 11.75 d, 3.9% deep) |
+| 118391858 | 25,851 | 36,314 +- 2,341 (chi2 178/3) | 950 +- 5,157 | QLP 80,769 +- 7,320 | TESS-SPOC 10,959 +- 6,650 | **refuted** (depths 1-8%, inconsistent: eclipsing binary) |
+| 389439794 | 946 | - | - | QLP 530 +- 142 | QLP -557 +- 270 | **refuted** |
+| **219502124** | 2,208 | **2,273 +- 448 (chi2 2/7)** | - | **QLP 2,333 +- 511 (7)** | - | **reproduced** |
+| 207442543 | 6,726 | 397 +- 288 (8) | -351 +- 778 (1) | QLP 9,774 +- 2,033 (3) | QLP -1,984 +- 2,543, TESS-SPOC -2,233 +- 1,720 | mixed: QLP agrees, our photometry and every out-of-sample product do not |
+| 116244652 (LP 278-42) | 2,479 | 1,172 +- 283 (chi2 47/6) | - | SPOC 1,028 +- 478 (5), QLP 1,010 +- 327 (7) | - | marginal, see below |
+| 103808882 | 11,004 | 2,005 +- 653 (chi2 50/5) | - | QLP 6,317 +- 2,055 (3) | - | unresolved: our photometry sees three dips of 6,900-10,200 ppm (S14, S40, S41) but nothing at the predicted S48 and S74 times (-4,244 +- 1,364 and 1,228 +- 1,059) |
+
+- **LP 278-42 (TIC 116244652)**: three reductions agree on a ~1,000-1,200 ppm dip, less than half the search depth.
+  But in SPOC two-minute data only the S40 and S53 transits show it (4,169 +- 864 and 4,585 +- 1,000 ppm), while S25,
+  S26 and S52 are flat (31 +- 703, 262 +- 682, -483 +- 935), and S40 and S53 fall on enormous background swings
+  (+15,000 and -188,000 ppm of the target flux). No transit has a quiet background, so the background test cannot
+  clear it. Pixel location: +4.7 +- 3.2 E, +4.6 +- 3.1 N arcsec, on the target (chi2 4.4; the nearest Gaia star,
+  G 18.22 at 21 arcsec, chi2 28). **Marginal**: if real at ~1,100 ppm, ~0.6 R_earth at 0.21 S_earth.
+- **TIC 219502124** (Gaia DR3 1385537727928475520; G 13.71, 63.6 pc; P 21.94 d; 2,268 +- 300 ppm, chi2 9.7/7,
+  odd/even 0.3 sigma): reproduced by our photometry and QLP at the predicted depth. **But Gaia resolves a companion
+  1.4 arcsec away** (Gaia DR3 1385537727927679744, G 15.58, parallax 15.83 +- 0.08 vs 15.72 mas, proper motion
+  -42.4/+64.6 vs -34.8/+63.9 mas/yr): a bound M-dwarf pair ~90 au apart, unresolved by TESS. On the primary,
+  ~2.65 R_earth at 1.79 S_earth (too hot for the HZ; recent-Venus period 25.2 d); on the companion, larger.
+  Pixel location and background test running.
