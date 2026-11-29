@@ -1679,3 +1679,22 @@ interrupted once by a machine restart, Section 22).
   transits anywhere in their habitable-zone period range (mostly single-sector stars). A planet in their HZ could
   show at most two transits in TESS Sectors 1-81 and needs a single/duo-transit search instead.
 - Output: 194,187 detection rows (all passes), in `work/det/`.
+
+## 44. Last rounds: tier-2 shards 49-63 (~11:20-11:45 UTC)
+
+Round 18 (fourteen entries, shards up to 63 except 61):
+- Refuted: 448744245 (17.87 d, 0.65 S_earth; ours 134 +- 205 vs 10,745), 380940155 (both 14.61 and 18.96 d),
+  327710327, 73571127.
+- **416521208** (8.631 d, ~1.2 R_earth, 0.93 S_earth, Tmag 13.5): ours 2,585 +- 1,049 (chi2 14/2), SPOC two-minute
+  4,150 +- 886 (2 transits), QLP 2,206 +- 795 (5) - reproduced at modest significance; one out-of-sample transit
+  is unusable (-86,975 +- 42,890).
+- 5577525 (27.06 d, 0.61 S_earth, Tmag 15.2): ours 10,435 +- 3,584, SPOC 29,101 +- 3,309 - inconsistent depths.
+- 377308089 (16.42 d, 1.13 S_earth): ours 3,087 +- 760, SPOC 3,463 +- 1,123, QLP 2,993 +- 1,006 - reproduced; warm.
+- 115109173 (20.85 d, 0.77 S_earth): ours 6,525 +- 1,051, QLP 8,973 +- 2,758; one out-of-sample transit
+  1,424 +- 1,959 - unresolved.
+- 17566009, 27034428, 258239161, 53209911, 91398075: our photometry covered none of their transits (coverage
+  < 60%); unresolved.
+
+**Final triage** (all 128 shards): **3,159 screened signals on stars with no matching known signal, 244 passing all
+automatic flags** (the final shortlist). Seven new in the last triage (34940349, 4283775, 52094269, 100411133,
+61127423, 408528189, 229567103); their independent tests are the last step.
