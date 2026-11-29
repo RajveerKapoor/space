@@ -572,3 +572,27 @@ FPP 0.071 and 0.064, **NFPP 0.037 and 0.028**. The NFPP comes from TIC 449669948
 TIC 449667717 (Tmag 17.4, 29 arcsec), which our pixel test only disfavours (Delta chi2 ~ 7.7). Clearing them needs
 seeing-limited ground photometry during a transit (the standard TESS follow-up step). L 37-12.01 therefore stays
 a **planet candidate**, not a "likely planet" (which needs NFPP < 0.001).
+
+## 22. Machine restart, L 37-12 TRICERATOPS results, shards 20-27 and 30 (2026-11-29 02:30-)
+
+- The session paused (usage limit) and the container rebooted: at 02:33 UTC the machine had been up one minute,
+  the four search workers were gone, and 29 tier-1 shards (00-27, 30) were finished. Data and installed packages
+  survived. Workers were relaunched with the same commands; finished shards are skipped, so only the partial
+  shards being processed at the time are redone.
+- **TRICERATOPS for L 37-12 (TIC 449671564)**, two-minute data, nothing cleared, three runs each:
+
+| parallax | FPP | NFPP | TP | PTP | STP | NEB on TIC 449667717 / 449669948 / 449670482 |
+|---|---:|---:|---:|---:|---:|---|
+| 26.97 mas (Gaia DR3) | 0.064 +- 0.006 | 0.030 +- 0.005 | 0.783 | 0.146 | 0.034 | 0.016 / 0.005 / 0.005 |
+| 17.68 mas (TIC distance) | 0.064 +- 0.002 | 0.032 +- 0.002 | 0.804 | 0.130 | 0.036 | 0.013 / 0.004 / 0.004 |
+
+  The result does not depend on the distance ambiguity. The fitted radius in the TP scenario is 1.26-1.27 R_earth.
+  NFPP ~0.03 is above the 0.001 "likely planet" limit because three faint neighbours (Tmag 17-18, 8-30 arcsec)
+  cannot be excluded at the depth they would need; seeing-limited photometry of one transit would settle it.
+- Triage of shards 00-27 + 30: 624 screened signals, 60 pass the automatic flags, 23 new.
+- **TIC 467254810 = HIP 101180** (Tmag 8.24, 8.08 pc, Teff 3,437 K): flagged at 54.887 d with SNR 20.4, 492 ppm -
+  nominally an Earth-sized planet at 0.46 S_earth around one of the nearest M dwarfs. Rejected on inspection:
+  per-transit depths 252, 1,387, 750, 95, -98, 1,100 ppm (chi2_red 85); the three deep "events" are a ramp at a
+  segment start (S48) and slow declines into segment ends (S56, S78), while S58 and S76 show nothing. On very
+  bright stars, residual ramps of several hundred ppm stack into high-SNR false signals; the edge flag missed some
+  because the adjoining gaps are shorter than 0.5 d.
