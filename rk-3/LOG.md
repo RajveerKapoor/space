@@ -1760,3 +1760,27 @@ networks, and estimates the detection significance per telescope.
 - TIC 257023960: TESScut lists Sector 83, but the cutout holds no flux at all. The star sits off the active pixels
   (camera 4, CCD 3, cutout starting at column -4), so Sector 83 cannot test it. TESS returns to it in Sectors 119-121
   and 125-128 (2027).
+
+## 47. A new black-hole search: period-free minimum companion masses for RV-variable stars (2026-11-29, ~13:30 UTC)
+
+The Section 10 screen covered every Gaia DR3 orbital solution. This search targets the much larger population of
+stars whose Gaia epoch radial velocities vary strongly but which never received an orbit.
+
+**Sample** (`blackhole/rv_variables.py`). Gaia DR3 sources with rv_amplitude_robust > 80 km/s and rv_nb_transits >= 8.
+- One unsliced query returned exactly 100,000 rows: it was capped by the service's default row limit (MAXREC).
+  It was discarded and the query was rerun in 300 source_id slices. The proxy cut some long queries; the slices
+  retried and none failed.
+- Result: **237,010 stars**. Of these, 102,436 have no NSS solution, a highly significant variability (chi2
+  p < 1e-6, renormalised gof > 4) and parallax/error > 5.
+- Kept 38,952 cool (RV template Teff < 7,000 K; hotter stars' broad lines inflate RV scatter) and luminous
+  (M_G < 3.5) stars.
+
+**Method** (`blackhole/roche_min_mass.py`).
+- With K >= A/2 (A = epoch-RV peak-to-peak) and a primary of radius R1 and mass M1 (Gaia FLAME), the companion
+  mass needed is smallest for the shortest period at which the star still fits inside its Roche lobe (Eggleton
+  1983), with sin i = 1.
+- Solving K_max(M2) = A/2 gives a **strict lower limit on M2 that needs no orbital period**.
+- A giant cannot be on a short orbit, so a large RV amplitude on a giant requires a heavy companion. If that
+  companion is heavier than the giant yet contributes no light, it is a black-hole candidate.
+- Pulsating and other intrinsically variable stars (Gaia classes CEP, RR, LPV, MIRA/SR, DSCT, GDOR, RS, YSO, ACV,
+  ...) are removed, because their line profiles, not orbits, move the RVs.
