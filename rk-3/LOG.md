@@ -943,3 +943,10 @@ For 357185902 the first SPOC TCE (S14-26, P = 58.78 d) has its epoch at BTJD 185
 1857.13: SPOC saw that event but never reached a consistent period. In the habitable zone and worth the full chain:
 468937320 (~1.5 R_earth, 0.38 S_earth), 122890217 (~2.0 R_earth, 0.38 S_earth), 300514542 (~2.2 R_earth, 0.40 S_earth)
 and 55452078 (~1.0 R_earth, 0.43 S_earth, Tmag 10.3, but edge-dominated). Independent tests running.
+
+- **TRICERATOPS, TIC 198207255** (two-minute SPOC light curve, apertures of ten sectors without Sector 49): each run
+  takes ~55 min on this machine (6,463 two-minute points, CPU shared with the search). Run 0, nothing cleared:
+  **FPP 0.295, NFPP 0.186** (TP 0.605 with Rp 1.20 R_earth, STP 0.107, PTP 0.100; NEB on TIC 198207253 0.073, NTP on
+  it 0.042, NEB on TIC 1201260842 0.038). TIC 198207253 (Tmag 15.03, 27 arcsec = the G 15.9 Gaia star) is rejected by
+  the pixel localisation (chi2 51); TIC 1201260842 (Tmag 18.12, 9.5 arcsec = the G 19.1 star) is not (chi2 4.5).
+  The run was stopped after run 0 and restarted with 198207253 cleared (three runs, ~3 h).
