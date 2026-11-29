@@ -950,3 +950,23 @@ and 55452078 (~1.0 R_earth, 0.43 S_earth, Tmag 10.3, but edge-dominated). Indepe
   it 0.042, NEB on TIC 1201260842 0.038). TIC 198207253 (Tmag 15.03, 27 arcsec = the G 15.9 Gaia star) is rejected by
   the pixel localisation (chi2 51); TIC 1201260842 (Tmag 18.12, 9.5 arcsec = the G 19.1 star) is not (chi2 4.5).
   The run was stopped after run 0 and restarted with 198207253 cleared (three runs, ~3 h).
+
+Independent tests of the nine (own = our TESScut photometry; alt = SPOC two-minute and raw QLP, Sectors 1-81;
+S82+ = all products in Sectors >= 82; "oos" = sectors the search did not use):
+
+| TIC | expected | own in sample | own oos | alt | S82+ | verdict |
+|---|---:|---|---|---|---|---|
+| 357185902 | 1,969 | 986 +- 192 (chi2 339/3) | - | SPOC -2,146 +- 300, QLP -3,859 +- 169 | - | **refuted** (brightenings at the gap edges in both reductions) |
+| 55663720 | 926 | 1,436 +- 137 (9) | **-331 +- 141 (8)** | SPOC 952 +- 150, QLP 791 +- 124 | SPOC 323 +- 177, QLP 89 +- 164 | **refuted out of sample**: in-sample dips are in every reduction, but the 81.04-d ephemeris predicts nothing after 2021 |
+| 405504750 | 16,474 | 2,847 +- 1,185 | - | none | none | unresolved (Tmag 15.2) |
+| 418261417 | 8,721 | 779 +- 438 (chi2 125/13) | 491 +- 404 (22) | none | TESS-SPOC 2,187 +- 1,833 | **refuted** |
+| 300514542 | 1,874 | 345 +- 200 | 810 +- 266 (6) | SPOC 77 +- 363, QLP 636 +- 337 | QLP 1,176 +- 528 | weak: ~800 ppm positive out of sample, far below the search depth |
+| 55452078 | 283 | 619 +- 37 (chi2 177/5) | 69 +- 58 (2) | SPOC 167 +- 34, QLP 270 +- 33 | SPOC -48 +- 47, QLP -14 +- 47 | **refuted out of sample**; in-sample events are data-edge events, which every reduction shares |
+| 387235307 | 5,738 | 2,306 +- 534 | artefact | QLP 3,482 +- 921 | - | see below |
+| 468937320 | 4,046 | 634 +- 260 (5) | 229 +- 613 (1) | **SPOC 3,427 +- 470 (4)**, QLP 1,796 +- 557 (5) | QLP -577 +- 1,365 (1) | supported by SPOC two-minute data; background test and location running |
+| 122890217 | 2,911 | **1,579 +- 305 (5, chi2 4/4)** | -913 +- 606 (1) | SPOC 1,484 +- 750 (1), QLP 1,657 +- 425 (5) | - | reproduced in sample at about half depth; one out-of-sample transit (S55/S80) shows nothing |
+
+- **TIC 387235307**: its TESS-SPOC FFI TCE (Sector 46 only; two transits) has P = 20.113 +- 0.009 d, epochs
+  BTJD 2557.008 and 2577.110, depth 12,966 +- 2,114 ppm. The 2577.110 event is cycle 80 of our 13.4309-d ephemeris
+  (phase 0.002), but 2557.008 falls at phase 0.50 of it. Either our period is wrong or there are dips at both
+  phases (an eclipsing binary at 26.86 d). Not new, not a clean planet candidate.
