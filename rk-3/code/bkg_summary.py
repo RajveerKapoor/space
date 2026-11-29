@@ -2,7 +2,8 @@
 
 The in-transit change of SPOC's background estimate is dominated by scattered light, whose residuals about a local
 quadratic are strongly time-correlated: even for TOI-700 d, 67% of transits show a |background change| > 2 sigma
-of the white-noise error. The robust test therefore keeps only "quiet" transits (|background change| < 3 sigma) and
+of the white-noise error. The robust test therefore keeps only "quiet" transits (|background change| < 3 sigma, and
+its error smaller than the SAP depth error, so that a large swing cannot pass through a large error) and
 compares the dip in background-subtracted (SAP) and raw (SAP + background) flux there. A real transit has
 raw ~ SAP > 0 in quiet transits; a dip made by background over-subtraction vanishes in raw flux.
 Usage: python bkg_summary.py WORK_BKGTEST_DIR OUT_CSV"""
@@ -25,7 +26,9 @@ for f in sorted(Path(sys.argv[1]).glob("*.json")):
     if r:
         g = {k: np.array([x[k] for x in r], float) for k in ("pdc", "sap", "raw", "bkg")}
         e = {k: np.array([x[k + "_err"] for x in r], float) for k in ("pdc", "sap", "raw", "bkg")}
-        q = np.abs(g["bkg"] / e["bkg"]) < 3
+        # quiet: background change consistent with zero AND measured well enough to matter (its error smaller
+        # than the SAP depth error); otherwise a huge scattered-light swing passes as "quiet" through its huge error
+        q = (np.abs(g["bkg"] / e["bkg"]) < 3) & (e["bkg"] < e["sap"])
         out["frac_bkg_gt2sig"] = round(float(np.mean(g["bkg"] / e["bkg"] > 2)), 2)
         out["frac_bkg_lt-2sig"] = round(float(np.mean(g["bkg"] / e["bkg"] < -2)), 2)
         for k in ("pdc", "sap", "raw"):

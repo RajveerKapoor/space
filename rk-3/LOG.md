@@ -798,8 +798,8 @@ Independent tests of the eight others (own TESScut photometry = "own"; SPOC two-
 | 366659242 | 4,292 | 767 +- 365 (6) | 1,320 +- 1,115 (1) | **SPOC 3,855 +- 685 (4)**, QLP 1,896 +- 908 | QLP -1,471 +- 1,619 | mixed, see below |
 | 406812327 | 1,157 | S21 675 +- 240; S41 10,344 (artefact); S60 -85 +- 204; S74 -1,678 +- 252 | - | S21 only: SPOC 1,115 +- 253, QLP 624 +- 225; S60/S74 QLP -83, -1,235 | - | **periodic signal refuted**; one real-looking event at BTJD 1891.60 |
 | 201232746 | 2,738 | 943 +- 249 (6) | **1,154 +- 206 (8)** | QLP 1,128 +- 323 (5) | **QLP 783 +- 249 (6)** | reproduced at ~1/3 of the search depth |
-| 159940394 | 11,794 | 4,596 +- 903 (5) | - | QLP 23,400 +- 4,276 (2) | - | inconsistent depths, faint (Tmag 14.9); weak |
-| 444060135 | 15,755 | (pending) | - | QLP 5,697 +- 3,253 (3) | - | weak |
+| 159940394 | 11,794 | 4,596 +- 903 (5) | - | QLP 23,400 +- 4,276 (2) | no products | reproduced, but depths scatter (faint, Tmag 14.9) |
+| 444060135 | 15,755 | **9,701 +- 2,054 (4)** | - | QLP 5,697 +- 3,253 (3) | no products | reproduced by our photometry (all four transits positive) |
 | 38699429 | 21,408 | 2,269 +- 185 (65) | **2,233 +- 282 (33)** | no products | - | known TCE; real, diluted in our aperture |
 
 - **TIC 277425957** (Tmag 10.3, the brightest new host): the two strongest SPOC-FFI events (S57, S77) both end at
@@ -823,6 +823,18 @@ Independent tests of the eight others (own TESScut photometry = "own"; SPOC two-
   arcsec, 8.8 arcsec from the target (chi2 14.8) and closer to the G 18.93 star 16 arcsec away (chi2 10.8), which
   would need a ~14% eclipse. Real signal, host uncertain. TRICERATOPS running.
 
+- **TIC 444060135** (37.12 d; Gaia DR3 1588285988463148672, G 15.88, 81 pc, RUWE 1.05, Teff 3,240 K, R 0.24 R_sun):
+  four transits (S24, S51, S77, S78), each 8,000-24,000 ppm in SPOC-FFI and all four positive in our own photometry
+  (3,958 / 9,578 / 14,763 / 10,093 ppm, +- ~4,000 each; 9,701 +- 2,054 combined). Odd/even 0.6 sigma, phase-0.5
+  1.2 sigma. P = 37.12 d lies between the runaway-greenhouse (17.3 d) and maximum-greenhouse (47.8 d) periods:
+  **~3.2 R_earth in the conservative HZ (0.34 S_earth)** - a sub-Neptune, not a rocky world. Duration 1.36 h vs 2.4 h
+  for a central transit (b ~ 0.8). Pixel location: -7.7 +- 3.6 E, +6.8 +- 3.5 N arcsec, closest to the target
+  (chi2 8.5) and far from every Gaia neighbour (chi2 >= 86; nearest G 18.08 at 23 arcsec). No data after Sector 81
+  on MAST. TRICERATOPS queued.
+- **TIC 159940394** (33.98 d; G 16.24, 65 pc, R 0.20 R_sun, S 0.25 S_earth, conservative HZ): five transits; our
+  photometry 4,596 +- 903 (all five positive) vs 9,846 +- 1,360 in SPOC-FFI; QLP 23,400 +- 4,276 from two transits.
+  ~2.1 R_earth if real; the scatter between reductions and the faint host keep it weak.
+
 ### 27.1 TIC 366659242 and a new test: is the dip in the background estimate?
 
 TIC 366659242 (Gaia DR3 584505917539214592; G 14.45, **30.4 pc**, RUWE 1.05, no star brighter than G 17.4 within
@@ -842,17 +854,34 @@ for TOI-700 d 67% of transits show a background change beyond 2 sigma. The robus
 (`code/bkg_summary.py`) uses only "quiet" transits (|background change| < 3 sigma) and compares SAP and raw depth
 there. Results are in [results/verification/background_test.csv](results/verification/background_test.csv):
 
-- TOI-700 d (control): quiet two-minute transits raw 648 +- 48 ppm = SAP 648 +- 47; FFI raw 661 +- 61.
-- TIC 198207255: 47 two-minute transits, of which 29 coincide with large background swings (many in Sectors
-  15-24 and 49-55); in the 18 quiet ones **raw 4,307 +- 762 ppm (5.7 sigma) = SAP 4,212 +- 771**, background
-  change 228 +- 319. Supported.
-- L 37-12 (449671564): quiet raw 752 +- 217 (3.5 sigma). Supported.
-- TIC 4301086 (FFI, all 11 transits quiet): **raw 6,036 +- 726 ppm (8.3 sigma)**. Supported.
-- TIC 232973380 (FFI): quiet raw 2,049 +- 480 (4.3 sigma). Supported.
-- TIC 334984451 and 405545107: one quiet two-minute transit each, raw 1,700 +- 618 and 517 +- 183 (2.8 sigma).
-- TIC 366659242: quiet raw 1,842 +- 668 (two-minute) and 1,901 +- 724 (FFI), each 2.6-2.8 sigma and about half the
-  search depth. **Downgraded: the signal is concentrated in transits with background excursions; what is left in
-  quiet transits is marginal.** Not refuted; not a candidate either until more data.
-- TIC 317846468: both two-minute transits fall in large background swings; untestable this way.
-- TIC 257023960: one two-minute transit (81 +- 786), uninformative.
-- TIC 116021389 (FFI): two quiet transits, raw 23,757 +- 7,272 vs SAP 6,980 +- 1,946 - inconsistent; weak.
+A first version called a transit "quiet" on |background change| < 3 sigma alone; a huge scattered-light swing
+then passes through its own huge error. That briefly made TIC 257023960 look like a failure (four "quiet" FFI
+transits, raw 230 +- 603 vs SAP 1,770 +- 386): three of the four had background swings of 13,000-42,000 ppm with
+errors of 16,000-31,000 ppm. The definition now also requires the background error to be smaller than the SAP depth
+error. Results with that definition (quiet transits only; full table in the CSV):
+
+| TIC | product | transits (quiet) | SAP (ppm) | raw (ppm) | background change | verdict |
+|---|---|---:|---:|---:|---:|---|
+| TOI-700 d (control) | SPOC 2-min | 24 (12) | 671 +- 51 | 696 +- 49 | -30 +- 15 | real: raw = SAP |
+| TOI-700 d (control) | TESS-SPOC FFI | 18 (8) | 600 +- 65 | 689 +- 63 | -68 +- 19 | real |
+| 198207255 | SPOC 2-min | 47 (15) | 4,237 +- 828 | 3,941 +- 774 | 296 +- 320 | **passes** |
+| 198207255 | TESS-SPOC FFI | 81 (31) | 3,799 +- 579 | **3,799 +- 539** | -41 +- 230 | **passes (7.0 sigma)** |
+| 4301086 | TESS-SPOC FFI | 11 (11) | 6,747 +- 786 | **6,036 +- 726** | 742 +- 304 | passes |
+| 260364586 | TESS-SPOC FFI | 14 (5) | 1,626 +- 401 | 2,000 +- 369 | -297 +- 171 | passes |
+| 233461728 | TESS-SPOC FFI | 6 (3) | 1,770 +- 295 | 1,621 +- 289 | 186 +- 123 | passes |
+| 334984451 | TESS-SPOC FFI | 6 (2) | 1,935 +- 408 | 2,013 +- 398 | -152 +- 192 | passes |
+| 449671564 (L 37-12) | SPOC 2-min | 7 (2) | 1,230 +- 242 | 973 +- 231 | 173 +- 92 | passes |
+| 449671564 (L 37-12) | TESS-SPOC FFI | 7 (4) | 848 +- 186 | 563 +- 186 | 28 +- 63 | passes (3.0 sigma) |
+| 201232746 | TESS-SPOC FFI | 5 (3) | 1,446 +- 365 | 1,178 +- 353 | 81 +- 176 | passes (3.3 sigma) |
+| 232973380 | TESS-SPOC FFI | 4 (1) | 2,385 +- 502 | 2,062 +- 480 | 322 +- 290 | passes (one transit) |
+| 405545107 | both | 3-5 (1) | ~555 +- 190 | ~510 +- 180 | ~43 +- 63 | passes (one transit, 2.9 sigma) |
+| 159940394 | TESS-SPOC FFI | 5 (1) | 15,640 +- 2,148 | 13,643 +- 2,024 | 1,997 +- 700 | one transit |
+| 116021389 | TESS-SPOC FFI | 4 (1) | 26,009 +- 7,360 | 25,164 +- 7,358 | 846 +- 704 | one transit |
+| 366659242 | SPOC 2-min / FFI | 4 / 6 (3 / 3) | 2,508 +- 740 / 2,130 +- 826 | 1,842 +- 668 / 1,901 +- 724 | 627 +- 359 / 188 +- 399 | **marginal**: ~half the search depth at 2.6-2.8 sigma |
+| 257023960 | both | 1 / 8 (1 / 1) | 406 +- 713 (S20) | 227 +- 603 | 179 +- 318 | **untestable** (background-dominated; the one quiet transit is weak in SAP too) |
+| 317846468 | both | 2 / 4 (0) | - | - | - | untestable (every transit in a large background swing) |
+| 444060135 | TESS-SPOC FFI | 4 (0) | - | - | - | untestable (faint star, background-dominated) |
+
+Conclusion of this test: no surviving candidate is explained by background over-subtraction. TIC 366659242 is
+downgraded to "marginal" (its strongest two-minute transits coincide with background rises, and the quiet ones give
+about half the depth at < 3 sigma).
