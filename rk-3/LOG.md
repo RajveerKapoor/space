@@ -1363,3 +1363,13 @@ Triage: 1,815 screened signals on stars with no matching known signal, 157 pass 
   21,481 +- 2,870; S20 and S60: ours 4,268 and 5,606, QLP 2,679) - chi2 287/2. An eclipsing-binary-like or
   systematic pattern, on a star that already has a pipeline TCE. Not a candidate.
 - 26984399: ours 2,299 +- 812 (chi2 1/2), QLP 1,477 +- 1,150 (3 transits): weak, unresolved.
+
+## 36. Tier-2 shards to 21 of 64: three entries (~08:50 UTC)
+
+Triage: 1,934 screened signals on stars with no matching known signal, 160 pass all automatic flags; three new:
+- 404348122 (12.02 d, 1.98 S_earth): **refuted** out of sample (ours -972 +- 548 over 9 transits; S82+ QLP 247 +- 676).
+- 293463059 (24.19 d, ~2.7 R_earth, 1.46 S_earth, Tmag 13.4, three transits in four sectors): reproduced in sample
+  (ours 2,673 +- 643; QLP 6,220 +- 770 over 2 transits). Warm, not habitable-zone; logged as a weak warm candidate
+  (three transits only).
+- 9632083 (21.98 d, ~3.8 R_earth, 0.81 S_earth, Tmag 14.4): ours 4,547 +- 1,457 (3.1 sigma), QLP 3,441 +- 3,511, one
+  out-of-sample transit 2,183 +- 4,256 - too weak to decide; unresolved.
