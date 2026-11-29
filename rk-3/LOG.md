@@ -1125,3 +1125,34 @@ flags, thirteen new:
 | 198610362 | 38.484 | 7.4 | 860 | 1.73 | 1.64 | 11.90 | 5 | warm |
 
 Independent tests running.
+
+Independent tests of the Section-31 entries:
+
+| TIC | expected (ppm) | own in sample | own oos | alt | S82+ | verdict |
+|---|---:|---|---|---|---|---|
+| 164525365 | 905 | 104 +- 70 | 55 +- 94 (3) | SPOC 655 +- 126, QLP 452 +- 97 | QLP -754 +- 270, TESS-SPOC 356 +- 179 | **refuted** out of sample |
+| 258923893 (69.61 d) | 652 | 469 +- 57 (chi2 2,227/13) | 212 +- 116 (2) | SPOC -85 +- 94, QLP 159 +- 83 | TESS-SPOC -506 +- 120 | **refuted** |
+| 258923893 (136.02 d) | 1,043 | 375 +- 87 (chi2 50/5) | -256 +- 176 (1) | SPOC 1,034 +- 133, QLP 589 +- 121 | QLP 65 +- 242, SPOC 60 +- 226, TESS-SPOC 575 +- 219 | **refuted** out of sample (in-sample dips reproduce; the ephemeris predicts nothing in 2025) |
+| 293223290 | 2,723 | 497 +- 67 (chi2 304/4) | 181 +- 37 (17) | SPOC 1,988 +- 374, QLP 68 +- 225 | QLP -8,823 +- 412 | **refuted** |
+| 198610362 | 860 | 516 +- 143 | -96 +- 187 (2) | SPOC 708 +- 136, QLP 432 +- 106 | - | **refuted** out of sample |
+| 453210423 | 23,016 | 1,144 +- 1,019 | -5,901 +- 3,949 (1) | QLP -22,495 +- 3,498 | QLP 14,996 +- 5,022 | **refuted** (inconsistent) |
+| 232975159 | 23,006 | 18,541 +- 2,374 (chi2 125/6) | - | - | - | inconsistent depths, Tmag 15.5; weak |
+| 154905399 | 14,396 | 15,947 +- 1,947 (chi2 284/32) | 5,284 +- 9,625 | - | TESS-SPOC 5,646 +- 11,821 | inconsistent depths, Tmag 15.9; weak |
+| 356227255 | 11,048 | 932 +- 595 | - | QLP 2,322 +- 2,874 | - | not reproduced; weak |
+| 117124981 | 744 | 489 +- 117 (3) | - | SPOC 233 +- 127, QLP 245 +- 115 | - | weak (Tmag 10.4; TESS-SPOC FFI TCE host) |
+| **198554292** | 3,961 | **2,155 +- 398 (chi2 5/4)** | - | SPOC 3,060 +- 809 (1), **QLP 2,075 +- 530 (4)** | - | **reproduced** in three reductions |
+| **154487354** | 12,377 | **7,582 +- 1,366 (chi2 10/5)** | - | QLP 9,354 +- 3,804 (3) | - | **reproduced** |
+| **154164602** | 15,716 | **9,121 +- 1,791 (chi2 17/3)** | - | QLP 749 +- 5,323 (2) | - | reproduced by our photometry |
+
+- **TIC 198554292** (Gaia DR3 1627082050091250432; G 14.11, 87.5 pc, RUWE 1.17; Teff 3,564 K, R 0.44 R_sun; only one
+  Gaia star within 60 arcsec, G 16.7 at 42 arcsec): P = 75.081 d, four transits (S22, S55, S58, S77). The independent
+  reductions agree on ~2,100 ppm (search depth 3,961, inflated as usual at SNR 7.5): **~2.0-2.8 R_earth at
+  0.41 S_earth, conservative HZ** (runaway-greenhouse period 40.3 d, maximum-greenhouse 108.5 d).
+- **TIC 154487354** (Gaia DR3 1690233118907041024; G 15.99, 83 pc, RUWE 1.08; Teff 3,174 K, R 0.26 R_sun; nearest
+  comparable star G 16.33 at 27.5 arcsec): P = 43.328 d, five clear transits of 13,000-18,000 ppm in SPOC-FFI (S14,
+  S21, S40, S41, S48; S75 flat at -120 +- 4,393), odd/even 0.6 sigma: **~3.1 R_earth at 0.27 S_earth, conservative
+  HZ** (17.3-48.0 d).
+- **TIC 154164602** (Gaia DR3 1673224704817480320; G 16.22, 90 pc, RUWE 1.06; no Gaia star within 60 arcsec):
+  P = 51.268 d, three transits; odd/even 2.55 sigma; P is just beyond the early-Mars period (49.3 d), so 0.21
+  S_earth sits at the outer edge of the optimistic HZ; ~2.8 R_earth.
+- Background tests, pixel location and TRICERATOPS running for all three.
