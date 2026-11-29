@@ -970,3 +970,24 @@ S82+ = all products in Sectors >= 82; "oos" = sectors the search did not use):
   BTJD 2557.008 and 2577.110, depth 12,966 +- 2,114 ppm. The 2577.110 event is cycle 80 of our 13.4309-d ephemeris
   (phase 0.002), but 2557.008 falls at phase 0.50 of it. Either our period is wrong or there are dips at both
   phases (an eclipsing binary at 26.86 d). Not new, not a clean planet candidate.
+
+### 28.1 TIC 468937320: one artefact transit, three that hold up
+
+- **Sector 7 (BTJD 1493.85) is an artefact.** SPOC two-minute: PDCSAP 4,380 +- 1,059, SAP 3,531 +- 840, but raw
+  929 +- 800 with the background estimate rising by 2,602 +- 291 ppm (9 sigma) in transit; our photometry -116 +- 618;
+  the Sector 7 difference image (amplitude SNR 8.7) places the change 57 arcsec east of the target. This event
+  dominated the first pixel location (+27.7 E, +5.4 N arcsec, chi2 27 for the target).
+- **Sectors 34, 44, 45** (two-minute): SAP 2,086 +- 712 / 1,590 +- 702 / 1,813 +- 705, raw 2,027 +- 650 / 858 +- 665
+  / 1,855 +- 662, background changes 59, 732, -42; quiet-transit raw 1,587 +- 380 ppm (4.2 sigma). QLP raw 3,723,
+  -644, 3,581 (+-1,100-1,300); our photometry 1,181, 977, -279 (+-~580; diluted, see below); Sector 71 (FFI only)
+  ours 1,159 +- 555, QLP -248 +- 1,185.
+- PDCSAP is ~1.5x SAP: SPOC's crowding correction removes the light of the G 13.73 star 28.6 arcsec west, which is
+  brighter than the target (G 14.34) and also dilutes our and QLP's apertures.
+- **Pixel location without Sector 7** (34, 44, 45 with amplitude SNR > 2): -4.1 +- 6.1 E, -8.8 +- 6.7 N arcsec,
+  consistent with the target (chi2 2.2); the bright G 13.73 neighbour is disfavoured (chi2 17.7), the G 19-20 stars
+  within 13 arcsec are not.
+- So the signal rests on three-four transits at ~2,900 ppm (PDCSAP, quiet transits) -> ~1.4 R_earth at 0.38 S_earth
+  (conservative HZ) on a 0.23 R_sun M dwarf, Tmag 13.0. `run_triceratops.py` gained `--drop=SECTOR` to remove
+  artefact transits from the light curve; TRICERATOPS is running on the two-minute light curve without Sector 7.
+- TIC 122890217: dip located on the target (+6.7 +- 6.6 E, -8.8 +- 5.7 N arcsec; chi2 3.4, every Gaia neighbour
+  >= 40); the background test is not possible (all of its transits sit in large background swings).

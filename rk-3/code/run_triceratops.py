@@ -50,10 +50,14 @@ clear = [a.split("=")[1] for a in args if a.startswith("--clear=")]           # 
 cc = next((a.split("=")[1] for a in args if a.startswith("--cc=")), None)      # contrast-curve file (arcsec, dmag)
 use2min = "--lc2min" in args
 sectors = [s for s in sectors if True]
+drop = [int(a.split("=")[1]) for a in args if a.startswith("--drop=")]   # sectors whose transits are artefacts
 rows = pq.read_table(Path(__file__).resolve().parent.parent / "work" / "shards" / f"shard{tic % 64:02d}.parquet",
                      filters=[("tic_id", "=", tic)]).to_pylist()
 meta = rows[0]; rad = meta["radius"]; mass = float(mass_from_radius(rad)); hz = hz_periods(meta["teff"], rad, mass)
 t, f, e, sec = prepare(rows)
+if drop:
+    keep_ = ~np.isin(sec, drop); t, f, e, sec = t[keep_], f[keep_], e[keep_], sec[keep_]
+    print("light curve without sectors", drop)
 window = float(np.clip(3 * t14_central(1.25 * hz["early_mars"], rad, mass), 0.5, 1.0))
 t, y, w, sec = clean(t, f, e, sec, window)
 ph = ((t - T0 + P / 2) % P) - P / 2
@@ -64,6 +68,8 @@ if use2min:   # SPOC two-minute PDCSAP transit windows, each normalised by a lin
     from astropy.io import fits as _f
     T, F, E = [], [], []
     for fn in sorted((Path(__file__).resolve().parent.parent / "work" / "independent_cache").glob(f"tess*-{tic:016d}-*-s_lc.fits")):
+        if drop and int(fn.name.split("-s")[1][:4]) in drop:
+            continue
         d = _f.open(fn)[1].data
         tt = d["TIME"].astype(float); ff = d["PDCSAP_FLUX"].astype(float); ee = d["PDCSAP_FLUX_ERR"].astype(float)
         ok = np.isfinite(tt) & np.isfinite(ff) & np.isfinite(ee) & (d["QUALITY"] == 0)
@@ -98,7 +104,7 @@ for k in range(nruns):
         target.probs.to_csv(out + "_scenarios.csv", index=False)
 fpp = np.array([r["FPP"] for r in res]); nfpp = np.array([r["NFPP"] for r in res])
 summary = dict(tic=tic, runs=res, FPP_mean=float(fpp.mean()), FPP_std=float(fpp.std()), NFPP_mean=float(nfpp.mean()),
-               NFPP_std=float(nfpp.std()), sectors=sectors, depth=depth, period=P, lc="two-minute" if use2min else "30-min FFI",
+               NFPP_std=float(nfpp.std()), sectors=sectors, dropped_lc_sectors=drop, depth=depth, period=P, lc="two-minute" if use2min else "30-min FFI",
                cleared=clear, contrast_curve=cc, plx=plx_arg)
 Path(out + ".json").write_text(json.dumps(summary, indent=1))
 print(json.dumps({k: v for k, v in summary.items() if k != "runs"}))
