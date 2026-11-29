@@ -1350,3 +1350,16 @@ Independent tests (08:33 UTC): **ten of thirteen refuted or not new.**
   692 d (2.6% deep) and 7.21 d; eclipsing-binary-like. Not a candidate.
 - 90504905: host is TOI-1234 (FP/EB). Not a candidate.
 - Weak, warm (S > 1.1), unresolved: 313404043 (own 10,974 +- 2,043, QLP 13,019 +- 6,466), 16273106, 14456905.
+
+## 35. Tier-2 shards to 17 of 64: six entries, none survives (~08:40 UTC)
+
+Triage: 1,815 screened signals on stars with no matching known signal, 157 pass all automatic flags; six new:
+289826774 (19.01 d, ~3.1 R_earth, 0.73 S_earth), 428119628 (11.23 d), 26984399 (32.64 d, ~2.7 R_earth, 0.67 S_earth),
+102900236 (29.13 d, ~2.8 R_earth, 0.68 S_earth; TESS-SPOC FFI TCE host), 193577814 (9.49 d), 228507414 (24.97 d).
+- Refuted: 428119628 (own 333 +- 118 vs 23,892; S82+ QLP -8,042 +- 3,527), 193577814 (own oos 28 +- 192 over 13
+  transits), 289826774 (own 9,844 +- 1,923 but chi2 67/2; out-of-sample transit -2,275 +- 1,988), 228507414 (QLP
+  -4,135 +- 785).
+- **102900236**: one transit is much deeper than the others in every reduction (S53: ours 45,789 +- 2,241 ppm, QLP
+  21,481 +- 2,870; S20 and S60: ours 4,268 and 5,606, QLP 2,679) - chi2 287/2. An eclipsing-binary-like or
+  systematic pattern, on a star that already has a pipeline TCE. Not a candidate.
+- 26984399: ours 2,299 +- 812 (chi2 1/2), QLP 1,477 +- 1,150 (3 transits): weak, unresolved.
