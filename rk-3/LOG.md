@@ -1654,3 +1654,17 @@ TIC Teff 3,119 K, R 0.207 R_sun, Tmag 13.1; ExoFOP empty; no SPOC or FFI TCE):
   runaway-greenhouse (13.5 d) periods - the optimistic habitable zone.
 - Because a star brighter than the target sits 27.5 arcsec away, the location test is decisive here; location,
   background test, fits and TRICERATOPS running.
+
+### 42.1 TIC 178659582: the dip is on the neighbour - a nearby eclipsing binary, not a planet
+
+- **Pixel location: -11.0 +- 0.7 E, -7.1 +- 0.6 N arcsec**, consistent across all three sectors (S9 -10.7/-2.5,
+  S10 -11.8/-8.7, S36 -9.9/-7.8, amplitude SNR 13-16). That is **on the G 16.18 star 12.8 arcsec away (chi2 0.28)**;
+  the target is rejected at chi2 392.
+- The transit is far too long for the target: two-minute fit T14 = 4.7 h, stellar density 0.65 (+0.41/-0.43) solar,
+  vs 20.6 for the 0.21 R_sun M dwarf.
+- TRICERATOPS: **NEB at twice the period on TIC 178659579 (Tmag 15.67, 15.1 arcsec, R 2.2 R_sun, Teff 5,713 K):
+  probability 0.995**; every planet scenario ~0.
+- The background test passes (the dip is in the photons) - it is simply in the photons of another star.
+- **Verdict: an eclipsing binary (likely P = 25.016 d with near-equal eclipses) on TIC 178659579, diluted into the
+  target's aperture.** Not in the TESS EB catalogue we used; recorded as a by-product. This is exactly the case the
+  pixel-location step exists for: a signal reproduced in every reduction and in out-of-sample data, on the wrong star.
