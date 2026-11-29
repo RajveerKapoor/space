@@ -921,3 +921,25 @@ about half the depth at < 3 sigma).
   260364583 0.022). NFPP > 0.001, so it stays a **planet candidate**: a ~1.7 R_earth planet at 1.8 S_earth if on the
   target, or a ~11% eclipse on the faint star 16 arcsec away. Seeing-limited imaging resolving that star during a
   predicted transit would decide it.
+
+## 28. Shards 40, 41, 43, 46: nine more shortlist entries (~04:45 UTC)
+
+Triage of all 45 finished tier-1 shards: 970 screened signals on stars with no matching known signal, 91 passing all
+automatic flags, nine new since Section 27.
+
+| TIC | P (d) | SNR | depth (ppm) | Rp (R_earth) | S (S_earth) | Tmag | transits | catalogue | first look (vet.py) |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 357185902 | 45.770 | 10.5 | 1,969 | 2.25 | 0.68 | 11.62 | 4 | SPOC TCEs at other periods | the two strongest events (S40, S60) end at data gaps; chi2 29/3 |
+| 55663720 | 81.045 | 8.5 | 926 | 2.02 | 0.48 | 12.53 | 9 | eight SPOC TCEs at 96-2,427 d | chi2 21/8; a star whose SPOC light curves keep producing TCEs at unrelated periods |
+| 405504750 | 10.094 | 8.1 | 16,474 | 3.03 | 1.25 | 15.18 | 11 | none | faint |
+| 418261417 | 10.993 | 7.5 | 8,721 | 2.11 | 1.40 | 15.03 | 13 | none | faint |
+| 300514542 | 83.070 | 7.5 | 1,874 | 2.24 | 0.40 | 12.76 | 7 | none | S2 event at a segment end; chi2 19.6/6 |
+| 55452078 | 123.084 | 7.4 | 283 | 0.98 | 0.43 | 10.34 | 6 | none | S2 and S34 events at data edges, S66 at a gap; chi2 23.5/5; 8.8 h vs ~6.3 h central |
+| 387235307 | 13.431 | 7.4 | 5,738 | 1.98 | 1.38 | 13.97 | 8 | TESS-SPOC FFI TCE host (S46) | |
+| 468937320 | 31.527 | 7.4 | 4,046 | 1.49 | 0.38 | 13.02 | 5 | none | five consistent events (chi2 3.1/4, odd/even 1.0 sigma, phase 0.5 -0.1 sigma); S71 at a data edge |
+| 122890217 | 59.630 | 7.3 | 2,911 | 2.04 | 0.38 | 12.95 | 4 | none | chi2 6.5/3, odd/even 0.1 sigma; S74 event at a sector start |
+
+For 357185902 the first SPOC TCE (S14-26, P = 58.78 d) has its epoch at BTJD 1857.05, the same dip as our epoch
+1857.13: SPOC saw that event but never reached a consistent period. In the habitable zone and worth the full chain:
+468937320 (~1.5 R_earth, 0.38 S_earth), 122890217 (~2.0 R_earth, 0.38 S_earth), 300514542 (~2.2 R_earth, 0.40 S_earth)
+and 55452078 (~1.0 R_earth, 0.43 S_earth, Tmag 10.3, but edge-dominated). Independent tests running.
