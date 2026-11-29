@@ -1324,7 +1324,7 @@ star at 37 arcsec), whose seven in-sample transits are all positive in our photo
   ([results/candidates/TIC52176526/](results/candidates/TIC52176526/)). Also: TIC 198554292 has no SIMBAD entry;
   164522302 = UCAC4 675-067971 (PM*).
 
-## 34. Tier-2 shards to 14 of 64: thirteen entries, mostly warm (~08:45 UTC)
+## 34. Tier-2 shards to 14 of 64: thirteen entries, mostly warm (~08:25 UTC)
 
 Triage: 1,734 screened signals on stars with no matching known signal, 151 pass all automatic flags; thirteen new:
 447890696 (16.85 d, SNR 14.3, 15,718 ppm, ~5.0 R_earth, 1.62 S_earth), 422003717 (12.65 d, 1.57 S_earth),
@@ -1338,3 +1338,15 @@ Triage: 1,734 screened signals on stars with no matching known signal, 151 pass 
   because our harmonic test also requires the epochs to line up over the baseline, which a 1.2% period difference
   breaks. Recorded as "known TCE, period unsettled".
 - Independent tests running for all thirteen.
+
+Independent tests (08:33 UTC): **ten of thirteen refuted or not new.**
+- Refuted out of sample (dips absent in Sectors >= 82 or in sectors the search did not use): 447890696 (own oos
+  2,321 +- 908 over 6 transits vs 15,718), 422003717, 248950155, 14007881, 288554066, 464812626, **160299144** (own oos
+  1,048 +- 730 over 12 transits vs 19,264 - the one habitable-zone entry of this round).
+- **438641803 is an eclipsing binary**: our photometry finds dips of 19-20% (192,645 +- 373 ppm in sample,
+  199,211 +- 513 out of sample; QLP 265,659 +- 1,542), far deeper than the 6,518 ppm of the 30-min SPOC-FFI search
+  light curve (a ~6.4-h eclipse diluted and detrended). Together with its SPOC TCEs, not a planet.
+- 358582217: our photometry 980 +- 74 (chi2 292/3) vs QLP 15,252 +- 2,104 - inconsistent; host has SPOC TCEs at
+  692 d (2.6% deep) and 7.21 d; eclipsing-binary-like. Not a candidate.
+- 90504905: host is TOI-1234 (FP/EB). Not a candidate.
+- Weak, warm (S > 1.1), unresolved: 313404043 (own 10,974 +- 2,043, QLP 13,019 +- 6,466), 16273106, 14456905.
