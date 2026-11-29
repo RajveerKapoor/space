@@ -1447,3 +1447,21 @@ follow.
 - **~2.0 R_earth at 0.86 S_earth** (P between the runaway-greenhouse 14.5 d and maximum-greenhouse 40.2 d periods:
   conservative HZ, near its inner edge). Next predicted transits (UTC, +-0.3 h): 2026-12-08 13:09, 2026-12-23 21:26,
   2027-01-08 05:42 ([results/candidates/TIC219066321/](results/candidates/TIC219066321/)).
+
+## 38. Tier-2 shards to 31 of 64: twelve entries; two hot planet candidates confirmed out of sample (~09:30 UTC)
+
+Triage: 2,192 screened signals on stars with no matching known signal, 179 pass all automatic flags; twelve new.
+
+| TIC | P (d) | S (S_earth) | expected | own in sample | own out of sample | alt | S82+ | verdict |
+|---|---:|---:|---:|---|---|---|---|---|
+| **79490453** | 8.374 | 2.37 | 6,601 | 5,441 +- 507 | **4,356 +- 654 (7)** | QLP 5,561 +- 1,116 | **QLP 3,878 +- 1,017 (3)** | **predicted transits recovered in later data**: hot (~2.1 R_earth), outside the HZ |
+| **417732194** | 5.307 | 4.70 | 2,965 | 2,970 +- 252 | **2,444 +- 388 (7)** | SPOC 1,207 +- 262 (13), QLP 2,308 +- 228 (16) | **QLP 2,505 +- 729, TESS-SPOC 2,143 +- 606** | **recovered out of sample**: hot (~1.6 R_earth), Tmag 12.3; SPOC two-minute depth is half the others |
+| 29235298 | 8.735 | 1.35 | 11,731 | 8,861 +- 1,831 | - | QLP 6,207 +- 3,159 | - | warm; weak support |
+| 111755544 | 26.309 | 1.31 | 5,736 | 277 +- 412 | - | SPOC 5,779 +- 588, QLP -906 +- 633 | - | inconsistent; host has another signal |
+| 336800021 | 19.502 | 0.91 | 8,978 | 922 +- 709 | - | QLP 1,731 +- 1,413 | - | the one HZ entry; not reproduced |
+| 58798232 | 27.657 | 1.70 | 1,836 | 771 +- 150 | -1,181 +- 318 (1) | QLP 827 +- 207 | QLP 198 +- 426, TESS-SPOC -1,343 +- 383 | **refuted** out of sample |
+| 272395938, 339271765, 12423835, 260754594, 344278933, 352276322 | | | | | | | | **refuted** (out-of-sample or in-sample non-detections) |
+
+TIC 79490453 and 417732194 are the first tier-2 signals whose transits reappear at the predicted times in data the
+search never used (2025 sectors). They are too hot to be habitable but are new planet candidates in their own right;
+TRICERATOPS queued for both.
