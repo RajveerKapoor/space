@@ -1784,3 +1784,56 @@ stars whose Gaia epoch radial velocities vary strongly but which never received 
   companion is heavier than the giant yet contributes no light, it is a black-hole candidate.
 - Pulsating and other intrinsically variable stars (Gaia classes CEP, RR, LPV, MIRA/SR, DSCT, GDOR, RS, YSO, ACV,
   ...) are removed, because their line profiles, not orbits, move the RVs.
+
+**Results.**
+
+| Stage | Stars |
+|---|---:|
+| Cool, luminous, significantly RV-variable stars without an NSS solution | 38,952 |
+| with Gaia FLAME radius and mass | 26,866 |
+| not pulsating or otherwise intrinsically variable | 23,712 |
+| GSP-Phot Teff within 1,000 K of the RV template | 21,733 |
+| not classed as eclipsing | 18,600 |
+| **M2_min > 3 M_sun and > M1** (from rv_amplitude_robust) | 11 |
+
+**Failure modes found, in order:**
+1. **Hot stars mis-templated as cool.** Gaia's best match for RV is a cool template, but GSP-Phot says 15,000-24,000 K;
+   one is SIMBAD's LS III +57 2, an OB star.
+2. **Pulsators missed by Gaia's classifier.** NSVS 6053881 is listed in SIMBAD as a pulsating variable.
+3. **Double-lined blends.** TYC 1590-2071-1 (DR3 4514619143398364800; A = 476 km/s, M2_min 4.6 M_sun) has a Gaia line
+   width (vbroad) of **166 km/s**. That is too broad for its rotation, and is the signature of two stars' lines
+   blended together.
+4. **Eclipsing binaries.** V* DN Del, V* AD Lup and CRTS J081015.5+134333 are known eclipsing binaries, and their
+   TESS amplitudes are 25-47%.
+5. **Overlapping spectra.** Many of the large-amplitude stars have several deblended RVS transits (up to 13 of 23):
+   a neighbour's spectrum fell on theirs.
+6. **rv_amplitude_robust is unreliable at these values.** Requiring it to agree with the epoch scatter implied by
+   radial_velocity_error (within a factor 1.6) leaves three stars. One is an eclipsing binary (CRTS J081015.5+134333);
+   one has an unusable TESS light curve; the third is **ZTF J171011.84+641204.4** (DR3 1631379903604826624).
+   - This third star is a K-type subgiant (R 3.5 R_sun, M 1.46 M_sun, 844 pc) with A = 347 km/s and M2_min = 2.6 M_sun.
+   - Only one of its 23 RVS transits was deblended.
+   - TESS (39 sectors) shows a 3.7045-d spot modulation whose amplitude varies from 7% to 26%: an RS CVn star.
+   - It is not in Muller-Horn et al. (2026)'s 40,692 Gaia DR3 dormant-BH candidates (Zenodo 10.5281/zenodo.19181131),
+     nor in An & Gu (2026).
+
+**The decisive test: APOGEE.** APOGEE DR17 (high-resolution infrared spectra, per-visit precision ~0.1-0.3 km/s) has
+visits for 6 of the 357 candidates with M2_min > 1.5 M_sun.
+
+| Gaia DR3 | APOGEE visits | APOGEE RV range | Gaia rv_amplitude_robust | M2_min from Gaia | M2_min from APOGEE |
+|---|---:|---:|---:|---:|---:|
+| 1631379903604826624 (ZTF J171011.84+641204.4) | 4 | 71.7 km/s | 346.5 km/s | 2.60 | **0.28** |
+| 4454395141998171008 | 4 | 80.0 | 175.2 | 1.63 | 0.58 |
+| 3302426196715055616 | 3 | 41.3 | 141.0 | 1.95 | 0.41 |
+| 1557424037101725952 | 5 | 121.9 | 155.6 | 0.50 (3.08 from scatter) | 0.37 |
+| 867683247489462272 | 4 | 7.2 | 189.2 | 1.54 | 0.03 |
+| 3313000131320423168 | 2 | 1.7 | 156.9 | 0.80 (2.87 from scatter) | 0.01 |
+
+In every case Gaia's summary statistic overstates the RV swing, by 1.3x to 90x. With APOGEE's amplitudes, every minimum
+companion mass is 0.01-0.6 M_sun: ordinary stars. For ZTF J171011.84+641204.4, the three 2015 APOGEE visits fitted
+with the 3.7045-d period allow K up to ~113 km/s (f(M) <= 0.55 M_sun). That is consistent with an ordinary RS CVn
+companion; a ~1.8 M_sun dark companion is not excluded but is not indicated either.
+
+**Conclusion.** Gaia DR3's summary RV statistics, even after every consistency cut, do not yield a credible new black
+hole. Wherever independent precise RVs exist, the large amplitudes collapse. The method itself works, and it will
+become powerful with Gaia DR4's epoch radial velocities (release scheduled for 2 December 2026), which let each
+candidate's RVs be examined directly. A check-in is scheduled for that day to rerun the screens on DR4.
