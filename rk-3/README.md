@@ -1,6 +1,6 @@
 # RK-3 · A blind search for new habitable-zone planets around cool dwarfs
 
-**Status: search running (tier 1 of 2: 16 of 64 shards done).** This page is updated as shards finish. Every step, every rejected
+**Status: search running (tier 1 of 2: 37 of 64 shards done).** This page is updated as shards finish. Every step, every rejected
 signal and every tool problem is recorded in [LOG.md](LOG.md).
 
 RK-3 searches every cool dwarf observed in TESS full-frame images during Sectors 1-81 (2018-2024) for
@@ -8,37 +8,44 @@ transiting planets at habitable-zone periods. Everything already reported anywhe
 confirmed planets, every SPOC pipeline detection, TESS eclipsing binaries) is removed before a signal is called
 new. A parallel screen of Gaia DR3 orbits looks for black-hole companions.
 
-## Result so far: one likely planet, not habitable
+## Result so far: planet candidates, none confirmed
 
-**TIC 334984451.01** is the only signal that survives every test applied so far (search tier 1, shards 00-15).
-It is a new planet candidate with statistical support, **not** a confirmed planet and **not** a habitable world.
+The search is still running (tier 1: 37 of 64 shards). These signals survive every test applied so far. **None is a
+confirmed planet**: confirmation needs a transit observed from the ground at a predicted time, high-resolution
+imaging and radial velocities. "Likely planet" follows Giacalone et al. (2021): TRICERATOPS false-positive
+probability (FPP) < 0.5 and nearby-false-positive probability (NFPP) < 0.001; "validated" would need FPP < 0.015.
 
-| Property | Value |
-|---|---|
-| Host | M3 V dwarf (LAMOST), 68 pc, Hercules; Gaia DR3 1364812135607228672; Tmag 12.51 |
-| Period | 23.89885 ± 0.00015 d (7 transits 2020-2024; an 8th, in a flagged stretch of Sector 51, is consistent) |
-| Radius | 2.5 ± 0.2 R⊕ from the two-minute data (2.2 ± 0.2 R⊕ from 30-min data) |
-| Starlight | ~1.7-2.4 × Earth's (TIC vs Gaia stellar parameters): hotter than the optimistic habitable-zone inner edge |
-| Likely nature | warm sub-Neptune with a volatile envelope |
-| Statistical validation | TRICERATOPS FPP 0.047 ± 0.002, NFPP 0 → "likely planet" (validation needs FPP < 0.015) |
+### In or at the edge of the habitable zone
 
-Evidence: the dip is present in three independent reductions (TESS-SPOC FFI, SPOC two-minute, our own photometry
-from raw images: 2,194 ± 261 ppm, 8.4σ, depths mutually consistent); it is located on the star to within
-~2.5″ and every neighbour is excluded; the two-minute transit is flat-bottomed (0.2% of fits grazing); no
-odd/even difference, secondary eclipse, rotation alias or data-edge dependence; Gaia shows no companion
-(RUWE 1.16); it is in no catalogue, ExoFOP record, SIMBAD reference or web page. TESS has not re-observed the
-star since Sector 80, so there is no out-of-sample transit yet. Next predicted transits (±0.3 h):
-**2026-12-05 17:28, 2026-12-29 15:02, 2027-01-22 12:37 UTC**
-([full list](results/candidates/TIC334984451/predicted_transits_2026_2028.csv)). Confirmation needs a transit
-from the ground, AO/speckle imaging and radial velocities (~3 m/s expected).
-[Evidence package](results/candidates/TIC334984451/)
+| TIC | Period (d) | Radius (R⊕) | Starlight (S⊕) | Host | TRICERATOPS | Main caveat |
+|---|---:|---:|---:|---|---|---|
+| **[257023960](results/candidates/TIC257023960/)** | 45.2238 | 1.8 (+1.9/−0.2) | 0.59, conservative HZ | M dwarf, 78 pc, Tmag 13.2 | **FPP 0.044, NFPP ≈ 0 → likely planet** | Our own photometry is diluted by a brighter neighbour; 30-min data leave the radius uncertain |
+| [4301086](results/candidates/TIC4301086/) | 19.0092 | ~3.1 | 0.90, conservative HZ | M dwarf, 78 pc, Tmag 14.3 | FPP 0.139, NFPP 0 → likely planet | Faint host; short (grazing-like) transit; sub-Neptune size |
+| [449671564 = L 37-12](results/candidates/TIC449671564/) | 24.2782 | 1.2 (undiluted) – 2.0 | 1.0–2.0, at the inner edge | M dwarf, 37–57 pc, **astrometric binary** | FPP 0.064, NFPP 0.030 | Three faint neighbours not excluded; host binarity |
+| 232973380 | 38.4449 | ~3–3.5 | ~0.5 | 1.1″ M-dwarf pair, 90 pc | not run | Rests largely on one event; host is a binary |
+| 116021389 | 49.2272 | ~3.4 | 0.38 | very active M dwarf, Tmag 14.2 | not run | Only four transits on a faint, spotted star |
+
+### Outside the habitable zone
+
+| TIC | Period (d) | Radius (R⊕) | Starlight (S⊕) | TRICERATOPS | Note |
+|---|---:|---:|---:|---|---|
+| [334984451](results/candidates/TIC334984451/) | 23.8988 | 2.5 ± 0.2 | 1.7–2.4 | FPP 0.047, NFPP 0 → likely planet | Best-characterised: flat-bottomed two-minute transit, three independent reductions |
+| [198207255](results/candidates/TIC198207255/) | 8.98704 | 1.24 ± 0.18 | 1.6 | running | Earth-sized; 75 transits; SPOC two-minute 5.4σ |
+| 405545107 | 23.9855 | ~1.35 | 1.9 | not run | Five consistent transits; SPOC and QLP reproduce it |
+| 233461728 | 28.3673 | ~2.2 | 1.7 | not run | Revealed a bias in QLP's detrended flux (Section 25 of the log) |
+
+Next predicted transits (UTC, ±σ): TIC 257023960 **2026-12-10 19:24 (±1.3 h)**, 2027-01-25 00:47;
+TIC 4301086 2026-12-18 10:00 (±0.4 h); L 37-12 2026-12-11 02:00 (±0.5 h); TIC 334984451 2026-12-29 15:02 (±0.3 h);
+TIC 198207255 2026-12-07 19:50 (±0.3 h). Full lists are in each candidate folder.
+
+Every tested signal and its verdict is in [results/scorecard.csv](results/scorecard.csv) (a fixed rule over all
+independent tests) and, with the pixel-level and rotation tests that override it, in [LOG.md](LOG.md).
 
 ### Signals that looked promising and failed
 
 | TIC | Period (d) | Would have been | Why it failed |
 |---|---:|---|---|
-| 317846468 (G 242-36) | 30.495 | 1.5 R⊕, 1.5 S⊕ | Real dips in 2019-2024, but none at three predicted times in 2022-2025 in our photometry (130 ± 93 ppm vs ~1,000) |
-| 232973380 | 38.445 | ~3 R⊕ in the HZ of an M-dwarf pair | Rests on one event plus a segment-edge event; no out-of-sample data (weak, unresolved) |
+| 317846468 (G 242-36) | 30.495 | 1.5 R⊕, 1.5 S⊕ | Out-of-sample depth (2022-2025) between zero and the prediction in different reductions — unresolved, not confirmed |
 | 441810113 | 50.983 | 1.1 R⊕ in the conservative HZ | Fold carries the star's 0.354-d rotation; no dip out of sample; in-sample events driven by an edge event |
 | 172519043 | 28.609 | 1.8 R⊕ at 1.05 S⊕ | Exactly 52 × the 0.5502-d rotation period; SNR 7.4 → 4.1 once rotation is removed |
 | 193720192 | 27.914 | 2.4 R⊕ at 1.16 S⊕ | Strongest events locate 31″ from the target (pixel-level systematic) |
