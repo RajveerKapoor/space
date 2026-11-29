@@ -889,3 +889,6 @@ about half the depth at < 3 sigma).
 - **TRICERATOPS, TIC 260364586** (first run): FPP 0.889 and NFPP 0.444 exactly (8/9 and 4/9) in all three runs -
   the same degenerate output as L 37-12 in Section 22: the TIC entry of this astrometric binary has no parallax, so
   every scenario gets equal weight. Rerun queued with the Gaia DR3 parallax (16.187 mas).
+- Novelty (SIMBAD, Harvard mirror): TIC 444060135 has no SIMBAD entry; 366659242 = LP 546-20 (high proper motion,
+  4 references); 201232746 = UCAC4 184-217220 (8 references); 260364586 and 159940394 are Gaia-only high-proper-motion
+  entries (1 reference each). None carries a planet or eclipsing-binary object type; none is on ExoFOP.
