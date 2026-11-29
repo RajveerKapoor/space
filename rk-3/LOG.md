@@ -892,3 +892,20 @@ about half the depth at < 3 sigma).
 - Novelty (SIMBAD, Harvard mirror): TIC 444060135 has no SIMBAD entry; 366659242 = LP 546-20 (high proper motion,
   4 references); 201232746 = UCAC4 184-217220 (8 references); 260364586 and 159940394 are Gaia-only high-proper-motion
   entries (1 reference each). None carries a planet or eclipsing-binary object type; none is on ExoFOP.
+
+### 27.2 TIC 444060135: a second "likely planet" in the conservative habitable zone (~04:20-04:30 UTC)
+
+- **TRICERATOPS** (30-min TESS-SPOC light curve, apertures of Sectors 24, 51, 77, 78): FPP 0.184 +- 0.010,
+  NFPP 0.033 +- 0.001. The nearby term is TIC 444060136 (Tmag 17.37, 23.5 arcsec, = Gaia DR3 1588286022823249280,
+  G 18.08), which would need a 31% eclipse; the pixel localisation rejects it (chi2 85.7 vs 8.5 for the target).
+  **With it cleared: FPP 0.148 +- 0.018 (runs 0.139, 0.173, 0.133), NFPP 0 -> "likely planet".** Scenarios: TP 0.811
+  (Rp 3.16 R_earth), EB at twice the period 0.069 (only four transits, three of them odd, so odd/even is weak), PTP
+  0.050, STP 0.022, others < 0.02.
+- **MCMC with the TIC density prior** (rho 15.6 solar): P = 37.12018 +- 0.00021 d, T0 = 2700.4312 +- 0.0041 BTJD,
+  **b = 0.95 +- 0.17 (near-grazing)**, Rp/R* = 0.197 (+0.135/-0.066), **Rp = 5.2 (+3.5/-1.7) R_earth**. The transit
+  (1.36 h) is much shorter than a central one (2.4 h), and 30-minute sampling cannot separate a small planet on a
+  high-impact orbit from a larger grazing body; the radius is therefore poorly constrained (3.4-8.7 R_earth, 68%).
+  Either way it is a gaseous planet, not a rocky one: in the habitable zone, but not "suitable for life" itself
+  (a large moon would be the only habitable option).
+- Next predicted transits (UTC, +-0.25 h): 2027-01-02 11:01, 2027-02-08 13:54, 2027-03-17 16:47
+  ([results/candidates/TIC444060135/](results/candidates/TIC444060135/)).

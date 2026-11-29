@@ -24,7 +24,7 @@ probability (FPP) < 0.5 and nearby-false-positive probability (NFPP) < 0.001; "v
 | [449671564 = L 37-12](results/candidates/TIC449671564/) | 24.2782 | 1.2 (undiluted) – 2.0 | 1.0–2.0, at the inner edge | M dwarf, 37–57 pc, **astrometric binary** | FPP 0.064, NFPP 0.030 | Three faint neighbours not excluded; host binarity |
 | 232973380 | 38.4449 | ~3–3.5 | ~0.5 | 1.1″ M-dwarf pair, 90 pc | not run | Rests largely on one event; host is a binary |
 | 116021389 | 49.2272 | ~3.4 | 0.38 | very active M dwarf, Tmag 14.2 | not run | Only four transits on a faint, spotted star |
-| 444060135 | 37.1203 | ~3.2 | 0.34, conservative HZ | M dwarf, 81 pc, Tmag 14.6 | queued | New (shard 42); four transits, all reproduced by our photometry; faint host |
+| [444060135](results/candidates/TIC444060135/) | 37.1202 | 3.2–5.2 (near-grazing) | 0.34, conservative HZ | M dwarf, 81 pc, Tmag 14.6 | FPP 0.148, NFPP 0 → likely planet | New (shard 42); gaseous, not rocky; four transits, all reproduced by our photometry |
 | 159940394 | 33.9808 | ~2.1 | 0.25, conservative HZ | M dwarf, 65 pc, Tmag 14.9 | not run | Depths scatter between reductions; weak |
 
 ### Outside the habitable zone
@@ -40,7 +40,7 @@ probability (FPP) < 0.5 and nearby-false-positive probability (NFPP) < 0.001; "v
 
 Next predicted transits (UTC, ±σ): TIC 257023960 **2026-12-10 19:24 (±1.3 h)**, 2027-01-25 00:47;
 TIC 4301086 2026-12-18 10:00 (±0.4 h); L 37-12 2026-12-11 02:00 (±0.5 h); TIC 334984451 2026-12-29 15:02 (±0.3 h);
-TIC 198207255 2026-12-07 19:50 (±0.3 h). Full lists are in each candidate folder.
+TIC 198207255 2026-12-07 19:50 (±0.3 h); TIC 444060135 2027-01-02 11:01 (±0.25 h). Full lists are in each candidate folder.
 
 Every tested signal and its verdict is in [results/scorecard.csv](results/scorecard.csv) (a fixed rule over all
 independent tests) and, with the pixel-level and rotation tests that override it, in [LOG.md](LOG.md).
