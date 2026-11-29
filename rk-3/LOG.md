@@ -1519,3 +1519,25 @@ Independent tests of the Section-39 entries:
   0.085, PTP 0.058, EB 0.050). The 0.7-h transit sampled at 30 min cannot separate a planet from an eclipsing binary
   at 10.6 d with equal eclipses; the SPOC two-minute depth (1,207 +- 262) being half the FFI/QLP depth (2,308-2,970)
   adds doubt. Rerun with the rejected neighbours cleared queued; expected to stay ambiguous.
+
+### 39.2 Checks of TIC 30438054 and TIC 246861994
+
+- **TIC 30438054** (7.39 d, optimistic HZ, 32.7 pc):
+  - pixel location -3.8 +- 3.4 E, -0.5 +- 3.8 N arcsec (Sector 64; Sector 37 too weak): target chi2 1.2; the G 16.35
+    star 22 arcsec away (TIC 30438050) chi2 50, the G 17.68 star at 30 arcsec (TIC 30438057) chi2 55; a G 20.8 star at
+    14 arcsec chi2 9.2 (not excluded, but it would need a >100% eclipse);
+  - background test: SPOC two-minute (5 transits) PDCSAP 6,342 +- 950, SAP 5,193 +- 813, **raw 5,369 +- 772**;
+    TESS-SPOC FFI SAP 5,667 +- 825, **raw 5,824 +- 808** - passes (background change 315 +- 345 and 371 +- 349);
+  - TRICERATOPS (30-min, Sectors 37, 64): FPP 0.615 +- 0.030, **NFPP 0.586**, almost all NEB on TIC 30438050 (0.525) -
+    a star the localisation rejects at chi2 50. Reruns with 30438050 and 30438057 cleared (30-min and two-minute light
+    curves) and a fit queued.
+- **TIC 246861994** (15.37 d, conservative HZ, 40.5 pc, RUWE 3.99):
+  - pixel location +7.0 +- 5.4 E, +3.5 +- 5.8 N arcsec: target chi2 2.0; the only Gaia stars within 90 arcsec
+    (G 19.2-20.9 at 48-88 arcsec) chi2 74-211;
+  - background test: TESS-SPOC FFI, all four transits: SAP 7,348 +- 1,080, raw 5,885 +- 1,084, background change
+    1,477 +- 514 (2.9 sigma) - the dip survives in raw flux; two-minute (2 transits) raw 4,029 +- 1,652;
+  - TRICERATOPS (30-min, Sectors 2, 29, 69): **FPP 0.175 +- 0.006, NFPP 0 -> "likely planet" by the numbers** (TP
+    0.747, STP 0.083, PTP 0.081, EB at twice the period 0.053). But TRICERATOPS's best planet radius is **4.8 R_earth**
+    (a high-impact solution for the 0.71-h transit, much shorter than the ~2-h central duration), and Gaia's RUWE of
+    3.99 says the host is very likely an unresolved binary, which TRICERATOPS's PTP/STP scenarios underweight without
+    imaging. A fit is queued; classed **candidate (binary host)**.
