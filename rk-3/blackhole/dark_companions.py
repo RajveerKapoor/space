@@ -14,7 +14,10 @@ import pandas as pd
 import requests
 from scipy.optimize import brentq
 
-URL = "https://gaia.ari.uni-heidelberg.de/tap/sync"
+import os
+# GAIA_TAP / GAIA_REL let the same screen run on Gaia DR4 (released 2026-12-02) once a TAP service hosts it
+URL = os.environ.get("GAIA_TAP", "https://gaia.ari.uni-heidelberg.de/tap/sync")
+REL = os.environ.get("GAIA_REL", "gaiadr3")
 KNOWN = {4373465352415301632: "Gaia BH1", 5870569352746779008: "Gaia BH2"}
 MG_TAB = np.array([-1, 0.5, 1.5, 2.5, 3.5, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0])
 M_TAB = np.array([3.0, 2.3, 1.9, 1.55, 1.25, 1.05, 0.95, 0.88, 0.80, 0.73, 0.67, 0.62, 0.58, 0.53, 0.48, 0.40, 0.30, 0.22, 0.16, 0.12, 0.10])
@@ -50,7 +53,7 @@ pre = d[d.fm > 0.4].copy()
 ids = pre.source_id.astype(np.int64).tolist(); phot = []
 for i in range(0, len(ids), 400):
     phot.append(tap("SELECT source_id, ra, dec, parallax, parallax_error, phot_g_mean_mag, bp_rp, ruwe, "
-                    "radial_velocity, rv_amplitude_robust, rv_nb_transits, l, b FROM gaiadr3.gaia_source WHERE source_id IN ("
+                    f"radial_velocity, rv_amplitude_robust, rv_nb_transits, l, b FROM {REL}.gaia_source WHERE source_id IN ("
                     + ",".join(map(str, ids[i:i + 400])) + ")"))
 pre = pre.merge(pd.concat(phot), on="source_id", how="left")
 plx = pre.nss_parallax.where(pre.nss_parallax.notna(), pre.parallax)

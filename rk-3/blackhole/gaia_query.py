@@ -12,7 +12,10 @@ import numpy as np
 import pandas as pd
 import requests
 
-URL = "https://gaia.ari.uni-heidelberg.de/tap/sync"
+import os
+# GAIA_TAP / GAIA_REL let the same screen run on Gaia DR4 (released 2026-12-02) once a TAP service hosts it
+URL = os.environ.get("GAIA_TAP", "https://gaia.ari.uni-heidelberg.de/tap/sync")
+REL = os.environ.get("GAIA_REL", "gaiadr3")
 TYPES = "('Orbital','AstroSpectroSB1','OrbitalTargetedSearch','OrbitalTargetedSearchValidated','OrbitalAlternative','OrbitalAlternativeValidated','SB1')"
 COLS = ("source_id, nss_solution_type, period, period_error, eccentricity, eccentricity_error, a_thiele_innes, "
         "b_thiele_innes, f_thiele_innes, g_thiele_innes, a_thiele_innes_error, b_thiele_innes_error, "
@@ -35,7 +38,7 @@ out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 edges = np.linspace(0, 7.0e18, 36).astype(np.int64)
 parts = []
 for a, b in zip(edges[:-1], edges[1:]):
-    d = tap(f"SELECT {COLS} FROM gaiadr3.nss_two_body_orbit WHERE nss_solution_type IN {TYPES} "
+    d = tap(f"SELECT {COLS} FROM {REL}.nss_two_body_orbit WHERE nss_solution_type IN {TYPES} "
             f"AND source_id >= {a} AND source_id < {b}")
     parts.append(d); print(a, len(d), flush=True)
 orb = pd.concat(parts, ignore_index=True)
