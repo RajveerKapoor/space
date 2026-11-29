@@ -1711,3 +1711,29 @@ automatic flags** (the final shortlist). Seven new in the last triage (34940349,
 - **TIC 246861994**, MCMC with the TIC density prior: b = 1.06 (+0.14/-0.14), Rp = 5.2 (+2.9/-2.3) R_earth - a grazing
   geometry, consistent with TRICERATOPS's 4.8 R_earth; with Gaia RUWE 3.99 it stays a candidate (binary host,
   size unconstrained, not a small planet).
+
+## 45. Final round and close-out (~11:40 UTC)
+
+The final seven entries: 100411133 refuted (out of sample; QLP depth 33,402 vs SPOC 7,757); 52094269 (23.62 d,
+~2.7 R_earth, 0.93 S_earth) reproduced by QLP only (6,503 +- 1,378 over 3 transits; our photometry covered no
+transit) - unresolved; 408528189 (10.11 d, 1.62 S_earth) reproduced (ours 1,997 +- 636, SPOC 7,490 +- 907) - warm;
+34940349, 4283775, 61127423 and 229567103 unresolved (faint, or our photometry covered no transit; 4283775 QLP
+negative).
+
+Final scorecard over the 244 shortlisted signals (fixed rule, before the pixel-location, background, rotation and
+TRICERATOPS overrides documented above): 97 refuted, 85 unresolved, 40 supported, 22 strong.
+
+**Final candidate list** (details in README.md):
+- Habitable-zone "likely planets" (FPP < 0.5, NFPP < 0.001): GJ 3426 (0.64 R_earth, 0.98 S_earth, 10.6 pc; FPP
+  0.046, 0.014 with Gaia companion limits), LP 409-42 (1.59 R_earth, 0.78 S_earth, 35 pc), TIC 30438054 (1.87 R_earth,
+  1.32 S_earth, 33 pc; recovered out of sample), TIC 52176526 (2.46 R_earth, 0.93 S_earth), TIC 219066321
+  (2.01 R_earth, 0.86 S_earth), TIC 257023960 (~1.8 R_earth, 0.59 S_earth), TIC 4301086, TIC 444060135, TIC 198554292,
+  TIC 154164602 (with caveats).
+- Habitable-zone candidates: TIC 164522302, 468937320, L 37-12, 246861994, 154487354, 286814620, 52094269; marginal:
+  LP 278-42, TIC 366659242.
+- Outside the HZ: likely planets TIC 334984451 and 79490453; candidates 198207255, 260364586, 219502124; ambiguous
+  417732194.
+- Black holes: none new.
+- **None of these is confirmed.** The single most useful next step is ground-based photometry of GJ 3426 at
+  2026-12-02 13:31 or 2026-12-16 16:15 UTC (+-0.5 h) and of LP 409-42 at 2026-12-03 20:11 UTC (+-0.35 h), plus one
+  high-resolution image of GJ 3426.
