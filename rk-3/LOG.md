@@ -668,3 +668,10 @@ Shards 00-31 + 34: 720 screened signals, 68 pass the automatic flags; 8 new entr
   rerun with both cleared.
 - The first TRICERATOPS run for TIC 198207255 crashed: a MAST request was dropped by the proxy during the TESScut
   downloads, leaving the cutout list one sector short ("list index out of range"); it is being rerun.
+- **TRICERATOPS, TIC 4301086 with TIC 740787319 and TIC 4301090 cleared by the pixel-level localisation:**
+  **FPP = 0.139 +- 0.015, NFPP = 0** (runs 0.125, 0.159, 0.132). Scenarios: TP 0.812 (Rp 3.08 R_earth), PTP 0.063,
+  EBx2P 0.060, STP 0.020, SEBx2P 0.015, PEBx2P 0.013, SEB 0.007. TIC 4301086.01 is a **"likely planet"** by the
+  Giacalone et al. (2021) scheme (not validated). The odd/even equality (0.24 sigma) argues against the EBx2P
+  scenario, which TRICERATOPS does not use.
+- The TIC 198207255 rerun failed the same way: the proxy drops the TESScut download for Sector 49 every time. It is
+  rerun without Sector 49 (ten sectors of apertures).
