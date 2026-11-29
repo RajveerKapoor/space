@@ -699,3 +699,43 @@ SAP_FLUX and detrends it itself with the predicted windows masked (as for the ot
 rerun for every shortlisted signal, and every rejection that rested mainly on a QLP null for a transit of ~4 h or
 longer is being re-examined (e.g. TIC 462553616, 235555395, 456294979, 405253504). TIC 233461728 itself is now an
 open candidate (~2.2 R_earth at 1.7 S_earth, hotter than the optimistic HZ edge at 31.4 d).
+
+## 26. Reruns with raw QLP flux, a unified scorecard, and revisited signals (05:00-06:00)
+
+**Validation of the raw-QLP test on TOI-700 d (Sectors 1-81): 697 +- 56 ppm (12.4 sigma, 17 events)**, vs
+573 +- 56 with QLP's detrended flux and 675 +- 47 from SPOC two-minute data.
+
+Both QLP-based tests were rerun for all 73 shortlisted signals. Selected changes:
+- TIC 232973380 (the 1.1-arcsec M-dwarf pair): QLP 2,955 +- 377 ppm (7.8 sigma, consistent) - strengthened.
+- TIC 233461728: QLP 2,112 +- 358 (5.9 sigma, consistent).
+- TIC 116021389 (49.23 d, ~3.4 R_earth, 0.38 S_earth): QLP 7,858 +- 1,804 (4.4 sigma, consistent) plus own photometry
+  7,395 +- 1,282 - strengthened.
+- TIC 441810113: QLP 799 +- 91 in sample (8.7 sigma); still nothing in its one out-of-sample event.
+- TIC 317846468: Sector >= 82 raw QLP 1,042 +- 214 ppm, but a direct comparison at S85/S86 gives QLP 821 / 406 ppm
+  and our photometry 224 / -43 ppm (each +-~200-270); with S59 (205 +- 154) the out-of-sample depth lies between
+  zero and the predicted ~950 ppm. **Status changed from "withdrawn" to "unresolved".**
+- TIC 462553616 (131.5 d): QLP 1,284 +- 575 (2.2 sigma), SPOC (1 event) 4,704 +- 733 - unresolved rather than rejected.
+
+**Scorecard** (`code/scorecard.py` -> `results/scorecard.csv`): every test for every shortlisted signal, classified
+by a fixed rule (refuted: an out-of-sample measurement with >= 2 events more than 4 sigma below expectation;
+strong: >= 2 independent reductions at >= 4 sigma and within 2.5 sigma of the expected depth; supported: one such
+reduction). For shards 00-35 + 38: 22 refuted, 12 strong, 10 supported, 29 unresolved. The rule does not use the
+pixel-level tests, per-event consistency or rotation tests, so manual verdicts take precedence (e.g. TIC 193720192
+is "strong" by the rule but its dip is located 31 arcsec off target).
+
+Revisited because of the rerun:
+- **TIC 300937813** (44.146 d, 4.3 R_earth, 0.52 S_earth; SPOC 11,911 +- 1,664 and QLP 10,415 +- 1,940): the star's only
+  catalogued signals are SPOC TCEs at 2.67 d = 2 x its 1.336-d rotation (6,200 ppm spots), and 44.146 d = 33.04 x the
+  rotation period; prewhitening drops the SNR 7.55 -> 5.84 (77%, at the threshold). **Likely rotation alias.**
+- **TIC 405545107** (23.99 d, 711 +- 95 ppm, 5 transits, chi2 1.7/4, odd/even 0.39 sigma): SPOC 415 +- 119, QLP
+  642 +- 122. ~1.35 R_earth at 1.9 S_earth - a hot super-Earth candidate (outside the HZ; recent-Venus period 28.7 d).
+- **TIC 257023960** (2MASS J15034637+7435200, Gaia DR3 1700586704510323328; Tmag 13.24, 78 pc, Teff 3,525 K,
+  R 0.36 R_sun, RUWE 1.10): 8 TESS-SPOC transits 1,056-3,828 ppm, mean **2,212 +- 300 ppm (7.4 sigma), chi2 8.9/7**,
+  odd/even 1.7 sigma, phase-0.5 -0.5 sigma; raw QLP 1,665 +- 414 (4.0 sigma). P = 45.223 d lies between the
+  runaway-greenhouse (32.1 d) and maximum-greenhouse (86.7 d) periods: **~1.8 R_earth inside the conservative HZ
+  (0.59 S_earth)**. Our photometry is 3-4x shallower in every sector because a G = 13.4 star (one magnitude
+  brighter than the target) lies 35 arcsec away and enters our uncorrected aperture; a dip on that neighbour would
+  have been *deeper*, not shallower, in our aperture. Pixel location excluding the anomalous Sector 48 (where our
+  photometry shows a 59,000-ppm artefact): -5.5 +- 7.0 E, -8.9 +- 8.5 N arcsec, consistent with the target
+  (chi2 ~1.7) and disfavouring the bright neighbour (chi2 ~21). Novel (SIMBAD: Gaia nearby stars only; ExoFOP
+  empty). TRICERATOPS running.
