@@ -1629,3 +1629,28 @@ sample, or our photometry far from the expected depth; 289936364 at 10.46 d show
 7,863/5 in our photometry - an eclipsing binary). 84336954 (30.68 d, host with another catalogued signal): SPOC
 two-minute 26,115 +- 3,654 vs ours 2,945 +- 610 - inconsistent, not a candidate. 135271855 (12.00 d, 1.46 S_earth):
 ours 4,312 +- 1,157, QLP 16,213 +- 5,554 - warm, unresolved.
+
+## 42. Tier-2 shards to 56-58 of 64: a 1% transit on a 30-pc M dwarf, recovered at 25 sigma in 2025 data (~11:15 UTC)
+
+Round 17 (2,924 screened signals, 223 passing automatic flags; ten new). Independent tests:
+
+| TIC | P (d) | S (S_earth) | expected | own in sample | own oos | alt | S82+ | verdict |
+|---|---:|---:|---:|---|---|---|---|---|
+| **178659582** | 12.508 | 1.02 | 9,686 | 4,119 +- 294 (chi2 3/5) | **3,951 +- 313 (4)** | **SPOC 11,633 +- 679 (2), QLP 12,084 +- 566 (5)** | **QLP 11,289 +- 451 (4)** | **recovered out of sample at 25 sigma** (the scorecard's "refuted" compares our diluted aperture with the SPOC-FFI depth; see below) |
+| 113917619 | 28.106 | 1.21 | 2,191 | 1,686 +- 317 | - | QLP 1,821 +- 395 | - | reproduced; warm |
+| 188580030, 192543860, 321927219, 47294899, 53858164 | | | | | | | | **refuted** out of sample |
+| 349442035, 438266033, 22514675 | | | | | | | | not reproduced by our photometry; unresolved |
+
+**TIC 178659582 = SIPS J1103-4201** (Gaia DR3 5389862113109816960; G 14.51, BP-RP 3.14, **30.5 pc**, RUWE 1.10;
+TIC Teff 3,119 K, R 0.207 R_sun, Tmag 13.1; ExoFOP empty; no SPOC or FFI TCE):
+- P = 12.5081 d; five SPOC-FFI transits in Sectors 9, 10, 36 (8,246 / 7,598 / 9,077 / 9,559 / 9,522 ppm; chi2 2.4/4),
+  odd/even 0.3 sigma, phase 0.5 -0.05 sigma.
+- Every transit in every product: QLP S9-10 8,072 / 11,721 / 13,159 / 15,808; S36 QLP 10,712, SPOC two-minute 11,296
+  and 11,969; **and in 2025, at the predicted times (+-1.5 h), QLP Sectors 99-100: 12,393 / 8,310 / 11,918 / 12,385
+  ppm (each +-~900)** - a prediction made from 2019-2021 data, confirmed four times in data the search never used.
+  Our own photometry gives ~4,000 ppm in and out of sample alike (its aperture includes the G 14.28 star 27.5 arcsec
+  away, brighter than the target, and a G 16.18 star at 12.8 arcsec).
+- At ~11,000 ppm on a 0.207 R_sun star: **~2.4 R_earth at 1.02 S_earth**; P lies between the recent-Venus (9.4 d) and
+  runaway-greenhouse (13.5 d) periods - the optimistic habitable zone.
+- Because a star brighter than the target sits 27.5 arcsec away, the location test is decisive here; location,
+  background test, fits and TRICERATOPS running.
