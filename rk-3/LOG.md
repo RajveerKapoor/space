@@ -1465,3 +1465,16 @@ Triage: 2,192 screened signals on stars with no matching known signal, 179 pass 
 TIC 79490453 and 417732194 are the first tier-2 signals whose transits reappear at the predicted times in data the
 search never used (2025 sectors). They are too hot to be habitable but are new planet candidates in their own right;
 TRICERATOPS queued for both.
+
+## 39. Tier-2 shards to 35 of 64: ten entries (~09:50 UTC)
+
+Triage: 2,335 screened signals on stars with no matching known signal, 189 pass all automatic flags; ten new:
+243205983 (21.29 d, 1.14 S_earth), 427586730 (18.69 d, ~0.9 R_earth, 1.20 S_earth, Tmag 10.4), 22716255, 30438054,
+455138794, 53952541 (19.86 d, ~1.3 R_earth, 0.69 S_earth, Tmag 12.5), 29477162, 31472102, 246861994 (15.37 d,
+~2.2 R_earth, 0.84 S_earth), 286814620 (15.24 d, ~2.5 R_earth, 0.95 S_earth).
+- **TIC 53952541 is not new**: it is CTOI-53952541.01 (community TOI, disposition PC, no period given, epoch 1346.31 -
+  ours 1346.46), on a star with five SPOC TCEs including 9.6% and 15% eclipse-like events. The CTOI carries no period,
+  so our period matching could not catch it.
+- TIC 427586730 has fourteen SPOC TCEs at fourteen different periods (13.8 to 745 d) and three TESS-SPOC FFI TCE
+  sectors: a light curve that keeps producing detections; ours (18.69 d) is very likely one more.
+- Independent tests running.
