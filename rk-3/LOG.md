@@ -675,3 +675,27 @@ Shards 00-31 + 34: 720 screened signals, 68 pass the automatic flags; 8 new entr
   scenario, which TRICERATOPS does not use.
 - The TIC 198207255 rerun failed the same way: the proxy drops the TESScut download for Sector 49 every time. It is
   rerun without Sector 49 (ten sectors of apertures).
+
+## 25. A bias in the QLP-based tests, found on TIC 233461728 (04:30-05:00)
+
+**TIC 233461728** (28.367 d, Tmag 12.58, Teff 3,527 K, R 0.50 R_sun; 4.95-h transits; 1.43-d rotator): TESS-SPOC
+1,638 +- 209 ppm over 6 transits (odd/even 0.43 sigma, phase-0.5 2.5 sigma, background shift 2.6 sigma); our
+photometry 2,991 +- 308 ppm over 5 events (chi2 6.0/4); but the QLP alternate-reduction test gave **-0.5 +- 232 ppm**.
+The raw target pixels show the dip concentrated on the star in every sector (aperture dip 2,000-4,281 ppm; core
+pixels 1,596-4,378 ppm; spatially uniform part -112 to +301 ppm). Re-measuring the QLP files showed why:
+
+| QLP sector | raw SAP_FLUX dip | detrended KSPSAP_FLUX / DET_FLUX dip |
+|---|---:|---:|
+| S16 | 2,364 | 321 |
+| S22 (cycle 6) | 2,694 | 199 |
+| S22 (cycle 7) | 2,510 | 102 |
+| S49 | 1,346 | 213 |
+| S50 | 1,210 | -835 |
+| S77 | 1,006 | 524 |
+
+**QLP's own detrending removes transits of several hours.** Our alternate-reduction and Sector >= 82 tests had used
+QLP's detrended flux, so they were biased against long-duration signals. `code/independent.py` now uses QLP's raw
+SAP_FLUX and detrends it itself with the predicted windows masked (as for the other products). Both tests are being
+rerun for every shortlisted signal, and every rejection that rested mainly on a QLP null for a transit of ~4 h or
+longer is being re-examined (e.g. TIC 462553616, 235555395, 456294979, 405253504). TIC 233461728 itself is now an
+open candidate (~2.2 R_earth at 1.7 S_earth, hotter than the optimistic HZ edge at 31.4 d).

@@ -51,10 +51,11 @@ def read_lc(prod):
         d = h[1].data; names = d.names
         if "PDCSAP_FLUX" in names:
             flux = d["PDCSAP_FLUX"]; qual = d["QUALITY"]; kind = "SPOC" if prod["provenance_name"] == "SPOC" else "TESS-SPOC"
-        elif "DET_FLUX" in names:
-            flux = d["DET_FLUX"]; qual = d["QUALITY"]; kind = "QLP"
-        else:
-            flux = d["KSPSAP_FLUX"]; qual = d["QUALITY"]; kind = "QLP"
+        elif "SAP_FLUX" in names:
+            # QLP: use the raw aperture flux.  QLP's own detrended fluxes (KSPSAP_FLUX / DET_FLUX) suppress transits
+            # lasting several hours (found on TIC 233461728: raw dips of 1,000-2,700 ppm became -835 to +524 ppm),
+            # so the trend is removed here instead, with the predicted transit windows masked.
+            flux = d["SAP_FLUX"]; qual = d["QUALITY"]; kind = "QLP"
         t = d["TIME"].astype(float); f = np.asarray(flux, float)
         ok = np.isfinite(t) & np.isfinite(f) & (qual == 0)
         if prod["provenance_name"] == "SPOC":
