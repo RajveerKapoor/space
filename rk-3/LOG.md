@@ -1737,3 +1737,26 @@ TRICERATOPS overrides documented above): 97 refuted, 85 unresolved, 40 supported
 - **None of these is confirmed.** The single most useful next step is ground-based photometry of GJ 3426 at
   2026-12-02 13:31 or 2026-12-16 16:15 UTC (+-0.5 h) and of LP 409-42 at 2026-12-03 20:11 UTC (+-0.35 h), plus one
   high-resolution image of GJ 3426.
+
+## 46. After the search: online follow-up options and newer TESS data (2026-11-29, ~11:50 UTC on)
+
+The user asked for a free way to observe the candidates online, and then for a black-hole search.
+
+**Follow-up plan** ([results/followup/](results/followup/)): `code/obsplan.py` takes every predicted transit to
+2027-06-01, checks whether it is fully observable at night (Sun < -12 deg, target > 30 deg) from the free / education
+networks, and estimates the detection significance per telescope.
+- Networks: Las Cumbres Observatory's six sites (0.4/1/2 m), MicroObservatory 0.15 m, GORT 0.36 m and Skynet
+  PROMPT 0.4 m.
+- GJ 3426's 860-ppm transit needs 1-2 m telescopes and several transits (~3 sigma each).
+- LP 409-42 needs 1 m (~7 sigma).
+- TIC 219066321, 444060135, 4301086, 52176526 and 30438054 are within reach of 0.4 m (7-14 sigma).
+- tess-point shows TESS will not revisit GJ 3426 or LP 409-42 in the published schedule (to about Sector 130).
+- A draft community-TOI file for the five strongest candidates was written. It was not submitted: that needs the
+  user's own ExoFOP account.
+
+**Newer TESS data.**
+- TIC 30438054: Sectors 101-102 were already used; its predicted transits were recovered there.
+- TIC 198554292: Sectors 82 and 85 have products, but no predicted transit falls inside them.
+- TIC 257023960: TESScut lists Sector 83, but the cutout holds no flux at all. The star sits off the active pixels
+  (camera 4, CCD 3, cutout starting at column -4), so Sector 83 cannot test it. TESS returns to it in Sectors 119-121
+  and 125-128 (2027).
