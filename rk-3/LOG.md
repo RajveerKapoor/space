@@ -1242,3 +1242,27 @@ Independent tests running.
 | 159856764 | 7,794 | 1,430 +- 675 | - | QLP 1,281 +- 2,357 | - | weak |
 | 261156988 | 284 | 93 +- 40 | 409 +- 92 (2) | SPOC 138 +- 37, QLP 43 +- 39 | SPOC 112 +- 88 | weak |
 | **164522302** | 10,383 | **6,355 +- 1,087 (chi2 10/6)** | -2,619 +- 2,248 (1) | **SPOC 6,342 +- 1,962 (2)**, QLP 840 +- 1,947 (6) | - | reproduced in sample; the one out-of-sample transit is negative |
+
+## 33. First tier-2 shards (stars with 1-5 sectors) (~08:20 UTC)
+
+Nine tier-2 shards (00, 01, 02, 03, 05, 06, 07, 10 and one more) took 13-23 min each (vs 30-45 min in tier 1). Triage
+of everything: 1,596 screened signals on stars with no matching known signal, 138 pass all automatic flags; eleven
+new:
+
+| TIC | P (d) | SNR | depth (ppm) | Rp (R_earth) | S (S_earth) | Tmag | transits | sectors | catalogue |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 1735555 | 21.507 | 8.3 | 16,939 | 2.29 | 0.30 | 14.22 | 3 | 4 | SPOC TCE (S1-65) at 44.97 d with the **same epoch** (1577.03): same dip, different period |
+| 113882759 | 32.295 | 8.1 | 6,090 | 2.40 | 0.58 | 13.49 | 4 | 5 | TESS-SPOC FFI TCE host |
+| 44891214 | 24.770 | 7.8 | 5,435 | 2.37 | 0.69 | 13.49 | 4 | 4 | none |
+| 60614084 | 12.003 | 7.7 | 4,883 | 2.19 | 1.78 | 12.41 | 4 | 2 | none |
+| 52176526 | 21.873 | 7.7 | 4,746 | 2.52 | 0.93 | 13.80 | 6 | 4 | none |
+| 423360896 | 14.819 | 7.7 | 14,221 | 3.02 | 1.25 | 14.22 | 5 | 5 | none |
+| 148654862 | 18.417 | 7.6 | 2,224 | 1.95 | 1.61 | 11.83 | 4 | 3 | SPOC TCEs at 12.64, 30.10 and 19.90 d with epochs 1879.5-1880.2 (ours 1880.18): same dips, SPOC never settled the period |
+| 39828558 | 13.650 | 7.5 | 7,133 | 2.50 | 1.71 | 14.51 | 9 | 5 | none |
+| 394588234 | 35.858 | 7.4 | 2,366 | 1.60 | 0.49 | 12.93 | 4 | 5 | SPOC TCE at 14.09 d, 8.7% deep (an eclipsing binary on this star) |
+| 293615489 | 10.363 | 7.4 | 14,777 | 2.94 | 1.87 | 14.40 | 6 | 3 | none |
+| 204590670 | 10.230 | 7.3 | 33,715 | 3.38 | 0.90 | 15.79 | 6 | 3 | none |
+
+Independent tests running. Also running: background test, location and TRICERATOPS for TIC 164522302 (Gaia DR3
+2106889408123919616; G 15.60, 97 pc, RUWE 1.07; two faint Gaia stars within 6 arcsec, G 21.1 and 19.6, and a G 16.23
+star at 37 arcsec), whose seven in-sample transits are all positive in our photometry (3,394 to 13,630 ppm).
