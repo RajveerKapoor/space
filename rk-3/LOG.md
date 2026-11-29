@@ -1602,3 +1602,21 @@ Mars and Venus), insolation 0.98 S_earth (optimistic habitable zone, Earth-like 
 +-0.5 h): **2026-12-02 13:31, 2026-12-16 16:15, 2026-12-30 19:00, 2027-01-13 21:45**
 ([results/candidates/TIC252947361/](results/candidates/TIC252947361/)). A ~650-ppm, 1.3-h transit is within reach of
 1-2 m ground-based telescopes on a J ~ 8 star.
+
+### 40.2 Validation of the Section-39 candidates, and round 15
+
+- **TIC 30438054** (7.39 d, ~1.5 R_earth, 1.32 S_earth - optimistic HZ - late M dwarf at 32.7 pc; transits recovered
+  in 2024-25 data): TRICERATOPS (30-min) with the two stars rejected by the localisation (TIC 30438050 at 20 arcsec,
+  chi2 50; TIC 30438057 at 31 arcsec, chi2 55) cleared: **FPP 0.053 +- 0.006, NFPP 0.00026 -> "likely planet"** (TP
+  0.831 with Rp 1.54 R_earth, PTP 0.111, STP 0.052). A two-minute-light-curve run is in progress.
+- **TIC 79490453** (8.37 d, ~1.9 R_earth, 2.4 S_earth; transits recovered out of sample), three rejected neighbours
+  cleared: **FPP 0.064 +- 0.006, NFPP 3e-9 -> "likely planet"** (hot, outside the HZ).
+- **TIC 417732194** (5.31 d, 4.7 S_earth), two rejected neighbours cleared: FPP 0.48 +- 0.14, NFPP 0.0008 - formally
+  "likely planet", but an eclipsing binary at twice the period keeps 0.24 and the two-minute depth disagrees; ambiguous.
+- **TIC 286814620** (15.24 d, optimistic HZ): the per-sector locations disagree (S45 +6 E +3 N; S49 -59 E -28 N;
+  S72 -5 E +32 N), and their combination sits 44 arcsec from the target; the background test passes (FFI raw 6,302 +-
+  1,646 = SAP 5,360 +- 1,333, all six transits). TRICERATOPS crashed on a dropped TESScut request. **Unresolved**:
+  the location is inconclusive rather than clearly off-target (the same scatter as TIC 154164602, Section 31.1).
+- **Round 15** (six entries): 95929193, 302296434 and 44892011 refuted (out of sample, or our photometry negative);
+  444062121 (23.51 d, 1.63 S_earth) reproduced by our photometry (2,675 +- 368) and QLP (1,777 +- 517) - warm;
+  185193573 and 337009842 not reproduced.
