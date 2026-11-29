@@ -596,3 +596,48 @@ a **planet candidate**, not a "likely planet" (which needs NFPP < 0.001).
   segment start (S48) and slow declines into segment ends (S56, S78), while S58 and S76 show nothing. On very
   bright stars, residual ramps of several hundred ppm stack into high-SNR false signals; the edge flag missed some
   because the adjoining gaps are shorter than 0.5 d.
+
+**Own-photometry batch on the 23 new signals** (`tesscut_batch.py`). A bug was found and fixed first: in sectors
+where the star lies near a CCD edge the TESScut cutout contains columns that are NaN in every cadence, and the old
+code (requiring every pixel to be finite) discarded every cadence ("cannot reshape array of size 0"); such pixels
+are now dropped instead. Note also that for faint stars our small, uncorrected aperture includes more neighbour
+light than the crowding-corrected PDCSAP flux, so a consistent dip at ~half the search depth is *not* by itself a
+refutation.
+- Rejected: TIC 352376151 (out-of-sample -122 +- 199 vs 3,114), 264468382 (in-sample 223 +- 56 vs 1,578),
+  279923735, 155971477, 39949975, 159819032, 8673878 (chi2 38/2), 142383642 (chi2 117/4), 441590878 (chi2 28/5),
+  85407124, 428455447 (two events at 1/3 depth), 300937813 (out-of-sample photometry failure, in-sample half
+  depth, chi2 22/5) and 467254810 (Section 22).
+- TIC 357372826 (33.69 d, 0.30 S_earth): own 5,312 +- 1,065 ppm (chi2 18.5/4), QLP 2 events 2,185 +- 2,356 - weak.
+- TIC 161029342 (14.61 d): own 2,489 +- 712 - weak.
+
+**Two new candidates survive in full:**
+
+**TIC 198207255** (2MASS J16284050+6533342, Gaia DR3 1630203941559738624; G 16.0, Tmag 14.60, 60 pc,
+TIC Teff 3,114 K, R 0.21 R_sun; RUWE 1.09; in the revised TESS Habitable Zone Catalog):
+- 75 TESS-SPOC transits in 36 sectors (2019-2024), 2,881 +- 504 ppm, chi2 84 for 74 dof; odd/even 0.07 sigma,
+  phase-0.5 -0.55 sigma, centroid/background < 0.9 sigma.
+- **SPOC two-minute data: 3,422 +- 632 ppm (5.4 sigma, 41 events)**; QLP 2,526 +- 936. Own photometry in sample
+  1,999 +- 341 (93 events), **out of sample 1,744 +- 822 ppm (17 events in Sectors 82-86 etc.)**; HLSP Sectors
+  >= 82: TESS-SPOC 1,644 +- 1,301 (12 events), QLP 3,093 +- 1,776 - weak but consistent.
+- Dip location -2.1 +- 4.0 E, -2.3 +- 4.4 N arcsec: on target (chi2 0.5); a G = 19.1 star 8.7 arcsec away is not
+  excluded (chi2 4.5); the G = 15.9 star at 29 arcsec is (chi2 51).
+- Two-minute MCMC (6,463 points, 47 transits): P = 8.98700 d, Rp/R* = 0.054 +- 0.008 -> **Rp = 1.24 +- 0.18
+  R_earth**, b = 0.41, rho* = 42 (+31/-22) rho_sun (TIC ~20), T14 = 1.03 h, grazing fraction 4%.
+- Insolation 1.6 S_earth: just hotter than the optimistic HZ inner edge (recent-Venus period 9.5 d).
+- Novelty: no catalogue entry at this period (the star's only SPOC TCE is a 774-d single event); SIMBAD lists four
+  references (HZ target catalogue, Gaia nearby stars, ZTF periodic variables - classed SR with a 144-d, 0.07-0.13
+  mag cycle - and a ZTF anomaly search); ExoFOP empty.
+
+**TIC 4301086** (2MASS J07433138+3236393, Gaia DR3 881893095247796864; G 15.66, Tmag 14.32, 78 pc,
+TIC Teff 3,191 K, R 0.274 R_sun; RUWE 1.00; 2.44-d rotator, 6,900 ppm spots):
+- 11 TESS-SPOC transits (S20, 44, 45, 47, 60, 71, 72), 8,402 +- 1,184 ppm (chi2 14.8/10); odd/even 0.24 sigma,
+  phase-0.5 -0.72 sigma; centroid < 0.7 sigma.
+- **QLP 11,191 +- 1,980 ppm (5.7 sigma, 8 events; matches the expected 11,220 exactly)**; own photometry
+  5,151 +- 735 ppm (11 events, chi2 7.8/10, ~half depth as expected for our unweighted aperture on a faint star).
+- Dip location +1.1 +- 3.4 E, +0.5 +- 3.3 N arcsec: on target (chi2 0.13); neighbours at 14.9 arcsec (G 19.1) and
+  21.4 arcsec (G 14.7) excluded (chi2 22.7 and 39).
+- P = 19.0092 d, duration 0.88 h (central-transit expectation ~2.1 h, so a high impact parameter), Rp ~3.1 R_earth,
+  insolation **0.90 S_earth: inside the conservative HZ** (runaway-greenhouse period 18.7 d). A temperate
+  sub-Neptune candidate. No TESS light curve after Sector 81.
+- Novelty: SIMBAD's only reference is the Gaia nearby-star catalogue; ExoFOP empty; not in any list.
+- TRICERATOPS is running for both.

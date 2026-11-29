@@ -38,19 +38,22 @@ def photometry(fn, ra, dec):
     with fits.open(fn) as h:
         d = h[1].data; t = d["TIME"].astype(float); cube = d["FLUX"].astype(float); q = d["QUALITY"]
         wcs = WCS(h[2].header)
-    ok = np.isfinite(t) & (q == 0) & np.isfinite(cube.reshape(len(t), -1)).all(1)
+    # pixels off the detector (CCD edge) are NaN in every cadence: drop them instead of every cadence
+    good_pix = np.isfinite(cube).mean(0) > 0.9
+    ok = np.isfinite(t) & (q == 0) & np.isfinite(cube[:, good_pix]).all(1)
     t, cube = t[ok], cube[ok]
+    cube[:, ~good_pix] = np.nan
     ny, nx = cube.shape[1:]
     tx, ty = map(float, wcs.world_to_pixel_values(ra, dec))
-    flat = cube.reshape(len(t), -1)
-    bkg = np.median(np.sort(flat, axis=1)[:, : int(0.3 * flat.shape[1])], axis=1)
+    flat = cube.reshape(len(t), -1)[:, good_pix.ravel()]
+    bkg = np.median(np.sort(flat, axis=1)[:, : max(1, int(0.3 * flat.shape[1]))], axis=1)
     sub = cube - bkg[:, None, None]
     med = np.median(sub, 0)
     yy, xx = np.mgrid[0:ny, 0:nx]
     r = np.hypot(xx - tx, yy - ty)
     # optimal aperture: pixels within 3 px ranked by median flux; keep the N that minimises the 1-hour
     # robust scatter of the detrended light curve
-    cand = np.flatnonzero((r.ravel() < 3.0))
+    cand = np.flatnonzero((r.ravel() < 3.0) & good_pix.ravel())
     order = cand[np.argsort(med.ravel()[cand])[::-1]]
     cad = np.median(np.diff(t)); nbin = max(1, int(round((1 / 24) / cad)))
     best, best_ap = np.inf, None
