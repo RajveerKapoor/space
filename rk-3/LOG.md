@@ -991,3 +991,37 @@ S82+ = all products in Sectors >= 82; "oos" = sectors the search did not use):
   artefact transits from the light curve; TRICERATOPS is running on the two-minute light curve without Sector 7.
 - TIC 122890217: dip located on the target (+6.7 +- 6.6 E, -8.8 +- 5.7 N arcsec; chi2 3.4, every Gaia neighbour
   >= 40); the background test is not possible (all of its transits sit in large background swings).
+
+## 29. Shards 44, 45, 47: nine more entries, including a signal on a star 14.8 pc away (~05:25 UTC)
+
+Triage of 48 finished shards: 1,077 screened signals on stars with no matching known signal, 100 passing all
+automatic flags, nine new:
+
+| TIC | P (d) | SNR | depth (ppm) | Rp (R_earth) | S (S_earth) | Tmag | transits | catalogue |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 374858540 | 35.023 | 11.0 | 2,407 | 2.86 | 1.56 | 11.89 | 5 | none |
+| 436616370 | 30.990 | 8.0 | 23,602 | 3.47 | 0.34 | 14.51 | 3 | none |
+| 116244652 | 26.286 | 7.8 | 2,479 | 0.85 | 0.21 | 12.54 | 7 | SPOC TCE at 42.82 d (another signal) |
+| 103808882 | 41.589 | 7.7 | 11,004 | 3.11 | 0.41 | 14.42 | 4 | none |
+| 219502124 | 21.941 | 7.6 | 2,208 | 2.65 | 1.79 | 12.32 | 8 | none |
+| 233120620 | 32.758 | 7.5 | 5,078 | 4.26 | 1.44 | 14.44 | 9 | SPOC TCE at 11.75 d, S77 (another signal) |
+| 118391858 | 34.926 | 7.4 | 25,851 | 4.29 | 0.36 | 14.76 | 3 | TESS-SPOC FFI TCE host (S70) |
+| 389439794 | 33.765 | 7.3 | 946 | 1.87 | 1.88 | 11.92 | 22 | none |
+| 207442543 | 42.474 | 7.3 | 6,726 | 2.45 | 0.37 | 14.05 | 7 | none |
+
+ExoFOP has no TOI or CTOI for 116244652, 103808882, 207442543 or 436616370.
+
+- **TIC 116244652 = LP 278-42** (Gaia DR3 4609151442264875648; SIMBAD M5V; G 14.07, BP-RP 3.70, **14.8 pc**,
+  RUWE 1.22; TIC Teff 2,897 K, R 0.164 R_sun). Seven transits (S25, 26, 40, 52, 53, 79, 80), 2,272 +- 292 ppm,
+  chi2 15.6/6, odd/even 0.04 sigma, phase-0.5 0.1 sigma; S40 and S52 transits sit next to gaps. **~0.83 R_earth at
+  0.21 S_earth**: P = 26.29 d lies between the maximum-greenhouse (24.7 d) and early-Mars (26.8 d) periods, i.e. at
+  the outer edge of the optimistic habitable zone. Its only catalogued signal is a SPOC two-minute TCE at 42.82 d
+  (S14-55, epoch 2000.01, 1.68 h, 5,386 ppm), which does not match. A web search finds no planet report for LP 278-42.
+  Independent tests, background test and pixel location running.
+- **TIC 103808882** (Gaia DR3 1072320567782279936; G 15.64, 91 pc, RUWE 1.01; R 0.28 R_sun): four transits of
+  9,770 +- 1,272 ppm, remarkably consistent (chi2 0.44/3), odd/even 0.5 sigma; ~3.1 R_earth at 0.41 S_earth
+  (conservative HZ). Nearest Gaia neighbour G 16.65 at 24 arcsec.
+- **TIC 207442543** (Gaia DR3 1429806849201063936; G 15.31, 75 pc, RUWE 0.97; R 0.28 R_sun): seven transits,
+  6,370 +- 870 ppm (chi2 10.4/6), odd/even 0.9 sigma; ~2.45 R_earth at 0.37 S_earth (conservative HZ).
+- TIC 436616370 (63 pc, RUWE 1.04): `vet.py` fails (no out-of-transit data in one transit window); three transits
+  at 2.4% depth, ~3.5 R_earth at 0.34 S_earth.
