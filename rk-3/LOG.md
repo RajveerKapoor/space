@@ -1405,3 +1405,29 @@ catalogued signal):
 P = 15.345 d, five transits, 8,557 +- 1,138 ppm (chi2 9.0/4); ~2.0 R_earth at 0.86 S_earth (between the
 runaway-greenhouse 14.5 d and maximum-greenhouse 40.2 d periods: conservative HZ, near its inner edge). Checks to
 follow.
+
+### 37.1 TIC 306404119 = LP 409-42: a "likely planet" of ~1.5 Earth radii in the conservative habitable zone
+
+- **Pixel location**: +0.9 +- 5.1 E, +7.5 +- 4.7 N arcsec (S42 and S70, amplitude SNR > 2): on the target (chi2 2.6);
+  every Gaia star within 60 arcsec rejected (G 17.5-20.4 at 34-55 arcsec: chi2 72-108).
+- **Background test**: SPOC two-minute, 4 transits (3 quiet): quiet SAP 2,079 +- 503, **raw 2,025 +- 469**, background
+  change 71 +- 160; TESS-SPOC FFI, 4 (3 quiet): SAP 1,960 +- 536, raw 1,993 +- 497, background 25 +- 161. Passes:
+  the dip is in the photons, not in the background subtraction.
+- **Two-minute MCMC** (free stellar density; 1,273 points, 4 transits): P = 21.48462 +- 0.00023 d, T0 = 3218.1713 +-
+  0.0065 BTJD, **Rp/R* = 0.0544 (+0.0054/-0.0051)**, b = 0.33 (+0.32/-0.23), T14 = 1.66 (+0.33/-0.32) h, stellar
+  density 27 (+25/-16) solar (TIC 13.7: consistent), grazing fraction 4%.
+- **30-min MCMC with the TIC density prior**: Rp/R* = 0.0563 (+0.0066/-0.0062), **Rp = 1.59 (+0.19/-0.17) R_earth**,
+  b = 0.65 (+0.14/-0.26), stellar density 14.6 +- 4.1 (TIC 13.7).
+- **TRICERATOPS** (two-minute light curve, apertures of Sectors 42, 43, 70, 71): **FPP 0.167 +- 0.002, NFPP 0**
+  (TP 0.728 with Rp 1.63 R_earth; STP 0.155, PTP 0.107; every eclipsing-binary scenario < 0.01). **Variant B** (plus
+  the conservative Gaia-based contrast curve): **FPP 0.122 +- 0.004, NFPP 0** (TP 0.798, STP 0.114, PTP 0.075).
+  -> **"likely planet"**; not validated (FPP > 0.015), the remaining risk being an unresolved bound companion, which
+  Gaia's RUWE of 1.08 also argues against but TRICERATOPS does not use.
+- **Novelty**: SIMBAD knows the host as **LP 409-42** (high-proper-motion star, no spectral type); ExoFOP has no TOI,
+  CTOI or follow-up; no catalogued TESS signal of any period; a web search finds no planet report.
+- **Summary: TIC 306404119.01 / LP 409-42 b (candidate) - P = 21.4846 d, Rp = 1.5-1.6 R_earth, S = 0.78 S_earth,
+  conservative habitable zone, around an M3-M4 dwarf 35.3 pc away (Tmag 12.7, Ks ~9).** At ~1.5 R_earth it sits at
+  the rocky side of the radius valley for M dwarfs. Of all candidates in this search it is the smallest one with a
+  well-measured radius inside the conservative HZ, and the nearest such host.
+- Next predicted transits (UTC, +-0.35 h): **2026-12-03 20:11**, 2026-12-25 07:48, 2027-01-15 19:26,
+  2027-02-06 07:04 ([results/candidates/TIC306404119/](results/candidates/TIC306404119/)).

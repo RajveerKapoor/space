@@ -1,0 +1,37 @@
+{
+ "tic": 306404119,
+ "runs": [
+  {
+   "run": 0,
+   "FPP": 0.1265442031250239,
+   "NFPP": 0.0
+  },
+  {
+   "run": 1,
+   "FPP": 0.11667108346884558,
+   "NFPP": 0.0
+  },
+  {
+   "run": 2,
+   "FPP": 0.12274428888141509,
+   "NFPP": 0.0
+  }
+ ],
+ "FPP_mean": 0.12198652515842819,
+ "FPP_std": 0.004066142916918513,
+ "NFPP_mean": 0.0,
+ "NFPP_std": 0.0,
+ "sectors": [
+  42,
+  43,
+  70,
+  71
+ ],
+ "dropped_lc_sectors": [],
+ "depth": 0.0024,
+ "period": 21.4848608,
+ "lc": "two-minute",
+ "cleared": [],
+ "contrast_curve": "../work/tric/gaia_contrast_conservative.txt",
+ "plx": null
+}
