@@ -2394,3 +2394,20 @@ promising long, high-theta_E ones:
 - the lens is demonstrably dark;
 - two independent theta_E estimates agree;
 - the mass is in the BH range.
+
+#### Correction and paper (2026-12-02 evening)
+
+- **Correction to the text above.** Gaia did **not** observe the peak of OGLE-2015-BLG-0142. Its nearest epochs are
+  2015-09-02 and 2015-10-24 on the rise (A ~ 2.4 and 4.2), then 2016-03-08. The peak (2015-12-13/14) fell near solar
+  conjunction and was observed by no one.
+- **Gaia + KMTNet only** (no OGLE photometry; `dr4_ml_multi.py`, BLEND_FLOOR = 0.5):
+  - tE = 221 (198-248) d, u0 = 0.085, pi_E = 0.060 (0.048-0.074).
+  - The parallax is detected at delta chi2 = 34 over a no-parallax fit; the competing local minimum is worse by
+    delta chi2 = 100 before error rescaling.
+  - M = 5.6 (3.8-7.8) M_sun with Gaia's theta_E, or 4.7 (2.4-7.5) with the refitted theta_E = 2.3 +- 1.1 mas;
+    P(M > 3) = 0.94 / 0.76.
+  - D_L = 3.5 (2.8-4.5) kpc. A main-sequence lens of that mass would be G ~ 12.5-13 against the 19.05 baseline.
+- **Paper.** Written as `paper/` in two versions:
+  - `paper_noOGLE.pdf` (Gaia + KMTNet; publishable under both data policies);
+  - `paper_withOGLE.pdf` (all three surveys; a draft for the OGLE team, since OGLE asks to be contacted before its
+    EWS photometry is used in publications).
