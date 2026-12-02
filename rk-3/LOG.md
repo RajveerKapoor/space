@@ -2458,3 +2458,8 @@ measured its satellite parallax:
 - **With a spectrograph:**
   - a composite-spectrum test of the impostor 1972851209762785664 (December–mid-January only);
   - RVs of Gaia-BHOI-126 from late February.
+
+**Not completed: mass-gap astrometric orbits (1 < f_M,a < 2 M☉) and DR4 acceleration solutions.** Both queries
+(`blackhole/dr4_massgap_query.py`, `blackhole/dr4_accel_query.py`) were retried for several hours on 2026-12-02. They
+were stopped because ESA's Gaia archive refused anonymous jobs (limit of 50 queued per user) and the ARI mirror's
+async jobs never finished. They can be rerun as-is once the archive frees up, or with a logged-in ESA account.
