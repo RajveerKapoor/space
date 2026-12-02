@@ -1967,3 +1967,52 @@ Across all 168 heavy dark-companion astrometric systems:
 - **Verdict.** The companion supplies a substantial share of the light, roughly 15-25 % in G for plausible masses.
   It is a luminous, more massive star (most plausibly an early-B main-sequence star, perhaps after mass transfer),
   **not a black hole**, even though Gaia's mass table says no flux from the companion is allowed.
+
+**Light test of this star (`dr4_light_test.py`, below).** At Gaia's m1 = 5.2 M_sun, M2 = 12.1 M_sun (11.5-13.1)
+and beta_obs = 0.18 (0.15-0.22). A single main-sequence star of 12 M_sun would supply 0.50 of the light, twin
+6 M_sun stars 0.27. So the companion is clearly luminous, yet ~3x fainter than a normal star of its dynamical mass.
+That, together with the failed [M/H] = -3.8 photometric fit (a composite spectrum), resembles the black-hole
+impostors LB-1 and HR 6819: a bloated, stripped low-mass star orbiting a B/Be star, in which the "giant" is far
+lighter than its luminosity suggests. In any case it is not a black hole.
+
+### 48.7 All 51 orbit-derived m2 > 3 M_sun systems against the DR4 RVs, and the luminous-companion test
+
+- **RV test** (`results/blackhole/dr4/rvtest_51_m2direct_gt3.csv`; cached orbits, J2017.5 phase).
+  - **42 orbits confirmed** with 0.6 < K_fit/K_pred < 1.25: chi2 drops from 10^2-10^6 to roughly the number of
+    RVs.
+  - **5 inconsistent with RV**: 4053747020535962624, 3130230478098419584, 5864090033843009280, 4260349584719779328,
+    and the "mass-gap" A star 4044526172423743488.
+  - **4 have no usable RVs**: 6055569399626877056 (a 26,600 K B star), 5313528758879725952, 5258969033399679872, and
+    1972851209762785664, which was recovered with its flagged epochs (48.6).
+- **Who they are.** Almost all of the 42 are luminous red or yellow giants, M_G = -1 to -4.7, with the giant-mass
+  warning (flag M). Gaia gives m1 = 2.4-6.4 M_sun, and the companions come out 1-2x heavier.
+- **Luminous-companion test** (`blackhole/dr4_light_test.py`).
+  - The photocentre/RV comparison gives the companion's share of the G light, beta_obs = B (1 - a0 / (a1 x
+    parallax)).
+  - It is compared with one main-sequence star of mass M2 and with two stars of M2/2 (an inner binary), using a
+    mass-M_G table (Mamajek), the primary's M_G from G, parallax and A_G, and Monte Carlo errors.
+  - Positive controls: Gaia BH1, M2 = 11.8 M_sun (7.2-18.4), beta_obs = 0.05 (84th percentile 0.19), dark at
+    P = 1.00. Gaia BH2, M2 = 8.4 M_sun, beta_obs = -0.07, dark at P = 1.00.
+  - With Gaia's m1, about 35 of the 42 look "dark", with beta_obs ~ 0 against 0.1-0.3 predicted for a normal
+    companion.
+  - Black holes are far too rare for that to be real, so this is a systematic.
+- **The systematic is the giant mass** (`blackhole/dr4_lowm1.py`, `lowm1_robustness_42.csv`).
+  - A luminous red giant can be a ~1 M_sun star near the RGB tip or on the AGB just as well as a 3-6 M_sun giant, and
+    the isochrone mass chain cannot tell them apart.
+  - Redoing every system with m1 = 0.9 M_sun, the lightest giant possible in a Hubble time:
+    - every companion drops to 1.5-3.8 M_sun (the m1 -> 0 floor is 0.6-2.5);
+    - a normal main-sequence companion of that mass would supply only 1-9 % of the light next to such a bright
+      giant, too little to tell from beta_obs ~ 0.
+  - The controls stay robust under the same test: BH1 M2(0.9) = 11.8 M_sun and BH2 8.3 M_sun, both dark at
+    P = 1.00.
+- **Verdict for this channel: no robust new black hole.** Every apparent dark heavy companion to a giant can be an
+  ordinary star if the giant is a low-mass star, and DR4 alone cannot rule that out.
+- **The best of them**, which keep M2(m1 = 0.9) above 3 M_sun at the median:
+  - 3033552722779458304: G 9.5 A-type bright giant, P = 1,119 d, M2 = 3.8 M_sun (16th percentile 3.4).
+  - 2165577215661667840: G 11.1 AGB long-period variable, P = 454 d, 3.6 (3.6).
+  - 5865217647344332928: G 12.0, P = 2,232 d, 3.5 (3.2).
+  - 5350435825181969408: G 13.1, P = 1,530 d, 3.3 (3.1).
+  - Even these allow a main-sequence companion at m1 = 0.9 (predicted beta 0.02, consistent with the measurement).
+  - They would need an independent giant mass (asteroseismology, or a spectroscopic gravity plus radius) to become
+    candidates.
+- **4504345031869793152**, the best case before this test, drops to M2 = 2.2 M_sun at m1 = 0.9.

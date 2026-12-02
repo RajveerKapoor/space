@@ -31,6 +31,8 @@ J2017_5 = 2739.375
 
 def fit_K(row, ep):
     c = clean(ep)
+    if len(c) < 8:  # too few valid epochs: also use reason-8/512 epochs (see dr4_epoch.clean)
+        c = clean(ep, lenient=True)
     t, v, e = c.obs_time_rv.values, c.radial_velocity.values, c.radial_velocity_error.values
     shape = rv_model(t, row.period, 1.0, row.eccentricity, np.radians(row.arg_periastron),
                      row.t_periastron + J2017_5, 0.0)

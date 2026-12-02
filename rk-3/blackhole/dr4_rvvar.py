@@ -21,6 +21,6 @@ WHERE grvs_mag < 12 AND rv_nb_stat_transits_robust >= 12 AND rv_std_dev_robust >
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    d = query_async(Q)
+    d = query_async(Q, base="https://gea.esac.esa.int/tap-server/tap/async")
     d.to_csv(os.path.join(OUT, "rvvar_bright.csv"), index=False)
     print(len(d), "rows ->", os.path.join(OUT, "rvvar_bright.csv"))
