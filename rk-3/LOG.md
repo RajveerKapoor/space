@@ -2208,3 +2208,94 @@ exception:
 - **Verdict: BHOI-126 holds up as a dark companion of 3.1-6.7 M_sun, i.e. a black hole.** This is stronger than
   Gaia's "uncertain" label, but the object is in Gaia's published list, so it is not a new discovery. It deserves a
   high-resolution spectrum, to exclude any trace of a second spectrum, and an independent giant mass.
+
+### 49.3 Isolated black holes: Gaia DR4 microlensing with astrometric Einstein radii
+
+**The table.** `gaiadr4.vari_microlensing` has 1,360 events, saved as
+`results/blackhole/dr4/vari_microlensing.csv`. Its "Level 3" fit to the epoch astrometry gives the angular
+Einstein radius theta_E. With the microlensing parallax pi_E, the lens mass is M = theta_E / (kappa pi_E),
+kappa = 8.144 mas/M_sun, and the lens distance follows from pi_rel = theta_E pi_E.
+
+**What the documentation says** (read through a web agent):
+- Level 2 = photometric parallax fit, no blending.
+- Level 3 = a linear fit to the AL epoch astrometry, with the Level-2 parameters fixed; its theta_E errors are
+  "optimistic".
+- The Level-2 parallax errors are zero for 763 of 1,360 rows, a listed DR4 known issue ("several errors are
+  equal to 0").
+- The chapter's Table 15.7 lists 36 "highly tentative" dark-lens candidates: 11 BH-range, 17 NS-range,
+  8 brown-dwarf-range. It was built from G0 < 19, theta_E/sigma > 1, visual inspection, tE > 40 d and
+  **pi_E/sigma_piE > 1**.
+- That last cut excludes events whose pi_E is consistent with zero, i.e. the most massive lenses.
+- The companion paper is "expected 2027".
+
+**My own parallax fits** (`blackhole/dr4_ml_fit.py`):
+- Point-source point-lens model with annual parallax (geocentric formalism), fitted to the Gaia G epoch photometry
+  (DataLink EPOCH_PHOTOMETRY), with free or no blending, emcee posteriors.
+- Positions are decoded from the source_id HEALPix level-12 index (checked on Gaia BH4 to 0.01 deg), because the
+  TAP services refused coordinate queries.
+- **Validation:** 6059816980526317568 gives pi_E = 0.2768 with Gaia's no-blending convention, against Gaia's
+  0.2749. 5842035376687579904 gives 0.66 +- 0.11, against 0.559.
+
+**Events whose catalogue pi_E is tiny (implying 20-600 M_sun)** are all artefacts: refitting gives ordinary
+pi_E.
+- 4102798575018377600: pi_E 0.4-0.66, M ~ 0.3-0.5.
+- 4254983555662524288: pi_E 0.28, M ~ 0.8.
+- 4120111897425615616: pi_E ~ 1.0, M ~ 0.6.
+- 4123609924935863040: pi_E > 2, M < 0.5.
+- 4059326835886778240: M ~ 0.5-0.9.
+- 5300280227888771712: pi_E 1.35, M ~ 0.7.
+
+Others are inconclusive because blending and pi_E are degenerate (equal chi2 at fs ~ 0.1 and fs = 1):
+1824543515127797376 (M 1.7 or 3.2) and 4060931336940814848 (M 2.0 or 4.9; OGLE-2016-BLG-0428 at 22 arcsec).
+
+#### OGLE-2015-BLG-0142 = Gaia DR4 4042386316815947648: a dark lens of ~3-4 M_sun, a candidate isolated black hole
+
+- **Event.** RA 17:56:35.58, Dec -33:56:22.6 (l = 356.89, b = -4.57; bulge, near Baade's window).
+  - Matched to OGLE EWS OGLE-2015-BLG-0142 within the 21 arcsec source_id pixel. Peak 2015-12-16 in both OGLE's and
+    my fits.
+  - OGLE's standard fit: tE = 239.8 +- 1.8 d, u0 = 0.108, fbl = 1.000. Baseline I = 17.83, G0 = 19.05.
+  - **Gaia's dark-lens table excluded it**: their G0 < 19 cut.
+  - No published analysis found (web search; CDS was unreachable all session).
+- **Photometric parallax** (`blackhole/dr4_ml_joint.py`).
+  - Data: OGLE I-band EWS photometry (665 points, 2010 to 2015-11-04; covers the baseline and the whole rise) plus
+    Gaia G (57 points; covers the December peak, when the bulge was unobservable from the ground, and the
+    2016-17 decline).
+  - Fit: shared trajectory, per-dataset fluxes, errors rescaled by 1.55 (OGLE) and 2.48 (Gaia).
+  - The u0 < 0 branch is worse by delta chi2 = 55.
+  - Result (free blending): tE = 206 (200-215) d, u0 = 0.074, pi_E = (N -0.076, E +0.033), |pi_E| = **0.083
+    (0.066-0.100; 2.3-97.7 %: 0.050-0.118)**.
+  - Without blending: |pi_E| = 0.072 (0.056-0.087).
+  - Gaia-only fits agree: 0.082-0.089, or 0.081 with errors inflated x2.5.
+- **theta_E.** Gaia Level 3 gives 2.73 +- 0.73 mas, but computed with Gaia's own trajectory (pi_E 0.16, u0 -0.029).
+  - Independently, refitting the 54 transits of DR4 epoch astrometry (per-CCD AL centroids, excess noise added in
+    quadrature; `blackhole/dr4_ml_astro.py`) with each joint-fit trajectory gives **theta_E = 2.05-2.38 +- 0.9-1.0
+    mas**.
+  - The lensing term improves chi2 by 5.3 (a ~2.3 sigma astrometric detection). theta_E > 0 in 98 % of draws.
+  - The 5-parameter astrometric fit alone has chi2 = 68 for 49 dof.
+- **Mass.**
+  - With Gaia's theta_E: M = 4.0 (2.8-5.6) M_sun, P(M > 3) = 0.80, P(M > 1.4) = 0.991.
+  - With my astrometric theta_E (mixture of the two perpendicular-sign conventions the astrometry cannot
+    distinguish, delta chi2 = 0.1): M = **3.2 (1.5-5.2) M_sun**, P(M > 3) = 0.54, P(M > 2) = 0.77, P(M > 1.4) = 0.86.
+- **Lens distance.** pi_rel = theta_E pi_E ~ 0.2 mas plus a bulge source at ~0.12 mas gives D_L = 3.3 (2.4-4.8) kpc.
+  The relative proper motion theta_E / tE ~ 4 mas/yr, ~60 km/s: an ordinary disk lens.
+- **Dark-lens test.**
+  - The OGLE blend flux is <= 5.6 % of the baseline I flux (97.7th percentile); the best fit is slightly negative.
+  - A main-sequence lens heavier than ~0.65 M_sun at that distance would exceed it (M_I from Mamajek, A_I 0.3-1.2).
+  - 100 % of the posterior samples with M > 1.4 M_sun would be visibly too bright as stars. **The lens is dark.**
+- **Interpretation.**
+  - Black hole (M > 3 M_sun): 54-80 %, depending on which theta_E is used.
+  - Neutron star or mass-gap object (1.4-3 M_sun): ~20-30 %.
+  - White dwarf: ~1-14 %.
+- **Strength and caveats.**
+  - pi_E is now well measured (20 %). theta_E is only a ~2.3-3.8 sigma astrometric detection, so the mass is
+    uncertain by ~50 %.
+  - The event lies near the faint end of Gaia's astrometric reach, in a crowded field.
+  - Gaia's G-band photometric errors are underestimated by ~2.5x.
+- **What would settle it:**
+  - KMTNet/MOA data for the 2016 decline;
+  - a careful joint photometric + astrometric fit;
+  - HST/JWST/AO imaging years after the event, to look for lens light (a dark lens shows none) and measure the
+    lens-source separation, as done for OGLE-2011-BLG-0462.
+
+Files: `results/blackhole/dr4/microlensing/` (fits, chains, mass samples). The OGLE photometry is not
+redistributed: OGLE requests contact before any publication use.

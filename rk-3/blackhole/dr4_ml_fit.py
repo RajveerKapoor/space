@@ -152,10 +152,18 @@ def fit(sid, row, nwalk=32, nstep=3000, seed=0, blend=True):
     ev = Event(sid, t[keep], f[keep], fe[keep], t0g, blend)
     # MCMC
     rng = np.random.default_rng(seed)
-    p0 = best.x + rng.normal(0, [1, 0.01, 0.02, 0.02, 0.02], (nwalk, 5))
-    p0 = np.array([p if np.isfinite(ev.lnprob(p)) else best.x for p in p0])
+    p0 = []
+    scale = np.array([1, 0.01, 0.02, 0.02, 0.02])
+    while len(p0) < nwalk:  # every walker must start at a distinct, valid point
+        p = best.x + rng.normal(0, scale)
+        if np.isfinite(ev.lnprob(p)):
+            p0.append(p)
+        else:
+            scale = scale * 0.7
+            if scale[0] < 1e-6:
+                p0.append(best.x + rng.normal(0, 1e-6, 5))
     s = emcee.EnsembleSampler(nwalk, 5, ev.lnprob)
-    s.run_mcmc(p0, nstep, progress=False)
+    s.run_mcmc(np.array(p0), nstep, progress=False, skip_initial_state_check=True)
     ch = s.get_chain(discard=nstep // 2, thin=5, flat=True)
     lp = s.get_log_prob(discard=nstep // 2, thin=5, flat=True)
     piE = np.hypot(ch[:, 3], ch[:, 4])
