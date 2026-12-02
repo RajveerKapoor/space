@@ -2146,3 +2146,65 @@ What would still be worth doing (beyond DR4 alone):
   (48.7).
 - Gaia's acceleration and spectroscopic-trend solutions, which the paper names as unexplored.
 - The bootstrap on epoch astrometry (paper, Appendix A) for the remaining long-period dark-companion orbits.
+
+## 49. Continuing the black-hole hunt: Gaia's own list re-tested, and isolated black holes in microlensing (2026-12-02, from ~14:00 UTC)
+
+The user asked to keep hunting "by any means", and to document any other major findings along the way. Gaia's
+paper (48.9) names what it left out: lower mass functions, acceleration and trend solutions, and the epoch data
+themselves. Four new lines of attack:
+
+### 49.1 All 119 orbit-based entries of Gaia's BH table against their DR4 epoch RVs
+
+`dr4_astro_rvtest.py` (J2017.5 phase, both omega signs) on every Orbital / AstroSpectroSB1 entry of
+`bh_two_body_orbit`; 54 have >= 5 RVs (`results/blackhole/dr4/rvtest_gaia_bh_table.csv`).
+
+- **All 8 solid BHs with RVs pass:** K_fit/K_pred = 0.85 (BH15), 0.88 (BH17), 0.93 (BH2), 0.94 (BH12), 0.95 (BH1),
+  0.96 (BH26), 0.97 (BH3), 0.99 (BH4).
+- **All 16 that Gaia refuted as "inconsistent with RV" fail** (0.00-0.13), as Gaia found. The bad-bootstrap
+  refutations with RVs also fail (<= 0.5, except BHOI-067: 0.85 but reduced chi2 ~ 80, a luminous m1 = 5.8 giant).
+  **No refuted candidate is resurrected.**
+- **Gaia's 18 "uncertain" (confidence 2) candidates with RVs** split three ways (new information):
+  - RVs do **not** support the astrometric orbit (K ratio 0.28-0.42): **BHOI-123** (6907829587034411520),
+    **BHOI-072** (4060423843624457728), **BHOI-085** (5241913370370766848).
+  - The companion supplies light (K ratio 1.20-2.02): **BHOI-107** (5858879379518839168), **BHOI-075**
+    (4156798541685865984; beta/B = 0.26), **BHOI-111** (5876932703214903296).
+  - Dark-consistent (0.74-1.09): BHOI-057, -042, -094, -109, -037, -046, -126, -041, -096, -044, -074, -043.
+
+### 49.2 Mass floors and light tests for the dark-consistent "uncertain" candidates
+
+`dr4_lowm1.py` on the solid BHs plus the uncertain candidates with m1 given (`gaia_bh_table_light_lowm1.csv`).
+
+**The mass floor.** M2,floor = f(M) / sin^3 i comes from the epoch-RV semi-amplitude and the astrometric
+inclination. It holds even for a massless luminous star. It exceeds 3 M_sun for:
+- BHOI-096: 10.6 (G = 6.2);
+- BHOI-043: 5.3;
+- BHOI-057: 4.5;
+- BHOI-044: 4.1;
+- BHOI-094: 4.0;
+- BHOI-109: 3.5;
+- BHOI-041: 3.3;
+- BHOI-037: 3.2;
+- BHOI-126: 3.1.
+
+These companions are heavier than any neutron star whatever the luminous star's mass. For most of them, though,
+the luminous star is very bright (M_G -1 to -6). A 4-6 M_sun main-sequence companion would then add only 1-7 % of
+the light, so the light test cannot decide. They stay "uncertain".
+
+**Gaia-BHOI-126 = Gaia DR4 4050270953275933440** (RA 270.6092, Dec -29.5821, toward the bulge; G = 12.63) is the
+exception:
+- **Orbit:** AstroSpectroSB1, P = 183.71 d, e = 0.39, i = 75 +- 4 deg, a0 = 0.336 mas, parallax 0.339 +- 0.013 mas.
+- **Primary:** K giant, M_G,0 = -0.72, (BP-RP)_0 = 1.16; Gaia m1 = 3.07 M_sun (isochrones). Gaia classified it
+  "uncertain" only because M2,lower = 4.8 <= 2 M1.
+- **RVs:** 28 DR4 epoch RVs give K = 57.3 km/s against K_pred = 61.6 for a dark companion (ratio 0.93; chi2
+  5,261 -> 67 -> 38).
+- **Mass floor:** >= 3.1 M_sun for any m1. 4.5 M_sun at m1 = 0.9 (the lightest possible giant), 6.7 at Gaia's m1.
+- **Light:** the companion supplies beta <= 0.10 (84th percentile) of the G light. Independently, Gaia's own
+  combined fit gives a flux ratio of 0.05 (upper 0.16). At m1 = 0.9 a single 4.5 M_sun main-sequence companion
+  would supply ~0.5, and twin 2.25 M_sun stars ~0.2-0.25. So a single star is excluded, and a twin pair is
+  disfavoured (P = 0.976 dark vs twin pair).
+- **Other options:** white dwarfs cannot reach 3.1 M_sun even in a pair. A neutron star plus ordinary star would
+  itself contain a compact object. The remaining loophole is an exotic, stripped, very low-mass (~0.3 M_sun)
+  bloated primary: even then M2 ~ 3.4 and a twin pair (beta ~ 0.2) is still disfavoured.
+- **Verdict: BHOI-126 holds up as a dark companion of 3.1-6.7 M_sun, i.e. a black hole.** This is stronger than
+  Gaia's "uncertain" label, but the object is in Gaia's published list, so it is not a new discovery. It deserves a
+  high-resolution spectrum, to exclude any trace of a second spectrum, and an independent giant mass.
