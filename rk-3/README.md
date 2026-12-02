@@ -154,8 +154,27 @@ for pulsators, hot stars, blended double-lined spectra, eclipsing binaries and o
 - Its best candidates collapse under APOGEE's precise infrared velocities, where they exist: Gaia's summary
   amplitudes are 1.3–90× too large, and the real minimum companion masses are 0.01–0.6 M☉.
 - No new black hole is claimed.
-- Gaia DR4 (scheduled for 2 December 2026) will provide the epoch velocities needed to do this properly; the scripts
-  are ready for it.
+
+**Gaia DR4 (released 2 December 2026; LOG.md §48).** Gaia's own paper lists 26 solid black holes, 29 uncertain and
+71 refuted. The search here aimed at what that paper did not cover. It used DR4's new per-transit radial velocities
+to refit or test every orbit independently. The fitter recovers Gaia BH4, and BH1 and BH2 pass the consistency
+tests.
+
+| Track | Searched | Result |
+|---|---|---|
+| Dark-companion astrometric orbits outside Gaia's list | 92 → 51 → 42 RV-confirmed | All are giants whose "black-hole" masses depend on the giant's mass; with a 0.9 M☉ giant every companion is 1.5–3.8 M☉ and could be an ordinary star |
+| RV-only orbits below Gaia's cuts | 234 refitted | 5 with mass function > 3 M☉; all refuted |
+| Stars with large RV swings, from their epoch RVs | 114,711 → 3,886 → 74 | 4 apparent heavy companions; all refuted, three by the missing astrometric wobble their RVs demand |
+| Ellipsoidal "compact companion" variables | 4,609 → 28 | No coherent orbits |
+
+- **No robust new black hole is found in DR4** beyond Gaia's own list.
+- **By-products:**
+  - Gaia's `nss_masses` overstates companion masses about threefold for astrometric orbits longer than the
+    ~1,900-day baseline.
+  - The RVs alone set a minimum astrometric wobble, which disposes of RV-only black-hole claims cheaply.
+  - Gaia DR4 1972851209762785664 (G 8.3, P = 140.8 d, f(M) = 4.7 M☉) has a luminous yet underluminous massive
+    companion: a probable stripped-star + B-star binary of the LB-1/HR 6819 kind.
+- **Code and results:** `blackhole/dr4_*.py`, [results/blackhole/dr4](results/blackhole/dr4/).
 
 ## How it works
 

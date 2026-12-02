@@ -2072,3 +2072,77 @@ giant mass is free), consistent with 48.7.
 already under way from ~11:15 UTC and is covered by tracks A-D in this section. The DR3-era scripts
 dark_companions.py, rv_consistency.py and sb1_consistency.py are superseded by the DR4 tools, which use epoch RVs
 directly instead of summary statistics.)
+
+### 48.10 Track A: Gaia's RV-only (SB1) orbits outside their cuts, refitted from the epochs
+
+- **Sample.** 694 SB1 orbits with m2_lower > 3 M_sun and > m1, outside Gaia's BH table. Priority subset: m1 < 3,
+  Teff < 7,500 K, not a pulsator class, giving 234. 195 had >= 8 valid epochs.
+- **Refit** (`dr4_sb1_vet.py`, `results/blackhole/dr4/sb1_refits_priority.csv`). A free-period fit recovers Gaia's
+  period (within 2 %) for only **47 of 195**. Most are giants, many are eclipsing (a luminous companion) or
+  ellipsoidal.
+- **The robust quantity is f(M)**, the companion mass for a massless primary. Five reproduced orbits have
+  f(M) > 3 M_sun, and **all five fall outside Gaia's own cuts** (significance <= 20 and/or <= 20 good RVs):
+
+| Gaia DR4 | Star | P (d) | K (km/s) | f(M) | Test | Verdict |
+|---|---|---:|---:|---:|---|---|
+| 6598609362108241280 | K dwarf, G 13.0, 232 pc | 15.58 | 167 | 4.7 | needs >= 0.88 mas wobble; astrometric excess noise 0.15 mas (RUWE 1.98). Environment pipeline: a G 16.8 neighbour at 0.68 arcsec (parallax 3.35 mas) shares its transits, and SEAPipe finds 2 components | **refuted**: neighbour contaminates the RVS spectrum, no astrometric signal |
+| 3430457002856349952 | cool giant, 3,960 K, M_G -2.0, 5.7 kpc | 91.6 | 80 | 4.8 | radius ~61 R_sun exceeds its Roche lobe (~39-45 R_sun) for that orbit | not a detached dark-companion orbit; if real, an interacting binary |
+| 2931899058859494144 | F dwarf, 7,190 K, G 13.8 | 10.7 | 178 | 4.1 | folded RVs: 8/45 epochs > 3 sigma off, sign-alternating jumps of 150-250 km/s, errors 18-90 km/s | **refuted**: incoherent (double-lined peak switching or failed RVs) |
+| 5640795165065527040 | F dwarf, 6,780 K, G 14.5 | 8.1 | 200 | 4.1 | the same: 6/33 epochs > 3 sigma off | **refuted** |
+| 339374984153619840 | eclipsing, G 12.1 | 63 | 123 | 12.2 | RUWE 3.5, 16 % multi-peak images, 23 km/s RV errors | **refuted**: blend |
+
+### 48.11 Track B: stars with large RV variability (with or without an NSS orbit), from their epoch RVs
+
+- **The table.** `gaiadr4.all_source_rvs` gives 114,711 bright RV variables (G_RVS < 12, >= 12 transits,
+  sigma_RV > 30 km/s and > 6x the mean error; ESA async job; `rvvar_bright.csv`).
+  - 113,154 have >= 1 deblended transit, so DR4 needs a fractional cut (< 20 % deblended).
+  - Mira-like pulsators (G_RVS amplitude > 0.15 mag, templates < 3,800 K) dominated the first ranking and are
+    removed.
+- **Screen.** 3,886 clean stars (`rvvar_clean_screen.csv`). The Roche-limited minimum companion mass (m1 = 1) with
+  K_est = sqrt(2 (sigma^2 - err^2)) exceeds 1 M_sun for 74, 3 M_sun for 16 and 5 M_sun for 8.
+- **Epoch fits of the 74** (`dr4_rvvar_fit.py`, `rvvar_top74_fits.csv`; 62 with epochs, 12 with none returned by
+  DataLink):
+  - Most fail: reduced chi2 of 20-700 (noise or pulsation), or periods the primary's Roche lobe forbids.
+  - Clean orbits (reduced chi2 < 2) have small mass functions (<= 0.3 M_sun), with three exceptions:
+
+| Gaia DR4 | Fit | Test | Verdict |
+|---|---|---|---|
+| 6161594446875347328 | P = 284.6 d, K = 66, f(M) = 8.4 (13 RVs; period kept in 11/13 jackknife fits; shuffle FAP 0/100) | 6,060 K subgiant at 633 pc. The RVs alone give a1 sin i = 1.72 AU, i.e. >= 2.7 mas of wobble; Gaia measures RUWE 1.02 and excess noise 0.03 mas | **refuted** (no astrometric signal; the 27 km/s line width suggests a twin double-lined pair) |
+| 5878720753964339200 | P = 79.7 d, K = 223, e = 0.86, f(M) = 12.3 (12 RVs) | one epoch at +354 km/s, the other eleven at 15-24 km/s; jackknife f(M) 0-628 | **refuted** (single outlier) |
+| 2178494828017267072 | P = 2,040 d, K = 55, f(M) = 31.8 (31 RVs, smooth trend) | Gaia: a 14,400 K **Be star** (BE\|GCAS) measured with a 6,500 K template; a1 sin i ~ 10 AU means ~6 mas of wobble at 1.7 kpc, but Gaia's only astrometric orbit has a0 = 0.06 mas (at P = 140 d) | **refuted** (Be-disk RV cycles and template mismatch) |
+
+- Also checked: 6734611563148165632.
+  - Clean circular orbit: P = 14.345 d, K = 105 km/s, reduced chi2 1.3, f(M) = 1.71 M_sun. It is a Gaia SB1
+    with significance 62, excluded from Gaia's list only by having 12 good RVs.
+  - The star is a 10,200 K A-type subgiant at 980 pc, M_G = -0.5, about 2.5-3 M_sun, so M2 ~ 4 M_sun (< 2 M1).
+  - A dark companion requires >= 0.14 mas of photocentre motion, easily seen at G = 11. Gaia measures excess noise
+    0.017 mas (RUWE 1.01). The photocentre barely moves, so the companion is luminous. **Refuted.**
+- 5718917459085374464 (P = 33.5 d, f(M) = 1.3) is a reddened 16,000 K B star measured with a cool template: an
+  ordinary B-star binary.
+
+### 48.12 Conclusion of the DR4 search
+
+| Track | What it searched | Gaia's paper covered it? | Result |
+|---|---|---|---|
+| Gaia's list | `bh_two_body_orbit` | (is the paper) | 26 solid, 29 uncertain, 71 refuted: these are "discovered" |
+| C: dark astrometric orbits | nss_masses m2 > 3, dark, outside the list: 92 | partly (f_M,a > 2 only) | nss_masses overstates long-period m2 ~3x; 42 RV-confirmed orbits, all "uncertain" once the giant mass is free; no robust BH |
+| A: RV-only orbits | significance <= 20, <= 20 RVs, 3 < M2,min < 5: 234 refitted | no | 5 with f(M) > 3, all refuted (contamination, incoherent RVs, Roche overflow, blend) |
+| B: RV variables, from epochs | 114,711 bright stars -> 3,886 clean -> 74 fitted | no | 3 large-f(M) fits plus 1 clean mass-gap-like orbit, all refuted by the astrometric-signal test or as artefacts |
+| D: ellipsoidal compact companions | vari_compact_companion: 4,609 -> 28 bright | no | no coherent orbits |
+
+**No robust new black hole was found in Gaia DR4 outside the 126 systems Gaia itself published.**
+
+The most informative by-products:
+1. **Gaia's `nss_masses` overstates companion masses** for astrometric orbits longer than the baseline (median 3x).
+2. **A cheap, decisive test for any RV-only BH claim**: a1 sin i from the RVs alone sets a minimum photocentre
+   wobble, and Gaia's own RUWE and excess noise must show it. It disposed of five apparent BHs here.
+3. **Gaia DR4 1972851209762785664** (G 8.3, P = 140.8 d, f(M) = 4.7 M_sun): a luminous but underluminous massive
+   companion, a probable stripped-star + B-star binary (LB-1/HR 6819-like). Worth a spectrum.
+4. **Reusable tools**: DR4 epoch-RV access and calibration (J2017.5 periastron epoch; the 180 deg astrometric/
+   spectroscopic omega offset; behaviour of invalid-flag classes).
+
+What would still be worth doing (beyond DR4 alone):
+- Independent masses (asteroseismology, spectroscopic gravities) for the four giants that keep M2(m1 = 0.9) > 3 M_sun
+  (48.7).
+- Gaia's acceleration and spectroscopic-trend solutions, which the paper names as unexplored.
+- The bootstrap on epoch astrometry (paper, Appendix A) for the remaining long-period dark-companion orbits.
