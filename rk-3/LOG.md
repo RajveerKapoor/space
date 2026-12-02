@@ -2016,3 +2016,22 @@ lighter than its luminosity suggests. In any case it is not a black hole.
   - They would need an independent giant mass (asteroseismology, or a spectroscopic gravity plus radius) to become
     candidates.
 - **4504345031869793152**, the best case before this test, drops to M2 = 2.2 M_sun at m1 = 0.9.
+
+### 48.8 Track D: ellipsoidal variables with heavy unseen companions (`gaiadr4.vari_compact_companion`)
+
+The table gives Gomel et al.'s "modified minimum mass ratio" (mmmr): the smallest mass ratio a dark, non-eclipsing
+companion can have, given the ellipsoidal amplitude. `blackhole/dr4_compact.py` fetched every row with
+mmmr_one_sigma > 0.5: 4,609 stars (`results/blackhole/dr4/compact_companion_mmmr_gt05.csv`).
+- mmmr_three_sigma > 1 for 366 of them (none in Gaia's BH table).
+- The extreme values (mmmr 25-74) are faint (G 14.5-17), crowded bulge-direction stars: blends.
+- **Bright, usable subset** (mmmr_3sigma > 0.8, G < 14, >= 10 RVS transits): 28 stars, all toward the bulge
+  (RA 255-285 deg), all F-type (6,000-8,800 K, log g 3.5-4.0) with P = 0.3-1.6 d. That is the profile of W UMa
+  contact binaries, the method's textbook false positive.
+- **Their DR4 epoch RVs** (`blackhole/dr4_ell_rv.py`, circular fit at P_phot and 2 P_phot,
+  `ellipsoidal_bright_rvfits.csv`):
+  - The orbit fits are poor, with reduced chi2 15-560.
+  - The few clean fits (reduced chi2 1.5-3) have small mass functions, <= 0.26 M_sun.
+  - Free-period fits of the noisiest eight give K = 450-2,000 km/s at periods unrelated to the photometry, still
+    with reduced chi2 19-258: overfitted noise.
+  - The RVS velocities of these faint, crowded stars are dominated by catastrophic outliers.
+- **No candidate from this channel.**
