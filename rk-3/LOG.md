@@ -2342,3 +2342,55 @@ redistributed: OGLE requests contact before any publication use.
     test it decisively.
 - Files: `results/blackhole/dr4/microlensing/OGLE-2015-BLG-0142_multisurvey_*`. KMTNet and OGLE photometry are not
   redistributed.
+
+#### Systematic multi-survey checks of the other Gaia DR4 lensing events
+
+**Gaia's own 11 BH-range dark lenses** (Table 15.7), refitted from the Gaia G photometry
+(`ml_gaia_bh_lens_refits.csv`, `ml_piE_vs_gaia_lenses.csv`). Gaia's stored Level-2 parameters are heliocentric
+after a geocentric fit, and its chi2 uses another error model. So the fair test is the chi2 penalty, in my model on
+the same data, of forcing |pi_E| to Gaia's value (direction free), against leaving it free.
+
+| Gaia candidate | Gaia M (M_sun) | Penalty for Gaia's pi_E (delta chi2, effective) | Verdict |
+|---|---:|---|---|
+| **Arawnisia** 1863548552693642496 | 3.4 | **41.9 (~14)**; the data want pi_E ~ 0.8 | **refuted**: M ~ 0.13 M_sun |
+| Osirysia 6727552728557265536 | 3.4 | 7.6 (~5.6) | disfavoured, ~2.4 sigma |
+| Tuonysia 4274948109837878528 | 3.2 | 4.8 (~4.1) | disfavoured, ~2 sigma |
+| Tartarysia, Yamisia, Oyasia | 10.3, 6.5, 4.9 | 3-7 (1.4-2) | mildly disfavoured |
+| Izanamisia 4511290951726598656 | 5.8 | 1.6 | **supported**: pi_E 0.112 +- 0.013, M = 5.2 (4.5-6.0) |
+| Donnisia 4258874624245218304 | 3.4 | 0.0 | **supported**: M = 3.8 (3.3-4.3) without blending |
+| Erebysia, Ereshkysia, Hadysia | 4.4, 4.0, 4.0 | <= 1.6 | consistent |
+
+**All DR4 events vs OGLE EWS 2014-2020** (10,805 OGLE events parsed):
+- 301 Gaia events have an OGLE counterpart within 40 arcsec with peaks within 60 d; 27 of them have a significant
+  theta_E.
+- Joint OGLE + Gaia fits (`dr4_ml_joint_batch.py`, `ml_joint_ogle_gaia_batch.csv`) give mostly ordinary lenses
+  (M < 1).
+- Dark, NS-range lenses **not** in Gaia's table:
+
+| Gaia DR4 / OGLE | M (M_sun), median (16-84 %) | P(M > 1.4) | Note |
+|---|---|---:|---|
+| 4040599133555482496 / OGLE-2015-BLG-0233 | 2.3 (1.6-3.4) | 0.93 | |
+| 4040709973745011712 / OGLE-2018-BLG-1359 | 1.8 (1.4-2.4) | 0.84 | fs = 1.02 |
+| 4043405529565027072 / OGLE-2017-BLG-0019 | 2.0 (1.6-2.6) | 0.95 | poor OGLE fit |
+| 4060931336940814848 / OGLE-2016-BLG-0428 | 2.2 (1.7-2.7) | 0.96 | G0 = 19.4 |
+
+- Gaia's OGLE-matched candidates:
+  - **Yamisia** (OGLE-2015-BLG-0448) comes out at **1.5-2.4 M_sun**, not Gaia's 6.5: NS range rather than BH.
+  - **Velysia** (OGLE-2018-BLG-0417) is **2.6 (1.9-4.0) M_sun**, as Gaia found.
+
+**KMTNet 2016-2019** (11,489 events parsed): 257 Gaia events match, 55 of them with a significant theta_E. The
+promising long, high-theta_E ones:
+- 4063160287489483520 (KMT-2016-BLG-0127; theta_E = 3.67 +- 0.20 mas): Gaia photometry gives pi_E ~ 0.35, so
+  M ~ 1.3 M_sun.
+- 4063095725661430272: ordinary lens.
+- 4061090697405023616 (KMT-2016-BLG-1123) and 4050971720286842496 (KMT-2017-BLG-1236): the fits fall into the
+  extreme-blending degeneracy (source fraction 2-5 %, u0 ~ 0.001, tE at the 3,000-d bound).
+  - For KMT-2016-BLG-1123 the KMT errors need x15-18 rescaling, so the model does not describe those data.
+  - Their apparent 2-7 M_sun rely on 95-98 % of the light coming from something other than the source, possibly a
+    luminous lens. **Not credible BH candidates.**
+
+**Microlensing conclusion.** OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 is the only event where:
+- all three surveys agree;
+- the lens is demonstrably dark;
+- two independent theta_E estimates agree;
+- the mass is in the BH range.
