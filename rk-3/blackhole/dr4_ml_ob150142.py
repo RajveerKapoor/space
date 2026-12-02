@@ -24,11 +24,15 @@ import dr4_ml_fit as M
 SID = 4042386316815947648
 
 
+BLEND_FLOOR = float(os.environ.get("BLEND_FLOOR", "0.25"))  # allowed negative blend, as a fraction of baseline
+NOBLEND = os.environ.get("NOBLEND_OG", "0") == "1"           # force fs = 1 for OGLE and Gaia
+
+
 class Multi:
     def __init__(self, sets, t0par):
         # sets: list of (name, t, f, e, constrain_blend)
         self.names = [s[0] for s in sets]
-        self.ev = [M.Event(SID, s[1], s[2], s[3], t0par, True) for s in sets]
+        self.ev = [M.Event(SID, s[1], s[2], s[3], t0par, not (NOBLEND and s[4])) for s in sets]
         self.cb = [s[4] for s in sets]
 
     def parts(self, p):
@@ -50,7 +54,7 @@ class Multi:
         for (Amp, fs, fb, r), cb in zip(self.parts(p), self.cb):
             if fs <= 0:
                 return -np.inf
-            if cb and (fs + fb <= 0 or fb < -0.25 * (fs + fb)):
+            if cb and (fs + fb <= 0 or fb < -BLEND_FLOOR * (fs + fb)):
                 return -np.inf
             tot += (r ** 2).sum()
         return -0.5 * tot
@@ -58,12 +62,14 @@ class Multi:
 
 def load_kmt(path):
     d = np.loadtxt(path)
-    t, df, e, fw = d[:, 0] + 2450000 - 2455197.5, d[:, 1], d[:, 2], d[:, 5]
+    # KMTNet pySIS "Delta_flux" grows as the star fades (corr. with mag = +0.66 to +0.97 for this event), i.e. it is
+    # stored with the opposite sign to the flux; flip it so that magnification increases the flux.
+    t, df, e, fw = d[:, 0] + 2450000 - 2455197.5, -d[:, 1], d[:, 2], d[:, 5]
     ok = np.isfinite(df) & (e > 0) & (fw < np.percentile(fw, 90))
     return t[ok], df[ok], e[ok]
 
 
-def main(ogle_file, kmt_dir, astro_csv, prefix, nwalk=40, nstep=6000):
+def main(ogle_file, kmt_dir, astro_csv, prefix, nwalk=32, nstep=3000):
     row = pd.read_csv(M.ML_TABLE).set_index("source_id").loc[SID]
     t0par = row.paczynski2_tmax
     o = np.loadtxt(ogle_file)
@@ -77,7 +83,7 @@ def main(ogle_file, kmt_dir, astro_csv, prefix, nwalk=40, nstep=6000):
             t, df, e = load_kmt(f)
             sets.append((site, t, df, e, False))
     J = Multi(sets, t0par)
-    print("datasets:", [(s[0], len(s[1])) for s in sets])
+    print("datasets:", [(s[0], len(s[1])) for s in sets], flush=True)
     sols = []
     for u0s in (0.08, -0.08, 0.2, -0.2):
         for pn0, pe0 in ((0, 0), (-0.08, 0.04), (0.08, -0.04), (0.1, 0.1), (-0.1, -0.1), (0.2, -0.1), (-0.2, 0.1)):
@@ -106,11 +112,16 @@ def main(ogle_file, kmt_dir, astro_csv, prefix, nwalk=40, nstep=6000):
         print(f"  {nm}: n={len(p[3])} chi2={(p[3]**2).sum():.1f} scale={s:.2f}{extra}")
     J2 = Multi([(s[0], s[1], s[2], s[3] * k, s[4]) for s, k in zip(sets, scales)], t0par)
     rng = np.random.default_rng(2)
-    p0 = []
-    while len(p0) < nwalk:
+    print("lnprob at best fit:", J2.lnprob(best.x), flush=True)
+    p0, tries = [], 0
+    while len(p0) < nwalk and tries < 50000:
+        tries += 1
         p = best.x + rng.normal(0, [0.3, 0.002, 0.005, 0.005, 0.005])
         if np.isfinite(J2.lnprob(p)):
             p0.append(p)
+    if len(p0) < nwalk:
+        raise SystemExit(f"could not initialise walkers ({len(p0)} valid of {tries} tries)")
+    print("walkers initialised", flush=True)
     S = emcee.EnsembleSampler(nwalk, 5, J2.lnprob)
     S.run_mcmc(np.array(p0), nstep, progress=False, skip_initial_state_check=True)
     ch = S.get_chain(discard=nstep // 2, thin=5, flat=True)

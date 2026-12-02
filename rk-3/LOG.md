@@ -2299,3 +2299,46 @@ Others are inconclusive because blending and pi_E are degenerate (equal chi2 at 
 
 Files: `results/blackhole/dr4/microlensing/` (fits, chains, mass samples). The OGLE photometry is not
 redistributed: OGLE requests contact before any publication use.
+
+#### OGLE-2015-BLG-0142 with KMTNet 2016: a heavier lens, ~5-8 M_sun
+
+- **The match.** The event is also **KMT-2016-BLG-1369** (identical coordinates; KMT field BLG22, A_I = 0.90).
+  KMTNet's 2016 pySIS light curves from CTIO, SAAO and SSO (public, citable under the KMTNet data policy) cover
+  the whole 2016 decline, which OGLE's EWS archive lacks.
+  - The pySIS "Delta_flux" column correlates **positively** with magnitude (+0.66 to +0.97), i.e. it is stored
+    with inverted sign, so it is flipped.
+  - KMT's baseline term is left free; frames in the worst 10 % of seeing are dropped.
+- **Fit.** Five datasets (OGLE 665, Gaia 57, KMTC 750, KMTS 676, KMTA 512 points; errors rescaled 1.37-2.5x;
+  `blackhole/dr4_ml_ob150142.py`).
+  - Best solution: u0 = +0.13, tE = 189 d (179-210), **|pi_E| = 0.047 (0.042-0.053)** with negative blending
+    allowed down to -50 %.
+  - With no blending for OGLE/Gaia: 0.040 (0.034-0.048).
+  - The alternative u0 ~ 0 solution (|pi_E| = 0.119) is worse by delta chi2 = 30 (~13 after error rescaling).
+  - The data prefer a slightly negative blend (OGLE fs = 1.07-1.35), a known crowded-field baseline systematic.
+    Either way there is **no positive blend light**.
+- **pi_E tension.** The KMT-constrained pi_E is ~2 sigma below the OGLE+Gaia-only value (0.083 +- 0.017), which
+  lacked ground coverage of the decline. KMT's dense 2016 data dominate.
+- **Mass.**
+
+  | pi_E fit | theta_E source | M (M_sun) | P(M > 3) | P(M > 1.4) |
+  |---|---|---|---:|---:|
+  | blending allowed | Gaia L3 (2.73 +- 0.73 mas) | **7.0 (5.1-9.1)** | 0.98 | 0.999 |
+  | blending allowed | own astrometric refit (1.95 +- 1.0 mas) | **5.0 (2.2-7.8)** | 0.77 | 0.90 |
+  | no blending | Gaia L3 | 8.3 (5.8-11.2) | 0.99 | 0.999 |
+  | no blending | own astrometric refit (2.29 +- 1.1 mas) | 6.8 (3.2-10.5) | 0.87 | 0.94 |
+
+- **Lens distance.** pi_rel = theta_E pi_E ~ 0.09-0.13 mas plus a bulge source (~0.12 mas) gives D_L ~ 4.2-4.8 kpc.
+  The relative proper motion is ~4.4 mas/yr (~95 km/s).
+- **Dark lens.** A 5-8 M_sun main-sequence lens (M_I ~ -1.2 to -1.8) at that distance, with A_I <= 0.9, would be
+  I ~ 13: ~100x the entire baseline flux. Even a 1 M_sun star (I ~ 18) would contribute ~45 % of the baseline.
+  The fits allow none.
+- **Conclusion (best result of the whole search).** OGLE-2015-BLG-0142 = KMT-2016-BLG-1369 = Gaia DR4
+  4042386316815947648 is a **candidate isolated stellar-mass black hole of ~5-8 M_sun** at ~4.5 kpc toward the
+  bulge, with P(M > 3 M_sun) = 0.77-0.99 depending on the theta_E adopted.
+  - It is not in Gaia DR4's tentative dark-lens list (cut G0 < 19), and no published analysis was found.
+  - The weak link remains theta_E. Its astrometric signal is 2.3-3.8 sigma, from a G ~ 19 bulge source.
+  - A joint fit of Gaia's per-CCD astrometry with all the photometry, and late-time high-resolution imaging (to
+    confirm the absence of lens light and to resolve the lens-source separation, as for OGLE-2011-BLG-0462), would
+    test it decisively.
+- Files: `results/blackhole/dr4/microlensing/OGLE-2015-BLG-0142_multisurvey_*`. KMTNet and OGLE photometry are not
+  redistributed.
