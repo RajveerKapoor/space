@@ -51,26 +51,46 @@ def _get(ids, rt="EPOCH_PARAMETERS_RVS_SINGLE", tries=6):
     raise RuntimeError("DataLink failed: " + last)
 
 
-def fetch_rvs(ids, chunk=50):
+def _fetch_chunk(sub):
+    try:
+        d = _get(sub)
+    except Exception as e:  # noqa: BLE001  (leave uncached; a later call retries)
+        print("[dr4_epoch] chunk failed:", str(e)[-200:], flush=True)
+        return
+    for i in sub:
+        d[d.source_id == i].to_csv(os.path.join(CACHE, f"{i}.csv"), index=False)
+
+
+def fetch_rvs(ids, chunk=5, workers=4):
+    """Per-transit DR4 RVs for `ids`, cached per source; downloads run `workers` requests at a time."""
+    from concurrent.futures import ThreadPoolExecutor
     os.makedirs(CACHE, exist_ok=True)
     ids = [int(i) for i in ids]
     todo = [i for i in ids if not os.path.exists(os.path.join(CACHE, f"{i}.csv"))]
-    for k in range(0, len(todo), chunk):
-        sub = todo[k:k + chunk]
-        d = _get(sub)
-        for i in sub:
-            d[d.source_id == i].to_csv(os.path.join(CACHE, f"{i}.csv"), index=False)
+    chunks = [todo[k:k + chunk] for k in range(0, len(todo), chunk)]
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        list(ex.map(_fetch_chunk, chunks))
+    ids = [i for i in ids if os.path.exists(os.path.join(CACHE, f"{i}.csv"))]
     out = [pd.read_csv(os.path.join(CACHE, f"{i}.csv")) for i in ids]
     out = [o for o in out if len(o)]
     return pd.concat(out, ignore_index=True) if out else pd.DataFrame()
 
 
-def clean(d):
-    """Valid, non-outlier epochs with finite RV and error."""
+def clean(d, lenient=False):
+    """Valid epochs with finite RV and error.
+
+    lenient=True also keeps epochs flagged invalid with rv_invalid_reason 8 (seen on G_RVS ~7.5 stars whose every
+    epoch carries it, with 0.6 km/s errors and a clean orbit) or 512 (median |residual| 2.5 sigma vs 1.6 sigma for valid
+    epochs on Gaia BH4), inflating the 512 errors by 1.6x."""
+    d = d.copy()
     ok = d.radial_velocity.notna() & d.radial_velocity_error.notna() & (d.radial_velocity_error > 0)
-    if "rv_validity_flag" in d:
-        ok &= d.rv_validity_flag.astype(str).str.lower().eq("true")
-    return d[ok].sort_values("obs_time_rv")
+    valid = d.rv_validity_flag.astype(str).str.lower().eq("true") if "rv_validity_flag" in d else ok
+    keep = ok & valid
+    if lenient and "rv_invalid_reason" in d:
+        extra = ok & ~valid & d.rv_invalid_reason.isin([8, 512])
+        d.loc[extra & (d.rv_invalid_reason == 512), "radial_velocity_error"] *= 1.6
+        keep = keep | extra
+    return d[keep].sort_values("obs_time_rv")
 
 
 def _kepler_E(M, e):

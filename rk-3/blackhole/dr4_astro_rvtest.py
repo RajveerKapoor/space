@@ -11,7 +11,7 @@ sign of the RV curve, so both signs are tested. For each source we compare the c
 and report the fitted K / K1_pred ratio.  A real dark companion gives K/K1_pred ~ 1 and a large
 chi^2 drop; "inconsistent with RV" (Gaia's own refutation class) gives K/K1_pred << 1.
 
-usage: python dr4_astro_rvtest.py out_csv source_id [source_id ...]
+usage: python dr4_astro_rvtest.py [--orbits=cached_orbits.csv] out_csv source_id [source_id ...]
 """
 import sys
 
@@ -67,8 +67,20 @@ def load_orbits(ids):
 
 
 if __name__ == "__main__":
-    outcsv, ids = sys.argv[1], [int(x) for x in sys.argv[2:]]
-    m = load_orbits(ids).drop_duplicates("source_id")
+    args = sys.argv[1:]
+    local = None
+    if args and args[0].startswith("--orbits="):
+        local = args.pop(0).split("=", 1)[1]
+    outcsv, ids = args[0], [int(x) for x in args[1:]]
+    if local:  # cached nss_two_body_orbit rows (parallax column renamed parallax_o)
+        m = pd.read_csv(local)
+        if "parallax_o" not in m:
+            m = m.rename(columns={"parallax": "parallax_o"})
+        m = m[m.source_id.isin(ids) & m.solution_type.isin(
+            ["Orbital", "AstroSpectroSB1", "OrbitalPoorlyConstrained", "OrbitalAlternative"])]
+        m = m.drop_duplicates("source_id")
+    else:
+        m = load_orbits(ids).drop_duplicates("source_id")
     ep = fetch_rvs(m.source_id)
     res = [test(r, ep[ep.source_id == r.source_id]) for _, r in m.iterrows()]
     r = pd.DataFrame(res)

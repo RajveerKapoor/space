@@ -25,11 +25,11 @@ def main(merged, bhfile):
     m = m[~m.source_id.isin(bh.source_id)].drop_duplicates("source_id")
     print(len(m), "SB1 candidates outside Gaia's BH table", flush=True)
     rows = []
-    for k in range(0, len(m), 50):
-        sub = m.iloc[k:k + 50]
+    for k in range(0, len(m), 40):
+        sub = m.iloc[k:k + 40]
         ep = fetch_rvs(sub.source_id)
         for _, s in sub.iterrows():
-            c = clean(ep[ep.source_id == s.source_id]) if len(ep) else ep
+            c = clean(ep[ep.source_id == s.source_id]) if len(ep) else ep.iloc[0:0]
             rec = dict(source_id=s.source_id, n_valid=len(c))
             if len(c) >= 8:
                 pmin = max(0.2, 0.3 * s.period) if s.period > 1 else 0.2
@@ -44,13 +44,14 @@ def main(merged, bhfile):
                 except Exception as e:  # noqa: BLE001
                     rec["error"] = str(e)
             rows.append(rec)
-        print(f"{min(k + 50, len(m))}/{len(m)} done", flush=True)
+        print(f"{min(k + 40, len(m))}/{len(m)} done", flush=True)
     r = pd.DataFrame(rows)
     out = m.merge(r, on="source_id", how="left")
     out["period_match"] = np.abs(out.fit_P / out.period - 1) < 0.02
     os.makedirs(OUT, exist_ok=True)
-    out.to_csv(os.path.join(OUT, "sb1_refits.csv"), index=False)
-    print("wrote", os.path.join(OUT, "sb1_refits.csv"))
+    name = os.environ.get("SB1_OUT", "sb1_refits.csv")
+    out.to_csv(os.path.join(OUT, name), index=False)
+    print("wrote", os.path.join(OUT, name))
 
 
 if __name__ == "__main__":

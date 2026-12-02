@@ -1837,3 +1837,133 @@ companion; a ~1.8 M_sun dark companion is not excluded but is not indicated eith
 hole. Wherever independent precise RVs exist, the large amplitudes collapse. The method itself works, and it will
 become powerful with Gaia DR4's epoch radial velocities (release scheduled for 2 December 2026), which let each
 candidate's RVs be examined directly. A check-in is scheduled for that day to rerun the screens on DR4.
+
+## 48. Gaia DR4 is out: the black-hole search on DR4 (2026-12-02, from ~11:15 UTC)
+
+Gaia DR4 was released on 2 December 2026 (66 months of data). Both the ESA archive and the ARI Heidelberg mirror
+serve the `gaiadr4` schema (143 tables). On release day ESA's anonymous TAP queue was full for most of the session
+(HTTP 429: "maximum number of jobs allowed per user in the queue (50)"; HTTP 503: "150 synchronous jobs queued"), and
+ARI returned empty replies, 502s and finally no connection. `blackhole/dr4_tap.py` therefore retries both servers and
+falls back to asynchronous jobs.
+
+### 48.1 What Gaia itself published: `gaiadr4.bh_two_body_orbit`
+
+Saved as `results/blackhole/dr4/gaia_dr4_bh_two_body_orbit.csv` (126 rows). These define what is already "discovered".
+
+| confidence_level | meaning (archive documentation) | rows |
+|---|---|---:|
+| 1 | solid black holes: Gaia BH1-BH3 plus new DR4 ones (named Gaia BH1 ... BH26) | 26 |
+| 2 | uncertain DR4 candidates | 29 |
+| 3 | refuted or unreliable | 71 |
+
+Refutation reasons for the 71: bad bootstrap 41, inconsistent with RV 16, eclipsing 5, no astrometric signal 3, too
+large scan-angle signal 3, implausibly large eccentricity 1, luminous companion 1, refuted in literature 1. Solution
+types: mostly astrometric `Orbital`, plus AstroSpectroSB1 and only 6 RV-only `SB1` systems. Gaia's paper (A&A, DOI
+10.1051/0004-6361/202662927) reports 26 high-confidence BHs, 23 new; the paper itself returned HTTP 403 to automated
+access, so its preselection cuts are not known here.
+
+### 48.2 DR4 epoch radial velocities: access and calibration
+
+- DR4 publishes per-transit RVs through DataLink, retrieval type `EPOCH_PARAMETERS_RVS_SINGLE`, with
+  `DATA_STRUCTURE=DATAMODEL_STANDARD` (the old `INDIVIDUAL` structure is refused). On release day each request took
+  ~45 s per star. `blackhole/dr4_epoch.py` fetches and caches them (`work/gaia/dr4_epoch_rv/`).
+- Times are `obs_time_rv` in Gaia days (TCB days since J2010.0).
+- **Orbit fitter check.** My fitter (vectorised sine periodogram, then Keplerian least squares) recovers Gaia BH4 from
+  its 26 valid DR4 epochs with no prior: P = 1.8778 d, K = 317.1 km/s (Gaia: 318), e = 0.03, f(M) = 6.19 M_sun,
+  M2,min = 8.0 M_sun.
+- **DR4 `t_periastron` is relative to J2017.5** (2,739.375 d after J2010.0), not J2016.0 as in DR3. Calibrated on
+  Gaia BH2 (SB1), BH3 and BH12 (AstroSpectroSB1): their published orbits fit their epoch RVs with chi2/N = 1.0, 0.9
+  and 1.1 with this offset, and chi2/N = 85-1,500 with J2016.0 or J2010.0.
+- **Astrometric and spectroscopic omega differ by 180 deg** (BH2: Orbital omega = 310.4 deg, SB1 omega = 132.3 deg),
+  so the RV test below tries both signs.
+- **Invalid-flagged epochs.** `rv_invalid_reason` 512 epochs carry RVs that are noisier but usable (median
+  |residual|/error 2.5 vs 1.6 for valid epochs on BH4). Reason 8 appears on every epoch of a G_RVS ~ 7.5 star whose
+  epochs have 0.6 km/s errors and fit a clean orbit (rms 1.4 km/s). `clean(..., lenient=True)` keeps 8 and 512
+  (512 errors inflated by 1.6).
+
+### 48.3 Screening Gaia's DR4 mass catalogue (`gaiadr4.nss_masses`, 4.35 million rows)
+
+- 9,257 rows have m2_lower > 2 M_sun (111 of them are sources in Gaia's BH table).
+- **RV-only (SB1_M1).** 2,974 of those rows; only m2_lower is given (sin i = 1). 702 have m2_lower > 3 and > m1 (7 are
+  in Gaia's table, among them Gaia BH4). Many are hot or pulsating stars with absurd minimum masses (up to 2,474 M_sun).
+  Priority subset: m1 < 3, Teff < 7,500 K, not LPV/Cepheid/delta Sct/Be/YSO/S-class variables: 234 stars.
+- **Astrometric with a dark companion.** Rows from ORBITAL_M1, ORBITAL_SB1_M1, ORBITAL_LIA_M1 and ASTROSPECTROSB1_M1
+  with m2_lower > 3 and flux ratio < 0.1 or not fitted: 835 (83 in Gaia's table). With m2_lower > m1: 168 (76 in
+  Gaia's table), leaving **92 outside Gaia's list**.
+- Most astrometric+RV solutions with m2 > m1 have fitted flux ratios of 0.1-1, so their companions are visible stars.
+- Documentation of the `flag` column: M = primary-mass warning (giant, parallax error > 20 %, or FLAME flag), G = poor
+  goodness of fit, S = low signal-to-noise, P = photometry, A = an OrbitalAlternative solution was used. Almost every
+  surviving candidate carries M.
+
+### 48.4 Testing astrometric dark-companion orbits with the DR4 RVs (`blackhole/dr4_astro_rvtest.py`)
+
+For a dark companion the photocentre orbit is the star's orbit, so a1 = a0 / parallax and the RV semi-amplitude is
+predicted, K_pred = 2 pi a1 sin i / (P sqrt(1 - e^2)). The test fits the epoch RVs with the astrometric orbit shape and
+reports K_fit / K_pred. A dark companion gives ~1. "Inconsistent with RV" (Gaia's own refutation) gives << 1. A
+luminous companion shrinks the photocentre orbit and gives > 1: K_fit / K_pred = 1 / (1 - beta / B), where beta is
+the companion's share of the light and B its share of the mass.
+
+**Positive controls.** Gaia BH1: K_fit/K_pred = 1.05 (chi2 146 -> 55 for 24 RVs). Gaia BH2: 0.93 (chi2 1,105 -> 30
+for 22 RVs). BH6, BH7 and BH8 have no RVS epochs.
+
+**First nine candidates (outside Gaia's list):**
+
+| Gaia DR4 | P (d) | Star | K_pred | K_fit / K_pred | chi2: constant -> astrometric orbit (N RVs) | Verdict |
+|---|---:|---|---:|---:|---|---|
+| 6060956216337076480 | 3,299 | giant, 4,381 K, G 11.1 | 15.5 | 0.89 | 10,215 -> 77 (31) | orbit confirmed |
+| 3059728418141006336 | 2,362 | giant, 5,062 K, G 12.6 | 11.1 | 0.92 | 392 -> 28 (34) | orbit confirmed |
+| 4504345031869793152 | 2,769 | giant, 4,735 K, G 12.6 | 14.9 | 1.04 | 1,408 -> 40 (21) | orbit confirmed |
+| 4517969110477246976 | 3,271 | giant, 5,118 K, G 12.0 | 10.8 | 1.09 | 2,827 -> 25 (40) | orbit confirmed |
+| 5692904491447325568 | 3,965 | giant, 4,667 K, G 12.9 | 13.2 | 0.76 | 921 -> 65 (52) | orbit confirmed |
+| 4867118482415325696 | 14,368 | F/G dwarf, 6,136 K, G 10.9, 241 pc | 2.7 | 0.93 | 92 -> 46 (49) | trend consistent |
+| 2059430122608561152 | 3,386 | giant, 5,209 K, G 11.8 | 9.9 | 1.35 | 1,776 -> 51 (47) | orbit confirmed; companion luminous? |
+| 4044526172423743488 | 62.9 | A star, 9,013 K, G 12.0 | 69.2 | 0.26 | 126 -> 122 (10) | **inconsistent with RV** |
+| 4260349584719779328 | 791 | giant, 4,313 K, G 11.5 | 10.4 | 0.16 | 205 -> 34 (32) | **inconsistent with RV** |
+
+The A star 4044526172423743488 (nss_masses: 3.43 M_sun dark companion, in the 3-5 M_sun "mass gap") looked like the
+most exciting candidate until this test: its RVs show none of the predicted +-69 km/s orbit.
+
+### 48.5 Gaia's mass table overstates long-period companion masses
+
+The RV-confirmed orbits above looked like 3-10 M_sun dark companions in `nss_masses`. Recomputing the dark-companion
+mass directly from the published orbit (f = (a0/parallax)^3 / P^2 = m2^3 / (m1 + m2)^2, with Gaia's own m1) gives
+much less:
+
+| Gaia DR4 | nss_masses m2 (16-84 %) | m2 from Gaia's orbit | m2 from DR4 RVs + astrometric i | M2 floor (m1 -> 0) |
+|---|---|---:|---:|---:|
+| 6060956216337076480 | >= 3.93 (to 10.2) | 2.46 | 1.97 (1.82-2.17) | 0.89 |
+| 3059728418141006336 | 3.55 (3.10-4.38) | 2.01 | 1.78 | 0.30 |
+| 4504345031869793152 | 3.30 (3.01-3.55) | 3.18 | **3.37 (3.11-3.66)** | 1.08 |
+| 4517969110477246976 | >= 3.26 (to 11.9) | 1.51 | 1.72 | 0.44 |
+| 5692904491447325568 | >= 9.58 (to 80) | 3.45 | 2.18 (1.78-2.69) | 0.61 |
+| 4867118482415325696 | 4.53 (3.05-6.79) | 0.55 | 0.50 | 0.05 |
+| 2059430122608561152 | 3.67 (3.03-4.47) | 1.62 | 2.56 | 0.80 |
+
+(`blackhole/dr4_masses.py`: Monte Carlo over the RV fit error, inclination (+-5 deg where the error was not
+retrieved), a0, parallax and m1.)
+
+Across all 168 heavy dark-companion astrometric systems:
+- For Gaia's own BHs, the orbit-derived m2 is 1.1-1.6x the nss_masses 16th percentile at every period, as it
+  should be.
+- For the 92 others with periods longer than the ~1,900-day baseline, the median ratio is **0.36**: nss_masses
+  overstates their companion masses about threefold.
+- Orbit-derived m2 > 3 M_sun holds for 96 % of those with P < 0.5 baseline, 62 % at 0.5-1, 33 % at 1-1.5 and 24 %
+  beyond.
+
+**Lesson: never take a DR4 nss_masses value for an orbit longer than the baseline at face value.**
+
+### 48.6 A 4.7 M_sun mass function that is not a black hole: Gaia DR4 1972851209762785664
+
+- **Star.** G = 8.3 yellow bright giant in Cygnus (RA 327.4952, Dec +43.9658; Teff 5,097 K, log g 1.62; GSP-Phot
+  [M/H] = -3.8, evidently a failed fit). Astrometric orbit: P = 140.79 d, e = 0.08, i = 70 deg, significance 21.8.
+  nss_masses: m1 5.2, dark m2 5.8 (5.4-6.4), fluxratio_upper 0. Not in Gaia's BH table, and Gaia publishes no mean
+  RV for it.
+- **Its RVs.** All 54 DR4 epochs carry rv_invalid_reason 8 or 2,056. The 22 with velocities agree to ~1 km/s in
+  pairs taken 0.07 d apart. A fit with no prior gives **P = 140.81 d** (the astrometric period), K = 68.6 km/s,
+  e = 0.04, rms 1.4 km/s: **f(M) = 4.7 M_sun**. Any companion must be >= 4.7 M_sun, and >= 5.7 M_sun at i = 70 deg.
+- **Light test.** A dark companion predicts an astrometric orbit of a0 = a1 x parallax = 0.392 mas; Gaia measures
+  0.295 +- 0.014 mas (K_fit/K_pred = 1.35). Equivalently, the dynamical parallax would be 0.312 mas against a
+  trigonometric 0.415 +- 0.011.
+- **Verdict.** The companion supplies a substantial share of the light, roughly 15-25 % in G for plausible masses.
+  It is a luminous, more massive star (most plausibly an early-B main-sequence star, perhaps after mass transfer),
+  **not a black hole**, even though Gaia's mass table says no flux from the companion is allowed.
