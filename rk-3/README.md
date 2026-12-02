@@ -178,18 +178,21 @@ tests.
 
 **Continued hunt (LOG.md §49): the best new candidate is an isolated black hole.**
 
-**OGLE-2015-BLG-0142 = Gaia DR4 4042386316815947648**, a microlensing event toward the bulge that peaked on
-2015-12-16 with t_E ≈ 206 d.
-- **Parallax.** Joint OGLE I + Gaia G photometry gives π_E = 0.083 ± 0.017.
-- **Einstein radius.** Gaia DR4's astrometric fit gives θE = 2.73 ± 0.73 mas; my independent refit of the epoch
-  astrometry gives 2.05–2.38 ± 0.9–1.0 mas.
-- **Mass.** M = 3.2–4.0 M☉; P(M > 3 M☉) = 0.54–0.80 and P(M > 1.4 M☉) = 0.86–0.99.
-- **Dark lens.** OGLE's photometry allows at most 5.6% blend light. At the lens distance (~3.3 kpc) any
-  main-sequence star above ~0.65 M☉ would be brighter than that, so the lens is dark: most likely a black hole,
-  otherwise a heavy neutron star.
+**OGLE-2015-BLG-0142 = KMT-2016-BLG-1369 = Gaia DR4 4042386316815947648**, a microlensing event toward the
+bulge that peaked on 2015-12-16 with t_E ≈ 190 d.
+- **Parallax.** The data are OGLE I (baseline and rise), Gaia G (the December peak, which ground telescopes missed)
+  and KMTNet's three sites (the 2016 decline). Together they give π_E = 0.047 (0.042–0.053), or 0.040 without
+  blending.
+- **Einstein radius.** Gaia DR4's astrometric fit gives θE = 2.73 ± 0.73 mas. My independent refit of the epoch
+  astrometry gives about 2.0–2.3 ± 1.0 mas.
+- **Mass.** **M ≈ 5–8 M☉**: 7.0 (5.1–9.1) M☉ with Gaia's θE, 5.0 (2.2–7.8) M☉ with mine.
+  P(M > 3 M☉) = 0.77–0.99.
+- **Dark lens.** The fits leave no room for blend light. At the lens distance (~4.5 kpc) a normal star of that
+  mass would be about 100× brighter than the whole baseline, so the lens is dark: an isolated black hole.
 - **Not in Gaia's list.** Gaia's tentative dark-lens table left it out because of a G0 < 19 cut (it is
   G0 = 19.05). No published mass analysis was found.
-- **Status.** It is a candidate, not a confirmation: θE is only a 2.3–3.8σ astrometric detection.
+- **Status.** It is a candidate, not a confirmation: θE is only a 2.3–3.8σ astrometric detection, and late-time
+  high-resolution imaging would settle it.
 
 Gaia's own lists, re-tested with DR4's epoch data:
 - **Microlensing.** Gaia's tentative black-hole-lens "Arawnisia" (1863548552693642496) is refuted: its photometry
