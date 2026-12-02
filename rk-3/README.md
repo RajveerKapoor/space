@@ -176,6 +176,29 @@ tests.
     companion: a probable stripped-star + B-star binary of the LB-1/HR 6819 kind.
 - **Code and results:** `blackhole/dr4_*.py`, [results/blackhole/dr4](results/blackhole/dr4/).
 
+**Continued hunt (LOG.md §49): the best new candidate is an isolated black hole.**
+
+**OGLE-2015-BLG-0142 = Gaia DR4 4042386316815947648**, a microlensing event toward the bulge that peaked on
+2015-12-16 with t_E ≈ 206 d.
+- **Parallax.** Joint OGLE I + Gaia G photometry gives π_E = 0.083 ± 0.017.
+- **Einstein radius.** Gaia DR4's astrometric fit gives θE = 2.73 ± 0.73 mas; my independent refit of the epoch
+  astrometry gives 2.05–2.38 ± 0.9–1.0 mas.
+- **Mass.** M = 3.2–4.0 M☉; P(M > 3 M☉) = 0.54–0.80 and P(M > 1.4 M☉) = 0.86–0.99.
+- **Dark lens.** OGLE's photometry allows at most 5.6% blend light. At the lens distance (~3.3 kpc) any
+  main-sequence star above ~0.65 M☉ would be brighter than that, so the lens is dark: most likely a black hole,
+  otherwise a heavy neutron star.
+- **Not in Gaia's list.** Gaia's tentative dark-lens table left it out because of a G0 < 19 cut (it is
+  G0 = 19.05). No published mass analysis was found.
+- **Status.** It is a candidate, not a confirmation: θE is only a 2.3–3.8σ astrometric detection.
+
+Gaia's own lists, re-tested with DR4's epoch data:
+- **Microlensing.** Gaia's tentative black-hole-lens "Arawnisia" (1863548552693642496) is refuted: its photometry
+  demands π_E ≈ 0.8, i.e. a ~0.13 M☉ lens. "Izanamisia" (5.2 M☉) and "Donnisia" (3.8 M☉) are supported.
+- **Binaries.** All 8 solid Gaia black holes with RVs pass the RV test. Three "uncertain" candidates are
+  disfavoured by their RVs, and three show a luminous companion. **Gaia-BHOI-126** (4050270953275933440) passes
+  the dark-companion light test: its companion is ≥ 3.1 M☉ for any giant mass, and no single or twin normal star
+  fits. It is the strongest of Gaia's "uncertain" candidates.
+
 ## How it works
 
 1. **Data.** 596,700 TESS-SPOC FFI light curves of 166,042 cool dwarfs, Sectors 1–81, from a public 30-minute-binned

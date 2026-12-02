@@ -166,6 +166,8 @@ def fit(sid, row, nwalk=32, nstep=3000, seed=0, blend=True):
     s.run_mcmc(np.array(p0), nstep, progress=False, skip_initial_state_check=True)
     ch = s.get_chain(discard=nstep // 2, thin=5, flat=True)
     lp = s.get_log_prob(discard=nstep // 2, thin=5, flat=True)
+    if os.environ.get("ML_CHAIN_DIR"):  # keep the chain for the astrometric theta_E refit
+        np.save(os.path.join(os.environ["ML_CHAIN_DIR"], f"chain_{sid}_{'blend' if blend else 'noblend'}.npy"), ch)
     piE = np.hypot(ch[:, 3], ch[:, 4])
     tE = np.exp(ch[:, 2])
     pbest = ch[np.argmax(lp)]
