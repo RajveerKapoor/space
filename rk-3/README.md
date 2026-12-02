@@ -179,20 +179,27 @@ tests.
 **Continued hunt (LOG.md §49): the best new candidate is an isolated black hole.**
 
 **OGLE-2015-BLG-0142 = KMT-2016-BLG-1369 = Gaia DR4 4042386316815947648**, a microlensing event toward the
-bulge that peaked on 2015-12-16 with t_E ≈ 190 d.
-- **Parallax.** The data are OGLE I (baseline and rise), Gaia G (the December peak, which ground telescopes missed)
-  and KMTNet's three sites (the 2016 decline). Together they give π_E = 0.047 (0.042–0.053), or 0.040 without
-  blending.
+bulge (RA 17:56:35.58, Dec −33:56:22.6) that peaked on 2015 December 14 with t_E ≈ 220 d. Written up in
+[paper/](paper/).
+- **Parallax.** Gaia G (two epochs on the rise, Sep and Oct 2015) and KMTNet's three sites (the 2016 decline) give
+  π_E = 0.060 (0.048–0.074), detected at Δχ² = 34. The peak itself fell near solar conjunction and was observed by
+  no one. Adding OGLE's photometry of the rise gives a consistent π_E = 0.047 ± 0.005 (LOG.md §49).
 - **Einstein radius.** Gaia DR4's astrometric fit gives θE = 2.73 ± 0.73 mas. My independent refit of the epoch
-  astrometry gives about 2.0–2.3 ± 1.0 mas.
-- **Mass.** **M ≈ 5–8 M☉**: 7.0 (5.1–9.1) M☉ with Gaia's θE, 5.0 (2.2–7.8) M☉ with mine.
-  P(M > 3 M☉) = 0.77–0.99.
-- **Dark lens.** The fits leave no room for blend light. At the lens distance (~4.5 kpc) a normal star of that
-  mass would be about 100× brighter than the whole baseline, so the lens is dark: an isolated black hole.
+  astrometry gives 2.3 ± 1.1 mas.
+- **Mass.** **M ≈ 5 M☉**: 5.6 (3.8–7.8) M☉ with Gaia's θE, 4.7 (2.4–7.5) M☉ with mine; P(M > 3 M☉) = 0.76–0.94.
+- **Dark lens.** The fits leave no room for blend light. At the lens distance (3.5 kpc) a main-sequence star of
+  that mass would be G ≈ 12.5–13, against the whole baseline's G = 19.05, so the lens is dark: an isolated black
+  hole.
 - **Not in Gaia's list.** Gaia's tentative dark-lens table left it out because of a G0 < 19 cut (it is
-  G0 = 19.05). No published mass analysis was found.
-- **Status.** It is a candidate, not a confirmation: θE is only a 2.3–3.8σ astrometric detection, and late-time
-  high-resolution imaging would settle it.
+  G0 = 19.05). No published mass analysis was found. Spitzer did not observe it, and MAST holds no HST or JWST
+  images of the field.
+- **Status.** A candidate, not a confirmation: θE is only a 2–4σ astrometric detection. The deciding test is
+  Gaia DR5's longer epoch astrometry. The lens is now ~50 mas from the source and shifts its image by only
+  ~0.15 mas, so no ground-based telescope can add to it; high-resolution imaging (HST, JWST, 8–10 m AO) could
+  only check the field for unresolved neighbours ([results/followup/telescope_time_plan.md](results/followup/telescope_time_plan.md)).
+- **Method check against Spitzer.** For Gaia's BH-range lens "Yamisia" (OGLE-2015-BLG-0448), Spitzer's published
+  satellite parallax (π_E = 0.093 or 0.158; Poleski et al. 2016) gives 1.2–2.1 M☉ with Gaia's θE, not Gaia's
+  6.5 M☉. That agrees with my ground + Gaia result of 1.5–2.4 M☉.
 
 Gaia's own lists, re-tested with DR4's epoch data:
 - **Microlensing.** Gaia's tentative black-hole-lens "Arawnisia" (1863548552693642496) is refuted: its photometry

@@ -1,0 +1,66 @@
+# What ~5 hours of remote telescope time can and cannot do (written 2026-12-02)
+
+## The black-hole candidate: telescope time cannot confirm it
+
+OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 (RA 17:56:35.58, Dec −33:56:22.6) is out of reach for this kind of time:
+
+- **The event is over.** It peaked in December 2015 and was back at baseline by 2017. The lens is dark, so there is
+  nothing new to photograph.
+- **The signal left is tiny.** The lens is now 49 (36–63) mas from the source and displaces the source's image by
+  0.15 (0.11–0.19) mas, falling to 0.11 mas by 2030 (from the Gaia + KMTNet chain and Gaia's θE). Seeing-limited
+  telescopes reach ~1,000 mas resolution and a few mas of astrometry on a G = 19 star in a crowded bulge field.
+- **The field is in solar conjunction.** From CTIO, SAAO and Siding Spring it is above 30° in dark sky for
+  0 h/night until mid-February, 0.7 h on Feb 15, 1.9 h on Mar 1, 3 h on Mar 15 and 4.3 h on Apr 1. It never rises
+  above 30° at night from McDonald or Teide.
+- **The archives have nothing either.** MAST holds no HST or JWST images within 3.6′ (only TESS). Spitzer's 2015
+  campaign monitored 170 events, and this one was not among them. As a 2015 event it was not re-alerted in 2016,
+  so Spitzer's 2016 campaign is very unlikely to have observed it.
+
+What would settle it:
+
+1. **Gaia DR5** (expected around the end of the decade). It doubles the astrometric baseline, so the source's
+   proper motion and parallax separate cleanly from the lensing deflection, which sharpens θE. This is the deciding
+   test.
+2. **High-resolution imaging** (HST, JWST, or 8–10 m adaptive optics), now or later. It would check the field for
+   unresolved neighbours inside Gaia's resolution that could bias θE. It would also set a lens-light limit at the
+   predicted position, along the parallax direction (PA ≈ 153°/333°, 50 mas now, 65 mas in 2030). Getting it means
+   a proposal, which I can draft.
+
+## Where the time does real good: confirming habitable-zone planet candidates
+
+These candidates come from the RK-3 blind habitable-zone search (`../../LOG.md`, `ctoi_candidates_draft.csv`).
+A ground-based transit at the predicted time, on the target star and of the same depth in every filter, is the
+standard next step towards confirming a planet. Expected significances are per transit and optimistic (from
+`code/obsplan.py`; full table in `observability_2026-12_to_2027-05.csv`). Block = transit ± 2σ timing ± 0.5 h of
+baseline. All times are UTC.
+
+| # | Target (J2000) | Planet if real | Transit | Block (UTC) | Site | Telescope → expected SNR |
+|---|---|---|---|---|---|---|
+| **1** | **TIC 4301086** 07:43:31.4 +32:36:40, Tmag 14.3, M4 V at 78 pc | 3.1 R⊕, 0.90 S⊕ (conservative HZ), P = 19.009 d, 9,000 ppm, 0.88 h | **2026-12-18 09:59 ± 0.19 h** | 08:40–11:18 (2.6 h) | Hawaii, Texas or California | 0.4 m → 8; 1 m → 18; 2 m → 27 |
+| 1b | same, backup or second filter | | 2027-01-06 10:12, 01-25 10:26, 02-13 10:39, 03-04 10:52 | 2.6 h each | same | same |
+| **2** | **LP 409-42** (TIC 306404119) 02:10:13.9 +19:12:40, Tmag 12.7 | 1.6 R⊕, 0.78 S⊕, P = 21.485 d, 2,400 ppm, 1.66 h | **2026-12-25 07:48 ± 0.34 h** | 05:47–09:49 (4.0 h), or 06:14–09:22 (3.1 h) at ±1σ | Hawaii | 2 m → 9; 0.4 m → 4 (too small) |
+| 2b | same | | 2026-12-03 20:11 ± 0.34 h (needs booking within a day) | 18:10–22:12 | South Africa | 1 m → 7 |
+| 3 | TIC 219066321 (TESS returns in 2027–28) | 2.0 R⊕, 0.86 S⊕, 8,200 ppm, 1.36 h | 2027-03-10 14:49 ± 0.32 h | 12:59–16:39 (3.6 h) | Hawaii | 0.4 m → 10; 2 m → 29 |
+
+GJ 3426 (0.64 R⊕, 860 ppm) is the most Earth-like candidate but needs several transits on 1–2 m telescopes (SNR ~3
+each), so it does not fit in 5 h. TIC 52176526 (±0.71 h timing, 5.8 h block) and TIC 30438054 (±1.4 h, 8.3 h
+block) are too uncertain in time to be efficient.
+
+**Recommended 5-hour package**
+
+- **1–2 m telescopes available:** #1 on Dec 18 (2.6 h) + #2 on Dec 25 with the compact 3.1 h block, about 5.7 h in
+  all. If only exactly 5 h: #1 plus #1b in a second filter (5.2 h).
+- **Only 0.4 m-class telescopes:** #1 on Dec 18 + #1b on Jan 6, in two different filters (5.2 h).
+- **Instructions for every transit:**
+  - Use one red filter (i′ or z_s) for M dwarfs, or simultaneous multi-band if the camera has it.
+  - Slightly defocus so the star stays well below saturation, with exposures of 30–120 s.
+  - Keep the field fixed on the same pixels, and include several comparison stars of similar brightness.
+  - Ask for the raw and calibrated FITS frames with exposure mid-times in UTC (BJD_TDB is computed afterwards). I
+    can reduce them and fit the transit.
+
+## If the network has a spectrograph
+
+| Target | Why | When | Time |
+|---|---|---|---|
+| Gaia DR4 1972851209762785664, 21:49:58.8 +43:57:57, G = 8.3 | Its 4.7 M☉ mass function is not a black hole (LOG §48.6). One R ≳ 5,000 blue spectrum (3,900–5,000 Å, SNR ≳ 100) should show a hidden B star (He I 4026/4471, broad Balmer wings) behind the yellow giant: a stripped-star binary of the LB-1/HR 6819 kind. A second epoch 3–5 weeks later shows the two stars moving differently. | Northern sites, early evening, **until mid-January** (3.5 h/night above 30° now, 0.5 h by Jan 15) | 2 × 0.5 h |
+| Gaia-BHOI-126 = Gaia DR4 4050270953275933440, 18:02:26.2 −29:34:56, G = 12.6 | Dark companion of 3.1–6.7 M☉ (LOG §49.2), labelled only "uncertain" by Gaia. Independent RVs (P = 183.7 d, K = 57 km/s, needing ~1 km/s precision) and a high-SNR check for a second set of lines would firm up a black hole in a binary. | Southern sites, **from late February** (1.7 h/night on Mar 1, 4 h by Apr 1) | 3 × 1 h on ≥ 1 m echelle (2 m better) |

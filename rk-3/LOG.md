@@ -2411,3 +2411,50 @@ promising long, high-theta_E ones:
   - `paper_noOGLE.pdf` (Gaia + KMTNet; publishable under both data policies);
   - `paper_withOGLE.pdf` (all three surveys; a draft for the OGLE team, since OGLE asks to be contacted before its
     EWS photometry is used in publications).
+
+## 50. Can ~5 h of remote telescope time confirm the black hole? A Spitzer cross-check (2026-12-02, ~18:15 UTC)
+
+The question: would ~5 h on a worldwide remote telescope network be enough to confirm OGLE-2015-BLG-0142?
+Plan: `results/followup/telescope_time_plan.md`.
+
+**OGLE-2015-BLG-0142: no.**
+- **Signal left.** From the Gaia + KMTNet chain with Gaia's θE (2.73 ± 0.73 mas), the lens is now 49 (36–63) mas
+  from the source and shifts the source's centroid by 0.15 (0.11–0.19) mas. By 2030 these become 65 mas and 0.11 mas.
+  μrel = 4.5 (3.3–5.8) mas/yr; the π_E direction is PA 153° (146–160°).
+- **Visibility.** The field is in solar conjunction. It is above 30° in astronomical darkness for 0 h/night until
+  mid-February from CTIO, SAAO and SSO, then 0.7 h on Feb 15, 1.9 h on Mar 1 and 4.3 h on Apr 1. Never from
+  McDonald or Teide.
+- **Archives.** MAST (CAOM TAP, 3.6′ cone) holds no HST or JWST data, only TESS. IRSA ObsCore has only NEOWISE.
+  The event is not among the 170 events of Spitzer's 2015 campaign (Calchi Novati et al. 2015 list, from the OSU
+  campaign page). As a 2015 event it would not have been re-alerted in 2016.
+- **What settles it.** Gaia DR5 (longer epoch astrometry) is the deciding test. HST, JWST or 8–10 m AO imaging
+  can only check the field for unresolved neighbours and set a lens-light limit at ~50 mas.
+
+**Independent check of my microlensing parallaxes with Spitzer: Yamisia.** Gaia's BH-range lens Yamisia
+(4048864055145726976 = OGLE-2015-BLG-0448) was in Spitzer's 2015 campaign. Poleski et al. (2016, arXiv:1512.08520)
+measured its satellite parallax:
+
+| Solution (±±) | χ² | π_E,N | π_E,E | \|π_E\| | M with Gaia θE = 1.57 ± 0.53 mas |
+|---|---:|---:|---:|---:|---|
+| (++) | 346.5 | −0.0174 | −0.0912 | 0.093 | 2.1 ± 0.7 M☉ |
+| (+−) | 344.1 | +0.0008 | −0.0956 | 0.096 | 2.0 ± 0.7 |
+| (−−) | 380.3 | −0.1321 | −0.0870 | 0.158 | 1.2 ± 0.4 |
+| (−+), preferred by Δχ² = 6.7 | 337.4 | +0.1142 | −0.1088 | 0.158 | 1.2 ± 0.4 |
+
+- **Gaia's own value is far off.** Gaia's Level-2 π_E is 0.030 (−0.0105 N, −0.0281 E), which is where its 6.5 M☉
+  comes from. That is 3–5× below the Spitzer values, which carry ~1 % errors.
+- **My value agrees.** My joint OGLE + Gaia fit gave π_E = 0.079 (no blending) to 0.126 (blending), i.e.
+  1.5–2.4 M☉, inside the range the Spitzer solutions span.
+- **Result.** An independent space-based parallax confirms that Yamisia is a 1.2–2.1 M☉ lens (a neutron star or
+  massive white dwarf if dark), not a black hole. It also validates the ground + Gaia parallax method used for
+  OGLE-2015-BLG-0142.
+- **Score so far.** With Arawnisia refuted (§49), 2 of Gaia's 11 tentative BH-range dark lenses are now shown not
+  to be black holes.
+
+**Best use of the time instead** (details in the plan): ground-based transits of the habitable-zone candidates.
+- **TIC 4301086.01:** 3.1 R⊕, 0.90 S⊕, 9,000 ppm. Transit 2026-12-18 09:59 ± 0.19 UTC, a 2.6 h block, SNR 8–27 on
+  0.4–2 m telescopes.
+- **LP 409-42 b:** 1.6 R⊕, 0.78 S⊕. Transit 2026-12-25 07:48 UTC, 2 m from Hawaii.
+- **With a spectrograph:**
+  - a composite-spectrum test of the impostor 1972851209762785664 (December–mid-January only);
+  - RVs of Gaia-BHOI-126 from late February.
