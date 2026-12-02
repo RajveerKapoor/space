@@ -2067,3 +2067,8 @@ is already "searched":
 
 Track C (astrometric) overlaps their search. Its survivors are all in their "uncertain" regime (M2 <= 2 M1 once the
 giant mass is free), consistent with 48.7.
+
+(13:01 UTC: the check-in scheduled in section 47 fired. Its request, to rerun the black-hole screen on DR4, was
+already under way from ~11:15 UTC and is covered by tracks A-D in this section. The DR3-era scripts
+dark_companions.py, rv_consistency.py and sb1_consistency.py are superseded by the DR4 tools, which use epoch RVs
+directly instead of summary statistics.)
