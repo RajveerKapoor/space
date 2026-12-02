@@ -2035,3 +2035,35 @@ mmmr_one_sigma > 0.5: 4,609 stars (`results/blackhole/dr4/compact_companion_mmmr
     with reduced chi2 19-258: overfitted noise.
   - The RVS velocities of these faint, crowded stars are dominated by catastrophic outliers.
 - **No candidate from this channel.**
+
+### 48.9 Gaia's own selection (the DR4 BH paper, supplied by the user)
+
+The user supplied the paper ("Gaia Data Release 4: Dormant black holes discovered in binaries", Gaia Collaboration,
+Mazeh, Panuzzo, Holl, El-Badry et al., A&A, accepted 14 Nov 2026). Its selection fixes exactly which parameter space
+is already "searched":
+
+- **Astrometric orbits (`Orbital`).** Astrometric mass function f_M,a = (a0 / parallax_corr)^3 P^-2 > 2 M_sun, with
+  the parallax corrected by `tentative_parallax_bias`: 103 sources. Further steps:
+  - drop spurious scan-angle signals (`spurious_signal.astro_scanangle_ampl35_over_error` > 5 with P < 1 yr);
+  - drop bad bootstraps (56);
+  - check epoch RVs (16 incompatible) and eclipses (4);
+  - recompute M2 for a dark companion.
+  - 25 `OrbitalPoorlyConstrained` solutions with f_M,a > 2 were not pursued.
+- **RV orbits (`SB1`).** significance > 20, rv_n_good_obs_primary > 20 and G_RVS < 13.5 leave 96,380 of 356,545.
+  Then M2,min > 5 M_sun, M2,min - 3 sigma > M1 + 3 sigma(M1), and M2,min > 2 M1. **Only Gaia BH4 survives.**
+- **AstroSpectroSB1.** f_M,a > 2 M_sun: 14 sources.
+- **Classes.** Systems with M2,min <= 2 M1 are "uncertain": the luminous star might be evolved or stripped, with a
+  main-sequence companion. This is the same ambiguity found independently in 48.7.
+- **Stated gaps.** The catalogue is "clearly not complete". More candidates could come from acceleration and
+  spectroscopic-trend solutions, from lower mass functions, and from the epoch astrometry and RVs. Cygnus X-1 has no
+  DR4 orbit at all; they recovered it by folding its epoch astrometry at the known period.
+- Short-period BH binaries are rare: fewer than 1 in 10^5 solar-type stars (Green et al. 2025). BH4 is the only one
+  among all DR4 SB1s.
+
+**What this means for the search here.** Parameter space they did not cover, and which tracks A and B do:
+- SB1 orbits with significance <= 20 or <= 20 good RVs;
+- SB1 orbits with 3 < M2,min < 5 M_sun ("mass gap" to light BHs);
+- stars with large RV variability but no NSS orbit at all, examined through their epoch RVs.
+
+Track C (astrometric) overlaps their search. Its survivors are all in their "uncertain" regime (M2 <= 2 M1 once the
+giant mass is free), consistent with 48.7.
