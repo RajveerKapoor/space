@@ -41,6 +41,13 @@ your emails, and the NextAstro booking. Times are UTC.
 Tonight plus Dec 18 is 5.8 h. If you have exactly 5 h, ask NextAstro for the extra 0.8 h, or do tonight only and
 keep the rest for Dec 25 if the weather fails.
 
+**GJ 3426 (the most Earth-like candidate) is not in the 5 h on purpose.** Its transit is so shallow (~0.09 %)
+that one ground-based transit reaches only ~3.5σ on any telescope, 1 m or 8 m, because of the atmosphere's noise
+floor. Spending 3.5 h on it would give a hint, not an answer, either way. It needs about four transits on ≥ 1 m
+telescopes (~14 h). **If NextAstro can give more time, ask for that campaign.** The windows are 2026-12-16 (East
+Asia), 12-30 (Middle East/Asia), 2027-01-13 and 01-28 (Europe), 02-25 (Texas/California) and 03-11 (Hawaii);
+details are in `telescope_time_plan.md`.
+
 **If NextAstro has a spectrograph** (optional, black-hole side): 0.5 h on the bright Gaia DR4 1972851209762785664
 before mid-January would test whether it is a black-hole impostor like LB-1 (proposal 3). It is publishable either
 way.

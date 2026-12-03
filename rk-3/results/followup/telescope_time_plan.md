@@ -51,8 +51,23 @@ duration used before, most of all for the grazing TIC 4301086 (1.44 h, not 0.88 
 | 2b | same | | No later transit is fully observable at night before the 2027–28 season (Jan 15 19:30 starts in twilight), so Dec 25 is the last chance this winter | | | |
 | 3 | TIC 219066321 (TESS returns in 2027–28) | 2.0 R⊕, 0.86 S⊕, 9,200 ppm at mid-transit, T14 = 1.59 h | 2027-03-10 14:49 ± 0.34 h | 12:50–16:47 (4.0 h) | Hawaii | 0.4 m → 10; 2 m → 29 |
 
-GJ 3426 (0.64 R⊕, 860 ppm) is the most Earth-like candidate but needs several transits on 1–2 m telescopes (SNR ~3
-each), so it does not fit in 5 h. TIC 52176526 (±0.71 h timing, 5.8 h block) and TIC 30438054 (±1.4 h, 8.3 h
+**GJ 3426** (0.64 R⊕, 0.98 S⊕, 10.6 pc) is the most Earth-like candidate but the hardest to test. Its transit is
+only ~900 ppm deep, and ground-based photometry has a red-noise floor of ~250 ppm on transit timescales, so one
+transit reaches SNR ≈ 3.5 **whatever the aperture** (1 m: 3.6, 2 m: 3.8, 8 m: 3.9). A single transit can neither
+confirm nor rule it out; about **four transits on ≥ 1 m telescopes (~14 h)** are needed for ~7σ. That does not fit
+in 5 h, but it is the right request if more time is offered. Its next transits (blocks cover T14 = 1.53 h, ±1σ
+timing and 20-min baselines):
+
+| Transit (UTC, ±0.65 h) | Block (3.5 h) | Where it is dark with the star above 30° |
+|---|---|---|
+| 2026-12-16 16:15 | 14:30–17:59 | China, Japan |
+| 2026-12-30 19:00 | 17:15–20:44 | Israel, India, China, Japan |
+| 2027-01-13 21:45 | 20:00–23:29 | Canary Islands, Spain, Italy, Israel |
+| 2027-01-28 00:30 | 22:45–02:14 | Canary Islands, Spain, Italy |
+| 2027-02-25 06:00 | 04:15–07:44 | Texas, California |
+| 2027-03-11 08:45 | 07:00–10:29 | Hawaii |
+
+One i′/z′ light curve per transit, as for the other targets; the four are combined in the fit. TIC 52176526 (±0.71 h timing, 5.8 h block) and TIC 30438054 (±1.4 h, 8.3 h
 block) are too uncertain in time to be efficient.
 
 **Recommended 5-hour package**
