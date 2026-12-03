@@ -36,7 +36,8 @@ dark lens of the microlensing event OGLE-2015-BLG-0142 (below).
 | Planet paper: "Temperate planet candidates from a blind search of 166 000 M dwarfs in TESS full-frame images" | [paper_planets/hz_candidates.pdf](paper_planets/hz_candidates.pdf) | ready to submit to a journal |
 | Research note: Gaia DR4 black-hole candidates re-tested with epoch RVs and microlensing photometry | [paper_dr4/dr4_bh_note.pdf](paper_dr4/dr4_bh_note.pdf); arXiv source [paper_dr4/dist/](paper_dr4/dist/) | ready to post |
 | Observing proposals: HZ transits; AO imaging of the dark lens; spectra of Gaia-BHOI-126 and an LB-1-like impostor | [proposals/proposals.pdf](proposals/proposals.pdf) | drafts |
-| **Everything worth testing + your checklist** (incl. the Feb 11 NextAstro check) | [CHECKLIST.md](CHECKLIST.md) | start here |
+| **Roadmap: from candidate to confirmed discovery** (TIC 30438054, GJ 3426, the black hole) | [ROADMAP.md](ROADMAP.md) | start here |
+| Everything worth testing, in detail (incl. the Feb 11 NextAstro check) | [CHECKLIST.md](CHECKLIST.md) | reference |
 | Telescope-time plan | [results/followup/telescope_time_plan.md](results/followup/telescope_time_plan.md); NextAstro windows: [nextastro_windows_2026-12_2027-06.csv](results/followup/nextastro_windows_2026-12_2027-06.csv) | Dec 18 TIC 4301086 (New Mexico); Feb 18 TIC 30438054 (Victoria) |
 | ExoFOP community-candidate upload file (nine candidates) | [paper_planets/build/params_planet_TEMPLATE_001.txt](paper_planets/build/params_planet_TEMPLATE_001.txt) | not submitted: ExoFOP now accepts new candidates only after refereed publication |
 
