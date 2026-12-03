@@ -1,0 +1,280 @@
+\input{preamble}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries \emph{Gaia} DR4 black-hole candidates re-tested\\ with the DR4 epoch radial velocities and microlensing photometry}\\[10pt]
+{\large Rajveer Kapoor}\\[2pt]
+{\small Independent researcher}\\[4pt]
+{\small December 2026}
+\end{center}
+
+\begin{abstract}
+\noindent
+\emph{Gaia} DR4 publishes 126 binary black-hole candidates, a mass catalogue for 4.35 million non-single stars,
+epoch radial velocities and 1\,360 microlensing events with astrometric Einstein radii. I used the epoch data to
+test the published candidates and to look for black holes outside them. (1) Of Gaia's black-hole table, all eight
+``solid'' black holes with RVS epochs pass a dark-companion test that compares the RV amplitude with the one the
+astrometric orbit predicts, and all 16 candidates Gaia refuted as inconsistent with the RVs fail it. The 18
+``uncertain'' candidates split: three are not supported by their RVs, three have luminous companions, and twelve
+are consistent with dark companions, nine of them with companion masses above 3\,$M_\odot$ for any primary mass.
+Gaia-BHOI-126 is the clearest: a $3.1$--$6.7\,M_\odot$ companion that supplies at most 10\% of the light, which
+rules out a single main-sequence star and disfavours a twin pair. (2) For astrometric orbits longer than the
+${\sim}1\,900$-day baseline, the \texttt{nss\_masses} companion masses are three times too high (median ratio
+0.36), so apparent new heavy dark companions there are mostly ordinary. (3) Forty-two heavy dark companions outside
+the table have RV-confirmed orbits, but all orbit luminous giants whose masses DR4 cannot pin down; at a primary
+mass of $0.9\,M_\odot$ their companions fall to 1.5--3.8\,$M_\odot$. (4) A G\,=\,8.3 giant with $f(M)=4.7\,M_\odot$
+(Gaia DR4 1972851209762785664) has a luminous but under-luminous companion, like the black-hole impostors LB-1 and
+HR~6819. (5) Of Gaia's 11 tentative black-hole-mass dark lenses, a refit of the \emph{Gaia} photometry refutes
+one (Arawnisia, $\sim$0.13\,$M_\odot$) and the published \emph{Spitzer} parallax refutes another (Yamisia,
+1.2--2.1\,$M_\odot$), while two (Izanamisia, Donnisia) are supported. No new black hole was found in the binary
+channels; one new isolated black-hole candidate from the microlensing channel is reported separately.
+\end{abstract}
+
+\section{Introduction}
+
+\emph{Gaia} DR4 \citep{GaiaMission} roughly doubles the DR3 baseline and, for the first time, publishes epoch
+astrometry, epoch photometry and per-transit RVS radial velocities. Its black-hole paper
+\citep{GaiaDR4BH} selects candidates from the orbital solutions with cuts on the astrometric mass function and,
+for RV-only orbits, on significance and number of RVs, and lists 26 high-confidence black holes, 29
+``uncertain'' candidates and 71 refuted ones (table \texttt{gaiadr4.bh\_two\_body\_orbit}). It states that the
+list is incomplete and that lower mass functions, acceleration solutions and the epoch data themselves remain
+to be explored. This note reports independent tests of the published list with the epoch data, a search of
+the parameter space outside its cuts, and three lessons for anyone mining DR4 for compact objects.
+
+\section{Methods}
+
+\paragraph{Epoch radial velocities.} {\sloppy Per-transit RVs come from DataLink (retrieval type \texttt{EPOCH\_PARAMETERS\_RVS\_SINGLE},
+\texttt{DATAMODEL\_STANDARD}). Two calibration details matter. The DR4 \texttt{t\_periastron} is counted from
+J2017.5 (2\,739.375~d after J2010.0), not from J2016.0 as in DR3: the published orbits of Gaia BH2, BH3 and BH12
+fit their epoch RVs with $\chi^2/N=1.0$, 0.9 and 1.1 with this zero point and $\chi^2/N=85$--1\,500 without it.
+And the astrometric argument of periastron differs from the spectroscopic one by $180^\circ$ (Gaia BH2:
+$310.4^\circ$ against $132.3^\circ$), so both signs are tried. Epochs flagged \texttt{rv\_invalid\_reason}\,=\,512
+are noisier but usable (errors inflated by 1.6); flag 8 can sit on every epoch of a bright star whose RVs are
+excellent.\par}
+
+\paragraph{The dark-companion RV test.} If the companion is dark, the photocentre orbit is the star's orbit, so
+$a_1=a_0/\varpi$ and the RV amplitude is fixed, $K_{\rm pred}=2\pi a_1\sin i/[P(1-e^2)^{1/2}]$. I fit the
+epoch RVs with the astrometric orbit's shape and a free amplitude. A dark companion gives
+$K_{\rm fit}/K_{\rm pred}\approx1$; an orbit the RVs do not support gives $\ll1$; a luminous companion shrinks
+the photocentre orbit and gives $1/(1-\beta/B)>1$, where $\beta$ and $B$ are the companion's fractions of the
+light and of the mass. Gaia BH1 and BH2 give 1.05 and 0.93.
+
+\paragraph{Mass floor and light test.} The RV amplitude and the astrometric inclination give
+$M_{2,\rm floor}=f(M)/\sin^3i$, the companion mass for a massless primary. The light fraction
+$\beta_{\rm obs}=B(1-a_0/a_1\varpi)$ is compared, by Monte Carlo over all errors, with that of one
+main-sequence star of mass $M_2$ and of two stars of $M_2/2$, using the primary's absolute magnitude and the
+\citet{PecautMamajek2013} mass--$M_G$ relation.
+
+\paragraph{Microlensing.} For Gaia's dark-lens candidates I refitted the \emph{Gaia} G epoch photometry with a
+point-lens model with annual parallax (geocentric formalism), with and without blending, sampled with
+\texttt{emcee} \citep{ForemanMackey2013}. Gaia's stored Level-2 parameters are heliocentric after a geocentric
+fit, and its $\chi^2$ uses a different error model, so the fair test is the $\chi^2$ penalty, in my model on the
+same data, of forcing $|\pi_{\rm E}|$ to Gaia's value against leaving it free. The method reproduces Gaia's
+parallax on a well-measured event (0.277 against 0.275). The lens mass is $M=\theta_{\rm E}/(\kappa\pi_{\rm E})$
+with $\kappa=8.144$\,mas\,$M_\odot^{-1}$ \citep{Gould2000}.
+
+\section{Results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{build/fig_dr4_tests.pdf}
+\caption{(a) The dark-companion RV test for every orbit-based entry of Gaia DR4's black-hole table with at least
+five RVS epochs, by Gaia's confidence class. The shaded band (0.6--1.25) is where a dark companion lies. (b)
+Companion mass computed directly from the published astrometric orbit, over the 16th percentile of the
+\texttt{nss\_masses} value, against period in units of the DR4 baseline, for all 168 astrometric dark-companion
+solutions with $m_{2,\rm lower}>3\,M_\odot$ and $m_2>m_1$.}
+\label{fig:tests}
+\end{figure*}
+
+\subsection{Gaia's black-hole table against its own epoch RVs}
+
+Fifty-four orbit-based entries have at least five RVs (Fig.~\ref{fig:tests}a). All eight solid black holes
+pass, with $K_{\rm fit}/K_{\rm pred}=0.85$--0.99 (BH1, 2, 3, 4, 12, 15, 17, 26). All 16 candidates Gaia refuted
+as ``inconsistent with RV'' fail (0.00--0.13), and so do those refuted for bad bootstraps (median 0.09). No
+refuted candidate is resurrected. The 18 uncertain candidates are new information (Table~\ref{tab:uncertain}):
+
+\begin{itemize}
+\item \textbf{Not supported by their RVs} (0.28--0.42): BHOI-123, BHOI-072 and BHOI-085.
+\item \textbf{Luminous companions} (1.20--2.02): BHOI-107, BHOI-075 and BHOI-111. BHOI-075's ratio implies that
+the companion's share of the light is a quarter of its share of the mass.
+\item \textbf{Dark-consistent} (0.74--1.09): the other twelve. Nine have $M_{2,\rm floor}>3\,M_\odot$, i.e.\ a
+companion heavier than any neutron star whatever the primary's mass: BHOI-096 (10.6), -043 (5.3), -057 (4.5),
+-044 (4.1), -094 (4.0), -109 (3.5), -041 (3.3), -037 (3.2) and -126 (3.1). For most of them the primary is so
+luminous ($M_G=-1$ to $-6$) that a 4--6\,$M_\odot$ main-sequence companion would add only 1--7\% of the light,
+which the light test cannot exclude. They stay uncertain.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{Gaia's ``uncertain'' black-hole candidates with epoch RVs. $K$ in km\,s$^{-1}$; $m_1$ and
+$m_{2,\rm lower}$ from \texttt{bh\_two\_body\_orbit}; $M_{2,\rm floor}$ for a massless primary and $M_2(0.9)$ for a
+0.9\,$M_\odot$ primary, both from the epoch RVs and the astrometric inclination; $\beta_{84}$ is the 84th
+percentile of the companion's share of the G light.}
+\label{tab:uncertain}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Candidate & $N_{\rm RV}$ & $P$ (d) & $K_{\rm pred}$ & $K_{\rm fit}$ & ratio & $m_1$ & $m_{2,\rm lower}$ & $M_{2,\rm floor}$ / $M_2(0.9)$ & $\beta_{84}$ \\
+\midrule
+BHOI-123 & 14 & 125.1 & 85.0 & 23.8 & 0.28 & 1.5 & 3.9 & -- & -- \\
+BHOI-072 & 10 & 1466 & 12.3 & 4.1 & 0.33 & 5.8 & 5.9 & -- & -- \\
+BHOI-085 & 20 & 1031 & 45.9 & 19.3 & 0.42 & 4.4 & 7.0 & -- & -- \\
+BHOI-057 & 26 & 1353 & 40.2 & 29.8 & 0.74 & 7.6 & 10.6 & 4.5 / 6.0 & $<0$ \\
+BHOI-042 & 47 & 2093 & 29.2 & 24.6 & 0.84 & -- & -- & -- & -- \\
+BHOI-094 & 22 & 186.2 & 68.9 & 58.2 & 0.85 & 5.6 & 9.2 & 4.0 / 5.4 & $<0$ \\
+BHOI-109 & 45 & 1695 & 19.4 & 16.6 & 0.86 & 13.1 & 12.6 & 3.5 / 4.9 & 0.00 \\
+BHOI-037 & 19 & 2547 & 24.8 & 21.5 & 0.87 & 12.5 & 9.6 & 3.2 / 4.5 & 0.00 \\
+BHOI-046 & 50 & 2400 & 23.8 & 21.1 & 0.89 & -- & -- & -- & -- \\
+\textbf{BHOI-126} & 28 & 183.7 & 61.6 & 57.3 & 0.93 & 3.1 & 4.8 & \textbf{3.1 / 4.5} & \textbf{0.09} \\
+BHOI-041 & 34 & 745.1 & 31.4 & 29.6 & 0.94 & 7.7 & 9.3 & 3.3 / 4.6 & 0.01 \\
+BHOI-096 & 53 & 1186 & 40.1 & 37.9 & 0.94 & 33.0 & 28.9 & 10.6 / 12.3 & 0.01 \\
+BHOI-044 & 57 & 550.0 & 32.2 & 30.5 & 0.95 & 7.9 & 9.6 & 4.1 / 5.6 & 0.03 \\
+BHOI-074 & 19 & 546.6 & 24.9 & 25.7 & 1.03 & -- & -- & -- & -- \\
+BHOI-043 & 46 & 1150 & 7.7 & 8.4 & 1.09 & 6.4 & 6.3 & 5.3 / 6.8 & 0.38 \\
+BHOI-107 & 20 & 243.0 & 53.2 & 63.7 & 1.20 & 10.9 & 9.7 & -- & -- \\
+BHOI-075 & 27 & 873.5 & 32.3 & 43.6 & 1.35 & 9.9 & 16.0 & -- & -- \\
+BHOI-111 & 16 & 1044 & 19.4 & 39.2 & 2.02 & 12.3 & 8.9 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Gaia-BHOI-126} (Gaia DR4 4050270953275933440, G\,=\,12.6, towards the bulge) is the exception. Its
+AstroSpectroSB1 orbit has $P=183.71$~d, $e=0.39$ and $i=75\pm4^\circ$ around a K giant ($M_{G,0}=-0.72$; Gaia
+$m_1=3.07\,M_\odot$). Its 28 RVs give $K=57.3$~km\,s$^{-1}$ against 61.6 predicted for a dark companion
+($\chi^2$ falls from 5\,261 for a constant to 67). The companion weighs at least 3.1\,$M_\odot$ for any primary,
+4.5\,$M_\odot$ if the giant is as light as 0.9\,$M_\odot$, and 6.7\,$M_\odot$ at Gaia's $m_1$. It supplies at
+most 10\% of the G light (Gaia's own combined fit gives a flux ratio of 0.05, upper limit 0.16). A single
+4.5\,$M_\odot$ star would supply about half, and twin 2.25\,$M_\odot$ stars 0.2--0.25, so a single star is
+excluded and a twin pair disfavoured (probability 0.024). White dwarfs cannot reach 3.1\,$M_\odot$ even in a pair.
+Gaia labelled it uncertain only because $m_{2,\rm lower}\le2m_1$. I find it as strong as the solid black holes.
+A high-resolution spectrum (to exclude a second set of lines) and an independent giant mass would settle it.
+
+\subsection{\texttt{nss\_masses} overstates long-period companions}
+
+Recomputing the companion mass directly from each published orbit, $(a_0/\varpi)^3P^{-2}=m_2^3/(m_1+m_2)^2$
+with Gaia's own $m_1$, reproduces the \texttt{nss\_masses} values for Gaia's black holes at every period (1.1--1.6
+times the 16th percentile). For the 92 heavy dark-companion solutions outside Gaia's table it does not: beyond the
+baseline the median ratio is 0.36 (Fig.~\ref{fig:tests}b). Orbit-derived masses stay above 3\,$M_\odot$ for 96\%
+of those with $P<0.5$ baselines but for only 24\% beyond 1.5 baselines. \texttt{nss\_masses} values for orbits
+longer than the baseline should not be used at face value.
+
+\subsection{Heavy dark companions outside Gaia's table are giants of unknown mass}
+
+Fifty-one systems keep an orbit-derived $m_2>3\,M_\odot$. With the dark-companion test, 42 orbits are confirmed
+by their RVs ($\chi^2$ falls from $10^2$--$10^6$ to roughly the number of RVs), five are inconsistent with them
+and four have no usable RVs. With Gaia's $m_1$, about 35 of the 42 look dark. Black holes are far too rare for
+that, and the reason is the primaries: almost all are luminous red giants ($M_G=-1$ to $-4.7$) with Gaia's
+giant-mass warning. A giant that bright can be a ${\sim}1\,M_\odot$ star near the tip of the red-giant branch as
+well as a 3--6\,$M_\odot$ star, and the isochrone masses cannot tell them apart. At $m_1=0.9\,M_\odot$ every
+companion drops to 1.5--3.8\,$M_\odot$, and a main-sequence star of that mass would supply only 1--9\% of the
+light, too little to detect. Four keep $M_2(0.9)>3\,M_\odot$ at the median (Gaia DR4 3033552722779458304,
+2165577215661667840, 5865217647344332928, 5350435825181969408) but even these allow an ordinary companion. They
+need asteroseismic or spectroscopic giant masses before they can be called candidates.
+
+\subsection{A cheap test for RV-only black-hole claims}
+
+Outside Gaia's cuts (significance $\le20$, $\le20$ good RVs, $3<M_{2,\rm min}<5\,M_\odot$) I refitted 234
+RV-only orbits and 74 of 114\,711 bright RV-variable stars from their epochs. Every large mass function failed one
+simple test. An RV orbit alone gives $a_1\sin i$ and hence a minimum photocentre wobble, which \emph{Gaia}'s own
+RUWE and astrometric excess noise must show. For Gaia DR4 6161594446875347328 ($f(M)=8.4\,M_\odot$ at 284.6~d)
+the RVs require at least 2.7~mas of wobble, and Gaia measures RUWE 1.02 and 0.03~mas of excess noise; for
+6598609362108241280 ($f(M)=4.7$) a neighbour 0.68$''$ away contaminates the RVS spectrum and no wobble is
+seen; for 6734611563148165632 ($f(M)=1.7$, an A subgiant) 0.14~mas is required and 0.017~mas is measured. The
+others were incoherent RV sets (sign-alternating jumps, single outliers), blends, or a Be star measured with a
+cool template.
+
+\subsection{A black-hole impostor: Gaia DR4 1972851209762785664}
+
+This G\,=\,8.3 yellow bright giant in Cygnus (21:49:58.8 +43:57:57) has an astrometric orbit of 140.79~d and
+\texttt{nss\_masses} lists a dark 5.8\,$M_\odot$ companion with zero allowed flux. Its 22 flagged but usable RVs
+give, with no prior, $P=140.81$~d, $K=68.6$~km\,s$^{-1}$ and $f(M)=4.7\,M_\odot$. But the measured
+photocentre orbit ($a_0=0.295\pm0.014$~mas) is smaller than the 0.392~mas a dark companion requires, so the
+companion supplies about 18\% (15--22\%) of the light, at $M_2\approx12\,M_\odot$ for Gaia's $m_1$. A normal
+12\,$M_\odot$ star would supply half. A luminous but under-luminous massive companion, and a photometric
+metallicity fit that fails ($[{\rm M/H}]=-3.8$), point to a composite spectrum: a stripped, bloated low-mass star
+orbiting a B star, as proposed for LB-1 and HR~6819 \citep{Liu2019,Rivinius2020,Shenar2020,Bodensteiner2020,
+ElBadryQuataert2021}. A blue spectrum should show the B star's He\,\textsc{i} lines.
+
+\subsection{Gaia's tentative black-hole-mass dark lenses}
+
+The DR4 microlensing chapter lists 36 ``highly tentative'' dark lenses, eleven of them in the black-hole range
+\citep{GaiaDR4doc}. Its Level-2 parallaxes carry zero errors in 763 of 1\,360 rows, a listed known issue
+\citep{GaiaDR4issues}. Table~\ref{tab:lenses} gives my refits.
+
+\begin{table}[h]
+\centering\small
+\caption{Gaia DR4's black-hole-range dark lenses refitted from the \emph{Gaia} G photometry. $\Delta\chi^2$ is
+the penalty for forcing Gaia's $|\pi_{\rm E}|$ (effective value after error rescaling in brackets); masses in $M_\odot$.}
+\label{tab:lenses}
+\begin{tabular}{llrll}
+\toprule
+Gaia name & Gaia DR4 & Gaia $M$ ($M_\odot$) & $\Delta\chi^2$ & Verdict \\
+\midrule
+Arawnisia & 1863548552693642496 & 3.4 & 41.9 (14) & refuted: $\pi_{\rm E}\approx0.8$, $M\approx0.13$ \\
+Yamisia & 4048864055145726976 & 6.5 & 3--7 (1.4--2) & refuted (\emph{Spitzer}): $M=1.2$--2.1 \\
+Osirysia & 6727552728557265536 & 3.4 & 7.6 (5.6) & disfavoured, ${\sim}2.4\sigma$ \\
+Tuonysia & 4274948109837878528 & 3.2 & 4.8 (4.1) & disfavoured, ${\sim}2\sigma$ \\
+Tartarysia, Oyasia & & 10.3, 4.9 & 3--7 (1.4--2) & mildly disfavoured \\
+Erebysia, Ereshkysia, Hadysia & & 4.4, 4.0, 4.0 & $\le1.6$ & consistent \\
+Izanamisia & 4511290951726598656 & 5.8 & 1.6 & supported: $M=5.2\,(4.5$--$6.0)$ \\
+Donnisia & 4258874624245218304 & 3.4 & 0.0 & supported: $M=3.8\,(3.3$--$4.3)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Yamisia is OGLE-2015-BLG-0448, which \emph{Spitzer} observed in 2015 \citep{Poleski2016}. Its four satellite
+solutions give $|\pi_{\rm E}|=0.093$--0.158, three to five times Gaia's 0.030. With Gaia's
+$\theta_{\rm E}=1.57\pm0.53$~mas the mass is 1.2--2.1\,$M_\odot$: a neutron star or massive white dwarf if dark,
+not a black hole. This is an independent, space-based confirmation that Gaia's Level-2 parallaxes can be badly
+underestimated for long events, which is exactly where the heaviest lenses live. Events in the catalogue whose
+tiny $\pi_{\rm E}$ implies 20--600\,$M_\odot$ all refit to ordinary lenses below 1\,$M_\odot$. Gaia's selection also
+required $\pi_{\rm E}/\sigma_{\pi_{\rm E}}>1$ and $G_0<19$; the event outside those cuts that survives my tests,
+OGLE-2015-BLG-0142 / KMT-2016-BLG-1369, is a candidate isolated black hole of ${\sim}5\,M_\odot$ and is described
+in a companion paper.
+
+\section{Summary}
+
+\begin{enumerate}
+\item The DR4 epoch RVs confirm every solid black hole in Gaia's table and every RV-based refutation, and sort its
+uncertain candidates: three unsupported, three luminous, twelve dark-consistent. Gaia-BHOI-126 is a dark
+companion of 3.1--6.7\,$M_\odot$ and deserves the solid label once a spectrum confirms it.
+\item \texttt{nss\_masses} overstates companion masses about threefold for orbits longer than the baseline.
+\item Heavy dark companions to luminous giants are ambiguous until the giant's mass is measured.
+\item A minimum-wobble test (RV-derived $a_1\sin i$ against RUWE and excess noise) disposes of RV-only claims
+quickly.
+\item Gaia DR4 1972851209762785664 is a bright LB-1/HR~6819-like impostor worth a spectrum.
+\item Two of Gaia's eleven black-hole-range dark lenses are not black holes; Level-2 microlensing parallaxes need
+refitting before masses are quoted.
+\end{enumerate}
+Not done here, because the archive refused the queries on release week: astrometric orbits with
+$1<f_{M,a}<2\,M_\odot$, the acceleration and spectroscopic-trend solutions, and a bootstrap on the epoch astrometry
+of the long-period orbits.
+
+\paragraph{Data availability.} All inputs are public \emph{Gaia} DR4 tables and epoch data. Code and result
+tables are at \url{https://github.com/RajveerKapoor/space} under \texttt{rk-3/code/blackhole/} and
+\texttt{rk-3/results/blackhole/dr4/}.
+
+\paragraph{Acknowledgements.} This work has made use of data from the European Space Agency (ESA) mission
+\emph{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the \emph{Gaia} Data Processing and Analysis
+Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been
+provided by national institutions, in particular the institutions participating in the \emph{Gaia} Multilateral
+Agreement. The analysis software was developed with the assistance of an AI coding assistant (Claude,
+Anthropic). The author is responsible for the content.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\small
+\bibitem[Bodensteiner et al.(2020)]{Bodensteiner2020} Bodensteiner, J., Shenar, T., Mahy, L., et al. 2020, A\&A, 641, A43
+\bibitem[El-Badry \& Quataert(2021)]{ElBadryQuataert2021} El-Badry, K., \& Quataert, E. 2021, MNRAS, 502, 3436
+\bibitem[Foreman-Mackey et al.(2013)]{ForemanMackey2013} Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J. 2013, PASP, 125, 306
+\bibitem[Gaia Collaboration(2016)]{GaiaMission} Gaia Collaboration, Prusti, T., et al. 2016, A\&A, 595, A1
+\bibitem[Gaia Collaboration(2026)]{GaiaDR4BH} Gaia Collaboration, Mazeh, T., Panuzzo, P., Holl, B., El-Badry, K., et al. 2026, A\&A, in press, doi:10.1051/0004-6361/202662927
+\bibitem[Gaia DR4 documentation(2026)]{GaiaDR4doc} Gaia DR4 documentation 2026, Chapter on variability: microlensing (ESA/DPAC), \url{https://gea.esac.esa.int/archive/documentation/GDR4/}
+\bibitem[Gaia DR4 known issues(2026)]{GaiaDR4issues} Gaia DR4 known issues 2026, \url{https://www.cosmos.esa.int/web/gaia/dr4-known-issues}
+\bibitem[Gould(2000)]{Gould2000} Gould, A. 2000, ApJ, 542, 785
+\bibitem[Liu et al.(2019)]{Liu2019} Liu, J., Zhang, H., Howard, A.~W., et al. 2019, Nature, 575, 618
+\bibitem[Pecaut \& Mamajek(2013)]{PecautMamajek2013} Pecaut, M.~J., \& Mamajek, E.~E. 2013, ApJS, 208, 9
+\bibitem[Poleski et al.(2016)]{Poleski2016} Poleski, R., Zhu, W., Christie, G.~W., et al. 2016, ApJ, 823, 63
+\bibitem[Rivinius et al.(2020)]{Rivinius2020} Rivinius, Th., Baade, D., Hadrava, P., Heida, M., \& Klement, R. 2020, A\&A, 637, L3
+\bibitem[Shenar et al.(2020)]{Shenar2020} Shenar, T., Bodensteiner, J., Abdul-Masih, M., et al. 2020, A\&A, 639, L6
+\end{thebibliography}
+
+\end{document}
