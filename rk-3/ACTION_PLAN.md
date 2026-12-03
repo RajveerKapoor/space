@@ -3,54 +3,22 @@
 Everything is written, compiled and committed. What remains needs you: your accounts, your name on submissions,
 your emails, and the NextAstro booking. Times are UTC.
 
-## What the NextAstro hours are for
+## Telescope time: see `CHECKLIST.md` (updated later on 2026-12-03)
 
-**The habitable-zone planet candidates, not the black hole.**
+The telescope parts of this plan were superseded the same day, after checking NextAstro's actual network and your
+planned Feb 11 run:
 
-- **Black hole (OGLE-2015-BLG-0142): telescope time cannot help.** Its field is behind the Sun until mid-February.
-  The only signal left is a 0.15-milliarcsecond shift of a faint star, about a thousand times smaller than a ground
-  telescope can measure. Its decisive test is Gaia DR5; adaptive-optics imaging on an 8–10 m telescope is the only
-  useful observation (proposal 2).
-- **Planet candidates: telescope time is exactly what they need.** A transit at the predicted time decides whether
-  a signal is a real planet. This matters more after this morning's false-alarm test (below): at their
-  signal-to-noise ratio, several candidates may be noise. Either a detection or a clean non-detection is a result.
+- **NextAstro's telescopes are in New Mexico, California and Victoria (Australia).** None can see LP 409-42 tonight
+  or on Dec 25, so **don't send NextAstro tonight's request**.
+- **The planned Feb 11 GJ 3426 run is timed correctly and visible from New Mexico.** On those small telescopes,
+  though, it can reach only ~2σ, so it cannot confirm or rule out GJ 3426.
+- **Recommended use of the tokens:**
+  - TIC 4301086 on Dec 18 (New Mexico, 2.5 h);
+  - TIC 30438054, our most reliable candidate, on Feb 18 (Victoria, 2.8 h).
+- **GJ 3426 itself:** ~4 transits on ≥ 1 m telescopes, via the European observatories already contacted.
 
-## Today, Thursday 2026-12-03: LP 409-42 transits tonight
-
-1. **Now:** send NextAstro the one-page request,
-   `01_TONIGHT_NextAstro/nextastro_request_2026-12-03_LP409-42.pdf`.
-   - Ask for: **a telescope of 1 m or larger, in Europe, the Mediterranean or the Middle East, 18:35–21:55 UTC
-     (3.3 h)**, i′ filter. The Canary Islands work from 19:00, and SAAO as a last resort.
-   - If they only have 0.4 m-class telescopes tonight, **decline tonight**: the signal is too small for 0.4 m to
-     decide anything. Keep the hours for Dec 18.
-   - Tell them not to flip the telescope across the meridian during 19:20–21:10 UTC; if they must, they should
-     note the time.
-2. **After the night:** ask for all raw frames, calibration frames and a log (the sheet lists them). Start a
-   Claude Code session on this repository and say "reduce the NextAstro LP 409-42 data". The reduction and transit
-   fit take about an hour.
-
-## The rest of the telescope time
-
-| Date (UTC) | Target | Block | Telescope | Hours | Notes |
-|---|---|---|---|---:|---|
-| **Tonight, Dec 3** | LP 409-42 (1.6 R⊕, habitable zone) | 18:35–21:55 | ≥ 1 m, Europe | 3.3 | top priority |
-| **Dec 18** | TIC 4301086 | 09:14–11:47 | 0.4 m or larger; Hawaii, Texas or California | 2.5 | highest-SNR candidate; cheap test |
-| Dec 25 (only if tonight fails) | LP 409-42 | 06:15–09:28 | 2 m, Hawaii | 3.2 | last chance this season |
-| Jan 6 (backup for Dec 18) | TIC 4301086 | 09:28–12:01 | as Dec 18 | 2.6 | |
-
-Tonight plus Dec 18 is 5.8 h. If you have exactly 5 h, ask NextAstro for the extra 0.8 h, or do tonight only and
-keep the rest for Dec 25 if the weather fails.
-
-**GJ 3426 (the most Earth-like candidate) is not in the 5 h on purpose.** Its transit is so shallow (~0.09 %)
-that one ground-based transit reaches only ~3.5σ on any telescope, 1 m or 8 m, because of the atmosphere's noise
-floor. Spending 3.5 h on it would give a hint, not an answer, either way. It needs about four transits on ≥ 1 m
-telescopes (~14 h). **If NextAstro can give more time, ask for that campaign.** The windows are 2026-12-16 (East
-Asia), 12-30 (Middle East/Asia), 2027-01-13 and 01-28 (Europe), 02-25 (Texas/California) and 03-11 (Hawaii);
-details are in `telescope_time_plan.md`.
-
-**If NextAstro has a spectrograph** (optional, black-hole side): 0.5 h on the bright Gaia DR4 1972851209762785664
-before mid-January would test whether it is a black-hole impostor like LB-1 (proposal 3). It is publishable either
-way.
+The black hole still cannot use telescope time: its field is behind the Sun until mid-February, and its decisive test
+is Gaia DR5. Adaptive-optics imaging (proposal 2) is the only useful observation before then.
 
 ## This week: the papers
 
@@ -69,7 +37,7 @@ way.
 
 ### Planet paper: `03_planet_paper/`
 
-1. **Wait for the NextAstro results if you can** (tonight and Dec 18). A detection or non-detection makes the
+1. **Wait for the ground-based results if you can** (Dec 18, then Feb 18). A detection or non-detection makes the
    paper much stronger, and I can add it in a short session. Otherwise submit as is.
 2. **Journal:** AJ, MNRAS, A&A or the Open Journal of Astrophysics. Post to arXiv (astro-ph.EP,
    `arxiv_hz_candidates.tar.gz`) at submission.
@@ -105,13 +73,20 @@ Three stand-alone drafts; paste them into the relevant call.
 
 | When | What |
 |---|---|
-| 2026-12-03 20:14 | LP 409-42 transit (tonight) |
-| 2026-12-18 10:31 | TIC 4301086 transit |
-| 2026-12-25 07:52 | LP 409-42 transit (backup) |
+| 2026-12-03 20:14 | LP 409-42 transit (Europe only; not NextAstro) |
+| 2026-12-18 10:31 | **TIC 4301086 transit: NextAstro New Mexico, 09:15–11:48** |
+| 2026-12-25 07:52 | LP 409-42 transit (2 m in Hawaii only) |
+| 2026-12-30 19:00 | GJ 3426 transit (Europe ≥ 1 m) |
 | 2027-01-06 10:45 | TIC 4301086 transit (backup) |
+| 2027-01-13 21:45 | GJ 3426 transit (Europe ≥ 1 m) |
 | to mid-Jan 2027 | spectrum window for Gaia DR4 1972851209762785664 |
+| 2027-01-28 00:30 | GJ 3426 transit (Europe ≥ 1 m) |
+| 2027-02-11 03:15 | GJ 3426 transit (the planned NextAstro New Mexico run) |
+| **2027-02-18 16:54** | **TIC 30438054 transit: NextAstro Victoria, 15:30–18:18** |
+| 2027-02-25 06:00 | GJ 3426 transit (New Mexico, fully dark) |
 | from late Feb 2027 | Gaia-BHOI-126 spectra; black-hole field rises again |
-| 2027-03-10 14:49 | TIC 219066321 transit (Hawaii) |
+| 2027-03-27, 05-03 | TIC 30438054 backups (Victoria) |
+| 2027-04-10, 05-26 | TIC 219066321 transits (NextAstro New Mexico/California) |
 | Apr–Aug 2027 | best months for AO imaging of OGLE-2015-BLG-0142 |
 | 2027–28 | TESS re-observes TIC 219066321, 257023960, 198554292, 444060135 |
 | ~2030 | Gaia DR5: the decisive black-hole test |
@@ -122,4 +97,4 @@ Three stand-alone drafts; paste them into the relevant call.
   point is the 2–4σ Einstein-radius measurement. Not confirmed.
 - **Planets:** nine habitable-zone signals classed as "likely planets" by TRICERATOPS, but the false-alarm test
   shows noise makes about as many signals at this strength. Only TIC 30438054, recovered in later data, has passed
-  a test that noise would fail. Tonight's and Dec 18's observations are what turn "candidate" into an answer.
+  a test that noise would fail. The Dec 18 and Feb 18 observations are what turn "candidate" into an answer.

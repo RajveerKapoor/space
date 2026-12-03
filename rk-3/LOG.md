@@ -2556,3 +2556,39 @@ Mediterranean or the Middle East** (target 48–79° up; it crosses the meridian
 sites, so avoid a pier flip). The request sheet is
 `results/followup/nextastro_request_2026-12-03_LP409-42.pdf`. Then TIC 4301086 on 2026-12-18 (09:14–11:47 UTC,
 2.5 h). If tonight fails: LP 409-42 on 2026-12-25 from Hawaii.
+
+### 51.7 Checking the planned NextAstro run, NextAstro's real network, and a better ephemeris for TIC 30438054
+
+**The planned run.** The user has a NextAstro run planned for GJ 3426 on 2027-02-11 around 03:08 UTC: 5 h of
+60 s i′ exposures on aro1/aro2.
+- **Transit time:** correct. Posterior mid-transit 03:15 ± 0.66 h; the search ephemeris also gives 03:15.
+- **Site:** NextAstro's public observatory list (`sky.nextastro.org/arbiter/observatories/public/choices`) puts
+  aro1/aro2 at 35.554°N, 105.870°W (New Mexico), mrc2 at 34.459°N, 119.681°W (California) and eco1–3/lcs1/ssco1–2
+  in Victoria, Australia. Apertures are not public; the fields of view (1.40° × 0.94°, 0.80° × 0.63°) suggest small
+  telescopes.
+- **Conditions:** from New Mexico on Feb 11, GJ 3426 is 52–77° up. The Sun is below −12° from 01:40 UTC and below
+  −18° from 02:08, so the first hour of a block centred on 03:08 is twilight. The nominal transit (02:29–04:01) is
+  dark.
+- **Verdict:** timed and placed correctly, but ~1.8σ per transit at 0.4–0.6 m (3.5σ at 1 m), so it cannot decide
+  GJ 3426 alone.
+- **Correction to §51.6:** NextAstro has no European, Hawaiian or Chilean site in its public list, so it cannot
+  observe LP 409-42 tonight or on Dec 25.
+
+**Every candidate window from NextAstro's sites** (`code/nextastro_windows.py` →
+`results/followup/nextastro_windows_2026-12_2027-06.csv`; whole block dark, target > 30°):
+- **TIC 4301086:** New Mexico or California, 2026-12-18 and 2027-01-06 (SNR ~15 at 0.4 m).
+- **TIC 30438054:** Victoria, 2027-02-18, 03-27, 05-03 and one more (SNR ~14 at 0.4 m).
+- **TIC 219066321:** New Mexico or California, 2027-04-10 and 05-26 (SNR ~11).
+- **GJ 3426:** New Mexico or California, 2027-02-25 only (SNR ~1.8).
+- **No window:** LP 409-42, TIC 52176526, 257023960, 444060135 and 198554292.
+
+**TIC 30438054 ephemeris refined** (`code/refine_ephemeris.py`).
+- **First attempt (bug):** the first joint fit lost every in-transit point. wotan returned NaN for the masked
+  transits and those points were dropped; the trend is now fitted out of transit and interpolated.
+- **Per-sector timings:** unreliable at this SNR (the two 2025 sectors disagree by 2 h).
+- **Joint scan:** a box scan of (P, epoch) over all four QLP sectors (S37, S64, S101, S102) shows a family of
+  near-equal solutions. Weighting them by exp(Δχ²/4), to allow for red noise, gives P = 7.38927 ± 0.00019 d and 2027
+  transit times to ±0.4 h, against ±1.4 h from the search ephemeris.
+- **Updated:** `paper_planets/ephemerides.py`, the paper's Table 2 and text, and the ExoFOP file.
+
+The full list of tests and the user's checklist: `CHECKLIST.md`.

@@ -3,7 +3,7 @@
 Format: https://exofop.ipac.caltech.edu/tess/templates/params_planet_YYYYMMDD_001.txt (pipe-delimited).
 Every value is the median of the candidate's MCMC posterior (code/fit.py, TIC density prior) and every uncertainty
 half its 16-84 % range. Depth is the model depth at mid-transit (quadratic limb darkening u = 0.25, 0.35), duration
-the first-to-fourth-contact T14. TIC 30438054 uses the search ephemeris (recovered in 2024-25 data) for P and T0.
+the first-to-fourth-contact T14. TIC 30438054 uses a joint fit of all four QLP sectors, including the 2025 out-of-sample ones, for P and T0.
 
 ExoFOP accepts new community candidates only after the paper that reports them is published in a refereed journal,
 with the paper's URL in the `paper` column. TAG and PAPER_URL are placeholders for the account owner to fill in.
@@ -55,8 +55,9 @@ def row(fitdir, name, tic, note):
     rng = np.random.default_rng(1)
     d = ch[rng.choice(len(ch), min(4000, len(ch)), replace=False)]
     sh = np.array([shape(P, k, b, rho) for P, _, k, b, rho, *_ in d])
-    if tic == 30438054:
-        P, sP, T0, sT0 = 7.389278, 0.0002, 2312.305384, 0.01
+    if tic == 30438054:    # joint four-sector ephemeris (see ephemerides.py)
+        from ephemerides import samples
+        Ps, Ts = samples(fitdir, tic); (P, sP), (T0, sT0) = med_unc(Ps), med_unc(Ts)
     else:
         (P, sP), (T0, sT0) = med_unc(ch[:, 0]), med_unc(ch[:, 1] + tref)
     vals = dict(target=f"TIC{tic}.01", flag="newctoi", disp="PC", discovery="", candname="",

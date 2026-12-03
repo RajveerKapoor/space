@@ -1,8 +1,8 @@
 """Predicted transit times (UTC) of the RK-3 habitable-zone candidates from their MCMC chains.
 
 Each prediction propagates the joint (P, T0) posterior of the fit (code/fit.py), so the period-epoch correlation is
-kept. TIC 30438054 is the exception: its in-sample fit wanders among period aliases, so the search period, which
-its 2024-25 transits confirmed, is used with sigma_P = 0.0002 d and sigma_T0 = 0.01 d.
+kept. TIC 30438054 is the exception: its in-sample fit wanders among period aliases, so its ephemeris comes from a
+joint scan of all four QLP sectors including the 2025 out-of-sample ones (code/refine_ephemeris.py; 2026-12-03).
 
 Usage: python ephemerides.py ../work/fit START_UTC END_UTC out.csv
 """
@@ -19,8 +19,14 @@ CANDS = [("GJ 3426", 252947361), ("LP 409-42", 306404119), ("TIC 30438054", 3043
 
 def samples(fitdir, tic):
     if tic == 30438054:
-        rng = np.random.default_rng(2)
-        return rng.normal(7.389278, 0.0002, 20000), rng.normal(2312.305384, 0.01, 20000)
+        # joint four-sector QLP posterior (S37, S64, S101, S102) from code/refine_ephemeris.py's grid scan,
+        # with the chi-square differences halved to allow for red noise (noise scale 2)
+        g = json.loads((Path(fitdir) / "tic30438054_ephem_grid.json").read_text())
+        D = np.load(Path(fitdir) / "tic30438054_ephem_grid.npy")
+        L = np.exp((D - D.max()) / 4.0).ravel(); L /= L.sum()
+        PP, TT = np.meshgrid(np.array(g["Ps"]), g["Tref0"] + np.array(g["dTs"]), indexing="ij")
+        idx = np.random.default_rng(2).choice(L.size, 20000, p=L)
+        return PP.ravel()[idx], TT.ravel()[idx]
     res = json.loads((Path(fitdir) / f"tic{tic}_rho.json").read_text())
     ch = np.load(Path(fitdir) / f"tic{tic}_rho_chain.npy")
     tref = res["t0_btjd"][1] - np.median(ch[:, 1])
