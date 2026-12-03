@@ -15,7 +15,7 @@ Small planets in the habitable zones of M dwarfs transit every few weeks, so in 
 they often leave only three or four shallow events spread over several years, below the thresholds of the
 mission's own searches. I searched the 30-minute TESS-SPOC light curves of 166\,042 cool dwarfs (Sectors 1--81)
 for transits at habitable-zone periods, after removing every TOI, community TOI, confirmed planet, SPOC
-threshold-crossing event and catalogued eclipsing binary. Of 3\,159 signals that passed screening on stars with
+threshold-crossing event and catalogued eclipsing binary. Of 3\,159 signals that passed screening and match
 no known signal, 244 passed automatic vetting. Each was then tested in independent reductions of the same photons,
 in later \emph{TESS} data, at the pixel level, against the background estimate, and statistically with
 \texttt{TRICERATOPS}. Nine habitable-zone signals survive as ``likely planets''. The most notable is a
@@ -85,7 +85,8 @@ $\ge5$;
 \item odd and even transits agree within $3\sigma$, and there is no box at phase 0.5 above $3\sigma$;
 \item depth below 3\%.
 \end{itemize}
-This left 3\,159 signals on stars with no known signal. Automatic vetting then required:
+This left 3\,159 signals that match no known signal, 2\,051 of them on stars with no known signal at all.
+Automatic vetting then required:
 \begin{itemize}
 \item flat flanks and no secondary eclipse anywhere in phase;
 \item a consistent signal in both halves of the data;
@@ -262,7 +263,9 @@ return to GJ~3426 or LP~409-42 before about Sector 130. It does return to TIC~21
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Next predicted mid-transit times (UTC), from each fit's posterior ($P$--$T_0$ correlation included).}
+\caption{Next predicted mid-transit times (UTC), from each fit's posterior ($P$--$T_0$ correlation included).
+$T_{14}$ (first to fourth contact) and the depth at mid-transit, unbinned, are posterior medians. The
+ExoFOP-format file in the repository gives all parameters with uncertainties.}
 \label{tab:eph}
 \input{build/ephem_table}
 \end{table}

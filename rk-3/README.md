@@ -1,7 +1,7 @@
 # RK-3 · A blind search for new habitable-zone planets around cool dwarfs
 
-**Status: search complete (2026-11-29).** Every step, every rejected signal and every problem with the tools is
-recorded in [LOG.md](LOG.md).
+**Status: search complete (2026-11-29); papers, proposals and follow-up plan written (2026-12-03).** Every step,
+every rejected signal and every problem with the tools is recorded in [LOG.md](LOG.md).
 
 RK-3 searched the TESS full-frame-image light curves of 166,042 cool dwarfs (Sectors 1–81, 2018–2024) for transiting
 planets at habitable-zone periods. It removed everything already reported anywhere first: TOIs, community TOIs,
@@ -25,7 +25,19 @@ The strongest is **GJ 3426 (TIC 252947361)**: a **0.64 R⊕ planet candidate at 
 around an M4.5 dwarf only 10.6 pc away**. Its false-positive probability is 0.046, or 0.014 with Gaia-based companion
 limits, which is at the formal validation threshold. The second is **LP 409-42 (TIC 306404119)**: a **1.6 R⊕
 "likely planet" inside the conservative habitable zone (0.78 S⊕) of an M dwarf 35 pc away**. No new black-hole
-candidate survives in Gaia DR3.
+candidate survives in Gaia DR3. In Gaia DR4 the best result is a **candidate isolated black hole of ~5 M☉**, the
+dark lens of the microlensing event OGLE-2015-BLG-0142 (below).
+
+## Papers, proposals and follow-up
+
+| What | File | Status |
+|---|---|---|
+| Black-hole paper: "A dark, black-hole-mass microlens in OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 from Gaia DR4 astrometry" (Gaia + KMTNet only) | [paper/paper_noOGLE.pdf](paper/paper_noOGLE.pdf); arXiv source [paper/dist/](paper/dist/) | ready to post; a with-OGLE version is kept out of the repository until OGLE agrees |
+| Planet paper: "Temperate planet candidates from a blind search of 166 000 M dwarfs in TESS full-frame images" | [paper_planets/hz_candidates.pdf](paper_planets/hz_candidates.pdf) | ready to submit to a journal |
+| Research note: Gaia DR4 black-hole candidates re-tested with epoch RVs and microlensing photometry | [paper_dr4/dr4_bh_note.pdf](paper_dr4/dr4_bh_note.pdf); arXiv source [paper_dr4/dist/](paper_dr4/dist/) | ready to post |
+| Observing proposals: HZ transits; AO imaging of the dark lens; spectra of Gaia-BHOI-126 and an LB-1-like impostor | [proposals/proposals.pdf](proposals/proposals.pdf) | drafts |
+| Telescope-time plan (~5 h) | [results/followup/telescope_time_plan.md](results/followup/telescope_time_plan.md) | first window: LP 409-42 **tonight, 2026-12-03 20:14 UTC** (Canary Islands/Europe), then TIC 4301086 on 2026-12-18 10:31 UTC |
+| ExoFOP community-candidate upload file (nine candidates) | [paper_planets/build/params_planet_TEMPLATE_001.txt](paper_planets/build/params_planet_TEMPLATE_001.txt) | not submitted: ExoFOP now accepts new candidates only after refereed publication |
 
 ## Habitable-zone candidates
 
@@ -44,9 +56,9 @@ S is the insolation in Earth units. "Conservative HZ" lies between the runaway- 
 | 4 | [TIC 52176526](results/candidates/TIC52176526/) | 21.8732 | 2.46 ± 0.20 | 0.93, conservative-HZ inner edge | M dwarf, 70 pc, Tmag 13.8 | 0.041 / 0 | Six transits; radius well constrained; transit shape matches the star's density. |
 | 5 | [TIC 219066321](results/candidates/TIC219066321/) | 15.3448 | 2.01 (+0.21/−0.17) | 0.86, conservative HZ | M dwarf, 43 pc, Tmag 13.8 | 0.105 / 0 | Five transits in three reductions; dip on the target. |
 | 6 | [TIC 257023960](results/candidates/TIC257023960/) | 45.2238 | 1.8 (+1.9/−0.2) | 0.59, conservative HZ | M dwarf, 78 pc, Tmag 13.2 | 0.033–0.044 / 0 | Radius uncertain with 30-min data; background test not possible. |
-| 7 | [TIC 4301086](results/candidates/TIC4301086/) | 19.0092 | ~3.1 | 0.90, conservative HZ | M dwarf, 78 pc, Tmag 14.3 | 0.139 / 0 | Sub-Neptune; background test 8.3σ. |
-| 8 | [TIC 444060135](results/candidates/TIC444060135/) | 37.1202 | 3.2–5.2 (near-grazing) | 0.34, conservative HZ | M dwarf, 81 pc, Tmag 14.6 | 0.148 / 0 | Gaseous. |
-| 9 | [TIC 198554292](results/candidates/TIC198554292/) | 75.0815 | 2.9–15 (near-grazing) | 0.41, conservative HZ | M dwarf, 88 pc, Tmag 13.0 | 0.129 / 0 | Size poorly constrained. |
+| 7 | [TIC 4301086](results/candidates/TIC4301086/) | 19.0094 | 3.6–9.8 (grazing) | 0.90, conservative HZ | M dwarf, 78 pc, Tmag 14.3 | 0.139 / 0 | Grazing sub-Neptune to Neptune (first full fit, 2026-12-03); background test 8.3σ. |
+| 8 | [TIC 444060135](results/candidates/TIC444060135/) | 37.1202 | 3.5–8.7 (near-grazing) | 0.34, conservative HZ | M dwarf, 81 pc, Tmag 14.6 | 0.148 / 0 | Gaseous. |
+| 9 | [TIC 198554292](results/candidates/TIC198554292/) | 75.0815 | 3.6–15 (near-grazing) | 0.41, conservative HZ | M dwarf, 88 pc, Tmag 13.0 | 0.129 / 0 | Size poorly constrained. |
 | 10 | TIC 154164602 | 51.2680 | ~2.8 | 0.21, outer edge | M dwarf, 90 pc, Tmag 15.0 | 0.034 / 0 | Three transits; odd/even 2.6σ; inconsistent per-sector locations. |
 
 ### Candidates (not "likely planet", or with a decisive caveat)
@@ -81,20 +93,22 @@ Other warm signals reproduced in at least one independent reduction but not foll
 
 | Candidate | Next transits (±1σ) |
 |---|---|
-| GJ 3426 (TIC 252947361) | **2026-12-02 13:31**, 2026-12-16 16:15, 2026-12-30 19:00 (±0.5 h) |
-| LP 409-42 (TIC 306404119) | **2026-12-03 20:11**, 2026-12-25 07:48, 2027-01-15 19:26 (±0.35 h) |
-| TIC 30438054 | 2026-12-06 19:16, 2026-12-14 04:37 (±1.4 h) |
-| TIC 52176526 | 2026-12-21 09:05, 2027-01-12 06:03 (±0.7 h) |
-| TIC 219066321 | 2026-12-08 13:09, 2026-12-23 21:26 (±0.3 h) |
-| TIC 257023960 | 2026-12-10 19:24, 2027-01-25 00:47 (±1.3 h) |
-| TIC 4301086 | 2026-12-18 10:00 (±0.4 h) |
-| TIC 198554292 | 2026-12-20 13:43, 2027-03-05 15:40 (±0.3 h) |
-| TIC 444060135 | 2027-01-02 11:01, 2027-02-08 13:54 (±0.25 h) |
+| GJ 3426 (TIC 252947361) | 2026-12-16 16:15, 2026-12-30 19:00, 2027-01-13 21:45 (±0.65 h) |
+| LP 409-42 (TIC 306404119) | **2026-12-03 20:14**, 2026-12-25 07:52, 2027-01-15 19:30 (±0.42 h) |
+| TIC 30438054 | 2026-12-06 19:17, 2026-12-14 04:37 (±1.4 h) |
+| TIC 52176526 | 2026-12-21 09:05, 2027-01-12 06:03 (±0.56 h) |
+| TIC 219066321 | 2026-12-08 13:10, 2026-12-23 21:26 (±0.32 h) |
+| TIC 257023960 | 2026-12-10 19:13, 2027-01-25 00:35 (±1.2 h) |
+| TIC 4301086 | **2026-12-18 10:31**, 2027-01-06 10:45 (±0.22 h) |
+| TIC 198554292 | 2026-12-20 13:43, 2027-03-05 15:40 (±0.35 h) |
+| TIC 444060135 | 2027-01-02 11:01, 2027-02-08 13:54 (±0.23 h) |
 | L 37-12 | 2026-12-11 02:00 (±0.5 h) |
 | TIC 334984451 | 2026-12-05 17:28, 2026-12-29 15:02 (±0.3 h) |
 | TIC 198207255 | 2026-12-07 19:50, 2026-12-16 19:31 (±0.3 h) |
 
-Full lists to the end of 2028 are in each candidate folder (`predicted_transits_2026_2028.csv`).
+The first nine rows are from each fit's full posterior (`paper_planets/ephemerides.py`, 2026-12-03); the last three
+are search ephemerides. Lists to the end of 2028 are in each candidate folder (`predicted_transits_2026_2028.csv`;
+these use the search ephemerides, which for TIC 4301086 are 32 min early).
 
 ## What the search covered, and what it rejected
 
@@ -174,7 +188,8 @@ tests.
   - The RVs alone set a minimum astrometric wobble, which disposes of RV-only black-hole claims cheaply.
   - Gaia DR4 1972851209762785664 (G 8.3, P = 140.8 d, f(M) = 4.7 M☉) has a luminous yet underluminous massive
     companion: a probable stripped-star + B-star binary of the LB-1/HR 6819 kind.
-- **Code and results:** `blackhole/dr4_*.py`, [results/blackhole/dr4](results/blackhole/dr4/).
+- **Code and results:** `blackhole/dr4_*.py`, [results/blackhole/dr4](results/blackhole/dr4/). Written up as a
+  research note: [paper_dr4/dr4_bh_note.pdf](paper_dr4/dr4_bh_note.pdf).
 
 **Continued hunt (LOG.md §49): the best new candidate is an isolated black hole.**
 
@@ -196,7 +211,8 @@ bulge (RA 17:56:35.58, Dec −33:56:22.6) that peaked on 2015 December 14 with t
 - **Status.** A candidate, not a confirmation: θE is only a 2–4σ astrometric detection. The deciding test is
   Gaia DR5's longer epoch astrometry. The lens is now ~50 mas from the source and shifts its image by only
   ~0.15 mas, so no ground-based telescope can add to it; high-resolution imaging (HST, JWST, 8–10 m AO) could
-  only check the field for unresolved neighbours ([results/followup/telescope_time_plan.md](results/followup/telescope_time_plan.md)).
+  only check the field for unresolved neighbours and set a lens-light limit ([results/followup/telescope_time_plan.md](results/followup/telescope_time_plan.md);
+  an AO proposal is in [proposals/](proposals/)).
 - **Method check against Spitzer.** For Gaia's BH-range lens "Yamisia" (OGLE-2015-BLG-0448), Spitzer's published
   satellite parallax (π_E = 0.093 or 0.158; Poleski et al. 2016) gives 1.2–2.1 M☉ with Gaia's θE, not Gaia's
   6.5 M☉. That agrees with my ground + Gaia result of 1.5–2.4 M☉.
