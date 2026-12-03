@@ -35,8 +35,8 @@ has to be rewritten (or the branch squash-merged and deleted) before the reposit
 > hole. Adding your EWS photometry of the rise gives a consistent, tighter parallax.
 >
 > I have written the result up in two versions. The attached one uses your EWS light curve; the one I intend to
-> post on arXiv uses Gaia and KMTNet data only. I would be glad to include the OGLE data, and OGLE co-authorship if
-> you wish, in whatever form you prefer, or to keep the OGLE-free version if that is better for you. I would be
+> post on arXiv uses Gaia and KMTNet data only. I would be glad to include the OGLE data, credited however you
+> prefer, or to keep the OGLE-free version if that is better for you. I would be
 > grateful for any comments on the analysis, and for an arXiv endorsement in astro-ph if you are willing.
 >
 > Best regards,
