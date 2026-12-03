@@ -1,16 +1,16 @@
 """Refine a candidate's linear ephemeris with every QLP sector in the cache, including out-of-sample sectors.
 
-The transit shape is held to the in-sample MCMC posterior (rp/rs, b and stellar density from work/fit/tic*_rho.json,
-quadratic limb darkening 0.25/0.35 as in fit.py); P, T0 and a depth scale are fitted with emcee to the QLP raw
-(SAP) flux, detrended per orbit with a wotan biweight (window 0.75 d) after masking the predicted transits.
-Exposure times are taken from each file's cadence (10 min in Cycle 3, 200 s from Cycle 5).
+QLP raw (SAP) flux of every cached sector is detrended with a wotan biweight (0.75 d) fitted out of transit and
+interpolated across the masked transits. A box of 0.8 x T14 (T14 from the in-sample MCMC posterior) is scanned over
+a grid of period and epoch; each grid point's free-depth delta chi-square, divided by 2 for red noise, gives the
+posterior. Transit predictions sample this grid (paper_planets/ephemerides.py, code/nextastro_windows.py).
 
 Usage: python refine_ephemeris.py TIC P0 T0_0_BTJD CACHE_DIR FIT_DIR OUT_JSON
+       (writes OUT_JSON plus OUT_grid.npy and OUT_grid.json next to it)
 """
 import sys, json, glob
 from pathlib import Path
 import numpy as np
-import batman, emcee
 from astropy.io import fits
 from wotan import flatten
 
@@ -43,57 +43,39 @@ def load(cache, tic, P0, T00, dur_d):
 
 
 def main(tic, P0, T00, cache, fitdir, out):
+    """Box-model (P, epoch) grid posterior over all cached QLP sectors. A free-period MCMC was tried first and is not
+    used: the likelihood has a family of near-equal solutions, which a grid captures and an MCMC does not mix over."""
     tic = int(tic); P0, T00 = float(P0), float(T00)
-    res = json.loads((Path(fitdir) / f"tic{tic}_rho.json").read_text())
     ch = np.load(Path(fitdir) / f"tic{tic}_rho_chain.npy")
     k0, b0, rho0 = np.median(ch[:, 2]), np.median(ch[:, 3]), np.median(ch[:, 4])
     a0 = (G * rho0 * 1.41 * (P0 * DAY) ** 2 / (3 * np.pi)) ** (1 / 3)
     dur_d = P0 / np.pi * np.arcsin(np.sqrt((1 + k0) ** 2 - b0 ** 2) / a0)
     segs = load(cache, tic, P0, T00, dur_d)
     print("sectors:", [(s["sector"], s["t"].size, round(s["cad"] * 1440, 1), round(s["e"][0] * 1e6)) for s in segs])
-    tmid = np.mean([s["t"].mean() for s in segs])
-    nref = round((tmid - T00) / P0); Tref0 = T00 + nref * P0       # reference epoch near the data's centre
-    mods = []
-    for s in segs:
-        p = batman.TransitParams(); p.t0 = 0.0; p.per = P0; p.rp = k0; p.a = a0; p.inc = np.degrees(np.arccos(b0 / a0))
-        p.ecc = 0.0; p.w = 90.0; p.limb_dark = "quadratic"; p.u = [0.25, 0.35]
-        mods.append(p)
-
-    def lc(theta, s, p):
-        P, Tref, scale = theta
-        ph = ((s["t"] - Tref + 0.5 * P) % P) - 0.5 * P
-        p.per = P; p.a = (G * rho0 * 1.41 * (P * DAY) ** 2 / (3 * np.pi)) ** (1 / 3)
-        m = batman.TransitModel(p, ph, supersample_factor=7, exp_time=s["cad"]).light_curve(p)
-        return 1 - scale * (1 - m)
-
-    def lnp(theta):
-        P, Tref, scale = theta
-        if not (0.2 < scale < 3 and abs(P - P0) < 0.002 and abs(Tref - Tref0) < 0.2):
-            return -np.inf
-        return -0.5 * sum(np.sum(((s["y"] - lc(theta, s, p)) / s["e"]) ** 2) for s, p in zip(segs, mods))
-
-    # coarse grid in Tref, then emcee
-    grid = Tref0 + np.linspace(-0.15, 0.15, 301)
-    best = max(((lnp((P0, g, 1.0)), g) for g in grid))[1]
-    nw = 24; p0 = np.array([P0, best, 1.0]) + np.array([2e-5, 2e-3, 0.05]) * np.random.default_rng(1).normal(size=(nw, 3))
-    sam = emcee.EnsembleSampler(nw, 3, lnp); sam.run_mcmc(p0, 4000, progress=False)
-    flat = sam.get_chain(discard=1500, thin=5, flat=True)
+    t = np.concatenate([s["t"] for s in segs]); y = np.concatenate([s["y"] for s in segs])
+    w = 1 / np.concatenate([s["e"] for s in segs]) ** 2
+    Tref0 = T00 + round((np.mean(t) - T00) / P0) * P0; half = 0.4 * dur_d            # box = 0.8 T14
+    Ps = P0 + np.arange(-8e-4, 8e-4 + 1e-9, 2e-6); dTs = np.arange(-0.15, 0.15 + 1e-9, 0.001)
+    D = np.zeros((Ps.size, dTs.size))                                                 # delta chi2 of a free-depth box
+    for i, P in enumerate(Ps):
+        ph = ((t - Tref0 + 0.5 * P) % P) - 0.5 * P
+        o = np.argsort(ph); phs = ph[o]
+        cw = np.concatenate([[0], np.cumsum(w[o])]); cy = np.concatenate([[0], np.cumsum((1 - y[o]) * w[o])])
+        lo, hi = np.searchsorted(phs, dTs - half), np.searchsorted(phs, dTs + half)
+        sw, sy = cw[hi] - cw[lo], cy[hi] - cy[lo]
+        d = np.where(sw > 0, sy / np.maximum(sw, 1e-30), 0); D[i] = np.where(d > 0, d * d * sw, 0)
+    L = np.exp((D - D.max()) / 4.0); L /= L.sum()                                      # noise scale 2 for red noise
+    PP, TT = np.meshgrid(Ps, Tref0 + dTs, indexing="ij")
+    idx = np.random.default_rng(2).choice(L.size, 20000, p=L.ravel())
     q = lambda x: np.percentile(x, [15.87, 50, 84.13])
-    P, Tr, sc = q(flat[:, 0]), q(flat[:, 1]), q(flat[:, 2])
-    chi_null = -0.5 * sum(np.sum(((s["y"] - 1) / s["e"]) ** 2) for s in segs)
-    dchi2 = 2 * (lnp((P[1], Tr[1], sc[1])) - chi_null)
-    out_d = dict(tic=tic, P=P.tolist(), Tref_btjd=Tr.tolist(), depth_scale=sc.tolist(), dchi2_vs_flat=float(dchi2),
-                 sectors=[s["sector"] for s in segs], shape=dict(k=float(k0), b=float(b0), rho=float(rho0)),
-                 prior_P=P0, prior_T0=T00)
-    np.save(Path(out).with_suffix(".npy"), flat)
-    Path(out).write_text(json.dumps(out_d, indent=1))
-    print(json.dumps(out_d, indent=1))
-    # per-sector-group depth check: does each data set show the transit at the refined ephemeris?
-    for s, p in zip(segs, mods):
-        ph = ((s["t"] - Tr[1] + 0.5 * P[1]) % P[1]) - 0.5 * P[1]
-        intr = np.abs(ph) < 0.4 * dur_d; oot = (np.abs(ph) > 1.2 * dur_d)
-        d = np.mean(s["y"][oot]) - np.mean(s["y"][intr]); e = s["e"][0] * np.sqrt(1 / intr.sum() + 1 / oot.sum())
-        print(f"  S{s['sector']}: depth {d * 1e6:7.0f} +- {e * 1e6:5.0f} ppm ({d / e:4.1f} sigma, {intr.sum()} in-transit points)")
+    Pq, Tq = q(PP.ravel()[idx]), q(TT.ravel()[idx])
+    i0 = np.argmin(abs(Ps - P0)); j0 = np.argmin(abs(dTs - ((T00 + round((Tref0 - T00) / P0) * P0) - Tref0)))
+    summary = dict(tic=tic, P=Pq.tolist(), Tref_btjd=Tq.tolist(), dchi2_max=float(D.max()), dchi2_at_prior=float(D[i0, j0]),
+                   sectors=[s["sector"] for s in segs], noise_scale=2.0, prior=dict(P=P0, T0=T00))
+    out = Path(out)
+    np.save(out.with_name(out.stem + "_grid.npy"), D)
+    out.with_name(out.stem + "_grid.json").write_text(json.dumps(dict(Ps=Ps.tolist(), dTs=dTs.tolist(), Tref0=Tref0)))
+    out.write_text(json.dumps(summary, indent=1)); print(json.dumps(summary, indent=1))
 
 
 if __name__ == "__main__":

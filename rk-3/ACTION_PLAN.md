@@ -14,7 +14,7 @@ planned Feb 11 run:
   though, it can reach only ~2σ, so it cannot confirm or rule out GJ 3426.
 - **Recommended use of the tokens:**
   - TIC 4301086 on Dec 18 (New Mexico, 2.5 h);
-  - TIC 30438054, our most reliable candidate, on Feb 18 (Victoria, 2.8 h).
+  - TIC 30438054, our most reliable candidate, on Feb 18 (Victoria, 2.9 h).
 - **GJ 3426 itself:** ~4 transits on ≥ 1 m telescopes, via the European observatories already contacted.
 
 The black hole still cannot use telescope time: its field is behind the Sun until mid-February, and its decisive test
@@ -82,7 +82,7 @@ Three stand-alone drafts; paste them into the relevant call.
 | to mid-Jan 2027 | spectrum window for Gaia DR4 1972851209762785664 |
 | 2027-01-28 00:30 | GJ 3426 transit (Europe ≥ 1 m) |
 | 2027-02-11 03:15 | GJ 3426 transit (the planned NextAstro New Mexico run) |
-| **2027-02-18 16:54** | **TIC 30438054 transit: NextAstro Victoria, 15:30–18:18** |
+| **2027-02-18 16:54** | **TIC 30438054 transit: NextAstro Victoria, 15:27–18:22** |
 | 2027-02-25 06:00 | GJ 3426 transit (New Mexico, fully dark) |
 | from late Feb 2027 | Gaia-BHOI-126 spectra; black-hole field rises again |
 | 2027-03-27, 05-03 | TIC 30438054 backups (Victoria) |

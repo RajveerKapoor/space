@@ -2587,8 +2587,8 @@ sites, so avoid a pier flip). The request sheet is
   transits and those points were dropped; the trend is now fitted out of transit and interpolated.
 - **Per-sector timings:** unreliable at this SNR (the two 2025 sectors disagree by 2 h).
 - **Joint scan:** a box scan of (P, epoch) over all four QLP sectors (S37, S64, S101, S102) shows a family of
-  near-equal solutions. Weighting them by exp(Δχ²/4), to allow for red noise, gives P = 7.38927 ± 0.00019 d and 2027
-  transit times to ±0.4 h, against ±1.4 h from the search ephemeris.
+  near-equal solutions. Weighting them by exp(Δχ²/4), to allow for red noise, gives P = 7.38927 ± 0.00022 d and 2027
+  transit times to ±0.5 h, against ±1.4 h from the search ephemeris.
 - **Updated:** `paper_planets/ephemerides.py`, the paper's Table 2 and text, and the ExoFOP file.
 
 The full list of tests and the user's checklist: `CHECKLIST.md`.

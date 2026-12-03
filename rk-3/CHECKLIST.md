@@ -23,10 +23,10 @@ choice; my recommendation is A.
 
 - **A (recommended): move the tokens to two tests these telescopes *can* decide** (13–19σ even at 0.4 m):
   - **TIC 4301086, 2026-12-18, 09:15–11:48 UTC on aro1 or aro2** (2.5 h). Backup: Jan 6, 09:28–12:01 UTC.
-  - **TIC 30438054, 2027-02-18, 15:30–18:18 UTC on a NextAstro telescope in Victoria, Australia** (eco1–3, ssco1–2
-    or lcs1; 2.8 h). This is our most reliable habitable-zone candidate. Backups: Mar 27 14:11–17:02 and May 3
-    12:52–15:46.
-  - Together about 5.3 h. Check that your tokens also work on the Australian telescopes.
+  - **TIC 30438054, 2027-02-18, 15:27–18:22 UTC on a NextAstro telescope in Victoria, Australia** (eco1–3, ssco1–2
+    or lcs1; 2.9 h). This is our most reliable habitable-zone candidate. Backups: Mar 27 14:08–17:07 and May 3
+    12:49–15:51.
+  - Together about 5.4 h. Check that your tokens also work on the Australian telescopes.
 - **B: keep GJ 3426 on NextAstro, but better placed:**
   - Feb 25, 04:14–07:45 UTC, from the same New Mexico site (fully dark, 3.5 h); or
   - Feb 11 trimmed to 01:40–05:40 UTC (4 h, saving about an hour of tokens).
@@ -48,7 +48,7 @@ choice; my recommendation is A.
 - **The Dec 16 GJ 3426 transit is visible only from East Asia.** It is daylight then at US telescopes, and from
   Krakow the star is only 22–34° up.
 - **TIC 30438054 is now practical.** A new joint fit of all four TESS QLP sectors (2021, 2023 and the 2025
-  recovery) predicts its transits to ±0.4 h instead of ±1.4 h (`code/refine_ephemeris.py`). The planet paper, its
+  recovery) predicts its transits to ±0.5 h instead of ±1.4 h (`code/refine_ephemeris.py`). The planet paper, its
   ephemeris table and the ExoFOP file now use it.
 
 ## 3. Every result worth testing
