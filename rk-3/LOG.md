@@ -2463,3 +2463,48 @@ measured its satellite parallax:
 (`blackhole/dr4_massgap_query.py`, `blackhole/dr4_accel_query.py`) were retried for several hours on 2026-12-02. They
 were stopped because ESA's Gaia archive refused anonymous jobs (limit of 50 queued per user) and the ARI mirror's
 async jobs never finished. They can be rerun as-is once the archive frees up, or with a logged-in ESA account.
+
+## 51. Close-out: papers, proposals, follow-up (2026-12-03)
+
+The user asked to close the project out: papers, proposals, commits, and anything else worth finishing.
+
+### 51.1 Papers
+
+| Paper | Files | Notes |
+|---|---|---|
+| Black hole: "A dark, black-hole-mass microlens in OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 from Gaia DR4 astrometry" | `paper/paper_noOGLE.pdf`, arXiv source `paper/dist/arxiv_paper_noOGLE.tar.gz` (`paper/make_arxiv.py`) | New paragraph on why Gaia's Level-2 parallaxes must be refitted (Spitzer vs Gaia for Yamisia, §50); Gaia DR5 named as the decisive test. The arXiv builder flattens the source and removes every `\ifogle` block, so no OGLE-only text reaches the public source; the flattened file compiles to text identical to the committed PDF. |
+| Planets: "Temperate planet candidates from a blind search of 166 000 M dwarfs in TESS full-frame images" | `paper_planets/hz_candidates.pdf`; figures `make_figures.py`; ephemerides `ephemerides.py`, `ephem_table.py` | Nine habitable-zone likely planets; false-alarm test below. |
+| Research note: "Gaia DR4 black-hole candidates re-tested with the DR4 epoch radial velocities and microlensing photometry" | `paper_dr4/dr4_bh_note.pdf`, arXiv source in `paper_dr4/dist/` | Gaia data and the published Spitzer parallax only; no OGLE photometry. |
+| Observing proposals | `proposals/proposals.pdf` | (1) four ground-based transits of three HZ candidates, 15.1 h (5.1 h minimum); (2) 1 h of VLT/ERIS (or Keck) AO imaging of the OGLE-2015-BLG-0142 field, plus a second epoch in 2030+; (3) RVs and a high-SNR spectrum of Gaia-BHOI-126 and a blue spectrum of the impostor 1972851209762785664. |
+
+`CITATION.cff` and `.zenodo.json` (repository root) describe the work for citation and for Zenodo's GitHub
+archiving. There is no LICENSE file; choosing one is the owner's decision.
+
+### 51.2 Corrections found while writing
+
+- **TIC 4301086.** Its first full MCMC fit (TIC density prior) is grazing: b = 1.00, Rp = 5.9 (3.6-9.8) R⊕, so a
+  sub-Neptune to Neptune, not the ~3.1 R⊕ quoted earlier. The fit's ephemeris puts the 2026-12-18 transit at
+  10:31 ± 0.22 h UTC, 32 min later than the search ephemeris.
+- **Durations.** The posterior first-to-fourth-contact T14 is longer than the box-search durations used for the
+  first observing plan: 1.44 h, not 0.88 h, for the V-shaped TIC 4301086, and 1.53-1.73 h for GJ 3426 and
+  LP 409-42. Mid-transit depths without 30-min binning are larger too (TIC 4301086: 14,500 ± 1,900 ppm, against
+  ~9,000 ppm in 30-min bins). All observing blocks were recomputed to cover T14 + 2σ timing + 30 min of baseline
+  each side.
+- **Wording.** The 3,159 screened signals are those that match no known signal; 2,051 of them are on stars with no
+  known signal at all (the rest are on stars with an unrelated known signal or an FFI TCE). The planet paper says so.
+- **Transit tonight.** LP 409-42 transits on 2026-12-03 at 20:14 ± 0.42 h UTC. From the Canary Islands or
+  Europe the target is 47-81° up, with the Sun below -15° from 19:20 and below -18° from 19:35 UTC; from SAAO it is
+  35-38° up in full darkness. Added to the telescope plan as a same-day option (1 m: SNR ~7).
+
+### 51.3 ExoFOP's rules have changed
+
+ExoFOP's candidate-upload guidelines (https://exofop.ipac.caltech.edu/tess/candidate_help.php, read 2026-12-03):
+- new community candidates can be uploaded **only after publication in a refereed journal**, with the paper's URL
+  as a required field, after a one-time "Published Candidate Upload Request";
+- RNAAS no longer accepts notes that use open data and standard tools to present TESS planet candidates.
+
+So the route is: submit `paper_planets/hz_candidates.pdf` to a journal, then upload. The upload file is ready in
+ExoFOP's pipe-delimited bulk format (`paper_planets/ctoi_file.py` →
+`paper_planets/build/params_planet_TEMPLATE_001.txt`, flag `newctoi`, 46 columns), with posterior period, epoch,
+mid-transit depth, T14, inclination, impact parameter, Rp/R*, a/R*, radius, insolation and fitted stellar density
+for all nine candidates. `TAG` and `PAPER_URL` are placeholders. Nothing was submitted.
