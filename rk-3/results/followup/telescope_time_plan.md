@@ -26,7 +26,12 @@ What would settle it:
    predicted position, along the parallax direction (PA ≈ 153°/333°, 50 mas now, 65 mas in 2030). Getting it means
    a proposal, which I can draft.
 
-## Where the time does real good: confirming habitable-zone planet candidates
+## Where the time does real good: testing habitable-zone planet candidates
+
+**Reliability (added 2026-12-03).** The false-alarm test (`../../LOG.md` §51.4) shows that at SNR ≈ 7.5 noise
+produces almost as many signals as the real data, so several candidates may be noise; only TIC 30438054 has
+passed a test that noise would fail (transits recovered in later data). A ground-based transit is exactly the test
+that settles this, and a clean non-detection over the full window is a useful result too: it removes the candidate.
 
 These candidates come from the RK-3 blind habitable-zone search (`../../LOG.md`, `ctoi_candidates_draft.csv`).
 A ground-based transit at the predicted time, on the target star and of the same depth in every filter, is the
@@ -42,7 +47,7 @@ duration used before, most of all for the grazing TIC 4301086 (1.44 h, not 0.88 
 | **1** | **TIC 4301086** 07:43:31.4 +32:36:40, Tmag 14.3, M4 V at 78 pc | 0.90 S⊕ (conservative HZ), P = 19.0094 d; V-shaped, 14,500 ± 1,900 ppm deep at mid-transit (~9,000 ppm in 30-min bins), T14 = 1.44 h; grazing, so 3.6–9.8 R⊕ (a sub-Neptune to Neptune, not rocky) | **2026-12-18 10:31 ± 0.22 h** | 08:51–12:10 (3.3 h), or 09:14–11:47 (2.5 h) at ±1σ with 20-min baselines | Hawaii, Texas or California | 0.4 m → 8; 1 m → 18; 2 m → 27 |
 | 1b | same, backup or second filter | | 2027-01-06 10:45, 01-25 10:58, 02-13 11:12, 03-04 11:25 (± 0.23 h) | 3.4 h each (2.6 h compact), starting 1.7 h before mid-transit | same | same |
 | **2** | **LP 409-42** (TIC 306404119) 02:10:13.9 +19:12:40, Tmag 12.7 | 1.6 R⊕, 0.78 S⊕, P = 21.485 d, 3,400 ± 600 ppm at mid-transit (2,400 ppm box depth), T14 = 1.73 h | **2026-12-25 07:52 ± 0.42 h** | 05:39–10:04 (4.4 h), or 06:15–09:28 (3.2 h) at ±1σ with 20-min baselines | Hawaii | 2 m → 9; 0.4 m → 4 (too small) |
-| 2a | same, **tonight** (needs same-day scheduling) | | **2026-12-03 20:14 ± 0.42 h** | 18:45–22:15 (3.5 h) | **Canary Islands / Europe** (target 47–81° up; Sun below −15° from 19:20, below −18° from 19:35, so ingress may fall in late nautical twilight); or SAAO (target 35–38°, fully dark from 19:20) | 1 m → ~7; 0.4 m → ~4 |
+| 2a | same, **tonight** (needs same-day scheduling; request sheet: `nextastro_request_2026-12-03_LP409-42.pdf`) | | **2026-12-03 20:14 ± 0.42 h** | **18:35–21:55 (3.3 h)**; 18:00–22:25 (4.4 h) covers ±2σ | **Europe, Mediterranean or Middle East** (dark by 18:35, target 48–79° up; it crosses the meridian during the transit, so avoid a pier flip); Canary Islands from 19:00; SAAO (31–38° up) last | 1 m → ~7; 0.4 m → ~4 (do not use) |
 | 2b | same | | No later transit is fully observable at night before the 2027–28 season (Jan 15 19:30 starts in twilight), so Dec 25 is the last chance this winter | | | |
 | 3 | TIC 219066321 (TESS returns in 2027–28) | 2.0 R⊕, 0.86 S⊕, 9,200 ppm at mid-transit, T14 = 1.59 h | 2027-03-10 14:49 ± 0.34 h | 12:50–16:47 (4.0 h) | Hawaii | 0.4 m → 10; 2 m → 29 |
 
@@ -52,6 +57,9 @@ block) are too uncertain in time to be efficient.
 
 **Recommended 5-hour package**
 
+- **Decided 2026-12-03 (tonight available):** LP 409-42 tonight, 18:35–21:55 UTC on a ≥ 1 m telescope in Europe
+  (3.3 h); then TIC 4301086 on Dec 18, 09:14–11:47 UTC (2.5 h, 0.4 m is enough), 5.8 h in all. If tonight is
+  lost to weather, use LP 409-42 on Dec 25 instead (06:15–09:28 UTC, Hawaii, 2 m).
 - **1–2 m telescopes available:** #1 on Dec 18 + #2 on Dec 25, both with the compact blocks: 2.5 h + 3.2 h = 5.7 h
   (6.5 h with the safer 3.3 h block for #1). If only exactly 5 h: #1 compact on Dec 18 plus #1b compact on Jan 6
   in a second filter (5.1 h).

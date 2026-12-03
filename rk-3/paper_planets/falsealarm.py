@@ -31,7 +31,7 @@ def fmt_snr(x):
 
 def main(work, inv, out):
     work, inv = Path(work), Path(inv)
-    shards = sorted(p.stem for p in (inv / "shards").glob("shard*.parquet"))
+    shards = sorted({f.name.split("_")[0] for f in (inv / "det").glob("shard*_n*.csv")})   # finished shards only
     tics = set()
     for sh in shards:
         tics |= set(pq.read_table(inv / "shards" / f"{sh}.parquet", columns=["tic_id"]).column(0).to_pylist())
@@ -65,26 +65,34 @@ def main(work, inv, out):
     exp_above_med = above(s_med) / is_ * N_SEARCHED_ALL
     print(f"fraction: screened {f_scr:.3f}, auto-pass {f_auto:.3f}; expected false auto-pass in full search "
           f"{exp_auto:.1f} of {N_AUTO_ALL}; with SNR >= {s_med:.2f} (median candidate): {exp_above_med:.1f}")
-    nstar = f"{is_:,}".replace(",", "\\,")
-    ftxt = (f"I ran it on {len(shards)} of the 64 shards, {nstar} searched stars ({100 * is_ / N_SEARCHED_ALL:.0f}\\% of the "
-            f"sample). The inverted light curves gave {len(iv)} screened signals against {len(rv)} real ones from the same "
-            f"stars, and {len(ia)} passed the automatic vetting against {len(ra)} real ones. ")
-    if len(ia):
-        ftxt += (f"Scaled to the whole search, about {exp_auto:.0f} of the 244 automatically vetted signals are expected to "
-                 f"be noise ({100 * f_auto:.0f}\\%). The inverted survivors have SNR {fmt_snr(ia.snr)}; "
-                 f"the nine candidates have SNR {snr_c.min():.1f}--{snr_c.max():.1f} (median {s_med:.1f}), and "
-                 f"{above(s_med)} inverted survivors reach that median, i.e.\\ about {exp_above_med:.0f} in the full "
-                 f"search. The later tests "
-                 f"(out-of-sample transits, the stellar-density prior, \\texttt{{TRICERATOPS}}) were what removed them, "
-                 f"which is why a candidate with no out-of-sample transit remains a candidate.")
-    else:
-        ftxt += ("None survived, so fewer than about "
-                 f"{3 / is_ * N_SEARCHED_ALL:.0f} of the 244 automatically vetted signals are expected to be noise "
-                 "(95\\% upper limit).")
-    fabs = (f"Running the pipeline on inverted light curves gives an expected {exp_auto:.0f} noise signals among the "
-            f"244 that passed automatic vetting." if len(ia) else
-            f"Running the pipeline on inverted light curves of {100 * is_ / N_SEARCHED_ALL:.0f}\\% of the sample produced "
-            "no false alarm that passed automatic vetting.")
+    # Poisson 68% interval for the inverted count (Gehrels 1986 approximations)
+    n = len(ia)
+    lo = n * (1 - 1 / (9 * n) - 1 / (3 * np.sqrt(n))) ** 3 if n else 0.0
+    hi = n + np.sqrt(n + 0.75) + 1
+    scale = N_SEARCHED_ALL / is_
+    excess, exc_err = len(ra) - n, np.sqrt(len(ra) + n)
+    th = lambda x: f"{x:,.0f}".replace(",", "\\,")
+    hz_n = int(((ia.insol >= 0.2) & (ia.insol <= 1.8)).sum())
+    ftxt = (f"I ran it on {len(shards)} of the 64 shards, {th(is_)} searched stars ({100 * is_ / N_SEARCHED_ALL:.0f}\\% of "
+            f"the sample). The inverted light curves produced {len(iv)} screened signals against {len(rv)} real ones from "
+            f"the same stars, and {n} that passed every automatic flag against {len(ra)} real ones. Scaled to the whole "
+            f"search, noise and systematics alone account for about {exp_auto:.0f} ({lo * scale:.0f}--{hi * scale:.0f}) of "
+            f"the 244 automatically vetted signals, and the real excess in these shards, ${excess}\\pm{exc_err:.0f}$, is "
+            f"consistent with zero. The inverted survivors look like the candidates: SNR {ia.snr.min():.1f}--{ia.snr.max():.1f} "
+            f"(the nine candidates have {snr_c.min():.1f}--{snr_c.max():.1f}), {int(ia.n_tr.min())}--{int(ia.n_tr.max())} "
+            f"transits, depths of {th(ia.depth_local_ppm.min())}--{th(ia.depth_local_ppm.max())}~ppm and radii of "
+            f"{ia.rp_rearth.min():.1f}--{ia.rp_rearth.max():.1f}\\,$R_\\oplus$. The later tests are not designed to remove "
+            f"such signals. Independent reductions, the background test and the pixel location all use the same "
+            f"photons, so a noise dip in the target's own pixels passes them, and \\texttt{{TRICERATOPS}} assumes that "
+            f"the dip is astrophysical. Only a transit recovered in new data, or a transit shape that independently "
+            f"matches the star's density, tests for noise. TIC~30438054 has passed the first. For the other candidates "
+            f"the ``likely planet'' label holds only if the signal is real, which the \\emph{{TESS}} data alone cannot "
+            f"establish at this signal-to-noise ratio. This is the known reliability problem of low-SNR, few-transit "
+            f"candidates \\citep{{Thompson2018}}, and it is why the predicted transit times are the most useful product "
+            f"of this paper.")
+    fabs = ("A false-alarm test with inverted light curves shows, however, that at this signal-to-noise ratio noise "
+            "produces almost as many signals as the real data, so several of these candidates may be noise. Only "
+            "TIC~30438054 has passed a test that noise would fail.")
     Path(out).write_text("\\newcommand{\\FAabstract}{" + fabs + "}\n\\newcommand{\\FAtext}{" + ftxt + "}\n")
     print(Path(out).read_text())
 

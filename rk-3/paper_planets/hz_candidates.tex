@@ -150,14 +150,16 @@ confirm.}
 \end{figure}
 
 Table~\ref{tab:cands} lists the nine signals in the habitable zone that the \citet{Giacalone2021} scheme classes
-as ``likely planets'': FPP~$<0.5$ and NFPP~$<10^{-3}$. Figures~\ref{fig:lc} and~\ref{fig:ri} show them. All nine
-are new: on 2026 December~3 none of the hosts appears in the TOI or community-TOI lists or in the NASA Exoplanet
+as ``likely planets'': FPP~$<0.5$ and NFPP~$<10^{-3}$. That classification assumes the dip is astrophysical;
+Section~4 shows that at these signal-to-noise ratios several of them may be noise. Figures~\ref{fig:lc}
+and~\ref{fig:ri} show them. All nine are new: on 2026 December~3 none of the hosts appears in the TOI or community-TOI lists or in the NASA Exoplanet
 Archive.
 
 \begin{table}[t]
 \centering\footnotesize
 \setlength{\tabcolsep}{2.5pt}
-\caption{Habitable-zone ``likely planets''. $T_0$ is in BJD$-2457000$. Uncertainties in the last digits are in
+\caption{Habitable-zone ``likely planets'' (\texttt{TRICERATOPS} classification, which assumes an astrophysical
+signal; see Section~4 for the false-alarm rate). $T_0$ is in BJD$-2457000$. Uncertainties in the last digits are in
 parentheses. FPP and NFPP are from \texttt{TRICERATOPS}; values in brackets include the \emph{Gaia}-based
 contrast curve.}
 \label{tab:cands}
@@ -249,7 +251,8 @@ shading marks the optimistic (light) and conservative (dark) habitable zone of a
 
 \begin{itemize}
 \item \textbf{Ground-based transits.} A transit at the predicted time, on the target and achromatic, is the next
-step for every candidate. Table~\ref{tab:eph} lists the next windows. The timing uncertainties are 0.2--1.4~h now
+step for every candidate, and the only one that also tests whether the signal is noise. A clean non-detection
+over the full window is as informative: it removes the candidate. Table~\ref{tab:eph} lists the next windows. The timing uncertainties are 0.2--1.4~h now
 and grow by 0.1--0.25~h per year.
 \item \textbf{High-resolution imaging.} Validation of GJ~3426 needs it; its \texttt{TRICERATOPS} FPP is already at
 the threshold.
@@ -311,6 +314,7 @@ content.
 \bibitem[Ricker et al.(2015)]{Ricker2015} Ricker, G.~R., Winn, J.~N., Vanderspek, R., et al. 2015, JATIS, 1, 014003
 \bibitem[Rodriguez et al.(2020)]{Rodriguez2020} Rodriguez, J.~E., Vanderburg, A., Zieba, S., et al. 2020, AJ, 160, 117
 \bibitem[Stassun et al.(2019)]{Stassun2019} Stassun, K.~G., Oelkers, R.~J., Paegert, M., et al. 2019, AJ, 158, 138
+\bibitem[Thompson et al.(2018)]{Thompson2018} Thompson, S.~E., Coughlin, J.~L., Hoffman, K., et al. 2018, ApJS, 235, 38
 \end{thebibliography}
 
 \end{document}

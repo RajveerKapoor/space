@@ -2508,3 +2508,51 @@ ExoFOP's pipe-delimited bulk format (`paper_planets/ctoi_file.py` →
 `paper_planets/build/params_planet_TEMPLATE_001.txt`, flag `newctoi`, 46 columns), with posterior period, epoch,
 mid-transit depth, T14, inclination, impact parameter, Rp/R*, a/R*, radius, insolation and fitted stellar density
 for all nine candidates. `TAG` and `PAPER_URL` are placeholders. Nothing was submitted.
+
+### 51.4 False-alarm rate from inverted light curves
+
+- **Method** (`code/inverted_shards.py`, `paper_planets/falsealarm.py`). Each sector's flux is cleaned of flares
+  in its true orientation (median-filter trend; points > 3σ above it and the two following bins removed) and then
+  inverted, f → 2·median(f) − f. The unchanged pipeline runs on the result: `search.py`, then `triage.py`
+  (`rank.py` cuts, `vet_batch.py` metrics, automatic flags). Real dips become bumps, so every survivor is a false
+  alarm from noise or systematics. This is the inverted-light-curve test of the Kepler DR25 catalogue (Thompson et
+  al. 2018).
+- **Sample.** Shards 00–03 (10,514 stars; 4,596 searched in the inverted run, 4,625 in the real one). Shards 04–05
+  were still running at close-out; the result below uses the four finished shards.
+
+| Stage | Real (same stars) | Inverted | Inverted, scaled to all 73,546 searched stars |
+|---|---:|---:|---:|
+| Screened, matching no known signal | 217 | 191 | ~3,060 (real: 3,159) |
+| Pass every automatic flag | 13 | 11 | **~176 (124–247)** (real: 244) |
+
+- **Result.** Noise and systematics produce about as many automatically vetted signals as the real data. The real
+  excess in these shards is 2 ± 5, consistent with zero. The inverted survivors look like the candidates: SNR
+  7.4–8.3 (the nine paper candidates have 7.3–9.1), 3–8 transits, 2,200–9,500 ppm, 1.3–3.4 R⊕.
+- **What this means.** The later tests (independent reductions, the background test, the pixel location) use the
+  same photons, so they remove pipeline systematics and astrophysical false positives but not a noise dip in the
+  target's own pixels. TRICERATOPS assumes the dip is astrophysical. Only recovery in new data, or a transit shape
+  that independently matches the star's density, tests for noise.
+  - TIC 30438054 has passed such a test (transits recovered in Sectors 101–102). It is the most reliable candidate.
+  - For the others, "likely planet" holds only if the signal is real, which TESS alone cannot establish at SNR ~7.5.
+    Several of them may be noise.
+- **Downstream fate of the 13 real survivors in these shards:** 4 refuted, 4 unresolved, 2 supported, 3 strong
+  (none of the nine paper candidates is in these shards).
+- **Consequence.** The planet paper now says this in its abstract and in Section 4. The ground-based transits are
+  the decisive test, and a clean non-detection over the full window is a useful result too: it removes the
+  candidate.
+
+### 51.5 DR4 queries retried
+
+`blackhole/dr4_massgap_query.py` and `blackhole/dr4_accel_query.py` were retried on 2026-12-03 (04:46–05:00 UTC).
+ESA still refused anonymous jobs ("maximum number of jobs allowed per user in the queue (50)"), and the ARI mirror's
+connection dropped. Both need a logged-in ESA archive account or a later retry.
+
+### 51.6 Telescope time: decision for 2026-12-03
+
+The user can use NextAstro time today. The black hole cannot use it: its field is behind the Sun until
+mid-February, and the signal left (0.15 mas) is far below what any ground-based telescope can measure. The
+habitable-zone candidates can. **Tonight: LP 409-42, 18:35–21:55 UTC, on a ≥ 1 m telescope in Europe, the
+Mediterranean or the Middle East** (target 48–79° up; it crosses the meridian during the transit at most European
+sites, so avoid a pier flip). The request sheet is
+`results/followup/nextastro_request_2026-12-03_LP409-42.pdf`. Then TIC 4301086 on 2026-12-18 (09:14–11:47 UTC,
+2.5 h). If tonight fails: LP 409-42 on 2026-12-25 from Hawaii.

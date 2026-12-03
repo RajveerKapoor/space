@@ -41,6 +41,13 @@ dark lens of the microlensing event OGLE-2015-BLG-0142 (below).
 
 ## Habitable-zone candidates
 
+**Reliability caveat (2026-12-03, LOG.md §51.4).** Running the same pipeline on inverted light curves shows that
+at SNR ≈ 7.5 noise produces about as many automatically vetted signals as the real data (~176 of the 244 expected
+to be noise). The later tests remove systematics and astrophysical false positives but not a noise dip in the
+target's own pixels, and TRICERATOPS assumes the dip is real. So several candidates below may be noise; only
+TIC 30438054 has passed a test that noise would fail (transits recovered in later data). Ground-based transits
+settle it either way.
+
 "Likely planet" follows Giacalone et al. (2021): TRICERATOPS false-positive probability (FPP) < 0.5 and
 nearby-false-positive probability (NFPP) < 0.001. "Validated" would need FPP < 0.015 with high-resolution imaging.
 S is the insolation in Earth units. "Conservative HZ" lies between the runaway- and maximum-greenhouse limits;
