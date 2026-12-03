@@ -1,0 +1,313 @@
+\input{preamble}
+\input{build/falsealarm_macros}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Temperate planet candidates from a blind search of 166\,000 M dwarfs\\ in \emph{TESS} full-frame images}\\[10pt]
+{\large Rajveer Kapoor}\\[2pt]
+{\small Independent researcher}\\[4pt]
+{\small December 2026}
+\end{center}
+
+\begin{abstract}
+\noindent
+Small planets in the habitable zones of M dwarfs transit every few weeks, so in \emph{TESS} full-frame images
+they often leave only three or four shallow events spread over several years, below the thresholds of the
+mission's own searches. I searched the 30-minute TESS-SPOC light curves of 166\,042 cool dwarfs (Sectors 1--81)
+for transits at habitable-zone periods, after removing every TOI, community TOI, confirmed planet, SPOC
+threshold-crossing event and catalogued eclipsing binary. Of 3\,159 signals that passed screening on stars with
+no known signal, 244 passed automatic vetting. Each was then tested in independent reductions of the same photons,
+in later \emph{TESS} data, at the pixel level, against the background estimate, and statistically with
+\texttt{TRICERATOPS}. Nine habitable-zone signals survive as ``likely planets''. The most notable is a
+$0.64\pm0.06\,R_\oplus$ candidate receiving $0.98\,S_\oplus$ around the M4.5 dwarf GJ~3426, 10.6~pc away. Its
+false-positive probability is 0.046, or 0.014 with \emph{Gaia}-based companion limits. Others are a
+$1.59^{+0.19}_{-0.17}\,R_\oplus$ candidate at $0.78\,S_\oplus$ around LP~409-42 (35~pc), and a
+$1.87^{+0.25}_{-0.21}\,R_\oplus$ candidate at $1.32\,S_\oplus$ whose predicted transits were recovered in
+2024--25 data that the search never used. \FAabstract\ None of these is a confirmed planet. I give ephemerides
+for ground-based follow-up.
+\end{abstract}
+
+\section{Introduction}
+
+M dwarfs are where temperate, Earth-sized planets are easiest to find and to study. The habitable zone of a
+$0.2\,R_\odot$ star lies at orbital periods of 10--40 days, and an Earth-sized planet blocks 0.2--1\% of its
+light. \emph{TESS} \citep{Ricker2015} has found several such planets, among them TOI-700~d and~e
+\citep{Gilbert2020,Rodriguez2020,Gilbert2023}. But most M dwarfs are observed only in the full-frame images, for
+one to a few 27-day sectors at a time. A planet on a three-week orbit then leaves three or four transits spread
+over several years, each individually insignificant. Signals like this rarely cross the thresholds of the
+pipelines that produce \emph{TESS} Objects of Interest \citep{Guerrero2021}.
+
+This paper reports a blind search aimed at exactly these signals: every cool dwarf with TESS-SPOC full-frame-image
+photometry, searched only at habitable-zone periods, with every catalogued signal removed first and every surviving
+signal tested in data the search did not use.
+
+\section{Data and search}
+
+\paragraph{Light curves.} I used the TESS-SPOC full-frame-image light curves \citep{Caldwell2020} of Sectors
+1--81 (2018--2024), binned to 30 minutes. They were read from a public Parquet mirror of the MAST TESS-SPOC
+high-level science product (\texttt{nyu-planet-finders/tess-spoc-ffi-binned}, CC~BY~4.0). The sample is every
+star with TIC \citep{Stassun2019} $T_{\rm eff}\le4\,000$~K, $R_\star\le0.65\,R_\odot$ and $T\le16.5$: 166\,042
+stars with 596\,700 sector light curves.
+
+\paragraph{Search.} For each star the sectors were stitched, 0.25~d was trimmed after every gap longer than 0.5~d,
+and flares were removed (points more than $3\sigma$ above the trend, plus the two following bins). Each light curve
+was detrended with a \texttt{wotan} biweight filter \citep{Hippke2019} whose window is three times the longest
+expected transit (0.5--1.0~d). A weighted box search \citep{Kovacs2002} then ran over periods from $0.8\times$ the
+recent-Venus period to $1.25\times$ the early-Mars period of each star \citep{Kopparapu2013,Kopparapu2014}, capped
+at 150~d and at one third of the time observed. It used four trial durations (0.35--1.4 times the central-transit
+duration) and a frequency grid fine enough that the phase drifts by less than a quarter of a transit across the
+baseline. Up to three passes were made per star, each masking the previous signal, and every peak was checked at
+$P/2$ and $P/3$. Stars whose habitable-zone period range cannot hold three transits were skipped. That left
+73\,546 searched stars: 20\,194 with at least six sectors and 53\,352 with one to five.
+
+As a benchmark the pipeline was run on TOI-700. Its three passes returned TOI-700~c, TOI-700~d (37.424~d,
+600~ppm, $1.12\,R_\oplus$ at $0.90\,S_\oplus$) and TOI-700~b. A test against independent data, measuring the depth
+at the predicted times in later sectors, recovers TOI-700~d at $7\sigma$ (QLP) and $9\sigma$ (SPOC two-minute)
+from the search ephemeris alone.
+
+\paragraph{Known signals.} The search removed every signal matching, at the period or a low-order alias, an entry
+in any of these catalogues (all downloaded in November 2026):
+\begin{itemize}
+\item the ExoFOP TOI and community-TOI lists (8\,175 and 5\,139 entries);
+\item the NASA Exoplanet Archive \citep{Akeson2013};
+\item 342\,199 SPOC two-minute threshold-crossing events \citep{Jenkins2016} from runs to Sector 108;
+\item 220\,237 TESS-SPOC full-frame-image threshold-crossing events;
+\item the \emph{TESS} eclipsing-binary catalogue \citep{Prsa2022};
+\item the duotransit list of \citet{Hawthorn2024}.
+\end{itemize}
+
+\paragraph{Screening and automatic vetting.} The search produced 194\,187 detections. A detection passed screening
+if it met all of these:
+\begin{itemize}
+\item SNR~$\ge7.3$ and at least three transits;
+\item no single transit carries more than half the signal, and the SNR without the strongest transit is
+$\ge5$;
+\item odd and even transits agree within $3\sigma$, and there is no box at phase 0.5 above $3\sigma$;
+\item depth below 3\%.
+\end{itemize}
+This left 3\,159 signals on stars with no known signal. Automatic vetting then required:
+\begin{itemize}
+\item flat flanks and no secondary eclipse anywhere in phase;
+\item a consistent signal in both halves of the data;
+\item a positive local depth and enough events away from data edges;
+\item no alias of the star's rotation period;
+\item survival of prewhitening the rotational modulation.
+\end{itemize}
+244 signals passed.
+
+\section{Tests of the shortlisted signals}
+
+Every shortlisted signal went through the same sequence of tests. Failing any one of them was enough to drop it.
+\begin{enumerate}
+\item \textbf{Independent reductions.} The depth at each predicted time was measured in three reductions of the
+same photons: my own aperture photometry from \texttt{TESScut} cutouts \citep{Brasseur2019}, the SPOC two-minute
+light curves where they exist, and QLP \citep{Huang2020}. A dip that one pipeline's systematics produced does not
+survive this test.
+\item \textbf{Out-of-sample transits.} The depth was measured at the predicted times in Sectors 82--108, which the
+search never saw.
+\item \textbf{Background.} The depth was compared in background-subtracted and raw flux. A dip produced by
+over-subtracting the background shows up in the background estimate, not in the raw photons.
+\item \textbf{Pixel-level location.} Per-sector difference images were made around each predicted transit, and
+the fitted position of the dip was compared with every \emph{Gaia}~DR3 star nearby \citep{GaiaDR3}.
+\item \textbf{Statistical validation.} \texttt{TRICERATOPS} \citep{Giacalone2021} was run with nearby stars
+cleared where the pixel location excludes them. It was run both without a contrast curve and with a
+conservative contrast curve derived from \emph{Gaia}'s ability to resolve close pairs.
+\item \textbf{Transit fit.} An MCMC fit (\texttt{batman} and \texttt{emcee};
+\citealt{Kreidberg2015,ForemanMackey2013}) used fixed quadratic limb darkening and a prior on the TIC stellar
+density.
+\end{enumerate}
+Of the 244 signals, 97 were refuted outright. The commonest failures were:
+\begin{itemize}
+\item transits absent at predicted times in later data;
+\item dips at data edges;
+\item rotation aliases;
+\item eclipsing binaries;
+\item dips produced by background over-subtraction;
+\item dips located on a neighbouring star.
+\end{itemize}
+The last is the most instructive. TIC~178659582 showed a 1.1\% transit in every reduction, recovered at $25\sigma$
+in 2025 data, yet it locates on a star $12.8''$ away and is an eclipsing binary.
+
+\section{False alarms}
+
+Nothing above protects against a signal made by noise. A dip that noise produced in the TESS-SPOC pixels is present
+in every reduction of those pixels, and \texttt{TRICERATOPS} assumes the signal is astrophysical. Only the
+out-of-sample test addresses it directly. To measure the false-alarm rate I ran the unchanged pipeline on inverted
+light curves, $f\to2\,{\rm median}(f)-f$, after removing flares in their true orientation. Real transits then become
+bumps, which the box search ignores, so every detection is a false alarm. \FAtext
+
+\section{Candidates}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{build/fig_lightcurves.pdf}
+\caption{TESS-SPOC 30-minute photometry of the nine habitable-zone ``likely planets'', folded on each
+candidate's ephemeris (grey) and binned to 30 minutes (black). The red line and band show the median transit model
+and its 68\% range from the MCMC chain. TIC~30438054 is folded on the search period, which its 2024--25 transits
+confirm.}
+\label{fig:lc}
+\end{figure}
+
+Table~\ref{tab:cands} lists the nine signals in the habitable zone that the \citet{Giacalone2021} scheme classes
+as ``likely planets'': FPP~$<0.5$ and NFPP~$<10^{-3}$. Figures~\ref{fig:lc} and~\ref{fig:ri} show them. All nine
+are new: on 2026 December~3 none of the hosts appears in the TOI or community-TOI lists or in the NASA Exoplanet
+Archive.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Habitable-zone ``likely planets''. $T_0$ is in BJD$-2457000$. Uncertainties in the last digits are in
+parentheses. FPP and NFPP are from \texttt{TRICERATOPS}; values in brackets include the \emph{Gaia}-based
+contrast curve.}
+\label{tab:cands}
+\begin{tabular}{llllccccrrl}
+\toprule
+Candidate & $P$ (d) & $T_0$ & $R_p$ ($R_\oplus$) & $S$ ($S_\oplus$) & $T_{\rm eff}$ (K) & $R_\star$ ($R_\odot$) & $d$ (pc) & $T$ & $N_{\rm tr}$ & FPP / NFPP \\
+\midrule
+GJ 3426 (TIC 252947361)  & 14.11451(16) & 2584.5203(71) & $0.64\pm0.06$ & 0.98 & 3247 & 0.20 & 10.6 & 10.7 & 4 & 0.046 [0.014] / 0 \\
+LP 409-42 (TIC 306404119) & 21.48463(23) & 3218.1735(60) & $1.59^{+0.19}_{-0.17}$ & 0.78 & 3260 & 0.26 & 35.3 & 12.7 & 4 & 0.167 [0.122] / 0 \\
+TIC 30438054  & 7.38928(20) & 2312.305(10) & $1.87^{+0.25}_{-0.21}$ & 1.32 & 2993 & 0.16 & 32.7 & 14.0 & 6+6 & 0.065 / 0.0002 \\
+TIC 52176526  & 21.87321(33) & 2492.9101(76) & $2.46^{+0.21}_{-0.19}$ & 0.93 & 3268 & 0.30 & 70 & 13.8 & 6 & 0.041 / 0 \\
+TIC 219066321 & 15.34484(11) & 2710.4613(42) & $2.01^{+0.21}_{-0.17}$ & 0.86 & 3222 & 0.20 & 43.0 & 13.8 & 5 & 0.105 / 0 \\
+TIC 257023960 & 45.2238(12) & 2395.460(16) & $1.78^{+1.88}_{-0.19}$ & 0.59 & 3525 & 0.36 & 78 & 13.2 & 8 & 0.044 [0.033] / $5\times10^{-6}$ \\
+TIC 4301086   & 19.00940(10) & 2568.0357(24) & $5.9^{+3.9}_{-2.3}$\,$^g$ & 0.90 & 3191 & 0.27 & 78 & 14.3 & 11 & 0.139 / 0 \\
+TIC 444060135 & 37.12018(21) & 2700.4312(41) & $5.2^{+3.5}_{-1.7}$\,$^g$ & 0.34 & 3240 & 0.24 & 81 & 14.6 & 4 & 0.148 / 0 \\
+TIC 198554292 & 75.08145(60) & 2893.4427(51) & $7.7^{+7.3}_{-4.1}$\,$^g$ & 0.41 & 3564 & 0.44 & 88 & 13.0 & 4 & 0.129 / 0 \\
+\bottomrule
+\multicolumn{11}{l}{$^g$ Near-grazing: 30-minute sampling cannot separate a small planet on a high-impact orbit from a larger grazing body.}\\
+\multicolumn{11}{l}{For TIC 30438054, ``6+6'' means six in-sample transits and six recovered in Sectors 101--102.}
+\end{tabular}
+\end{table}
+
+\paragraph{GJ 3426 (TIC 252947361).} GJ~3426 (G~107-48) is a dM4.5 dwarf 10.61~pc away (\emph{Gaia} parallax
+$94.22\pm0.03$~mas, RUWE 1.19). It has no \emph{Gaia} neighbour brighter than $G=18.7$ within $60''$.
+\begin{itemize}
+\item \textbf{Signal.} Four transits in Sectors 20 and 47 give a $930\pm120$~ppm, 1.3-h dip every 14.1145~d.
+Sector 60 contains no transit.
+\item \textbf{Independent reductions.} All three see it: my photometry $786\pm148$~ppm, QLP $1\,044\pm128$~ppm
+and SPOC two-minute $557\pm161$~ppm (Sector 47 only).
+\item \textbf{Background and location.} The dip is present in raw flux at $7.4\sigma$ and lies on the target
+($-1.0\pm3.0''$ E, $+2.3\pm2.9''$ N). Every \emph{Gaia} star within $80''$ is excluded.
+\item \textbf{Fit.} The fit gives $R_p=0.64\pm0.06\,R_\oplus$, between Mars and Venus in size, and a stellar
+density of $20.9\pm5.8\,\rho_\odot$, matching the TIC value of 21.9.
+\item \textbf{Habitable zone.} The insolation, $0.98\,S_\oplus$, puts it in the optimistic habitable zone at
+almost exactly Earth's irradiation.
+\item \textbf{Validation.} The FPP is 0.046 without a contrast curve. With the \emph{Gaia}-based curve it is
+0.014, at the formal validation threshold of 0.015. That threshold was defined with ground-based high-resolution
+imaging, so this is not a validation: one adaptive-optics or speckle image is what GJ~3426 still needs.
+\item \textbf{Caveat.} The individual events are only 1--6$\sigma$, and the second Sector-47 transit is weak in two
+of the three reductions.
+\end{itemize}
+
+\paragraph{LP 409-42 (TIC 306404119).} A $1.59^{+0.19}_{-0.17}\,R_\oplus$ candidate at $0.78\,S_\oplus$, inside the
+conservative habitable zone, around an M dwarf 35~pc away.
+\begin{itemize}
+\item Every one of its four transits appears in all three reductions.
+\item The dip is in the raw photons ($2\,025\pm469$~ppm) and on the target.
+\item A two-minute fit with free stellar density gives $\rho_\star=27^{+25}_{-16}\,\rho_\odot$, consistent with the
+TIC value of 13.7.
+\end{itemize}
+At this size it lies on the rocky side of the M-dwarf radius valley \citep{CloutierMenou2020}.
+
+\paragraph{TIC 30438054.} This is the only candidate whose transits were predicted and then recovered in data
+taken after the search's data set. The search found it in Sectors 37 and 64. Its predicted transits in Sectors
+101--102 (2025) were recovered at $5.0\sigma$ in my photometry and $7.7\sigma$ in QLP, which also pins the period
+to better than 0.0002~d. At $1.32\,S_\oplus$ it lies in the optimistic habitable zone, near its inner edge.
+
+\paragraph{TIC 52176526 and TIC 219066321.} Two sub-Neptunes inside the conservative habitable zone.
+\begin{itemize}
+\item \textbf{TIC 52176526} ($2.46\,R_\oplus$, $0.93\,S_\oplus$) has the best-defined transit shape. Its fitted
+stellar density, $10.3\pm2.9\,\rho_\odot$, is identical to the catalogue value.
+\item \textbf{TIC 219066321} ($2.01\,R_\oplus$, $0.86\,S_\oplus$) is localised on the target. Its transits fall
+in background swings, so the background test could not be applied.
+\end{itemize}
+
+\paragraph{Weaker cases.}
+\begin{itemize}
+\item \textbf{TIC 257023960:} the radius is poorly constrained, and a brighter star $35''$ away dilutes our own
+photometry.
+\item \textbf{TIC 4301086, 444060135 and 198554292:} the transits are much shorter than central ones, so the fits
+prefer near-grazing geometries and radii of 3--15~$R_\oplus$. These are temperate sub-Neptunes or giants, not
+rocky planets.
+\end{itemize}
+Nine more signals in the habitable zone are kept as candidates with a decisive caveat (for example an astrometric
+binary host, or NFPP just above $10^{-3}$). Six more lie outside it. Both groups, and every rejected signal, are
+documented in the repository.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.52\textwidth]{build/fig_radius_insolation.pdf}
+\caption{Radius against insolation for the candidates: red for $R_p<3.5\,R_\oplus$, orange squares for the
+near-grazing cases. Grey points are known planets of stars cooler than 4\,000~K (NASA Exoplanet Archive). The
+shading marks the optimistic (light) and conservative (dark) habitable zone of a 3\,200~K star
+\citep{Kopparapu2014}; the boundaries shift slightly with each host's temperature. $\oplus$ marks the Earth.}
+\label{fig:ri}
+\end{figure}
+
+\section{What confirmation needs}
+
+\begin{itemize}
+\item \textbf{Ground-based transits.} A transit at the predicted time, on the target and achromatic, is the next
+step for every candidate. Table~\ref{tab:eph} lists the next windows. The timing uncertainties are 0.2--1.4~h now
+and grow by 0.1--0.25~h per year.
+\item \textbf{High-resolution imaging.} Validation of GJ~3426 needs it; its \texttt{TRICERATOPS} FPP is already at
+the threshold.
+\item \textbf{Radial velocities.} They are hard but possible for some. For an Earth-like composition the expected
+semi-amplitudes are $\sim0.2$~m\,s$^{-1}$ for GJ~3426 and 1.5--3.4~m\,s$^{-1}$ for LP~409-42. For TIC~30438054
+and 219066321 they are 3--12~m\,s$^{-1}$, within reach of near-infrared spectrographs on large telescopes.
+\item \textbf{More \emph{TESS} data.} In the published pointing schedule \citep{Burke2020} \emph{TESS} does not
+return to GJ~3426 or LP~409-42 before about Sector 130. It does return to TIC~219066321, 257023960, 198554292 and
+444060135 in 2027--28.
+\end{itemize}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Next predicted mid-transit times (UTC), from each fit's posterior ($P$--$T_0$ correlation included).}
+\label{tab:eph}
+\input{build/ephem_table}
+\end{table}
+
+\paragraph{Data availability.} \emph{TESS} data are available from MAST. The search, vetting and fitting code,
+the per-candidate diagnostics, the false-alarm test and the transit predictions to 2028 are at
+\url{https://github.com/RajveerKapoor/space}, under \texttt{rk-3/}. The research log (\texttt{rk-3/LOG.md})
+records every signal examined and every test result.
+
+\paragraph{Acknowledgements.} This paper includes data collected by the \emph{TESS} mission, which are publicly
+available from the Mikulski Archive for Space Telescopes (MAST). Funding for the \emph{TESS} mission is provided by
+NASA's Science Mission Directorate. I acknowledge the use of public \emph{TESS} data from pipelines at the
+\emph{TESS} Science Office and at the \emph{TESS} Science Processing Operations Center, and of the QLP light
+curves. This research has made use of the Exoplanet Follow-up Observation Program (ExoFOP) website and of the NASA
+Exoplanet Archive, both operated by the California Institute of Technology under contract with NASA. This work has
+made use of data from the ESA mission \emph{Gaia}, processed by the \emph{Gaia} Data Processing and Analysis
+Consortium (DPAC). I thank the maintainers of the \texttt{nyu-planet-finders} Parquet mirror. The analysis software
+was developed with the assistance of an AI coding assistant (Claude, Anthropic). The author is responsible for the
+content.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\small
+\bibitem[Akeson et al.(2013)]{Akeson2013} Akeson, R.~L., Chen, X., Ciardi, D., et al. 2013, PASP, 125, 989
+\bibitem[Brasseur et al.(2019)]{Brasseur2019} Brasseur, C.~E., Phillip, C., Fleming, S.~W., Mullally, S.~E., \& White, R.~L. 2019, Astrocut, ascl:1905.007
+\bibitem[Burke et al.(2020)]{Burke2020} Burke, C.~J., Levine, A., Fausnaugh, M., et al. 2020, TESS-Point, ascl:2003.001
+\bibitem[Caldwell et al.(2020)]{Caldwell2020} Caldwell, D.~A., Tenenbaum, P., Twicken, J.~D., et al. 2020, RNAAS, 4, 201
+\bibitem[Cloutier \& Menou(2020)]{CloutierMenou2020} Cloutier, R., \& Menou, K. 2020, AJ, 159, 211
+\bibitem[Foreman-Mackey et al.(2013)]{ForemanMackey2013} Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J. 2013, PASP, 125, 306
+\bibitem[Gaia Collaboration(2023)]{GaiaDR3} Gaia Collaboration, Vallenari, A., Brown, A.~G.~A., et al. 2023, A\&A, 674, A1
+\bibitem[Giacalone et al.(2021)]{Giacalone2021} Giacalone, S., Dressing, C.~D., Jensen, E.~L.~N., et al. 2021, AJ, 161, 24
+\bibitem[Gilbert et al.(2020)]{Gilbert2020} Gilbert, E.~A., Barclay, T., Schlieder, J.~E., et al. 2020, AJ, 160, 116
+\bibitem[Gilbert et al.(2023)]{Gilbert2023} Gilbert, E.~A., Vanderburg, A., Rodriguez, J.~E., et al. 2023, ApJL, 944, L35
+\bibitem[Guerrero et al.(2021)]{Guerrero2021} Guerrero, N.~M., Seager, S., Huang, C.~X., et al. 2021, ApJS, 254, 39
+\bibitem[Hawthorn et al.(2024)]{Hawthorn2024} Hawthorn, F., Gill, S., Bayliss, D., et al. 2024, MNRAS, 528, 1841
+\bibitem[Hippke et al.(2019)]{Hippke2019} Hippke, M., David, T.~J., Mulders, G.~D., \& Heller, R. 2019, AJ, 158, 143
+\bibitem[Huang et al.(2020)]{Huang2020} Huang, C.~X., Vanderburg, A., P{\'a}l, A., et al. 2020, RNAAS, 4, 204
+\bibitem[Jenkins et al.(2016)]{Jenkins2016} Jenkins, J.~M., Twicken, J.~D., McCauliff, S., et al. 2016, Proc. SPIE, 9913, 99133E
+\bibitem[Kopparapu et al.(2013)]{Kopparapu2013} Kopparapu, R.~K., Ramirez, R., Kasting, J.~F., et al. 2013, ApJ, 765, 131
+\bibitem[Kopparapu et al.(2014)]{Kopparapu2014} Kopparapu, R.~K., Ramirez, R.~M., SchottelKotte, J., et al. 2014, ApJL, 787, L29
+\bibitem[Kov{\'a}cs et al.(2002)]{Kovacs2002} Kov{\'a}cs, G., Zucker, S., \& Mazeh, T. 2002, A\&A, 391, 369
+\bibitem[Kreidberg(2015)]{Kreidberg2015} Kreidberg, L. 2015, PASP, 127, 1161
+\bibitem[Pr{\v s}a et al.(2022)]{Prsa2022} Pr{\v s}a, A., Kochoska, A., Conroy, K.~E., et al. 2022, ApJS, 258, 16
+\bibitem[Ricker et al.(2015)]{Ricker2015} Ricker, G.~R., Winn, J.~N., Vanderspek, R., et al. 2015, JATIS, 1, 014003
+\bibitem[Rodriguez et al.(2020)]{Rodriguez2020} Rodriguez, J.~E., Vanderburg, A., Zieba, S., et al. 2020, AJ, 160, 117
+\bibitem[Stassun et al.(2019)]{Stassun2019} Stassun, K.~G., Oelkers, R.~J., Paegert, M., et al. 2019, AJ, 158, 138
+\end{thebibliography}
+
+\end{document}

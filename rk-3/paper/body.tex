@@ -31,7 +31,7 @@ $\theta_{\rm E}=\thetaOwn$~mas and $M_{\rm L}=\MOwn\,M_\odot$. The lens contribu
 main-sequence star of that mass would outshine the entire baseline several hundred times over. The lens is therefore
 dark, and with probability \PBH\ (depending on which $\theta_{\rm E}$ is adopted) more massive than $3\,M_\odot$:
 a candidate isolated black hole. The astrometric signal is modest (2.4--3.8$\sigma$), so this is a candidate
-rather than a detection. \emph{Gaia}~DR5 astrometry and late-time high-resolution imaging can settle it.
+rather than a detection. \emph{Gaia}~DR5, which doubles the astrometric baseline, is the decisive test.
 \end{abstract}
 
 \section{Introduction}
@@ -139,6 +139,13 @@ well-measured event (0.2768 versus 0.2749 for \emph{Gaia}~DR4~605981698052631756
 no-blending convention. The same epoch-RV and astrometric machinery used elsewhere in this search recovers the
 known \emph{Gaia} black holes BH1--BH4.
 
+\paragraph{Why the parallax must be refitted.} \emph{Gaia}'s catalogue microlens parallaxes can be badly wrong.
+One of \emph{Gaia}'s own dark-lens candidates, \emph{Gaia}~DR4~4048864055145726976, is the event
+OGLE-2015-BLG-0448, which \emph{Spitzer} observed from space. Its satellite parallax is $\pi_{\rm E}=0.093$ or
+0.158, depending on the degenerate solution \citep{Poleski2016}, three to five times \emph{Gaia}'s catalogue
+value of 0.030. With \emph{Gaia}'s own $\theta_{\rm E}=1.57\pm0.53$~mas, the lens is $1.2$--$2.1\,M_\odot$, not
+the $6.5\,M_\odot$ the catalogue parallax implies. \spitzerOwn
+
 \begin{table}[t]
 \centering
 \caption{Microlensing parameters for \eventname\ (medians and 16th--84th percentiles).}
@@ -208,14 +215,20 @@ fields. Fits with blending fixed to zero give similar masses.
 \end{itemize}
 The OGLE-2011-BLG-0462 case shows how far such systematics can move a microlensing mass \citep{MrozUdalskiGould2022}.
 
-Two things will settle this case. \emph{Gaia}~DR5 will double the astrometric baseline and should sharpen
-$\theta_{\rm E}$ considerably. Separately, at $\mu_{\rm rel}\approx\murelapprox$~mas\,yr$^{-1}$ the lens and source are now
-$\sim\sepnow$~mas apart. Deep high-resolution imaging (JWST, or adaptive optics on the largest telescopes) a few years
-from now can test directly whether any light comes from the lens position: a black hole shows none.
+\emph{Gaia}~DR5 will settle this case. It doubles the astrometric baseline, which separates the source's own
+motion from the lensing deflection and should sharpen $\theta_{\rm E}$ considerably. Nothing else in hand can:
+\begin{itemize}
+\item The \emph{HST}, \emph{JWST} and \emph{Spitzer} archives hold no observations of the field.
+\item At $\mu_{\rm rel}\approx\murelapprox$~mas\,yr$^{-1}$ the lens and source are now $\sim\sepnow$~mas
+apart, and the lens displaces the source by only $\sim0.15$~mas. New seeing-limited data cannot add anything.
+\end{itemize}
+Deep high-resolution imaging (\emph{JWST}, or adaptive optics on the largest telescopes) can still check for
+unresolved neighbours inside \emph{Gaia}'s resolution. A few years from now it can also test directly whether any
+light comes from the lens position: a black hole shows none.
 
 \paragraph{Data availability.} \emph{Gaia} DR4 data are available from the ESA \emph{Gaia} archive.
-KMTNet light curves are available from the KMTNet event pages. \dataavail\ The analysis code (\texttt{blackhole/dr4\_ml\_*.py} and \texttt{paper/make\_figures.py}) is at
-\url{https://github.com/RajveerKapoor/space}, under \texttt{rk-3/}.
+KMTNet light curves are available from the KMTNet event pages. \dataavail\ The analysis code is at \url{https://github.com/RajveerKapoor/space}, under \texttt{rk-3/}
+(\texttt{blackhole/dr4\_ml\_*.py} and \texttt{paper/make\_figures.py}).
 
 \paragraph{Acknowledgements.} This work has made use of data from the European Space Agency (ESA) mission
 \emph{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the \emph{Gaia} Data Processing and Analysis
@@ -243,6 +256,7 @@ responsible for the content.
 \bibitem[Miyamoto \& Yoshii(1995)]{MiyamotoYoshii1995} Miyamoto, M., \& Yoshii, Y. 1995, AJ, 110, 1427
 \bibitem[Mr{\'o}z et al.(2022)]{MrozUdalskiGould2022} Mr{\'o}z, P., Udalski, A., \& Gould, A. 2022, ApJL, 937, L24
 \bibitem[Paczy{\'n}ski(1986)]{Paczynski1986} Paczy{\'n}ski, B. 1986, ApJ, 304, 1
+\bibitem[Poleski et al.(2016)]{Poleski2016} Poleski, R., Zhu, W., Christie, G.~W., et al. 2016, ApJ, 823, 63
 \bibitem[Pecaut \& Mamajek(2013)]{PecautMamajek2013} Pecaut, M.~J., \& Mamajek, E.~E. 2013, ApJS, 208, 9
 \bibitem[Sahu et al.(2022)]{Sahu2022} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2022, ApJ, 933, 83
 \bibitem[Udalski(2003)]{Udalski2003} Udalski, A. 2003, AcA, 53, 291
