@@ -2517,8 +2517,10 @@ for all nine candidates. `TAG` and `PAPER_URL` are placeholders. Nothing was sub
   (`rank.py` cuts, `vet_batch.py` metrics, automatic flags). Real dips become bumps, so every survivor is a false
   alarm from noise or systematics. This is the inverted-light-curve test of the Kepler DR25 catalogue (Thompson et
   al. 2018).
-- **Sample.** Shards 00–03 (10,514 stars; 4,596 searched in the inverted run, 4,625 in the real one). Shards 04–05
-  were still running at close-out; the result below uses the four finished shards.
+- **Sample.** Shards 00–03 first (10,514 stars; 4,596 searched in the inverted run, 4,625 in the real one), in the
+  table below. **Final, with shards 04–05 (15,683 stars; 6,874 searched): 271 screened against 301 real, and 15
+  automatically vetted against 18 real, so ~160 (120–214) of the 244 vetted signals are expected to be noise. The
+  real excess is 3 ± 6.** The planet paper uses the final numbers.
 
 | Stage | Real (same stars) | Inverted | Inverted, scaled to all 73,546 searched stars |
 |---|---:|---:|---:|

@@ -43,7 +43,7 @@ dark lens of the microlensing event OGLE-2015-BLG-0142 (below).
 ## Habitable-zone candidates
 
 **Reliability caveat (2026-12-03, LOG.md §51.4).** Running the same pipeline on inverted light curves shows that
-at SNR ≈ 7.5 noise produces about as many automatically vetted signals as the real data (~176 of the 244 expected
+at SNR ≈ 7.5 noise produces about as many automatically vetted signals as the real data (~160 of the 244 expected
 to be noise). The later tests remove systematics and astrophysical false positives but not a noise dip in the
 target's own pixels, and TRICERATOPS assumes the dip is real. So several candidates below may be noise; only
 TIC 30438054 has passed a test that noise would fail (transits recovered in later data). Ground-based transits

@@ -71,8 +71,9 @@ timing and 20-min baselines):
 | 2027-02-25 06:00 | 04:15–07:44 | Texas, California |
 | 2027-03-11 08:45 | 07:00–10:29 | Hawaii |
 
-One i′/z′ light curve per transit, as for the other targets; the four are combined in the fit. TIC 52176526 (±0.71 h timing, 5.8 h block) and TIC 30438054 (±1.4 h, 8.3 h
-block) are too uncertain in time to be efficient.
+One i′/z′ light curve per transit, as for the other targets; the four are combined in the fit. TIC 52176526 (±0.56 h timing) is not reachable from NextAstro's sites this season. TIC 30438054 was ±1.4 h; the
+joint four-sector fit (2026-12-03) brings it to ±0.5 h, so a 2.9 h block now covers it (Feb 18, Mar 27 or May 3
+from Victoria; see `nextastro_windows_2026-12_2027-06.csv`).
 
 **Recommended 5-hour package**
 
