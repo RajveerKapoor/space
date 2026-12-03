@@ -1,0 +1,111 @@
+\input{../paper_planets/preamble}
+\usepackage{titlesec}
+\usepackage{amssymb}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\newcommand{\field}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\begin{document}
+\sloppy
+
+\begin{center}
+{\Large\bfseries Observing proposals: RK-3 follow-up}\\[6pt]
+{\large Rajveer Kapoor}\enspace{\small(independent researcher)}\\[2pt]
+{\small Drafts, December 2026. Each proposal stands alone and can be cut and pasted into a call for proposals.}
+\end{center}
+
+\section*{Proposal 1. Ground-based transits of three temperate planet candidates from TESS}
+
+\field{Abstract.} A blind search of 166\,000 M dwarfs in \emph{TESS} full-frame images found nine habitable-zone
+transit candidates that are not TESS Objects of Interest (paper in preparation). Each passed pixel-level,
+background and independent-reduction tests and is a statistically ``likely planet'' (TRICERATOPS FPP 0.04--0.17),
+but none is confirmed. A transit observed from the ground at the predicted time, on the target star and with the
+same depth in two filters, is the standard next step towards validation. I request four transits of three
+candidates.
+
+\field{Science case.} Temperate planets around M dwarfs are the only habitable-zone planets whose atmospheres
+JWST can reach, and only a few dozen are known. The candidates here orbit at 0.8--0.9 times Earth's insolation.
+Their transits are rare (19--22-day periods) and TESS will not re-observe two of them in its published schedule,
+so ground-based photometry is the only way to keep their ephemerides alive and to rule out blends with
+neighbouring stars, which TESS's 21$''$ pixels cannot resolve.
+
+\field{Targets and windows (UTC; timing $\pm1\sigma$ from the MCMC posteriors).}
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllllll}
+\toprule
+Target & RA, Dec (J2000) & $T$ & Depth (ppm), $T_{14}$ & Transit & Block & Telescope, SNR \\
+\midrule
+TIC 4301086.01 & 07:43:31.4 +32:36:40 & 14.3 & 14\,500, 1.44 h & 2026-12-18 10:31 $\pm$ 0.22 h & 08:51--12:10 & 0.4 m: 8; 1 m: 18 \\
+ & & & & 2027-01-06 10:45 $\pm$ 0.23 h & 09:04--12:25 & \\
+LP 409-42.01 & 02:10:13.9 +19:12:40 & 12.7 & 3\,400, 1.73 h & 2026-12-25 07:52 $\pm$ 0.42 h & 05:39--10:04 & 1 m: 7; 2 m: 9 \\
+TIC 219066321.01 & 16:46:49.1 +34:51:17 & 13.8 & 9\,200, 1.59 h & 2027-03-10 14:49 $\pm$ 0.34 h & 12:50--16:47 & 0.4 m: 10; 2 m: 29 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Northern sites (Hawai`i, Texas, California) see all four windows with the targets above 40$^\circ$ in
+astronomical darkness. Times for any later transit are in \texttt{paper\_planets/build/ephemerides\_2026-12\_2027-06.csv}.
+
+\field{Technical plan.} One red filter (i$'$ or z$_s$), with a second filter on the second TIC~4301086 transit
+to test achromaticity. Slight defocus, 30--120~s exposures, the field fixed on the same pixels, several comparison
+stars of similar colour. Blocks cover the full transit, $\pm2\sigma$ in timing, and 30~min of baseline on each
+side. \textbf{Total: 15.1 h} (3.3 + 3.4 + 4.4 + 4.0). A minimal version (TIC~4301086 twice, compact blocks) needs
+5.1~h.
+
+\field{Expected outcome.} An on-target transit at the predicted time would make TIC~4301086.01 and
+TIC~219066321.01 ready for statistical validation and give LP~409-42.01 its first ground-based detection. A null
+result at the predicted time, with the window covered, rules the signal out as a planet on that ephemeris.
+Photometry and fits will be released with the planet paper.
+
+\section*{Proposal 2. Adaptive-optics imaging of the dark microlens OGLE-2015-BLG-0142}
+
+\field{Abstract.} The 2015--16 microlensing event OGLE-2015-BLG-0142 / KMT-2016-BLG-1369
+(Gaia DR4 4042386316815947648) has a lens of $5.6^{+2.2}_{-1.8}\,M_\odot$ at about 3.5~kpc, from the \emph{Gaia} DR4
+astrometric Einstein radius ($\theta_{\rm E}=2.73\pm0.73$~mas) and a \emph{Gaia}+KMTNet parallax. A star of that
+mass would outshine the source a hundredfold, and the light curve shows no blend light, so the lens is dark: a
+candidate isolated stellar-mass black hole, of which only one is confirmed (OGLE-2011-BLG-0462). I request one
+hour of near-infrared adaptive-optics imaging to test the two remaining loopholes, and a second epoch in 2030 or
+later.
+
+\field{Science case.} The mass rests on $\theta_{\rm E}$, a 2--4$\sigma$ astrometric signal from a $G\approx19$
+source in a crowded bulge field. An unresolved neighbour within \emph{Gaia}'s window would bias both the
+astrometry and the blend flux. Diffraction-limited imaging (i) maps every star within 1$''$ of the source to
+$\Delta K\approx5$, so that the \emph{Gaia} astrometry and the photometric blend fraction can be corrected or
+confirmed, and (ii) sets a direct limit on light from the lens, which today lies $49^{+14}_{-13}$~mas from the
+source along position angle $153^\circ$ or $333^\circ$ (65~mas by 2030). Any main-sequence lens heavier than
+$\sim0.6\,M_\odot$ at 3.5~kpc would be within 2~mag of the source in $K$ and would appear at that position.
+\emph{Gaia} DR5 will remeasure $\theta_{\rm E}$; this imaging makes sure its interpretation is clean.
+
+\field{Target.} RA 17:56:35.58, Dec $-$33:56:22.6 (J2000); $I=17.83$, $G=19.05$, $K\approx16$ (estimated);
+$A_I=0.90$. Bulge field: abundant tip-tilt stars; laser guide star preferred.
+
+\field{Instrument and time.} VLT/ERIS-NIX (or Keck/NIRC2 with LGS, where the field culminates at $36^\circ$),
+$J$, $H$ and $K_s$, dithered, about 10~min on source per filter. \textbf{1.0~h including overheads}, in good
+seeing, with the field above 50$^\circ$. The field is in solar conjunction until mid-February; best months are
+April--August. Second epoch: same set-up, 2030 or later, when the separation exceeds the $H$-band diffraction
+limit.
+
+\field{Archival status.} There are no HST, JWST or \emph{Spitzer} observations of the field (MAST and IRSA
+searched December 2026).
+
+\section*{Proposal 3. Spectroscopy of two Gaia DR4 black-hole candidates}
+
+\field{Abstract.} Gaia-BHOI-126 (Gaia DR4 4050270953275933440, $G=12.6$) is labelled only ``uncertain'' by
+\emph{Gaia}, but its DR4 epoch radial velocities match its astrometric orbit for a dark companion
+($K=57.3$~km\,s$^{-1}$ observed, 61.6 predicted) and give a companion of at least 3.1\,$M_\odot$ for any primary
+mass, which supplies at most 10\% of the light. Gaia DR4 1972851209762785664 ($G=8.3$) has a 4.7\,$M_\odot$ mass
+function but a luminous companion; it looks like the black-hole impostors LB-1 and HR~6819. I request
+high-resolution spectra of both.
+
+\field{BHOI-126} (18:02:26.2 $-$29:34:56; K giant; $P=183.71$~d). Three epochs of $R\geq20\,000$ spectra,
+1~h each on a 1.5--2~m echelle (SNR $\geq30$), spread over $\geq$3 weeks, to confirm the RV curve with an
+independent instrument, and one high-SNR spectrum to search for a second set of lines (a twin pair of
+2.25\,$M_\odot$ A stars, the last ordinary-star alternative, would contribute $\sim$20\% of the light).
+A spectroscopic $\log g$ with the \emph{Gaia} radius gives an independent giant mass. Observable from southern
+sites from late February (1.7~h/night on 1 March, 4~h by 1 April).
+
+\field{1972851209762785664} (21:49:58.8 +43:57:57; yellow bright giant; $P=140.8$~d). One blue spectrum,
+3\,900--5\,000~\AA, $R\gtrsim5\,000$, SNR $\gtrsim100$ (0.5~h on a 1~m telescope), to look for He\,\textsc{i}
+4026/4471~\AA\ and broad Balmer wings from a hidden B star, and a second epoch 3--5 weeks later to see the two
+components move in antiphase. Northern sites, early evening, until mid-January.
+
+\field{Total:} 3--4~h (BHOI-126) and 1~h (1972851209762785664).
+
+\end{document}

@@ -45,9 +45,20 @@ take high-resolution images and spectra of promising CTOIs. For GJ 3426 this is 
 photometry and the adaptive-optics image it needs. Submission needs a free ExoFOP account in the submitter's own
 name.
 
-[ctoi_candidates_draft.csv](ctoi_candidates_draft.csv) holds the five strongest candidates, with ephemerides,
-depths, durations, radii and evidence notes. **It has not been submitted.** Submitting is the account owner's
-decision, and the exact column format must follow ExoFOP's CTOI upload page.
+**ExoFOP's rule as of December 2026** (<https://exofop.ipac.caltech.edu/tess/candidate_help.php>): new community
+candidates can be uploaded only once they are published in a refereed journal (the paper's URL is a required
+field), after a one-time "Published Candidate Upload Request" for upload rights. RNAAS no longer takes notes that
+present TESS planet candidates found with open data and standard tools. So the order is: submit the planet paper
+(`../../paper_planets/hz_candidates.pdf`) to a journal, then upload once it is accepted.
+
+The upload file is ready in ExoFOP's bulk format:
+[../../paper_planets/build/params_planet_TEMPLATE_001.txt](../../paper_planets/build/params_planet_TEMPLATE_001.txt)
+(`paper_planets/ctoi_file.py`). It holds all nine candidates with posterior ephemerides, mid-transit depths, T14,
+impact parameters, radius ratios, a/R*, radii, insolations and fitted stellar densities. Replace `TAG` and
+`PAPER_URL`, rename it `params_planet_YYYYMMDD_001.txt`, and re-check that no TOI or CTOI has appeared on these
+stars. **It has not been submitted**; that is the account owner's decision. The older
+[ctoi_candidates_draft.csv](ctoi_candidates_draft.csv) (five candidates, box-search depths and durations) is kept
+for the record.
 
 ## 4. Joining TFOP SG1 yourself
 

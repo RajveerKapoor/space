@@ -33,15 +33,17 @@ A ground-based transit at the predicted time, on the target star and of the same
 standard next step towards confirming a planet. Expected significances are per transit and optimistic (from
 `code/obsplan.py`; full table in `observability_2026-12_to_2027-05.csv`). Block = transit ± 2σ timing ± 0.5 h of
 baseline. All times are UTC. Transit times were revised on 2026-12-03: they now come from each fit's full
-posterior (`paper_planets/ephemerides.py`); TIC 4301086 moved 32 min later after its first full fit.
+posterior (`paper_planets/ephemerides.py`); TIC 4301086 moved 32 min later after its first full fit. Durations are
+the posterior first-to-fourth-contact T14 (`paper_planets/ctoi_file.py`), which is longer than the box-search
+duration used before, most of all for the grazing TIC 4301086 (1.44 h, not 0.88 h), so the blocks grew.
 
 | # | Target (J2000) | Planet if real | Transit | Block (UTC) | Site | Telescope → expected SNR |
 |---|---|---|---|---|---|---|
-| **1** | **TIC 4301086** 07:43:31.4 +32:36:40, Tmag 14.3, M4 V at 78 pc | 0.90 S⊕ (conservative HZ), P = 19.0094 d, ~9,000 ppm, 0.88 h; grazing, so 3.6–9.8 R⊕ (a sub-Neptune to Neptune, not rocky) | **2026-12-18 10:31 ± 0.22 h** | 09:08–11:54 (2.8 h) | Hawaii, Texas or California | 0.4 m → 8; 1 m → 18; 2 m → 27 |
-| 1b | same, backup or second filter | | 2027-01-06 10:45, 01-25 10:58, 02-13 11:12, 03-04 11:25 (± 0.23 h) | 2.8 h each | same | same |
-| **2** | **LP 409-42** (TIC 306404119) 02:10:13.9 +19:12:40, Tmag 12.7 | 1.6 R⊕, 0.78 S⊕, P = 21.485 d, 2,400 ppm, 1.66 h | **2026-12-25 07:52 ± 0.42 h** | 05:42–10:02 (4.3 h), or 06:13–09:31 (3.3 h) at ±1σ | Hawaii | 2 m → 9; 0.4 m → 4 (too small) |
+| **1** | **TIC 4301086** 07:43:31.4 +32:36:40, Tmag 14.3, M4 V at 78 pc | 0.90 S⊕ (conservative HZ), P = 19.0094 d; V-shaped, 14,500 ± 1,900 ppm deep at mid-transit (~9,000 ppm in 30-min bins), T14 = 1.44 h; grazing, so 3.6–9.8 R⊕ (a sub-Neptune to Neptune, not rocky) | **2026-12-18 10:31 ± 0.22 h** | 08:51–12:10 (3.3 h), or 09:14–11:47 (2.5 h) at ±1σ with 20-min baselines | Hawaii, Texas or California | 0.4 m → 8; 1 m → 18; 2 m → 27 |
+| 1b | same, backup or second filter | | 2027-01-06 10:45, 01-25 10:58, 02-13 11:12, 03-04 11:25 (± 0.23 h) | 3.4 h each (2.6 h compact), starting 1.7 h before mid-transit | same | same |
+| **2** | **LP 409-42** (TIC 306404119) 02:10:13.9 +19:12:40, Tmag 12.7 | 1.6 R⊕, 0.78 S⊕, P = 21.485 d, 3,400 ± 600 ppm at mid-transit (2,400 ppm box depth), T14 = 1.73 h | **2026-12-25 07:52 ± 0.42 h** | 05:39–10:04 (4.4 h), or 06:15–09:28 (3.2 h) at ±1σ with 20-min baselines | Hawaii | 2 m → 9; 0.4 m → 4 (too small) |
 | 2b | same | | No other transit is fully observable at night before the 2027–28 season, so Dec 25 is the one chance this winter | | | |
-| 3 | TIC 219066321 (TESS returns in 2027–28) | 2.0 R⊕, 0.86 S⊕, 8,200 ppm, 1.36 h | 2027-03-10 14:50 ± 0.33 h | 12:59–16:41 (3.7 h) | Hawaii | 0.4 m → 10; 2 m → 29 |
+| 3 | TIC 219066321 (TESS returns in 2027–28) | 2.0 R⊕, 0.86 S⊕, 9,200 ppm at mid-transit, T14 = 1.59 h | 2027-03-10 14:49 ± 0.34 h | 12:50–16:47 (4.0 h) | Hawaii | 0.4 m → 10; 2 m → 29 |
 
 GJ 3426 (0.64 R⊕, 860 ppm) is the most Earth-like candidate but needs several transits on 1–2 m telescopes (SNR ~3
 each), so it does not fit in 5 h. TIC 52176526 (±0.71 h timing, 5.8 h block) and TIC 30438054 (±1.4 h, 8.3 h
@@ -49,9 +51,11 @@ block) are too uncertain in time to be efficient.
 
 **Recommended 5-hour package**
 
-- **1–2 m telescopes available:** #1 on Dec 18 (2.8 h) + #2 on Dec 25 with the compact 3.3 h block, about 6.1 h in
-  all. If only exactly 5 h: #1 plus #1b in a second filter (5.6 h).
-- **Only 0.4 m-class telescopes:** #1 on Dec 18 + #1b on Jan 6, in two different filters (5.6 h).
+- **1–2 m telescopes available:** #1 on Dec 18 + #2 on Dec 25, both with the compact blocks: 2.5 h + 3.2 h = 5.7 h
+  (6.5 h with the safer 3.3 h block for #1). If only exactly 5 h: #1 compact on Dec 18 plus #1b compact on Jan 6
+  in a second filter (5.1 h).
+- **Only 0.4 m-class telescopes:** #1 on Dec 18 + #1b on Jan 6, in two different filters (5.1 h compact, 6.7 h
+  full).
 - **Instructions for every transit:**
   - Use one red filter (i′ or z_s) for M dwarfs, or simultaneous multi-band if the camera has it.
   - Slightly defocus so the star stays well below saturation, with exposures of 30–120 s.
