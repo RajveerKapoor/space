@@ -1,0 +1,11 @@
+# The OGLE version contains OGLE EWS photometry; OGLE asks to be contacted before publication use,
+# so its PDF and figures are not committed (sources are).
+paper_withOGLE.pdf
+build/fig_*_A.*
+build/numbers_A.txt
+build/fig_A.log
+build/paper_withOGLE.log
+build/png/
+*.aux
+*.log
+*.out

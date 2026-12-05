@@ -1,0 +1,20 @@
+version B: datasets Gaia $G$ 57, KMTC $I$ 750, KMTS $I$ 676, KMTA $I$ 512
+error scales [2.45 1.37 1.39 1.99]
+best fit: t0 = 2173.67 (Gaia days) = 2015-12-14, u0 = 0.0851, tE = 222.4, piE = (-0.0543, 0.0266)
+chi2 (rescaled errors): parallax 1979.0, no parallax 2013.3, delta chi2 = 34.3 for 2 extra parameters
+tE 221.309 (198.298-247.736) [2.3-97.7%: 184.093-277.027]
+u0 0.085 (0.051-0.120) [2.3-97.7%: 0.016-0.147]
+t0 2173.578 (2172.811-2174.384) [2.3-97.7%: 2172.044-2175.246]
+piE_N -0.053 (-0.066--0.042) [2.3-97.7%: -0.084--0.031]
+piE_E 0.027 (0.019-0.036) [2.3-97.7%: 0.010-0.046]
+|piE| 0.060 (0.048-0.074) [2.3-97.7%: 0.037-0.095]
+blend fraction of baseline flux, Gaia $G$: -0.087 (-0.295-0.062) [2.3-97.7%: -0.464-0.164]
+astrometry: 54 transits; lensing term improves chi2 by 5.8 (median over trajectories)
+theta_E own 2.295 (1.208-3.436) [2.3-97.7%: 0.174-4.679]  P(theta_E>0) = 0.984
+theta_E Gaia L3 = 2.732 +- 0.725
+M (Gaia theta_E) 5.551 (3.787-7.767) [2.3-97.7%: 2.358-10.773]  P(M>3) = 0.937  P(M>1.4) = 0.996
+M (own theta_E)  4.673 (2.407-7.452) [2.3-97.7%: 0.370-11.037]  P(M>3) = 0.760  P(M>1.4) = 0.931
+D_L (Gaia theta_E) kpc 3.539 (2.834-4.481) [2.3-97.7%: 2.277-5.845]; mu_rel = theta_E/tE mas/yr 4.474 (3.231-5.804) [2.3-97.7%: 2.034-7.367]
+dark-lens test (Gaia): Gaia blend limit (97.7%) 0.164 of baseline; fraction of M>1.4 samples whose MS lens would exceed it: 1.000; median lens G if MS: 12.5 vs baseline G 19.05
+D_L (own theta_E) kpc 3.903 (2.935-5.356) [2.3-97.7%: 2.227-7.610]; mu_rel = theta_E/tE mas/yr 3.791 (2.055-5.753) [2.3-97.7%: 0.727-7.878]
+dark-lens test (own): Gaia blend limit (97.7%) 0.164 of baseline; fraction of M>1.4 samples whose MS lens would exceed it: 1.000; median lens G if MS: 12.9 vs baseline G 19.05

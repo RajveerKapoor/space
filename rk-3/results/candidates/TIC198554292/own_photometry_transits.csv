@@ -1,0 +1,17 @@
+sector,note,cycle,tmid,timing_sigma_d,coverage,depth_ppm,box_sigma_ppm,rank,aperture_px
+15,no predicted transit with >= 60% coverage,,,,,,,,
+16,no predicted transit with >= 60% coverage,,,,,,,,
+18,no predicted transit with >= 60% coverage,,,,,,,,
+22,,2.0,1917.3783787618534,0.0,1.066319012800439,2050.326337242642,827.4534713295727,0.006263048016701462,10.0
+23,no predicted transit with >= 60% coverage,,,,,,,,
+24,no predicted transit with >= 60% coverage,,,,,,,,
+48,no predicted transit with >= 60% coverage,,,,,,,,
+49,no predicted transit with >= 60% coverage,,,,,,,,
+50,,12.0,2668.1914777888296,0.0,0.6226210785208395,3125.502697933182,1015.7682954191457,0.03146067415730337,3.0
+51,no predicted transit with >= 60% coverage,,,,,,,,
+55,,14.0,2818.3540975942246,0.0,1.0673504179100726,3221.749953850902,1201.7959798495951,0.04831932773109244,3.0
+58,,15.0,2893.4354074969224,0.0,0.9784241585734408,2763.211875489732,854.2492800648145,0.010460251046025104,4.0
+75,no predicted transit with >= 60% coverage,,,,,,,,
+76,no predicted transit with >= 60% coverage,,,,,,,,
+77,,22.0,3419.0045768158056,0.0,1.0080530333510802,849.455160528498,744.2333585688955,0.1018867924528302,4.0
+78,no predicted transit with >= 60% coverage,,,,,,,,

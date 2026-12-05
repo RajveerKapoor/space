@@ -1,0 +1,436 @@
+<title>GJ 3426 b</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: an observing dossier. A wide hero with the to-scale transit beside the name, then one reading column
+   broken by full-width data plates (light curve, tests, sky chart, transit calendar). Dark-first: night sky. */
+:root {
+  --night: #100d18;      /* page ground: violet-black */
+  --plate: #17131f;      /* raised data plates */
+  --rule: #2b2538;       /* hairlines, grid */
+  --ink: #eee9f4;        /* primary text */
+  --dim: #a59db4;        /* secondary text, data points */
+  --ember: #ffa45c;      /* the host star's own colour, ~3,250 K */
+  --ember-soft: rgba(255, 164, 92, 0.14);
+  --pass: #8fd6a8;       /* test passed */
+  --open: #f2c66d;       /* not yet done */
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --night: #f3f1f7; --plate: #ffffff; --rule: #dcd5e6; --ink: #1b1625; --dim: #5d5570;
+    --ember: #b14a14; --ember-soft: rgba(177, 74, 20, 0.10); --pass: #1f7a46; --open: #8a5d00;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --night: #f3f1f7; --plate: #ffffff; --rule: #dcd5e6; --ink: #1b1625; --dim: #5d5570;
+  --ember: #b14a14; --ember-soft: rgba(177, 74, 20, 0.10); --pass: #1f7a46; --open: #8a5d00;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--night); color: var(--ink);
+  font-family: var(--f-body); font-size: 1.0625rem; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 4.5rem; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.25rem); font-weight: 700; font-stretch: 112%; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; font-weight: 650; font-stretch: 100%; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow {
+  font-family: var(--f-data); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ember);
+}
+.mono { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+.dim { color: var(--dim); }
+a { color: var(--ember); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 2.5rem; align-items: center; padding-top: 3rem; }
+.hero-text { display: grid; gap: 1.4rem; min-width: 0; }
+.name {
+  font-size: clamp(3.2rem, 7.4vw, 6.2rem); line-height: 0.9; font-weight: 800; font-stretch: 118%; letter-spacing: -0.03em; overflow-wrap: anywhere;
+}
+.name .b { color: var(--ember); }
+.status {
+  display: inline-flex; align-items: center; gap: 0.6rem; justify-self: start;
+  font-family: var(--f-data); font-size: 0.82rem; padding: 0.45rem 0.8rem; border: 1px solid var(--open); color: var(--open); border-radius: 999px;
+}
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--open); }
+.lede { font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.45; max-width: 34ch; }
+.spec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.spec div { padding: 0.9rem 0.9rem 0.9rem 0; display: grid; gap: 0.15rem; min-width: 0; }
+.spec div + div { padding-left: 0.9rem; border-left: 1px solid var(--rule); }
+.spec b { font-family: var(--f-display); font-size: clamp(1.3rem, 2.6vw, 1.75rem); font-weight: 700; font-stretch: 110%; font-variant-numeric: tabular-nums; }
+.spec span { font-family: var(--f-data); font-size: 0.72rem; color: var(--dim); letter-spacing: 0.04em; }
+.stage { display: grid; gap: 0.75rem; min-width: 0; }
+.stage canvas { width: 100%; max-width: 100%; aspect-ratio: 1 / 1; display: block; }
+.stage figcaption { font-family: var(--f-data); font-size: 0.76rem; color: var(--dim); line-height: 1.5; }
+
+/* sections */
+section { display: grid; gap: 1.5rem; }
+.head { display: grid; gap: 0.5rem; }
+.plate { background: var(--plate); border: 1px solid var(--rule); border-radius: 6px; padding: clamp(1rem, 2.5vw, 1.75rem); min-width: 0; }
+
+/* verdict */
+.verdict { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.verdict .plate { display: grid; gap: 0.6rem; align-content: start; }
+.verdict .tag { font-family: var(--f-data); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.verdict p { font-size: 0.98rem; }
+.big-no { font-family: var(--f-display); font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; font-stretch: 120%; line-height: 1; }
+
+/* chart */
+.chart-wrap { overflow-x: auto; }
+svg text { font-family: var(--f-data); font-size: 11px; fill: var(--dim); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-family: var(--f-data); font-size: 0.76rem; color: var(--dim); }
+.legend i { display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 0.4rem; border-top: 2px solid var(--ember); }
+.legend i.pt { width: 6px; height: 6px; border: 0; border-radius: 50%; background: var(--dim); opacity: 0.6; }
+.legend i.bin { width: 9px; height: 9px; border: 0; border-radius: 50%; background: var(--ember); }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-data); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+td { font-size: 0.95rem; }
+td.mono { font-size: 0.86rem; }
+.table-wrap { overflow-x: auto; }
+
+/* tests */
+.tests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.test { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.2rem 0.8rem; padding: 1rem 1.2rem 1rem 0; border-bottom: 1px solid var(--rule); }
+.test:nth-child(even) { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
+.mark { grid-row: span 2; font-family: var(--f-data); font-weight: 500; color: var(--pass); }
+.mark.wait { color: var(--open); }
+.test h3 { font-size: 1rem; }
+.test p { font-size: 0.93rem; color: var(--dim); grid-column: 2; }
+
+/* system */
+.system { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.facts dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.45rem 1.2rem; margin: 0; }
+.facts dt { font-family: var(--f-data); font-size: 0.78rem; color: var(--dim); padding-top: 0.15rem; }
+.facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+.sizes { display: grid; gap: 1rem; align-content: start; }
+.sizes svg { width: 100%; height: auto; }
+
+/* sky */
+.sky { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.sky svg { width: 100%; height: auto; display: block; }
+.coords { display: grid; gap: 0.9rem; align-content: start; }
+.coords .big { font-family: var(--f-data); font-size: clamp(1.05rem, 2vw, 1.3rem); }
+
+footer { display: grid; gap: 0.6rem; font-size: 0.9rem; color: var(--dim); border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+footer p { max-width: 80ch; }
+
+@media (max-width: 860px) {
+  .hero, .system, .sky { grid-template-columns: minmax(0, 1fr); }
+  .verdict { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-top: 1.5rem; }
+}
+@media (max-width: 620px) {
+  .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spec div:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
+  .spec div:nth-child(4) { border-top: 1px solid var(--rule); }
+  .tests { grid-template-columns: minmax(0, 1fr); }
+  .test:nth-child(even) { padding-left: 0; border-left: 0; }
+}
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">TESS · RK-3 blind search · TIC 252947361.01</span>
+      <h1 class="name">GJ&nbsp;3426 <span class="b">b</span></h1>
+      <span class="status">Planet candidate, not yet confirmed</span>
+      <p class="lede">A world smaller than Venus, lit almost exactly like Earth, circling a red dwarf 34.6 light-years away in Lynx.</p>
+      <div class="spec" role="list">
+        <div role="listitem"><b>0.64</b><span>radius, Earths</span></div>
+        <div role="listitem"><b>14.11 d</b><span>one orbit</span></div>
+        <div role="listitem"><b>0.98×</b><span>Earth's sunlight</span></div>
+        <div role="listitem"><b>10.6 pc</b><span>distance</span></div>
+      </div>
+    </div>
+    <figure class="stage" style="margin:0">
+      <canvas id="transit" width="900" height="900" aria-label="The red dwarf GJ 3426 drawn to scale with its candidate planet crossing the disc, and the star's brightness dipping as it passes"></canvas>
+      <figcaption>Drawn to scale. The planet covers 0.086% of the star's disc, so the star dims by about 860 parts per million for 79 minutes, once every 14.11 days. The trace below the star is that dip, magnified.</figcaption>
+    </figure>
+  </header>
+
+  <section aria-labelledby="h-status">
+    <div class="head">
+      <span class="eyebrow">Status</span>
+      <h2 id="h-status">Is it confirmed?</h2>
+    </div>
+    <div class="verdict">
+      <div class="plate">
+        <span class="tag dim">The short answer</span>
+        <span class="big-no">Not yet.</span>
+        <p>It passes every test that can be run on public data. A statistical validation gives a 4.6% chance that the signal is anything other than a planet around this star, and 1.4% once Gaia's limits on hidden companion stars are included. That is at the threshold astronomers use to call a planet "validated", but the threshold assumes a high-resolution image of the star, which nobody has taken yet.</p>
+      </div>
+      <div class="plate">
+        <span class="tag" style="color:var(--open)">What it still needs</span>
+        <p><strong>A transit seen from the ground</strong> at a predicted time, with a 1–2 m telescope (the dip is too shallow for small ones).</p>
+        <p><strong>One adaptive-optics or speckle image</strong> to rule out a faint companion star closer than Gaia can see.</p>
+      </div>
+      <div class="plate">
+        <span class="tag dim">Why its mass is out of reach</span>
+        <p>A rocky planet this size weighs about a fifth of Earth. It would tug its star by roughly <span class="mono">0.16 m/s</span>, below what today's spectrographs can measure on a faint red dwarf. GJ 3426 b, if real, will be confirmed by its transits and imaging, not by weighing it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-signal">
+    <div class="head">
+      <span class="eyebrow">The signal</span>
+      <h2 id="h-signal">Four shadows in two winters</h2>
+      <p class="dim">TESS watched GJ 3426 in January 2020 and January 2022 and caught four transits. Folded on the 14.1145-day period, they line up into one dip.</p>
+    </div>
+    <div class="plate">
+      <div class="chart-wrap"><svg id="lc" viewBox="0 0 960 360" role="img" aria-label="Phase-folded TESS light curve of GJ 3426: brightness in parts per million against hours from mid-transit, with a dip of about 860 ppm lasting 1.3 hours"></svg></div>
+      <div class="legend">
+        <span><i class="pt"></i>TESS full-frame images, 30-min cadence</span>
+        <span><i class="bin"></i>Mean in 30-min bins, ±1σ</span>
+        <span><i></i>Best-fit transit, 860 ppm × 1.32 h</span>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Transit (UTC)</th><th>TESS sector</th><th>Search light curve</th><th>Our own photometry</th><th>MIT QLP</th><th>SPOC 2-min</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">2020-01-02 01:34</td><td class="mono">20</td><td class="mono">✓</td><td class="mono">912 ± 340</td><td class="mono">1,684 ± 248</td><td class="dim">not observed</td></tr>
+          <tr><td class="mono">2020-01-16 04:19</td><td class="mono">20</td><td class="mono">✓</td><td class="mono">914 ± 340</td><td class="mono">1,233 ± 248</td><td class="dim">not observed</td></tr>
+          <tr><td class="mono">2022-01-05 00:19</td><td class="mono">47</td><td class="mono">✓</td><td class="mono">1,106 ± 266</td><td class="mono">550 ± 265</td><td class="mono">795 ± 228</td></tr>
+          <tr><td class="mono">2022-01-19 03:04</td><td class="mono">47</td><td class="mono">✓</td><td class="mono">312 ± 266</td><td class="mono">594 ± 265</td><td class="mono">320 ± 228</td></tr>
+        </tbody>
+      </table>
+      <p class="dim" style="font-size:0.88rem;margin-top:0.6rem">Depths in parts per million. Three independent reductions of the same photons all see the dip at every transit.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-tests">
+    <div class="head">
+      <span class="eyebrow">Vetting</span>
+      <h2 id="h-tests">What it had to survive</h2>
+      <p class="dim">Most signals like this one turn out to be something else: an eclipsing binary star nearby, a glitch in the spacecraft data, or the star's own spots. Each test below targets one of those.</p>
+    </div>
+    <div class="tests">
+      <div class="test"><span class="mark">✓</span><h3>Not catalogued anywhere</h3><p>No TESS Object of Interest, community TOI, pipeline detection or known planet. SIMBAD lists 37 papers on the star, none about a planet.</p></div>
+      <div class="test"><span class="mark">✓</span><h3>Same depth in three reductions</h3><p>Our own pixel photometry, MIT's QLP and NASA's 2-minute pipeline all recover it.</p></div>
+      <div class="test"><span class="mark">✓</span><h3>The dip is on this star</h3><p>Difference images place the source −1.0 ± 3.0″ E, +2.3 ± 2.9″ N of GJ 3426. Every other star within 80″ is ruled out (χ² 310–754).</p></div>
+      <div class="test"><span class="mark">✓</span><h3>Real light, not a background error</h3><p>With the sky background left in, the dip is still 942 ± 128 ppm, 7.4σ.</p></div>
+      <div class="test"><span class="mark">✓</span><h3>The right shape for this star</h3><p>The transit implies a stellar density of 20.9 ± 5.8 times the Sun's; the catalogue value for this M dwarf is 21.9.</p></div>
+      <div class="test"><span class="mark">✓</span><h3>No eclipsing-binary signature</h3><p>Odd and even transits agree (1.8σ); nothing at half phase (0.1σ).</p></div>
+      <div class="test"><span class="mark">✓</span><h3>Statistical validation</h3><p>TRICERATOPS: 87% planet on this star; false-positive probability 0.046, or 0.014 with Gaia companion limits; nearby false positive 0.</p></div>
+      <div class="test"><span class="mark wait">○</span><h3>Seen from the ground</h3><p>Not yet. The next good windows are listed below.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-system">
+    <div class="head">
+      <span class="eyebrow">The system</span>
+      <h2 id="h-system">A cold, faint sun up close</h2>
+      <p class="dim">GJ 3426 is an M4.5 red dwarf, a fifth of the Sun's width and 0.4% as bright. The planet sits ten times closer to it than Mercury is to the Sun, which is why it ends up with almost exactly the sunlight Earth gets.</p>
+    </div>
+    <div class="system">
+      <div class="plate facts">
+        <h3 style="margin-bottom:0.9rem">GJ 3426 (the star)</h3>
+        <dl>
+          <dt>Type</dt><dd>M4.5 red dwarf</dd>
+          <dt>Temperature</dt><dd>3,247 K</dd>
+          <dt>Radius</dt><dd>0.20 R☉</dd>
+          <dt>Mass</dt><dd>≈ 0.18 M☉</dd>
+          <dt>Luminosity</dt><dd>0.0040 L☉</dd>
+          <dt>Distance</dt><dd>10.61 pc (Gaia parallax 94.22 ± 0.03 mas)</dd>
+          <dt>Brightness</dt><dd>Gaia G 12.0 · TESS 10.7</dd>
+        </dl>
+        <h3 style="margin:1.4rem 0 0.9rem">GJ 3426 b (the candidate)</h3>
+        <dl>
+          <dt>Radius</dt><dd>0.64 ± 0.06 R⊕</dd>
+          <dt>Orbit</dt><dd>14.11451 ± 0.00016 d · 0.064 AU</dd>
+          <dt>Sunlight</dt><dd>0.98 × Earth's (optimistic habitable zone)</dd>
+          <dt>Temperature</dt><dd>≈ 254 K with Earth's reflectivity (Earth: 255 K)</dd>
+          <dt>Likely</dt><dd>tidally locked: one face in permanent day</dd>
+        </dl>
+      </div>
+      <div class="plate sizes">
+        <h3>Size, against the inner Solar System</h3>
+        <svg id="sizes" viewBox="0 0 440 180" role="img" aria-label="Mars 0.53, GJ 3426 b 0.64, Venus 0.95 and Earth 1.00 Earth radii drawn to scale"></svg>
+        <h3>Sunlight received</h3>
+        <svg id="insol" viewBox="0 0 440 120" role="img" aria-label="Sunlight compared with Earth: Mars 0.43, GJ 3426 b 0.98, Earth 1.00, Venus 1.91"></svg>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-sky">
+    <div class="head">
+      <span class="eyebrow">Where it is</span>
+      <h2 id="h-sky">In Lynx, between Ursa Major and the Twins</h2>
+    </div>
+    <div class="sky">
+      <div class="plate"><svg id="chart" viewBox="0 0 560 420" role="img" aria-label="Star chart of the constellation Lynx with the position of GJ 3426 marked near 21 Lyncis"></svg></div>
+      <div class="coords">
+        <div class="plate" style="display:grid;gap:0.6rem">
+          <span class="eyebrow dim" style="color:var(--dim)">Coordinates (J2000)</span>
+          <span class="big">RA 07ʰ 07ᵐ 38ˢ</span>
+          <span class="big">Dec +48° 41′ 14″</span>
+          <p class="dim" style="font-size:0.92rem">About 1.6° west of 21 Lyncis. At magnitude 13.5 in visible light it needs a telescope; it rides high in northern winter evenings.</p>
+        </div>
+        <div class="plate" style="display:grid;gap:0.4rem">
+          <span class="eyebrow dim" style="color:var(--dim)">Also known as</span>
+          <p class="mono" style="font-size:0.86rem;line-height:1.7">G 107-48 · LSPM J0707+4841 · Karmn J07076+486 · 2MASS J07073776+4841138 · Gaia DR3 978338677527779200 · TIC 252947361</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-when">
+    <div class="head">
+      <span class="eyebrow">Next transits</span>
+      <h2 id="h-when">When to catch it</h2>
+      <p class="dim">Predicted mid-transit times, ±0.5 h, at which the whole transit falls in darkness with the star above 30° at the site listed. Expected significance is per transit for that telescope; the dip is shallow enough that combining several is the realistic plan.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mid-transit (UTC)</th><th>Observable from</th><th>Telescope</th><th>Expected significance</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">2026-12-02 13:31</td><td>Haleakalā, Hawaiʻi</td><td>Las Cumbres 2 m</td><td class="mono">≈ 3.3σ</td></tr>
+          <tr><td class="mono">2027-01-13 21:45</td><td>Teide, Tenerife</td><td>Las Cumbres 1 m</td><td class="mono">≈ 3.0σ</td></tr>
+          <tr><td class="mono">2027-01-28 00:30</td><td>Teide, Tenerife</td><td>Las Cumbres 1 m</td><td class="mono">≈ 3.2σ</td></tr>
+          <tr><td class="mono">2027-02-11 03:15</td><td>McDonald, Texas</td><td>Las Cumbres 1 m</td><td class="mono">≈ 3.2σ</td></tr>
+          <tr><td class="mono">2027-02-25 06:00</td><td>McDonald, Texas</td><td>Las Cumbres 1 m</td><td class="mono">≈ 3.1σ</td></tr>
+          <tr><td class="mono">2027-03-11 08:45</td><td>Haleakalā, Hawaiʻi</td><td>Las Cumbres 2 m</td><td class="mono">≈ 3.3σ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>Found in RK-3, a blind search of 73,546 cool dwarfs in TESS Sectors 1–81 for transiting planets at habitable-zone periods, with every previously reported signal removed. GJ 3426 b is one of ten habitable-zone candidates that pass statistical validation as "likely planets"; none of them is confirmed.</p>
+    <p>Data: NASA TESS (MAST), TESS-SPOC and MIT QLP light curves, ESA Gaia DR3, SIMBAD, ExoFOP-TESS. Validation with TRICERATOPS (Giacalone et al. 2021); habitable-zone limits from Kopparapu et al. (2014). Analysis and page by Claude.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const css = () => getComputedStyle(document.documentElement);
+  const tok = (n) => css().getPropertyValue(n).trim();
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- hero: the transit, to scale ---------- */
+  const cv = document.getElementById("transit"), cx = cv.getContext("2d");
+  const W = cv.width, H = cv.height, R = 300, sx = W / 2, sy = 360;
+  const rp = R * 0.0293;                 // Rp/R* from the fit
+  const depth = 860e-6, b = 0.32;         // impact parameter from the fit
+  const grains = Array.from({ length: 900 }, () => { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * R * 0.97; return [sx + r * Math.cos(a), sy + r * Math.sin(a), 1 + Math.random() * 3, Math.random()]; });
+  const trace = [];
+  function star() {
+    const g = cx.createRadialGradient(sx, sy, R * 0.02, sx, sy, R);
+    g.addColorStop(0, "#ffd9a8"); g.addColorStop(0.55, "#ffab66"); g.addColorStop(0.85, "#f0783a"); g.addColorStop(1, "#c94b1f");
+    const halo = cx.createRadialGradient(sx, sy, R * 0.9, sx, sy, R * 1.45);
+    halo.addColorStop(0, "rgba(255,140,70,0.35)"); halo.addColorStop(1, "rgba(255,140,70,0)");
+    cx.fillStyle = halo; cx.beginPath(); cx.arc(sx, sy, R * 1.45, 0, 6.283); cx.fill();
+    cx.fillStyle = g; cx.beginPath(); cx.arc(sx, sy, R, 0, 6.283); cx.fill();
+    cx.save(); cx.beginPath(); cx.arc(sx, sy, R, 0, 6.283); cx.clip();
+    for (const [x, y, s, a] of grains) { cx.fillStyle = `rgba(255,${200 + a * 40},${150 + a * 60},${0.05 + a * 0.06})`; cx.beginPath(); cx.arc(x, y, s, 0, 6.283); cx.fill(); }
+    cx.restore();
+  }
+  function frame(t) {
+    cx.clearRect(0, 0, W, H);
+    star();
+    const span = 2 * Math.sqrt(1 - b * b) * R + 2 * rp;      // chord across the disc
+    const u = reduce ? 0.5 : ((t / 9000) % 1.25) / 1.0;        // 9 s per crossing, short pause
+    const x = sx - span / 2 - rp * 3 + u * (span + rp * 6), y = sy + b * R;
+    const d = Math.hypot(x - sx, y - sy);
+    const inside = d < R + rp;
+    if (inside) { cx.fillStyle = "#0b0812"; cx.beginPath(); cx.arc(x, y, rp, 0, 6.283); cx.fill(); }
+    // guide marks so the planet can be found
+    cx.strokeStyle = tok("--ink"); cx.globalAlpha = 0.55; cx.lineWidth = 1.5;
+    cx.beginPath(); cx.moveTo(x, y - rp - 10); cx.lineTo(x, y - rp - 34); cx.stroke();
+    cx.globalAlpha = 1; cx.fillStyle = tok("--ink"); cx.font = "500 20px 'IBM Plex Mono', monospace"; cx.textAlign = "center";
+    cx.fillText("GJ 3426 b", x, y - rp - 44);
+    // light curve trace, magnified: full height = 1,600 ppm
+    const ty = 790, th = 110, tx0 = 90, tx1 = W - 90;
+    let f = 0;
+    if (inside) { const ov = Math.max(0, Math.min(1, (R + rp - d) / (2 * rp))); const mu = Math.sqrt(Math.max(0, 1 - (d / R) ** 2)); f = depth * ov * (0.4 + 0.6 * mu) / 0.85; }
+    const px = tx0 + Math.min(1, u) * (tx1 - tx0);
+    if (reduce) { trace.length = 0; for (let i = 0; i <= 200; i++) { const uu = i / 200, xx = sx - span / 2 - rp * 3 + uu * (span + rp * 6), dd = Math.hypot(xx - sx, y - sy); let ff = 0; if (dd < R + rp) { const ov = Math.max(0, Math.min(1, (R + rp - dd) / (2 * rp))); const mu = Math.sqrt(Math.max(0, 1 - (dd / R) ** 2)); ff = depth * ov * (0.4 + 0.6 * mu) / 0.85; } trace.push([tx0 + uu * (tx1 - tx0), ff]); } }
+    else { if (u < 0.02) trace.length = 0; if (u <= 1) trace.push([px, f]); }
+    cx.strokeStyle = tok("--rule"); cx.lineWidth = 1; cx.beginPath(); cx.moveTo(tx0, ty); cx.lineTo(tx1, ty); cx.stroke();
+    cx.strokeStyle = tok("--ember"); cx.lineWidth = 3; cx.beginPath();
+    trace.forEach(([xx, ff], i) => { const yy = ty + (ff / 1600e-6) * th; i ? cx.lineTo(xx, yy) : cx.moveTo(xx, yy); }); cx.stroke();
+    cx.fillStyle = tok("--dim"); cx.font = "18px 'IBM Plex Mono', monospace"; cx.textAlign = "left";
+    cx.fillText("brightness", tx0, ty - 18); cx.textAlign = "right"; cx.fillText("−860 ppm", tx1, ty + th * 0.54 + 6);
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- light curve ---------- */
+  const LC = {"pts":[[-7.947,-957],[-7.447,82],[-6.947,360],[-6.447,-370],[-5.947,340],[-5.447,-240],[-4.947,494],[-4.447,594],[0.053,-1679],[0.553,-1249],[1.053,494],[1.553,272],[2.053,-142],[2.553,21],[3.053,-446],[3.553,77],[4.053,241],[4.553,113],[5.053,152],[5.553,-444],[6.053,-912],[6.553,-157],[7.053,444],[7.553,-57],[-7.695,604],[-7.195,103],[-6.695,174],[-6.195,-367],[-5.695,-219],[-5.195,-452],[-4.695,-76],[-4.195,605],[-3.695,-185],[-3.195,-140],[-2.695,-376],[-2.195,119],[-1.695,599],[-1.195,148],[-0.695,-265],[-0.195,-1060],[0.305,-1226],[0.805,210],[1.305,16],[1.805,437],[2.305,-240],[2.805,172],[3.305,12],[3.805,-223],[4.305,-488],[4.805,-140],[5.305,450],[5.805,22],[6.305,-69],[6.805,24],[7.305,69],[7.805,275],[-7.53,-169],[-7.03,-342],[-6.53,-214],[-6.03,471],[-5.53,199],[-5.03,957],[-4.53,781],[-4.03,747],[-3.53,188],[-3.03,31],[-2.53,-634],[-2.03,-171],[-1.53,712],[-1.03,-5],[-0.53,-1250],[-0.03,-453],[0.47,-1236],[0.97,-428],[1.47,-29],[1.97,555],[2.47,447],[2.97,348],[3.47,-569],[3.97,-228],[4.47,629],[4.97,10],[5.47,-172],[5.97,523],[6.47,-879],[6.97,-174],[7.47,-75],[7.97,-198],[-7.778,-844],[-7.278,129],[-6.778,533],[-6.278,-92],[-5.778,-166],[-5.278,128],[-4.778,-457],[-4.278,-637],[-3.778,-107],[-3.278,249],[-2.778,325],[-2.278,16],[-1.778,178],[-1.278,-163],[-0.778,-596],[-0.278,-72],[0.222,-695],[0.722,-350],[1.222,310],[1.722,107],[2.222,517],[2.722,222],[3.222,533],[3.722,-383],[4.222,-266],[4.722,204],[5.222,196],[5.722,-241],[6.222,-225],[6.722,-219],[7.222,-107],[7.722,448]],
+    "bins":[[-7.75,-342,312],[-7.25,-7,97],[-6.75,213,139],[-6.25,-90,171],[-5.75,39,119],[-5.25,98,269],[-4.75,186,241],[-4.25,327,280],[-3.75,-35,93],[-3.25,47,92],[-2.75,-228,234],[-2.25,-12,69],[-1.75,496,133],[-1.25,-6,73],[-0.75,-704,236],[-0.25,-528,235],[0.25,-1209,174],[0.75,-454,260],[1.25,198,107],[1.75,343,84],[2.25,145,170],[2.75,191,59],[3.25,-117,217],[3.75,-189,83],[4.25,29,218],[4.75,47,64],[5.25,157,111],[5.75,-35,181],[6.25,-521,189],[6.75,-132,46],[7.25,83,110],[7.75,117,129]]};
+  function drawLC() {
+    const s = document.getElementById("lc"); s.innerHTML = "";
+    const L = 70, Rr = 20, T = 20, B = 46, w = 960, h = 360, x0 = -8, x1 = 8, y0 = -2000, y1 = 1200;
+    const X = (v) => L + (v - x0) / (x1 - x0) * (w - L - Rr), Y = (v) => T + (y1 - v) / (y1 - y0) * (h - T - B);
+    for (let v = -2000; v <= 1000; v += 500) { el("line", { x1: L, x2: w - Rr, y1: Y(v), y2: Y(v), style: "stroke:var(--rule);stroke-width:1" }, s); el("text", { x: L - 10, y: Y(v) + 4, "text-anchor": "end" }, s).textContent = v === 0 ? "0" : (v > 0 ? "+" : "−") + Math.abs(v).toLocaleString("en-US"); }
+    for (let v = -8; v <= 8; v += 2) { el("line", { x1: X(v), x2: X(v), y1: h - B, y2: h - B + 5, style: "stroke:var(--dim);stroke-width:1" }, s); el("text", { x: X(v), y: h - B + 20, "text-anchor": "middle" }, s).textContent = (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) + " h"; }
+    el("text", { x: (L + w - Rr) / 2, y: h - 6, "text-anchor": "middle" }, s).textContent = "hours from mid-transit";
+    const yl = el("text", { x: 14, y: (T + h - B) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(T + h - B) / 2})` }, s); yl.textContent = "brightness change (ppm)";
+    el("rect", { x: X(-0.66), y: T, width: X(0.66) - X(-0.66), height: h - T - B, style: "fill:var(--ember-soft)" }, s);
+    for (const [a, v] of LC.pts) el("circle", { cx: X(a), cy: Y(v), r: 2.6, style: "fill:var(--dim);fill-opacity:0.45" }, s);
+    for (const [a, v, e] of LC.bins) { el("line", { x1: X(a), x2: X(a), y1: Y(v - e), y2: Y(v + e), style: "stroke:var(--ember);stroke-width:1.5" }, s); el("circle", { cx: X(a), cy: Y(v), r: 4.5, style: "fill:var(--ember)" }, s); }
+    const m = [[-8, 0], [-0.66, 0], [-0.56, -860], [0.56, -860], [0.66, 0], [8, 0]];
+    el("polyline", { points: m.map(([a, v]) => `${X(a)},${Y(v)}`).join(" "), style: "fill:none;stroke:var(--ember);stroke-width:2.5;stroke-linejoin:round" }, s);
+    el("text", { x: X(0.9), y: Y(-1500), "text-anchor": "start", style: "fill:var(--ember)" }, s).textContent = "−860 ppm for 79 min";
+  }
+
+  /* ---------- sizes and sunlight ---------- */
+  function drawSizes() {
+    const s = document.getElementById("sizes"); s.innerHTML = "";
+    const items = [["Mars", 0.532, "var(--dim)"], ["GJ 3426 b", 0.64, "var(--ember)"], ["Venus", 0.949, "var(--dim)"], ["Earth", 1.0, "var(--dim)"]];
+    const k = 48, base = 130; let x = 14;
+    items.forEach(([n, r, c]) => { const rr = r * k; el("circle", { cx: x + rr, cy: base - rr, r: rr, style: `fill:${c};fill-opacity:${n === "GJ 3426 b" ? 1 : 0.35}` }, s); el("text", { x: x + rr, y: base + 22, "text-anchor": "middle", style: n === "GJ 3426 b" ? "fill:var(--ember)" : "" }, s).textContent = n; el("text", { x: x + rr, y: base + 38, "text-anchor": "middle" }, s).textContent = r.toFixed(2) + " R⊕"; x += 2 * rr + 22; });
+    const q = document.getElementById("insol"); q.innerHTML = "";
+    const L = 90, Wd = 420, X = (v) => L + v / 2.0 * (Wd - L);
+    [["Mars", 0.43], ["GJ 3426 b", 0.98], ["Earth", 1.0], ["Venus", 1.91]].forEach(([n, v], i) => {
+      const y = 12 + i * 26, me = n === "GJ 3426 b";
+      el("rect", { x: L, y: y, width: X(v) - L, height: 14, rx: 2, style: `fill:${me ? "var(--ember)" : "var(--dim)"};fill-opacity:${me ? 1 : 0.35}` }, q);
+      el("text", { x: L - 8, y: y + 11, "text-anchor": "end", style: me ? "fill:var(--ember)" : "" }, q).textContent = n;
+      el("text", { x: X(v) + 6, y: y + 11 }, q).textContent = v.toFixed(2) + "×";
+    });
+  }
+
+  /* ---------- sky chart (gnomonic projection, real positions) ---------- */
+  function drawChart() {
+    const s = document.getElementById("chart"); s.innerHTML = "";
+    const stars = { "2 Lyn": [94.906, 59.011, 4.43], "15 Lyn": [104.319, 58.423, 4.35], "21 Lyn": [111.679, 49.212, 4.61], "31 Lyn": [125.709, 43.188, 4.25], "10 UMa": [135.160, 41.783, 3.96], "38 Lyn": [139.711, 36.803, 3.92], "α Lyn": [140.264, 34.393, 3.14], "16 Lyn": [104.405, 45.094, 4.89], "24 Lyn": [115.752, 58.710, 4.95], "27 Lyn": [122.114, 51.507, 4.80] };
+    const ra0 = 117.5 * Math.PI / 180, de0 = 47 * Math.PI / 180, sc = 760, cxp = 280, cyp = 200;
+    const P = (ra, de) => { ra *= Math.PI / 180; de *= Math.PI / 180; const c = Math.sin(de0) * Math.sin(de) + Math.cos(de0) * Math.cos(de) * Math.cos(ra - ra0); const x = Math.cos(de) * Math.sin(ra - ra0) / c, y = (Math.cos(de0) * Math.sin(de) - Math.sin(de0) * Math.cos(de) * Math.cos(ra - ra0)) / c; return [cxp - x * sc, cyp - y * sc]; };
+    for (let d = 35; d <= 60; d += 5) { const pts = []; for (let r = 88; r <= 146; r += 2) pts.push(P(r, d)); el("polyline", { points: pts.map(p => p.join(",")).join(" "), style: "fill:none;stroke:var(--rule);stroke-width:1" }, s); }
+    for (let r = 90; r <= 140; r += 15) { const pts = []; for (let d = 32; d <= 62; d += 1) pts.push(P(r, d)); el("polyline", { points: pts.map(p => p.join(",")).join(" "), style: "fill:none;stroke:var(--rule);stroke-width:1" }, s); const [lx, ly] = P(r, 32.5); el("text", { x: lx, y: Math.min(ly, 410), "text-anchor": "middle" }, s).textContent = (r / 15).toFixed(0) + "ʰ"; }
+    const line = ["2 Lyn", "15 Lyn", "21 Lyn", "31 Lyn", "10 UMa", "38 Lyn", "α Lyn"].map(n => P(stars[n][0], stars[n][1]));
+    el("polyline", { points: line.map(p => p.join(",")).join(" "), style: "fill:none;stroke:var(--dim);stroke-width:1.2;stroke-opacity:0.6" }, s);
+    for (const n in stars) { const [ra, de, v] = stars[n]; const [x, y] = P(ra, de); el("circle", { cx: x, cy: y, r: Math.max(1.6, 6.2 - 1.1 * (v - 3)), style: "fill:var(--ink)" }, s); el("text", { x: x + 9, y: y + 4 }, s).textContent = n; }
+    const [gx, gy] = P(106.907, 48.687);
+    el("circle", { cx: gx, cy: gy, r: 10, style: "fill:none;stroke:var(--ember);stroke-width:2" }, s);
+    el("circle", { cx: gx, cy: gy, r: 2.5, style: "fill:var(--ember)" }, s);
+    el("text", { x: gx - 16, y: gy - 14, "text-anchor": "end", style: "fill:var(--ember);font-size:12px" }, s).textContent = "GJ 3426";
+    el("text", { x: 548, y: 410, "text-anchor": "end" }, s).textContent = "north up, east left · stars brighter than mag 5";
+  }
+
+  function all() { drawLC(); drawSizes(); drawChart(); }
+  all();
+  const mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", all);
+  new MutationObserver(all).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>

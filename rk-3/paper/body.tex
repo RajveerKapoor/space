@@ -1,0 +1,268 @@
+% Shared body for both versions. Version-specific numbers are macros set in the wrapper files.
+\begin{document}
+
+\ifogle
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small\textbf{Draft for discussion with the OGLE team.}
+This version includes OGLE-IV Early Warning System photometry and is not intended for distribution or
+publication without the OGLE team's agreement. A version without OGLE photometry is prepared separately.}}
+\vspace{6pt}
+\fi
+
+\begin{center}
+{\Large\bfseries \papertitle}\\[10pt]
+{\large Rajveer Kapoor}\\[2pt]
+{\small Independent researcher}\\[4pt]
+{\small \paperdate}
+\end{center}
+
+\begin{abstract}
+\noindent
+The Milky Way should contain of order $10^8$ stellar-mass black holes, most of them isolated, yet only one,
+OGLE-2011-BLG-0462, has a secure mass. Gravitational microlensing is the only way to weigh them, and it needs two
+quantities that are rarely measured together: the microlens parallax $\pi_{\rm E}$ and the angular Einstein
+radius $\theta_{\rm E}$. \emph{Gaia}~DR4 now provides $\theta_{\rm E}$ from astrometric microlensing for
+hundreds of events. I analyse one of them, the long, bulge event
+\eventname\ (\emph{Gaia}~DR4~4042386316815947648; $t_{\rm E}\approx\tEshort$~d), which falls just outside the
+magnitude cut of \emph{Gaia}'s own list of dark-lens candidates. \datasentence\ The annual parallax is detected
+at $\Delta\chi^2=\dchipar$, giving $\pi_{\rm E}=\piEval$. Combined with the \emph{Gaia} Level-3 Einstein
+radius, $\theta_{\rm E}=2.73\pm0.73$~mas, the lens mass is $M_{\rm L}=\MGaia\,M_\odot$ at a distance of
+$\DLGaia$~kpc. An independent refit of the \emph{Gaia} epoch astrometry along the photometric trajectory gives
+$\theta_{\rm E}=\thetaOwn$~mas and $M_{\rm L}=\MOwn\,M_\odot$. The lens contributes no detectable light, while a
+main-sequence star of that mass would outshine the entire baseline several hundred times over. The lens is therefore
+dark, and with probability \PBH\ (depending on which $\theta_{\rm E}$ is adopted) more massive than $3\,M_\odot$:
+a candidate isolated black hole. The astrometric signal is modest (2.4--3.8$\sigma$), so this is a candidate
+rather than a detection. \emph{Gaia}~DR5, which doubles the astrometric baseline, is the decisive test.
+\end{abstract}
+
+\section{Introduction}
+
+Most stellar-mass black holes in the Milky Way are expected to be isolated: single from birth, or released from
+binaries by supernova kicks. Population estimates run to $\sim10^8$ \citep[see][and references therein]{Sahu2022}. They emit
+nothing, so the only way to find and weigh one is through its gravity, by microlensing a background star.
+Photometry alone gives the Einstein timescale $t_{\rm E}$, which mixes the lens mass, its distance and its
+velocity. Breaking that degeneracy requires both the microlens parallax $\pi_{\rm E}$, from the distortion that
+the Earth's orbit imprints on the light curve \citep{Gould1992,Gould2004}, and the angular Einstein radius
+$\theta_{\rm E}$, from finite-source effects or from the centroid shift of the lensed images
+\citep{Walker1995,HogNovikovPolnarev1995,MiyamotoYoshii1995}. Then
+\begin{equation}
+M_{\rm L}=\frac{\theta_{\rm E}}{\kappa\,\pi_{\rm E}},\qquad
+\pi_{\rm rel}=\theta_{\rm E}\,\pi_{\rm E},\qquad \kappa=\frac{4G}{c^2\,{\rm au}}=8.144~{\rm mas}\,M_\odot^{-1}.
+\end{equation}
+To date this has been achieved for one isolated black hole, OGLE-2011-BLG-0462, using \emph{Hubble} astrometry
+\citep{Sahu2022,Lam2022,MrozUdalskiGould2022,LamLu2023}.
+
+\emph{Gaia} measures stellar positions to a fraction of a milliarcsecond, which makes it sensitive to the centroid
+shifts of long microlensing events \citep{BelokurovEvans2002}. \emph{Gaia}~DR4, released on 2026 December~2,
+includes 1\,360 microlensing events, and for 1\,276 of them a ``Level-3'' fit of the along-scan epoch astrometry
+yields $\theta_{\rm E}$ \citep{GaiaDR4doc}. The accompanying documentation lists 36 tentative dark-lens candidates,
+selected with $G_0<19$, $t_{\rm E}>40$~d and a measured catalogue parallax. The catalogue parallax uncertainties
+are, however, zero for most events, a listed DR4 known issue \citep{GaiaDR4issues}, so the parallaxes need to be
+redetermined from the photometry.
+
+In a search for isolated black holes among the DR4 events I refitted the parallaxes of the events with the most
+significant and largest $\theta_{\rm E}$, adding ground-based survey photometry where it exists. This note reports the
+strongest case. It was not among \emph{Gaia}'s candidates: its baseline is $G_0=19.05$, just beyond the
+$G_0<19$ cut.
+
+\section{Data}
+
+\paragraph{The event.} \eventname\ lies toward the Galactic bulge, at RA $17^{\rm h}56^{\rm m}35.58^{\rm s}$,
+Dec $-33^\circ56'22.6''$ (J2000; $l=356.89^\circ$, $b=-4.57^\circ$). It was announced by the OGLE Early Warning System \citep{Udalski2003,Udalski2015} as
+OGLE-2015-BLG-0142 (baseline $I=17.83$; single-lens fit $t_{\rm E}=240$~d) and recovered by KMTNet
+\citep{Kim2016} as KMT-2016-BLG-1369 (field BLG22, $A_I=0.90$). It peaked in mid-December 2015, close to solar
+conjunction, so the peak itself was not observed by anyone.
+
+\paragraph{\emph{Gaia} DR4.} I use the \emph{Gaia} $G$-band epoch photometry (57 transits, 2014--2019) and the
+along-scan epoch astrometry (54 usable transits, each with up to ten per-CCD centroids), both retrieved through
+the \emph{Gaia} DataLink service, and the Level-3 Einstein radius $\theta_{\rm E}=2.732\pm0.725$~mas from
+\texttt{gaiadr4.vari\_microlensing}. \emph{Gaia} scanned the field on 2015 September~2 and October~24 on the
+rising branch (magnification $A\approx2.4$ and 4.2), and again from 2016 March~8.
+
+\paragraph{KMTNet.} The 2016 pySIS light curves \citep{Albrow2009} from CTIO, SAAO and SSO (750, 676 and 512
+$I$-band points after removing the worst 10\% in seeing) cover the whole 2016 decline. These data are public under
+the KMTNet data policy. The pySIS difference flux in these files increases as the star fades, so its sign was
+inverted. Each KMTNet set has its own free baseline.
+
+\ifogle
+\paragraph{OGLE.} The OGLE-IV EWS light curve (665 points, 2010 March -- 2015 November 4) supplies the
+five-year baseline and the whole rise to $A\approx5$.
+\fi
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{build/fig_lightcurve_\vtag.pdf}
+\caption{Light curve of \eventname\ in units of magnification, using the best-fit source and blend fluxes of each
+data set. \lcdata\ The solid line is the parallax model. The dashed line is the best model without parallax,
+and the lower panel shows its difference from the parallax model; the data prefer parallax by
+$\Delta\chi^2=\dchipar$. The peak in December 2015 fell near solar conjunction and was not observed.}
+\label{fig:lc}
+\end{figure}
+
+\section{Analysis}
+
+\paragraph{Photometric parallax.} All data sets are fitted with a single point-source, point-lens model including
+annual parallax in the geocentric formalism \citep{Gould2004}, with the reference time fixed near the peak. The
+parameters are $(t_0,u_0,t_{\rm E},\pi_{{\rm E},N},\pi_{{\rm E},E})$. Each data set has its own source and blend
+flux, solved linearly at every step. Errors are rescaled per data set to $\chi^2/{\rm dof}=1$ at the best fit
+(factors \errscales). The posterior is sampled with \texttt{emcee} \citep{ForemanMackey2013}. \blendsentence\
+A grid of starting points over both signs of $u_0$ finds the solution in Table~\ref{tab:fit}. The best competing
+local minimum is worse by $\Delta\chi^2=\dchialt$ before the errors are rescaled. Without parallax the fit is worse by $\Delta\chi^2=\dchipar$
+for two fewer parameters (Fig.~\ref{fig:lc}).
+
+\paragraph{Einstein radius.} \emph{Gaia}'s Level-3 fit holds \emph{Gaia}'s own Level-2 photometric solution
+fixed. That solution has $\pi_{\rm E}=0.16$, which my fits exclude, so I also refit $\theta_{\rm E}$ directly.
+For each transit I take the weighted mean of the per-CCD along-scan centroids and add the source's
+astrometric excess noise (0.53~mas) in quadrature. I then fit
+\begin{equation}
+w=x_0\sin\psi+y_0\cos\psi+(\mu_{\alpha*}\sin\psi+\mu_\delta\cos\psi)(t-t_{\rm ref})+\varpi f_{\rm AL}
++\theta_{\rm E}\,\frac{\boldsymbol{u}(t)\cdot\hat{\boldsymbol{s}}(\psi)}{u^2(t)+2},
+\end{equation}
+where $\psi$ is the scan angle and $\boldsymbol{u}(t)$ is the lens--source separation along the photometric
+trajectory, drawn from the posterior. The equation is linear in the six parameters. The orientation of the
+trajectory perpendicular to the parallax vector is not fixed by the photometry, so both orientations are used
+with equal weight. They differ by $\Delta\chi^2=0.1$. Including the lensing term improves the astrometric
+$\chi^2$ by \dchiastro\ for one parameter (Fig.~\ref{fig:astro}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{build/fig_astrometry_\vtag.pdf}
+\caption{\emph{Gaia} along-scan astrometry per transit, after removing the best-fit position, proper motion and
+parallax (points), with the predicted microlensing centroid shift for the best photometric trajectory projected
+on each scan (open squares). The dotted line marks the photometric peak. The shift peaks where $u=\sqrt2$,
+about 1.4 Einstein times ($\sim$10 months) either side of the photometric peak, and falls off only as $1/u$,
+so the signal is spread over 2015--2018.}
+\label{fig:astro}
+\end{figure}
+
+\paragraph{Validation.} The same parallax code reproduces \emph{Gaia}'s catalogue $\pi_{\rm E}$ for a
+well-measured event (0.2768 versus 0.2749 for \emph{Gaia}~DR4~6059816980526317568) when run with the same
+no-blending convention. The same epoch-RV and astrometric machinery used elsewhere in this search recovers the
+known \emph{Gaia} black holes BH1--BH4.
+
+\paragraph{Why the parallax must be refitted.} \emph{Gaia}'s catalogue microlens parallaxes can be badly wrong.
+One of \emph{Gaia}'s own dark-lens candidates, \emph{Gaia}~DR4~4048864055145726976, is the event
+OGLE-2015-BLG-0448, which \emph{Spitzer} observed from space. Its satellite parallax is $\pi_{\rm E}=0.093$ or
+0.158, depending on the degenerate solution \citep{Poleski2016}, three to five times \emph{Gaia}'s catalogue
+value of 0.030. With \emph{Gaia}'s own $\theta_{\rm E}=1.57\pm0.53$~mas, the lens is $1.2$--$2.1\,M_\odot$, not
+the $6.5\,M_\odot$ the catalogue parallax implies. \spitzerOwn
+
+\begin{table}[t]
+\centering
+\caption{Microlensing parameters for \eventname\ (medians and 16th--84th percentiles).}
+\label{tab:fit}
+\begin{tabular}{lcc}
+\toprule
+Parameter & Value & Note\\
+\midrule
+$t_0$ (UT) & \tzero & peak \\
+$u_0$ & $\uzero$ & \\
+$t_{\rm E}$ (d) & $\tE$ & geocentric \\
+$\pi_{{\rm E},N}$ & $\piEN$ & \\
+$\pi_{{\rm E},E}$ & $\piEE$ & \\
+$\pi_{\rm E}$ & $\piEval$ & $\Delta\chi^2_{\rm par}=\dchipar$ \\
+$\theta_{\rm E}$ (mas), \emph{Gaia} Level 3 & $2.73\pm0.73$ & \\
+$\theta_{\rm E}$ (mas), this work & $\thetaOwn$ & astrometric refit \\
+$M_{\rm L}$ ($M_\odot$), \emph{Gaia} $\theta_{\rm E}$ & $\MGaia$ & $P(M>3\,M_\odot)=\PBHgaia$ \\
+$M_{\rm L}$ ($M_\odot$), this work & $\MOwn$ & $P(M>3\,M_\odot)=\PBHown$ \\
+$D_{\rm L}$ (kpc) & $\DLGaia$ & \emph{Gaia} $\theta_{\rm E}$; $\varpi_{\rm S}=0.12\pm0.03$~mas \\
+$\mu_{\rm rel}$ (mas\,yr$^{-1}$) & $\murel$ & $\theta_{\rm E}/t_{\rm E}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+
+\paragraph{Mass and distance.} Assuming a bulge source ($\varpi_{\rm S}=0.12\pm0.03$~mas; the \emph{Gaia}
+Level-3 value is $0.10\pm0.27$~mas), the lens lies at $D_{\rm L}=\DLGaia$~kpc and moves at
+$\mu_{\rm rel}=\murel$~mas\,yr$^{-1}$ relative to the source, about \vrel~km\,s$^{-1}$, typical of a disc lens.
+With the \emph{Gaia} $\theta_{\rm E}$ the mass is $\MGaia\,M_\odot$. With my astrometric refit it is
+$\MOwn\,M_\odot$, broader because that $\theta_{\rm E}$ is less precise (Fig.~\ref{fig:post}). \noblendsentence
+
+\paragraph{The lens is dark.} The light curves leave no room for light from anything but the source: \blendlimit{} A main-sequence lens of the inferred mass at the inferred distance would have $G\approx12.5$--13
+\citep[colours and magnitudes from][]{PecautMamajek2013}, even allowing $A_G$ up to 1.7. That is several hundred times
+brighter than the whole $G=19.05$ baseline. Every posterior sample above $1.4\,M_\odot$ fails this test as a
+star, and any luminous lens must be below $\sim0.8\,M_\odot$. A white dwarf cannot exceed $1.4\,M_\odot$, and the
+posterior gives $P(M>1.4\,M_\odot)$ = \PNS. The probability that the lens is more massive than $3\,M_\odot$,
+heavier than any known neutron star, is \PBH.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{build/fig_posterior_\vtag.pdf}
+\caption{Left: posterior of the microlens-parallax vector. Right: lens-mass posterior using the \emph{Gaia}
+Level-3 Einstein radius (black) and the independent astrometric refit (red). Shaded bands mark the white-dwarf,
+neutron-star and black-hole mass ranges. A main-sequence lens above $\sim0.8\,M_\odot$ is excluded by the
+absence of blend light.}
+\label{fig:post}
+\end{figure}
+
+\section{Discussion}
+
+\eventname\ is, on present data, a strong candidate for the second isolated stellar-mass black hole with a
+measured mass. Its mass, \massrange~$M_\odot$, is
+typical of black holes in X-ray binaries and close to that of OGLE-2011-BLG-0462
+\citep{Sahu2022,MrozUdalskiGould2022,LamLu2023}.
+
+The weak point is $\theta_{\rm E}$. The \emph{Gaia} Level-3 value has a formal significance of $3.8\sigma$, but
+its errors are stated to be optimistic and it was derived along a trajectory my fits reject. My refit agrees in
+value but is only a $\sim2.4\sigma$ detection, which is about what one expects for a $G\approx19$ source in a
+crowded bulge field. Other caveats are:
+\begin{itemize}
+\item \oglecaveat
+\item The calibrated photometry prefers slightly negative blending, a common baseline systematic in crowded
+fields. Fits with blending fixed to zero give similar masses.
+\item Binary-lens and xallarap models were not explored. The residuals (Fig.~\ref{fig:lc}) show no structure.
+\item The source distance is assumed, not measured.
+\end{itemize}
+The OGLE-2011-BLG-0462 case shows how far such systematics can move a microlensing mass \citep{MrozUdalskiGould2022}.
+
+\emph{Gaia}~DR5 will settle this case. It doubles the astrometric baseline, which separates the source's own
+motion from the lensing deflection and should sharpen $\theta_{\rm E}$ considerably. Nothing else in hand can:
+\begin{itemize}
+\item The \emph{HST}, \emph{JWST} and \emph{Spitzer} archives hold no observations of the field.
+\item At $\mu_{\rm rel}\approx\murelapprox$~mas\,yr$^{-1}$ the lens and source are now $\sim\sepnow$~mas
+apart, and the lens displaces the source by only $\sim0.15$~mas. New seeing-limited data cannot add anything.
+\end{itemize}
+Deep high-resolution imaging (\emph{JWST}, or adaptive optics on the largest telescopes) can still check for
+unresolved neighbours inside \emph{Gaia}'s resolution. A few years from now it can also test directly whether any
+light comes from the lens position: a black hole shows none.
+
+\paragraph{Data availability.} \emph{Gaia} DR4 data are available from the ESA \emph{Gaia} archive.
+KMTNet light curves are available from the KMTNet event pages. \dataavail\ The analysis code is at \url{https://github.com/RajveerKapoor/space}, under \texttt{rk-3/}
+(\texttt{blackhole/dr4\_ml\_*.py} and \texttt{paper/make\_figures.py}).
+
+\paragraph{Acknowledgements.} This work has made use of data from the European Space Agency (ESA) mission
+\emph{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the \emph{Gaia} Data Processing and Analysis
+Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been
+provided by national institutions, in particular the institutions participating in the \emph{Gaia} Multilateral
+Agreement. This research has made use of the KMTNet system operated by the Korea Astronomy and Space Science
+Institute (KASI) at three host sites of CTIO in Chile, SAAO in South Africa, and SSO in Australia. \ogleack\ The
+analysis software was developed with the assistance of an AI coding assistant (Claude, Anthropic). The author is
+responsible for the content.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\small
+\bibitem[Albrow et al.(2009)]{Albrow2009} Albrow, M.~D., Horne, K., Bramich, D.~M., et al. 2009, MNRAS, 397, 2099
+\bibitem[Belokurov \& Evans(2002)]{BelokurovEvans2002} Belokurov, V.~A., \& Evans, N.~W. 2002, MNRAS, 331, 649
+\bibitem[Foreman-Mackey et al.(2013)]{ForemanMackey2013} Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J. 2013, PASP, 125, 306
+\bibitem[Gaia Collaboration(2016)]{GaiaMission} Gaia Collaboration, Prusti, T., et al. 2016, A\&A, 595, A1
+\bibitem[Gaia DR4 documentation(2026)]{GaiaDR4doc} Gaia DR4 documentation 2026, Chapter on variability: microlensing (ESA/DPAC), \url{https://gea.esac.esa.int/archive/documentation/GDR4/}
+\bibitem[Gaia DR4 known issues(2026)]{GaiaDR4issues} Gaia DR4 known issues 2026, \url{https://www.cosmos.esa.int/web/gaia/dr4-known-issues}
+\bibitem[Gould(1992)]{Gould1992} Gould, A. 1992, ApJ, 392, 442
+\bibitem[Gould(2004)]{Gould2004} Gould, A. 2004, ApJ, 606, 319
+\bibitem[H{\o}g et al.(1995)]{HogNovikovPolnarev1995} H{\o}g, E., Novikov, I.~D., \& Polnarev, A.~G. 1995, A\&A, 294, 287
+\bibitem[Kim et al.(2016)]{Kim2016} Kim, S.-L., Lee, C.-U., Park, B.-G., et al. 2016, JKAS, 49, 37
+\bibitem[Lam et al.(2022)]{Lam2022} Lam, C.~Y., Lu, J.~R., Udalski, A., et al. 2022, ApJL, 933, L23
+\bibitem[Lam \& Lu(2023)]{LamLu2023} Lam, C.~Y., \& Lu, J.~R. 2023, ApJ, 955, 116
+\bibitem[Miyamoto \& Yoshii(1995)]{MiyamotoYoshii1995} Miyamoto, M., \& Yoshii, Y. 1995, AJ, 110, 1427
+\bibitem[Mr{\'o}z et al.(2022)]{MrozUdalskiGould2022} Mr{\'o}z, P., Udalski, A., \& Gould, A. 2022, ApJL, 937, L24
+\bibitem[Paczy{\'n}ski(1986)]{Paczynski1986} Paczy{\'n}ski, B. 1986, ApJ, 304, 1
+\bibitem[Poleski et al.(2016)]{Poleski2016} Poleski, R., Zhu, W., Christie, G.~W., et al. 2016, ApJ, 823, 63
+\bibitem[Pecaut \& Mamajek(2013)]{PecautMamajek2013} Pecaut, M.~J., \& Mamajek, E.~E. 2013, ApJS, 208, 9
+\bibitem[Sahu et al.(2022)]{Sahu2022} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2022, ApJ, 933, 83
+\bibitem[Udalski(2003)]{Udalski2003} Udalski, A. 2003, AcA, 53, 291
+\bibitem[Udalski et al.(2015)]{Udalski2015} Udalski, A., Szyma{\'n}ski, M.~K., \& Szyma{\'n}ski, G. 2015, AcA, 65, 1
+\bibitem[Walker(1995)]{Walker1995} Walker, M.~A. 1995, ApJ, 453, 37
+\bibitem[Wyrzykowski et al.(2016)]{Wyrzykowski2016} Wyrzykowski, {\L}., Kostrzewa-Rutkowska, Z., Skowron, J., et al. 2016, MNRAS, 458, 3012
+\end{thebibliography}
+
+\end{document}

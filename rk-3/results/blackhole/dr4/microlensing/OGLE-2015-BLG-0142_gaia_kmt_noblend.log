@@ -1,0 +1,14 @@
+datasets: [('Gaia', 57), ('KMTA22_I.pysis', 512), ('KMTC22_I.pysis', 750), ('KMTS22_I.pysis', 676)]
+  chi2 5041.9: t0 2173.8 u0 +0.0724 tE 234.7 |piE| 0.0614
+  chi2 32647.6: t0 1856.9 u0 -0.3565 tE 2981.0 |piE| 0.3454
+  Gaia: n=57 chi2=318.0 scale=2.45 fs=1.000
+  KMTA22_I.pysis: n=512 chi2=2013.8 scale=1.99
+  KMTC22_I.pysis: n=750 chi2=1407.3 scale=1.37
+  KMTS22_I.pysis: n=676 chi2=1302.8 scale=1.39
+tE [224.9748 229.0195 233.4494 237.3378 241.9417]
+u0 [0.0064 0.0423 0.0671 0.0823 0.0938]
+|piE| [0.0389 0.0502 0.0646 0.0838 0.1054]
+Gaia source fraction fs [1. 1. 1. 1. 1.]
+M with Gaia L3 theta_E (2.73+-0.73) [ 2.1085  3.4723  5.145   7.3146 10.148 ]  P(M>3)=0.91 P(M>1.4)=0.995
+theta_E (own astrometric refit) [0.1889 1.1512 2.346  3.4539 4.6295]
+M with own theta_E [ 0.3362  2.1867  4.2108  6.6982 10.4419]  P(M>3)=0.71 P(M>1.4)=0.930

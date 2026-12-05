@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper(s) below. The code and results are in this repository."
+title: "Space: searches for habitable-zone planets and black holes in TESS and Gaia data"
+type: software
+authors:
+  - family-names: Kapoor
+    given-names: Rajveer
+    affiliation: Independent researcher
+date-released: 2026-12-03
+repository-code: "https://github.com/RajveerKapoor/space"
+keywords:
+  - exoplanets
+  - TESS
+  - habitable zone
+  - M dwarfs
+  - black holes
+  - gravitational microlensing
+  - Gaia DR4
+references:
+  - type: article
+    title: "A dark, black-hole-mass microlens in OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 from Gaia DR4 astrometry"
+    authors:
+      - family-names: Kapoor
+        given-names: Rajveer
+    year: 2026
+    notes: "rk-3/paper/paper_noOGLE.pdf"
+  - type: article
+    title: "Temperate planet candidates from a blind search of 166 000 M dwarfs in TESS full-frame images"
+    authors:
+      - family-names: Kapoor
+        given-names: Rajveer
+    year: 2026
+    notes: "rk-3/paper_planets/hz_candidates.pdf"
