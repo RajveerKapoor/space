@@ -1,29 +1,43 @@
-# Paper: OGLE-2015-BLG-0142 / KMT-2016-BLG-1369, a candidate isolated black hole
+# Paper: OGLE-2015-BLG-0142 / KMT-2016-BLG-1369
 
-Two versions of the same short paper:
+**Current version: `paper_v2.pdf`** — "The *Gaia* DR4 Einstein radius of OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 rests
+on one contaminated scan". It **withdraws** the black-hole claim of version 1.
 
-| File | Data | Purpose |
-|---|---|---|
-| `paper_noOGLE.pdf` | *Gaia* DR4 + KMTNet 2016 | Publishable. Both data sets permit publication: *Gaia* with the standard acknowledgement; KMTNet 2016 data are released under its data policy. OGLE appears only as the public event name. |
-| `paper_withOGLE.pdf` | *Gaia* DR4 + OGLE EWS + KMTNet 2016 | **Draft for the OGLE team.** OGLE EWS photometry is "for informative purposes"; OGLE asks to be contacted before it is used in publications. Do not post this version without their agreement. |
+Version 1 called the lens a candidate black hole. The KMTNet team (C.-U. Lee, A. Gould, S. Dong) pointed out that the
+*Gaia* Einstein radius depends on two transits of a single scan (2018 October 1) that are also photometric outliers.
+Version 2 confirms this transit by transit, adds KMTNet 2015–2017 difference imaging, and finds a lens mass of
+2.5 (0.6–4.7) M☉ (< 6.1 M☉ at 95%), which does not identify the lens. Details: `../LOG.md`, section 52.
 
-The two differ only in data, numbers and framing. The text lives in `body.tex`; `paper_noOGLE.tex` and
-`paper_withOGLE.tex` set the version-specific values; `preamble.tex` holds the layout.
+| File | Status |
+|---|---|
+| `paper_v2.pdf` | Current. *Gaia* DR4 + KMTNet (pySIS 2016 from the KMTNet event page; 2015–2017 image stamps provided by the KMTNet team). No OGLE data. |
+| `paper_noOGLE.pdf` | Same content as `paper_v2.pdf`, kept at this path because the version-1 link was shared. |
+| `dist/arxiv_paper_v2.tar.gz` | arXiv source for version 2 (flattened TeX + figures; compiles with pdflatex). |
+| `body.tex`, `paper_noOGLE.tex`, `paper_withOGLE.tex`, `make_figures.py`, `build/*_B.*` | Version 1 sources, **withdrawn**; kept for the record. |
+| `paper_withOGLE.pdf` | Version 1 with OGLE EWS photometry. Never committed (OGLE asks to be contacted before publication use). |
 
-## Rebuilding
+The KMTNet light curves are not posted here: they were reduced from image stamps the KMTNet team provided, and are
+available from the author with the team's agreement.
 
-The figures and numbers come from `make_figures.py` (version `A` = with OGLE, `B` = without), which needs:
-- the MCMC chains, saved as CSV in `../results/blackhole/dr4/microlensing/`;
-- *Gaia* DR4 epoch photometry and astrometry (DataLink);
-- KMTNet pySIS files;
-- for version A only, the OGLE EWS `phot.dat`.
+## Rebuilding version 2
 
 ```
-python make_figures.py B <gaia_kmt_chain.npy> none <kmt_dir> <epoch_astrometry.csv> build
-python make_figures.py A <ogle_gaia_kmt_chain.npy> <ogle phot.dat> <kmt_dir> <epoch_astrometry.csv> build
-pdflatex paper_noOGLE.tex && pdflatex paper_noOGLE.tex
-pdflatex paper_withOGLE.tex && pdflatex paper_withOGLE.tex
+# 1. KMTNet difference imaging, per site (stamps from the KMTNet team, unpacked into STAMP_DIRs)
+python ../blackhole/kmt_dia.py DIA_DIR CTIO STAMP_DIR...      # likewise SAAO, SSO
+
+# 2. Outlier tests on the Gaia DR4 epoch astrometry (leave-one-scan-out, Student-t, photometric agreement)
+python ../blackhole/dr4_ml_astro_outliers.py <epoch_astrometry.csv> <chain.csv> <epoch_photometry.csv>
+
+# 3. Parallax fit: Gaia (without the 2018-10-01 scan) + KMTNet pySIS 2016 + own DIA 2015
+#    (without PYSIS_DIR it uses the own DIA for all seasons; SPLIT2015=1 splits 2015 from 2016-17)
+PYSIS_DIR=<kmt pysis dir> python ../blackhole/dr4_ml_ob150142_kmtdia.py DIA_DIR <epoch_astrometry.csv> \
+       ../results/blackhole/dr4/microlensing/OB150142_kmtdia_pysis2016
+
+# 4. Figures and PDF
+python make_figures_v2.py DIA_DIR ../results/blackhole/dr4/microlensing/OB150142_kmtdia_pysis2016 \
+       <epoch_astrometry.csv> build <kmt pysis dir>
+pdflatex paper_v2.tex && pdflatex paper_v2.tex
+python make_arxiv.py paper_v2.tex dist/arxiv_paper_v2.tar.gz
 ```
 
-The fits themselves are `../blackhole/dr4_ml_multi.py` (Gaia + KMTNet) and `../blackhole/dr4_ml_ob150142.py`
-(with OGLE), both run with `BLEND_FLOOR=0.5`. The research log is `../LOG.md`, section 49.
+The chains and logs of step 3 are in `../results/blackhole/dr4/microlensing/OB150142_kmtdia_*`.

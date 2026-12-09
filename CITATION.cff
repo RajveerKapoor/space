@@ -18,12 +18,12 @@ keywords:
   - Gaia DR4
 references:
   - type: article
-    title: "A dark, black-hole-mass microlens in OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 from Gaia DR4 astrometry"
+    title: "The Gaia DR4 Einstein radius of OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 rests on one contaminated scan"
     authors:
       - family-names: Kapoor
         given-names: Rajveer
     year: 2026
-    notes: "rk-3/paper/paper_noOGLE.pdf"
+    notes: "rk-3/paper/paper_v2.pdf (version 2; supersedes version 1)"
   - type: article
     title: "Temperate planet candidates from a blind search of 166 000 M dwarfs in TESS full-frame images"
     authors:

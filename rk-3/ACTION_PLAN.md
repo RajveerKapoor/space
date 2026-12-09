@@ -17,23 +17,21 @@ planned Feb 11 run:
   - TIC 30438054, our most reliable candidate, on Feb 18 (Victoria, 2.9 h).
 - **GJ 3426 itself:** ~4 transits on ≥ 1 m telescopes, via the European observatories already contacted.
 
-The black hole still cannot use telescope time: its field is behind the Sun until mid-February, and its decisive test
-is Gaia DR5. Adaptive-optics imaging (proposal 2) is the only useful observation before then.
+**Black hole: withdrawn on 2026-12-09.** KMTNet's review showed that the Gaia Einstein radius of
+OGLE-2015-BLG-0142 rests on one contaminated Gaia scan; without it the lens mass is not determined (LOG.md §52;
+paper version 2). Nothing about it needs telescope time; Gaia DR5 (~2030) is the next test.
 
 ## This week: the papers
 
-### Black-hole paper: `02_black_hole_paper/`
+### OGLE-2015-BLG-0142 paper: `02_black_hole_paper/` (now version 2, a correction)
 
-1. **Email OGLE and KMTNet first** (drafts in `06_submission_and_emails/SUBMITTING.md`). Attach
-   `PRIVATE_for_OGLE_only/paper_withOGLE.pdf` to OGLE only, and the public `paper_noOGLE.pdf` to KMTNet. Ask
-   either team for an arXiv endorsement.
-2. **Zenodo DOI:** upload `paper_noOGLE.pdf` as a preprint and paste the description from `.zenodo.json`. Pick a
-   licence (CC BY 4.0 is standard).
-3. **arXiv:** upload `arxiv_paper_noOGLE.tar.gz` as-is, category astro-ph.SR. A first-time submitter needs an
-   endorsement.
-4. **Journal:** MNRAS Letters, ApJ Letters, A&A Letters or the Open Journal of Astrophysics.
-5. **Post the Gaia DR4 note with it** (`04_gaia_dr4_note/`): same steps, arXiv astro-ph.SR. It uses only public
-   Gaia data and a published Spitzer value, so it needs no one's permission.
+1. **Do not post version 1** anywhere (no Zenodo, no arXiv). Its black-hole claim was wrong.
+2. **Send a correction to anyone who received version 1.**
+3. **Reply to KMTNet** (draft provided): Professor Dong's point is confirmed; share version 2.
+4. **Version 2** (`paper_v2.pdf`) is a short correction and a caution about Gaia DR4 Einstein radii. Post it only
+   after KMTNet has seen it, and ask whether they are happy to be thanked by name.
+5. **The Gaia DR4 note** (`04_gaia_dr4_note/`) is corrected and can still be posted: it uses only public Gaia data
+   and a published Spitzer value.
 
 ### Planet paper: `03_planet_paper/`
 
@@ -54,8 +52,7 @@ Three stand-alone drafts; paste them into the relevant call.
 
 1. **Planet transits (15 h):** for LCO Global Sky Partners, NASA Exoplanet Watch, or the TESS Follow-up Program
    (TFOP SG1).
-2. **AO imaging of the black-hole field (1 h, 8–10 m):** the field is best placed April–August. Check the current
-   ESO (VLT/ERIS), Gemini (including the monthly Fast Turnaround call) or Keck calls and their eligibility rules.
+2. **AO imaging of the black-hole field: withdrawn** (2026-12-09).
 3. **Spectra of two Gaia candidates (4–5 h):** for 1–2 m echelle time. BHOI-126 is observable from late February;
    the impostor until mid-January.
 
@@ -84,17 +81,17 @@ Three stand-alone drafts; paste them into the relevant call.
 | 2027-02-11 03:15 | GJ 3426 transit (the planned NextAstro New Mexico run) |
 | **2027-02-18 16:54** | **TIC 30438054 transit: NextAstro Victoria, 15:27–18:22** |
 | 2027-02-25 06:00 | GJ 3426 transit (New Mexico, fully dark) |
-| from late Feb 2027 | Gaia-BHOI-126 spectra; black-hole field rises again |
+| from late Feb 2027 | Gaia-BHOI-126 spectra |
 | 2027-03-27, 05-03 | TIC 30438054 backups (Victoria) |
 | 2027-04-10, 05-26 | TIC 219066321 transits (NextAstro New Mexico/California) |
 | Apr–Aug 2027 | best months for AO imaging of OGLE-2015-BLG-0142 |
 | 2027–28 | TESS re-observes TIC 219066321, 257023960, 198554292, 444060135 |
-| ~2030 | Gaia DR5: the decisive black-hole test |
+| ~2030 | Gaia DR5: OGLE-2015-BLG-0142 re-tested |
 
 ## The honest state of the results
 
-- **Black hole:** a candidate, about 5 solar masses (5.6, range 3.8–7.8), dark, not in Gaia's list. Its weak
-  point is the 2–4σ Einstein-radius measurement. Not confirmed.
+- **Black hole:** withdrawn. The ~5 solar-mass claim for OGLE-2015-BLG-0142 rested on one contaminated Gaia scan;
+  without it the lens mass is undetermined (0.6–4.7 solar masses at 1σ). No new black hole survived the search.
 - **Planets:** nine habitable-zone signals classed as "likely planets" by TRICERATOPS, but the false-alarm test
   shows noise makes about as many signals at this strength. Only TIC 30438054, recovered in later data, has passed
   a test that noise would fail. The Dec 18 and Feb 18 observations are what turn "candidate" into an answer.

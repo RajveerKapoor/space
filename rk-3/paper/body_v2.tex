@@ -1,0 +1,215 @@
+% Revised version (v2, 2026 December 9). Numbers are macros set in paper_v2.tex.
+\begin{document}
+
+\begin{center}
+{\Large\bfseries The \emph{Gaia}~DR4 Einstein radius of OGLE-2015-BLG-0142 / KMT-2016-BLG-1369\\
+rests on one contaminated scan}\\[10pt]
+{\large Rajveer Kapoor}\\[2pt]
+{\small Independent researcher}\\[4pt]
+{\small Version 2, 2026 December~9}
+\end{center}
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small\textbf{This version replaces version~1}
+(2026 December~3), which proposed the lens of this event as a candidate isolated black hole of
+$\sim5\,M_\odot$. That conclusion was wrong: it rested on two contaminated \emph{Gaia} transits, as KMTNet's
+microlensing team pointed out (Section~3). With them removed the lens mass is not determined.}}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent
+\emph{Gaia}~DR4 gives astrometric Einstein radii $\theta_{\rm E}$ for hundreds of microlensing events, a new route to
+the masses of dark lenses. For the long bulge event \eventname\ (\emph{Gaia}~DR4~4042386316815947648) the
+catalogue gives $\theta_{\rm E}=2.73\pm0.73$~mas, which with a microlens parallax would make the lens a
+$\sim5\,M_\odot$ dark object. I show that this signal comes from a single \emph{Gaia} scan on 2018 October~1:
+its two transits (one per field of view) are \outlierphot~mag too bright and are the largest along-scan outliers.
+With all 54 transits my refit gives $\theta_{\rm E}=\thetaAll$~mas; without those two it gives
+$\theta_{\rm E}=\thetaClean$~mas ($\Delta\chi^2=\dchiClean$), while removing any other scan leaves $1.8$--$3.1$~mas. I also reduce the KMTNet image
+stamps of the event, including the 2015 commissioning season that covers the rise, with my own difference imaging.
+Together with KMTNet's 2016 pipeline photometry and the \emph{Gaia} photometry they give $t_{\rm E}=\tE$~d and
+$\pi_{\rm E}=\piEval$. With the outlier-free astrometry the lens mass is \Mclean~$M_\odot$, below \Mupper~$M_\odot$ at
+95\% confidence: anything from an ordinary low-mass star to a black hole of a few solar masses is allowed, and a
+black hole is not indicated. \emph{Gaia}~DR5 can still settle the case. More generally, DR4 Level-3 Einstein
+radii of faint sources in crowded fields should be checked transit by transit before they are used.
+\end{abstract}
+
+\section{Introduction}
+
+Microlensing is the only way to weigh isolated dark objects. It needs the microlens parallax $\pi_{\rm E}$ and the
+angular Einstein radius $\theta_{\rm E}$, since
+\begin{equation}
+M_{\rm L}=\frac{\theta_{\rm E}}{\kappa\,\pi_{\rm E}},\qquad \pi_{\rm rel}=\theta_{\rm E}\,\pi_{\rm E},\qquad
+\kappa=8.144~{\rm mas}\,M_\odot^{-1}.
+\end{equation}
+Only one isolated black hole has a secure mass, OGLE-2011-BLG-0462, from \emph{Hubble} astrometry
+\citep{Sahu2022,Lam2022,MrozUdalskiGould2022,LamLu2023}. \emph{Gaia}~DR4 provides $\theta_{\rm E}$ from the
+astrometric centroid shift \citep{Walker1995,HogNovikovPolnarev1995,MiyamotoYoshii1995} for 1\,276 events
+\citep{GaiaDR4doc}, which could add many more.
+
+Version~1 of this note used the catalogued $\theta_{\rm E}$ of \eventname, together with my own parallax fit, to
+propose a $\sim5\,M_\odot$ dark lens. After I shared it, KMTNet's microlensing team pointed out that the
+astrometric signal depends on two \emph{Gaia} measurements that are also photometric outliers, and provided the
+KMTNet image stamps of the event. This version reports what survives.
+
+\section{Data}
+
+\paragraph{\emph{Gaia}~DR4.} The $G$ epoch photometry (57 transits, 2014--2019) and the along-scan epoch astrometry
+(54 usable transits with up to ten per-CCD centroids each), from the \emph{Gaia} DataLink service. The source has
+\emph{Gaia}~DR3 neighbours at $1.53''$ ($G=18.81$, position angle $128^\circ$) and $2.58''$ ($G=16.24$).
+
+\paragraph{KMTNet.} Image stamps ($300\times300$ pixels, $0.4''$\,pixel$^{-1}$) of field BLG22 from the KMTNet
+telescopes at CTIO, SAAO and SSO \citep{Kim2016}: the 2015 commissioning season (February--September, on the rise),
+2016 and 2017, \nframes~$I$-band frames in all. I reduced them with my own difference-imaging code: per site, a
+reference image from the best-seeing 2017 frames; for each frame a $15\times15$-pixel delta-function convolution
+kernel and background \citep{Bramich2008}; and PSF photometry of the difference image at the source position,
+which is located from the difference between magnified (2016) and baseline (2017) frames. Frames with seeing
+worse than $2.8''$ are dropped.
+
+\section{The \emph{Gaia} astrometry and the outlying scan}
+
+For each transit I take the weighted mean of the per-CCD along-scan centroids, add the source's astrometric excess
+noise ($0.53$~mas) in quadrature, and fit position, proper motion, parallax and $\theta_{\rm E}$ along the
+photometric trajectory (equation in version~1; both orientations of the trajectory are tried).
+Table~\ref{tab:astro} summarises the result.
+
+\begin{table}[t]
+\centering\small
+\caption{Astrometric $\theta_{\rm E}$ of \eventname\ from the \emph{Gaia}~DR4 epoch astrometry.}
+\label{tab:astro}
+\begin{tabular}{lcc}
+\toprule
+Data & $\theta_{\rm E}$ (mas) & $\Delta\chi^2$ vs.\ no lensing \\
+\midrule
+All 54 transits & \thetaAllBest & \dchiAll \\
+Without the two transits of 2018 Oct~1 & \thetaCleanBest & \dchiClean \\
+Leaving out any other single scan (27 cases) & 1.8 -- 3.1 & \\
+All transits, Student-$t$ ($\nu=4$) likelihood & \thetaRobust & \\
+\emph{Gaia} Level-3 catalogue value & $2.73\pm0.73$ & \\
+KMTNet re-analysis without the two transits (S.~Dong, priv.\ comm.) & $0.79\pm0.65$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two transits of 2018 October~1 (HJD~2458395.61 and 2458395.68) are the preceding- and following-field-of-view
+measurements of a single scan, at scan angle $\psi=138.5^\circ$. Both are \outlierphot~mag brighter than the
+baseline in $G$ (the photometric scatter is 0.04~mag), and both are displaced in the same direction along the scan,
+by up to $4\sigma$. Removing them lowers the astrometric $\chi^2$ from 62 to 37 for 46 degrees of freedom and
+removes the lensing signal (Table~\ref{tab:astro}, Fig.~\ref{fig:astro}); removing any other scan does not.
+\emph{Gaia} flags neither transit. Their cause is not certain, but contamination from a neighbour is the natural
+suspect: at this scan angle the $G=18.81$ star $1.53''$ away lies almost exactly along the scan direction. The
+\emph{Gaia} Level-3 value, $2.73\pm0.73$~mas, was computed with these transits included.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{build/fig_astrometry_C.pdf}
+\caption{\emph{Gaia} along-scan positions per transit after removing position, proper motion and parallax, in the
+two families of scan angle. Grey crosses: the two transits of 2018 October~1. Lines: the microlensing shift for
+$\theta_{\rm E}$ fitted without them (solid) and with them (dashed), projected at each family's median scan angle.}
+\label{fig:astro}
+\end{figure}
+
+\section{Microlens parallax from KMTNet and \emph{Gaia}}
+
+I fit a point-source point-lens model with annual parallax (geocentric formalism, \citealt{Gould2004}) to the
+\emph{Gaia} photometry (without the two 2018 October~1 points), my KMTNet difference photometry of the 2015 rise and
+KMTNet's pipeline photometry of 2016, each data set with its own source and blend flux and its own error scaling, and sample the posterior with \texttt{emcee}
+\citep{ForemanMackey2013}. The 2015 commissioning data cover the rise from $A\approx1.1$ to $\approx2.5$ and the
+2016 data the decline, so the parallax no longer rests on two \emph{Gaia} epochs. The result is in
+Table~\ref{tab:fit} and Fig.~\ref{fig:lc}. \splitsentence
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{build/fig_lightcurve_C.pdf}
+\caption{Light curve of \eventname\ in units of magnification: \emph{Gaia} $G$ (red; open grey: the excluded
+2018 October~1 points), my KMTNet difference photometry of the 2015 commissioning season (squares) and KMTNet's
+pipeline photometry of 2016 (dots), from CTIO, SAAO and SSO (daily bins), with the parallax model. The peak, in December 2015, fell near solar conjunction.}
+\label{fig:lc}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Microlensing parameters (medians and 16th--84th percentiles).}
+\label{tab:fit}
+\begin{tabular}{lc}
+\toprule
+Parameter & Value \\
+\midrule
+$t_0$ & \tzero \\
+$u_0$ & $\uzero$ \\
+$t_{\rm E}$ (d) & $\tE$ \\
+$\pi_{{\rm E},N}$, $\pi_{{\rm E},E}$ & \piEN, \piEE \\
+$\pi_{\rm E}$ & $\piEval$ \\
+\emph{Gaia} source fraction & \fsGaia \\
+$\theta_{\rm E}$ (mas), without the 2018 Oct~1 transits & $\thetaClean$ \\
+$M_{\rm L}$ ($M_\odot$) & \Mclean; $<\Mupper$ (95\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{What the lens can be}
+
+With the outlier-free $\theta_{\rm E}$, the lens mass is \Mclean~$M_\odot$, with a 95\% upper limit of
+\Mupper~$M_\odot$, and $P(M>3\,M_\odot)=\PBHclean$ under a flat prior on $\theta_{\rm E}$ (Fig.~\ref{fig:post}).
+That probability is set mainly by the prior, not by a detection. The \emph{Gaia} photometry allows
+little light from anything but the source (source fraction \fsGaia), which excludes a main-sequence lens heavier
+than $\sim0.9\,M_\odot$ at the distance implied by $\pi_{\rm E}$. A lighter ordinary star is allowed, as are a
+white dwarf, a neutron star or a black hole of a few solar masses. The data do not indicate a black hole.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{build/fig_posterior_C.pdf}
+\caption{Left: $\theta_{\rm E}$ posterior with (dashed) and without (solid) the two 2018 October~1 transits. Right:
+lens-mass posterior without them (the part with $\theta_{\rm E}>0$), with the white-dwarf, neutron-star and
+black-hole ranges; main-sequence lenses above the dotted line are excluded by the absence of blend light.}
+\label{fig:post}
+\end{figure}
+
+\section{Lessons and outlook}
+
+\begin{itemize}
+\item \textbf{\emph{Gaia}~DR5} will settle this event. It adds five years of epochs that pin down the source's own
+motion, and reprocessed transits. A real $\theta_{\rm E}\gtrsim2$~mas would then reappear; an upper limit would
+leave the lens an ordinary object.
+\item \textbf{DR4 Level-3 Einstein radii should be checked transit by transit.} For faint sources in crowded
+fields a single contaminated scan can produce an apparently significant $\theta_{\rm E}$. A leave-one-scan-out test
+and a comparison with the epoch photometry are cheap and would have caught this case. \emph{Gaia}'s own list of
+tentative dark lenses uses the same Level-3 values.
+\item \textbf{Ground-based data cannot measure $\theta_{\rm E}$ here}: the source is too small for finite-source
+effects at $u_0\approx\uzeroapprox$, and the centroid shift ($\lesssim1$~mas) is far below seeing-limited precision.
+\end{itemize}
+
+{\sloppy
+\paragraph{Data availability.} \emph{Gaia}~DR4 data are available from the ESA \emph{Gaia} archive. The KMTNet image
+stamps were provided by the KMTNet team; the KMTNet light curves derived from them are available from the author
+with the team's agreement. The code (\texttt{blackhole/kmt\_dia.py}, \texttt{blackhole/dr4\_ml\_astro\_outliers.py},
+\texttt{blackhole/dr4\_ml\_ob150142\_kmtdia.py}, \texttt{paper/make\_figures\_v2.py}) and the MCMC chains are at
+\url{https://github.com/RajveerKapoor/space} under \texttt{rk-3/}.\par}
+
+\paragraph{Acknowledgements.} I thank Chung-Uk Lee, Andrew Gould and Subo Dong for their comments on version~1, for
+identifying the outlying \emph{Gaia} transits, and for providing the KMTNet image stamps. This work has made use of
+data from the European Space Agency (ESA) mission \emph{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by
+the \emph{Gaia} Data Processing and Analysis Consortium (DPAC,
+\url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national
+institutions, in particular the institutions participating in the \emph{Gaia} Multilateral Agreement. This
+research has made use of the KMTNet system operated by the Korea Astronomy and Space Science Institute (KASI) at
+three host sites of CTIO in Chile, SAAO in South Africa, and SSO in Australia. Data transfer from the host site to
+KASI was supported by the Korea Research Environment Open NETwork (KREONET). The analysis software was developed
+with the assistance of an AI coding assistant (Claude, Anthropic). The author is responsible for the content.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\small
+\bibitem[Albrow et al.(2009)]{Albrow2009} Albrow, M.~D., Horne, K., Bramich, D.~M., et al. 2009, MNRAS, 397, 2099
+\bibitem[Bramich(2008)]{Bramich2008} Bramich, D.~M. 2008, MNRAS, 386, L77
+\bibitem[Foreman-Mackey et al.(2013)]{ForemanMackey2013} Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J. 2013, PASP, 125, 306
+\bibitem[Gaia DR4 documentation(2026)]{GaiaDR4doc} Gaia DR4 documentation 2026, Chapter on variability: microlensing (ESA/DPAC), \url{https://gea.esac.esa.int/archive/documentation/GDR4/}
+\bibitem[Gould(2004)]{Gould2004} Gould, A. 2004, ApJ, 606, 319
+\bibitem[H{\o}g et al.(1995)]{HogNovikovPolnarev1995} H{\o}g, E., Novikov, I.~D., \& Polnarev, A.~G. 1995, A\&A, 294, 287
+\bibitem[Kim et al.(2016)]{Kim2016} Kim, S.-L., Lee, C.-U., Park, B.-G., et al. 2016, JKAS, 49, 37
+\bibitem[Lam et al.(2022)]{Lam2022} Lam, C.~Y., Lu, J.~R., Udalski, A., et al. 2022, ApJL, 933, L23
+\bibitem[Lam \& Lu(2023)]{LamLu2023} Lam, C.~Y., \& Lu, J.~R. 2023, ApJ, 955, 116
+\bibitem[Miyamoto \& Yoshii(1995)]{MiyamotoYoshii1995} Miyamoto, M., \& Yoshii, Y. 1995, AJ, 110, 1427
+\bibitem[Mr{\'o}z et al.(2022)]{MrozUdalskiGould2022} Mr{\'o}z, P., Udalski, A., \& Gould, A. 2022, ApJL, 937, L24
+\bibitem[Sahu et al.(2022)]{Sahu2022} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2022, ApJ, 933, 83
+\bibitem[Walker(1995)]{Walker1995} Walker, M.~A. 1995, ApJ, 453, 37
+\end{thebibliography}
+
+\end{document}

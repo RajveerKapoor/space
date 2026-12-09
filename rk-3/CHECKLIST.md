@@ -74,7 +74,7 @@ Reliability tiers: **A** = has passed a test that noise would fail; **B** = "lik
 
 | # | Object | What it is | Decisive next test | When | Priority |
 |---|---|---|---|---|---|
-| 11 | **OGLE-2015-BLG-0142** | Candidate isolated black hole, ~5 M☉, dark | **Gaia DR5** (~2030; nothing to do but wait). Adaptive-optics imaging (proposal 2) checks neighbours and lens light. | AO: Apr–Aug 2027 (ESO/Gemini/Keck calls) | **1**: publish now; AO proposal |
+| 11 | **OGLE-2015-BLG-0142** | **Withdrawn 2026-12-09**: its Gaia Einstein radius rests on one contaminated scan (KMTNet review; LOG §52) | Gaia DR5 (~2030) re-test only | — | — |
 | 12 | **Gaia-BHOI-126** | Dark companion ≥ 3.1 M☉ in Gaia's "uncertain" list | Echelle spectra: confirm the RV orbit and look for a second star (proposal 3) | From late Feb 2027 (southern sites) | 2 |
 | 13 | Gaia DR4 1972851209762785664 | LB-1-like black-hole impostor, G = 8.3 | One blue spectrum (He I lines of a hidden B star) | Before mid-Jan (northern evenings), or from ~May (mornings) | 3 |
 | 14 | Four giants with M2 > 3 M☉ even at 0.9 M☉ | Possible black holes if the giants are massive | Independent giant masses (asteroseismology or spectroscopic log g) | Any time | 4 |
@@ -93,8 +93,8 @@ Reliability tiers: **A** = has passed a test that noise would fail; **B** = "lik
   - whether a request can start at nautical twilight.
 - [ ] **European ≥ 1 m observatories (GJ 3426):** request Dec 30, Jan 13 and Jan 28; depth ~1.0 ppt, T14 1.5 h.
 - [ ] **Do not send** tonight's LP 409-42 sheet to NextAstro (their telescopes can't see it).
-- [ ] **Black-hole paper:** email OGLE and KMTNet (`SUBMITTING.md`), ask for an arXiv endorsement, get a Zenodo
-      DOI, then post the paper and the Gaia DR4 note on arXiv.
+- [ ] **OGLE-2015-BLG-0142:** do not post version 1; reply to KMTNet; send a correction to anyone who
+      received version 1. Version 2 (`paper/paper_v2.pdf`) is the correction.
 
 ### December–January
 - [ ] **Dec 18:** TIC 4301086 (NextAstro New Mexico). Send me the FITS files and I'll reduce and fit them.
@@ -107,8 +107,6 @@ Reliability tiers: **A** = has passed a test that noise would fail; **B** = "lik
 - [ ] **Feb 25:** GJ 3426 from New Mexico (only under option B).
 - [ ] **Late Feb onwards:** Gaia-BHOI-126 spectra (proposal 3).
 - [ ] **Apr 10 / May 26:** TIC 219066321 from NextAstro New Mexico/California.
-- [ ] **Apr–Aug:** AO imaging of OGLE-2015-BLG-0142 (proposal 2). Check the current ESO, Gemini Fast Turnaround and
-      Keck calls.
 - [ ] **Planet paper:** add the ground-based results, submit to a journal, and post on arXiv. Upload the ExoFOP
       file only after acceptance.
 

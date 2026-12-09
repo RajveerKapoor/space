@@ -1,0 +1,28 @@
+datasets: [('Gaia', 55), ('KMT_CTIO_2015', 207), ('KMT_CTIO_2016-17', 1349), ('KMT_SAAO_2015', 116), ('KMT_SAAO_2016-17', 1265), ('KMT_SSO_2015', 47), ('KMT_SSO_2016-17', 747)]
+  Gaia: clipped 1 of 55
+  KMT_CTIO_2015: clipped 0 of 207
+  KMT_CTIO_2016-17: clipped 0 of 1349
+  KMT_SAAO_2015: clipped 0 of 116
+  KMT_SAAO_2016-17: clipped 0 of 1265
+  KMT_SSO_2015: clipped 0 of 47
+  KMT_SSO_2016-17: clipped 0 of 747
+  chi2 10968.7: t0 2175.68 u0 +0.0015 tE 224.3 piE (N,E) (-0.1104, +0.0503) |piE| 0.1213
+  Gaia: n=54 chi2=189.3 scale=1.95 fs=430.4 fb=-8.757
+  KMT_CTIO_2015: n=207 chi2=1383.7 scale=2.61 fs=1.401e+04 fb=-1.524e+04
+  KMT_CTIO_2016-17: n=1349 chi2=4851.8 scale=1.90 fs=1.401e+04 fb=-1.491e+04
+  KMT_SAAO_2015: n=116 chi2=339.3 scale=1.74 fs=1.384e+04 fb=-1.43e+04
+  KMT_SAAO_2016-17: n=1265 chi2=3025.5 scale=1.55 fs=1.514e+04 fb=-1.587e+04
+  KMT_SSO_2015: n=47 chi2=90.7 scale=1.45 fs=1.042e+04 fb=-1.07e+04
+  KMT_SSO_2016-17: n=747 chi2=1088.3 scale=1.21 fs=1.123e+04 fb=-1.136e+04
+tE [209.0937 223.4012 238.8104 254.6778 271.4526]
+u0 [-0.0224 -0.0085  0.0099  0.076   0.1033]
+|piE| [0.0512 0.0632 0.1055 0.1235 0.1389]
+piE_N [-0.1242 -0.113  -0.0989 -0.0606 -0.0489]
+piE_E [0.0101 0.0178 0.0366 0.05   0.0623]
+Gaia source fraction [0.8315 0.8853 0.957  1.0361 1.1225]
+
+theta_E (all transits): [-4.5215 -3.0161 -0.1573  3.1497  4.6716] mas; convention weights {'(-1, -1)': 0.25, '(-1, 1)': 0.24, '(1, -1)': 0.26, '(1, 1)': 0.25}
+  M [0.     0.     0.     4.0905 7.6307] Msun; P(M>3) = 0.28; P(M>1.4) = 0.42; 95% upper limit 6.38 Msun
+
+theta_E (without the 2018-10-01 transits): [-3.4282 -1.9385 -0.016   2.0218  3.5125] mas; convention weights {'(-1, -1)': 0.27, '(-1, 1)': 0.23, '(1, -1)': 0.27, '(1, 1)': 0.23}
+  M [0.     0.     0.     2.6213 5.5493] Msun; P(M>3) = 0.13; P(M>1.4) = 0.31; 95% upper limit 4.45 Msun

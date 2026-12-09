@@ -25,18 +25,18 @@ The strongest is **GJ 3426 (TIC 252947361)**: a **0.64 R⊕ planet candidate at 
 around an M4.5 dwarf only 10.6 pc away**. Its false-positive probability is 0.046, or 0.014 with Gaia-based companion
 limits, which is at the formal validation threshold. The second is **LP 409-42 (TIC 306404119)**: a **1.6 R⊕
 "likely planet" inside the conservative habitable zone (0.78 S⊕) of an M dwarf 35 pc away**. No new black-hole
-candidate survives in Gaia DR3. In Gaia DR4 the best result is a **candidate isolated black hole of ~5 M☉**, the
-dark lens of the microlensing event OGLE-2015-BLG-0142 (below).
+candidate survives in Gaia DR3 or DR4. A candidate isolated black hole proposed on 2026-12-03 (OGLE-2015-BLG-0142)
+was **withdrawn on 2026-12-09**: its Gaia Einstein radius rests on one contaminated Gaia scan (below; LOG.md §52).
 
 ## Papers, proposals and follow-up
 
 | What | File | Status |
 |---|---|---|
-| Black-hole paper: "A dark, black-hole-mass microlens in OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 from Gaia DR4 astrometry" (Gaia + KMTNet only) | [paper/paper_noOGLE.pdf](paper/paper_noOGLE.pdf); arXiv source [paper/dist/](paper/dist/) | ready to post; a with-OGLE version is kept out of the repository until OGLE agrees |
+| OGLE-2015-BLG-0142 paper, **version 2 (correction, 2026-12-09)**: "The Gaia DR4 Einstein radius of OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 rests on one contaminated scan" (Gaia + KMTNet, including KMTNet's 2015 commissioning images) | [paper/paper_v2.pdf](paper/paper_v2.pdf); arXiv source [paper/dist/](paper/dist/) | replaces version 1, which claimed a ~5 M☉ black hole |
 | Planet paper: "Temperate planet candidates from a blind search of 166 000 M dwarfs in TESS full-frame images" | [paper_planets/hz_candidates.pdf](paper_planets/hz_candidates.pdf) | ready to submit to a journal |
 | Research note: Gaia DR4 black-hole candidates re-tested with epoch RVs and microlensing photometry | [paper_dr4/dr4_bh_note.pdf](paper_dr4/dr4_bh_note.pdf); arXiv source [paper_dr4/dist/](paper_dr4/dist/) | ready to post |
 | Observing proposals: HZ transits; AO imaging of the dark lens; spectra of Gaia-BHOI-126 and an LB-1-like impostor | [proposals/proposals.pdf](proposals/proposals.pdf) | drafts |
-| **Roadmap: from candidate to confirmed discovery** (TIC 30438054, GJ 3426, the black hole) | [ROADMAP.md](ROADMAP.md) | start here |
+| **Roadmap: from candidate to confirmed discovery** (TIC 30438054, GJ 3426) | [ROADMAP.md](ROADMAP.md) | start here |
 | Everything worth testing, in detail (incl. the Feb 11 NextAstro check) | [CHECKLIST.md](CHECKLIST.md) | reference |
 | Telescope-time plan | [results/followup/telescope_time_plan.md](results/followup/telescope_time_plan.md); NextAstro windows: [nextastro_windows_2026-12_2027-06.csv](results/followup/nextastro_windows_2026-12_2027-06.csv) | Dec 18 TIC 4301086 (New Mexico); Feb 18 TIC 30438054 (Victoria) |
 | ExoFOP community-candidate upload file (nine candidates) | [paper_planets/build/params_planet_TEMPLATE_001.txt](paper_planets/build/params_planet_TEMPLATE_001.txt) | not submitted: ExoFOP now accepts new candidates only after refereed publication |
@@ -200,31 +200,30 @@ tests.
 - **Code and results:** `blackhole/dr4_*.py`, [results/blackhole/dr4](results/blackhole/dr4/). Written up as a
   research note: [paper_dr4/dr4_bh_note.pdf](paper_dr4/dr4_bh_note.pdf).
 
-**Continued hunt (LOG.md §49): the best new candidate is an isolated black hole.**
+**Continued hunt (LOG.md §49–52): an isolated black-hole candidate, proposed and then withdrawn.**
 
-**OGLE-2015-BLG-0142 = KMT-2016-BLG-1369 = Gaia DR4 4042386316815947648**, a microlensing event toward the
-bulge (RA 17:56:35.58, Dec −33:56:22.6) that peaked on 2015 December 14 with t_E ≈ 220 d. Written up in
-[paper/](paper/).
-- **Parallax.** Gaia G (two epochs on the rise, Sep and Oct 2015) and KMTNet's three sites (the 2016 decline) give
-  π_E = 0.060 (0.048–0.074), detected at Δχ² = 34. The peak itself fell near solar conjunction and was observed by
-  no one. Adding OGLE's photometry of the rise gives a consistent π_E = 0.047 ± 0.005 (LOG.md §49).
-- **Einstein radius.** Gaia DR4's astrometric fit gives θE = 2.73 ± 0.73 mas. My independent refit of the epoch
-  astrometry gives 2.3 ± 1.1 mas.
-- **Mass.** **M ≈ 5 M☉**: 5.6 (3.8–7.8) M☉ with Gaia's θE, 4.7 (2.4–7.5) M☉ with mine; P(M > 3 M☉) = 0.76–0.94.
-- **Dark lens.** The fits leave no room for blend light. At the lens distance (3.5 kpc) a main-sequence star of
-  that mass would be G ≈ 12.5–13, against the whole baseline's G = 19.05, so the lens is dark: an isolated black
-  hole.
-- **Not in Gaia's list.** Gaia's tentative dark-lens table left it out because of a G0 < 19 cut (it is
-  G0 = 19.05). No published mass analysis was found. Spitzer did not observe it, and MAST holds no HST or JWST
-  images of the field.
-- **Status.** A candidate, not a confirmation: θE is only a 2–4σ astrometric detection. The deciding test is
-  Gaia DR5's longer epoch astrometry. The lens is now ~50 mas from the source and shifts its image by only
-  ~0.15 mas, so no ground-based telescope can add to it; high-resolution imaging (HST, JWST, 8–10 m AO) could
-  only check the field for unresolved neighbours and set a lens-light limit ([results/followup/telescope_time_plan.md](results/followup/telescope_time_plan.md);
-  an AO proposal is in [proposals/](proposals/)).
-- **Method check against Spitzer.** For Gaia's BH-range lens "Yamisia" (OGLE-2015-BLG-0448), Spitzer's published
-  satellite parallax (π_E = 0.093 or 0.158; Poleski et al. 2016) gives 1.2–2.1 M☉ with Gaia's θE, not Gaia's
-  6.5 M☉. That agrees with my ground + Gaia result of 1.5–2.4 M☉.
+**OGLE-2015-BLG-0142 = KMT-2016-BLG-1369 = Gaia DR4 4042386316815947648**, a microlensing event toward the bulge
+(RA 17:56:35.58, Dec −33:56:22.6) that peaked on 2015 December 14 with t_E ≈ 220 d.
+- **Version 1 (2026-12-03)** combined Gaia DR4's catalogue Einstein radius (θE = 2.73 ± 0.73 mas) and my refit
+  (2.3 ± 1.1) with a microlens parallax to propose a dark ~5 M☉ lens: a candidate isolated black hole.
+- **KMTNet's review (2026-12-09).** S. Dong (via C.-U. Lee and A. Gould) showed that the astrometric signal comes
+  from the two Gaia transits of 2018 October 1, which are also photometric outliers. I confirm it:
+  - those two transits, one scan, are 0.06 mag too bright and up to 4σ off along the scan;
+  - with them θE = 2.37 ± 0.98 mas (Δχ² = 5.8), without them 1.39 ± 1.00 (Δχ² = 1.9);
+  - removing any other scan leaves 1.8–3.1.
+  A star of nearly equal brightness 1.53″ away lies almost exactly along that scan's direction.
+- **KMTNet image stamps** of 2015 (commissioning, the rise), 2016 and 2017, provided by KMTNet, reduced here with
+  my own difference imaging (`blackhole/kmt_dia.py`, 4,801 I-band frames). With KMTNet's 2016 pipeline photometry and
+  Gaia: t_E = 217 ± 20 d, π_E = 0.066 (+0.010/−0.008). My own 2016–17 photometry prefers π_E ≈ 0.12, so the
+  parallax is reduction-dependent by up to 2×; the conclusion does not depend on it.
+- **Status: no black hole.** Without the contaminated scan the lens mass is 2.5 (0.6–4.7) M☉, below 6.1 M☉ at 95%,
+  with no significant astrometric signal. Anything from an ordinary low-mass star to a few-M☉ black hole is
+  allowed. Written up as version 2: [paper/paper_v2.pdf](paper/paper_v2.pdf). Gaia DR5 can still settle it.
+- **Lesson.** DR4 Level-3 Einstein radii of faint sources in crowded fields should be checked transit by transit
+  (leave-one-scan-out and the epoch photometry) before use.
+- **Method check against Spitzer** (still valid). For Gaia's BH-range lens "Yamisia" (OGLE-2015-BLG-0448),
+  Spitzer's satellite parallax (π_E = 0.093 or 0.158; Poleski et al. 2016) gives 1.2–2.1 M☉ with Gaia's θE, not
+  Gaia's 6.5 M☉.
 
 Gaia's own lists, re-tested with DR4's epoch data:
 - **Microlensing.** Gaia's tentative black-hole-lens "Arawnisia" (1863548552693642496) is refuted: its photometry
