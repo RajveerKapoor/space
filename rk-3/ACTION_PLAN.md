@@ -1,4 +1,4 @@
-# RK-3 close-out: your action plan (written 2026-12-03)
+# RK-3 close-out: your action plan (written 2026-12-03, updated 2026-12-09)
 
 Everything is written, compiled and committed. What remains needs you: your accounts, your name on submissions,
 your emails, and the NextAstro booking. Times are UTC.

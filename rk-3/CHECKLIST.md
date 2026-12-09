@@ -1,4 +1,4 @@
-# RK-3: every result worth testing, and your checklist (2026-12-03)
+# RK-3: every result worth testing, and your checklist (2026-12-03, updated 2026-12-09)
 
 Times are UTC. This supersedes the telescope parts of `ACTION_PLAN.md`.
 
