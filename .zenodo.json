@@ -1,12 +1,23 @@
 {
-  "title": "A dark, black-hole-mass microlens in OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 from Gaia DR4 astrometry",
-  "upload_type": "publication",
-  "publication_type": "preprint",
-  "description": "<p>Gaia DR4 epoch astrometry of the long microlensing event OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 (Gaia DR4 4042386316815947648), combined with Gaia and KMTNet photometry, gives an angular Einstein radius and a microlensing parallax that imply a dark lens of 5.6 (+2.2/-1.8) solar masses (4.7 +2.8/-2.3 with the refitted Einstein radius) at about 3.5 kpc: a candidate isolated stellar-mass black hole. Gaia DR5 is the decisive test. This record also archives the code and results of the RK-3 searches (TESS habitable-zone planet candidates; Gaia DR4 black-hole candidates).</p>",
+  "title": "Space: searches for habitable-zone planets and black holes in TESS and Gaia data (RK-1 to RK-3)",
+  "upload_type": "software",
+  "description": "<p>Code, logs and results of the RK-3 searches: a blind search for habitable-zone transiting planets around 166,042 cool dwarfs in TESS full-frame images, and searches for black holes in Gaia DR3 and DR4. No new black hole survives; a candidate isolated black hole proposed on 2026-12-03 (OGLE-2015-BLG-0142) was withdrawn on 2026-12-09 after KMTNet's review showed that its Gaia DR4 Einstein radius rests on one contaminated scan.</p>",
   "creators": [
-    {"name": "Kapoor, Rajveer", "affiliation": "Independent researcher"}
+    {
+      "name": "Kapoor, Rajveer",
+      "affiliation": "Independent researcher"
+    }
   ],
-  "keywords": ["black holes", "gravitational microlensing", "Gaia DR4", "astrometry", "KMTNet", "exoplanets", "TESS", "habitable zone"],
+  "keywords": [
+    "black holes",
+    "gravitational microlensing",
+    "Gaia DR4",
+    "astrometry",
+    "KMTNet",
+    "exoplanets",
+    "TESS",
+    "habitable zone"
+  ],
   "access_right": "open",
   "language": "eng"
 }

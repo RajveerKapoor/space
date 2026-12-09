@@ -2594,3 +2594,100 @@ sites, so avoid a pier flip). The request sheet is
 - **Updated:** `paper_planets/ephemerides.py`, the paper's Table 2 and text, and the ExoFOP file.
 
 The full list of tests and the user's checklist: `CHECKLIST.md`.
+
+## 52. KMTNet's review: the black-hole candidate does not survive (2026-12-09)
+
+**What happened.** The user sent the version-1 paper on OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 to KMTNet
+(C.-U. Lee). KMTNet replied that its public data may be used with the standard acknowledgment. They added that S. Dong
+found that excluding the two *Gaia* measurements near HJD 2458395.6 changes the Einstein radius to
+θE = 0.79 ± 0.65 mas, that those two points are also outliers in the *Gaia* photometry, and that the black-hole
+interpretation therefore depends on them. KMTNet then provided image stamps of the event from 2015 (commissioning),
+2016 and 2017.
+
+### 52.1 The outlying Gaia scan, reproduced (`blackhole/dr4_ml_astro_outliers.py`)
+
+- **The two transits** are HJD 2458395.607 and 2458395.681 (2018 Oct 1): the preceding and following fields of view
+  of one scan, at scan angle ψ = 138.5°.
+  - Both are 0.054–0.060 mag brighter than the 2017–2020 median G (scatter 0.040).
+  - Both are displaced the same way along the scan; one is the largest residual (−4.0σ).
+  - *Gaia* flags neither (`blended` and `multipeak` are false).
+- **θE along the final trajectory** (orientation most favourable to a detection):
+
+| Data | θE (mas) | Δχ² vs no lensing |
+|---|---|---|
+| All 54 transits | 2.37 ± 0.98 | 5.8 |
+| Without the 2018 Oct 1 scan | 1.39 ± 1.00 | 1.9 |
+| Leaving out any other single scan (27 cases) | 1.80–3.06 | |
+| All transits, Student-t (ν = 4) | 2.0 ± 0.9 | |
+| *Gaia* Level 3 (catalogue) | 2.73 ± 0.73 | |
+| KMTNet (S. Dong) without the scan | 0.79 ± 0.65 | |
+
+- The astrometric χ² falls from 62 to 37 for 46 dof when the scan is removed.
+- **Likely cause: crowding** (not proven).
+  - Gaia DR3 lists a G = 18.81 star 1.53″ away at PA 128°, and a G = 16.24 star 2.58″ away
+    (`results/blackhole/dr4/microlensing/OGLE-2015-BLG-0142_gaia_dr3_neighbours_6arcsec.csv`).
+  - At ψ = 138.5° the 1.53″ neighbour lies almost exactly along the scan (1.51″ AL, 0.27″ AC).
+  - Other scans at similar angles do not show the offset, so this is suggestive only.
+- **A second weakness in version 1.**
+  - The astrometric code tries both orientations of the trajectory, and version 1 kept the one that gave θE > 0.
+  - That choice favours a detection: the two orientations give ±θE with equal χ².
+  - Marginalised over orientations, θE is consistent with zero even with all transits.
+
+### 52.2 KMTNet image stamps: my own difference imaging (`blackhole/kmt_dia.py`)
+
+- **The stamps.**
+  - 5,513 stamps of field BLG22: CTIO 2,235, SAAO 1,875, SSO 1,403.
+  - 300 × 300 pixels at 0.4″, all from CCD N, re-centred on the event in every frame.
+  - 2015: Feb–Sep at CTIO and SAAO, Jun–Sep at SSO, covering the rise. Also 2016 and 2017; some V-band frames.
+- **Pipeline.**
+  - One reference per site from the 15 best-seeing low-sky 2017 frames.
+  - For each frame: FFT alignment, a 15 × 15 delta-function kernel plus background (Bramich 2008) fitted over a
+    121 × 121-pixel box with the source region masked, then PSF photometry of the difference image.
+  - 4,801 I-band frames reduced.
+- **A bug in the first run.**
+  - It assumed the source is at the stamp centre and looked for it in the most variable central pixels. It is not
+    at the centre: at SSO it is (+3.0, +6.0) pixels off.
+  - The resulting light curves showed no event (correlation with KMTNet's pySIS −0.03).
+  - Fixed by locating the source as the peak of (median 2016 Feb–May difference) − (median 2017 difference), and by
+    widening the kernel-fit mask to 10 pixels.
+  - The source is then found at 21σ (SSO) and 16σ (SAAO); the CTIO peak is weaker (1.8× the noise), but its
+    light curve shows the event cleanly.
+- **Bad frames.**
+  - They are flagged by a low photometric scale (cloud) and high local noise.
+  - Cuts are made per season, because the 2015 frames come from another part of the detector. Without that, the
+    cut removed 80% of 2015.
+  - After the cuts the robust scatter is ~1.5× the formal errors.
+- **A remaining systematic.** My 2016–17 photometry drifts by ~5% of the source flux through 2017, from crowding:
+  the G = 16.24 star is ~2″ from the source.
+
+### 52.3 Parallax and mass (`blackhole/dr4_ml_ob150142_kmtdia.py`; no OGLE data)
+
+| Fit (all with Gaia G, without the 2018 Oct 1 points) | u0 | tE (d) | πE |
+|---|---|---|---|
+| **KMTNet pySIS 2016 + my DIA 2015 (adopted)** | 0.085 ± 0.031 | 217 ± 20 | **0.066 (+0.010/−0.008)** |
+| My DIA 2015–17, one data set per site | −0.013 | 229 | 0.123 (0.112–0.134) |
+| My DIA, 2015 split off | bimodal (−0.01 / +0.08) | 239 | 0.106 (bimodal, 0.06 / 0.12) |
+| Version 1 (Gaia + pySIS 2016) | 0.085 | 221 | 0.060 |
+
+- **The parallax is reduction-dependent at the factor-2 level.** KMTNet's pipeline photometry is adopted for 2016.
+  The conclusions rest on θE, not πE.
+- **Mass along the adopted trajectory, without the 2018 Oct 1 scan, best orientation:**
+  - θE = 1.36 (0.32–2.50) mas;
+  - M = 2.5 (0.6–4.7) M☉, below 6.1 M☉ at 95%;
+  - P(M > 3 M☉) = 0.41, set mainly by the flat θE prior.
+- **Interpretation.** Gaia's source fraction is 1.10 (+0.16/−0.13), which excludes a main-sequence lens above
+  ~0.9 M☉. A lighter ordinary star, a white dwarf, a neutron star or a black hole are all allowed.
+- **The black-hole interpretation is not supported.**
+
+### 52.4 What changed
+
+- **Black-hole paper rewritten as version 2:** `paper/paper_v2.tex` + `body_v2.tex`, figures from
+  `paper/make_figures_v2.py`, arXiv source `paper/dist/arxiv_paper_v2.tar.gz`.
+  - New title: "The Gaia DR4 Einstein radius of OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 rests on one contaminated
+    scan".
+  - `paper/paper_noOGLE.pdf`, the link sent to KMTNet, now holds version 2. The version-1 arXiv tarball was deleted.
+- **Gaia DR4 note corrected:** "one new isolated black-hole candidate ... reported separately" became the
+  withdrawal. Izanamisia and Donnisia (Level-3 θE) were marked as needing the same transit-by-transit check.
+- **Proposal 2** (AO imaging of the field) withdrawn.
+- **Lesson for DR4 Level-3 θE:** for faint sources in crowded fields, check leave-one-scan-out stability and the
+  epoch photometry before using the catalogue value. Gaia's own tentative dark-lens list uses the same Level-3 values.

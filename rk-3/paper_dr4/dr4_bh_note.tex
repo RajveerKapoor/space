@@ -5,7 +5,7 @@
 {\Large\bfseries \emph{Gaia} DR4 black-hole candidates re-tested\\ with the DR4 epoch radial velocities and microlensing photometry}\\[10pt]
 {\large Rajveer Kapoor}\\[2pt]
 {\small Independent researcher}\\[4pt]
-{\small December 2026}
+{\small December 2026 (revised December 9)}
 \end{center}
 
 \begin{abstract}
@@ -26,8 +26,10 @@ mass of $0.9\,M_\odot$ their companions fall to 1.5--3.8\,$M_\odot$. (4) A G\,=\
 (Gaia DR4 1972851209762785664) has a luminous but under-luminous companion, like the black-hole impostors LB-1 and
 HR~6819. (5) Of Gaia's 11 tentative black-hole-mass dark lenses, a refit of the \emph{Gaia} photometry refutes
 one (Arawnisia, $\sim$0.13\,$M_\odot$) and the published \emph{Spitzer} parallax refutes another (Yamisia,
-1.2--2.1\,$M_\odot$), while two (Izanamisia, Donnisia) are supported. No new black hole was found in the binary
-channels; one new isolated black-hole candidate from the microlensing channel is reported separately.
+1.2--2.1\,$M_\odot$), while two (Izanamisia, Donnisia) are consistent with their catalogue masses. No new black hole
+was found. A candidate proposed in an earlier version of this work (OGLE-2015-BLG-0142) did not survive: its
+Level-3 Einstein radius rests on one contaminated \emph{Gaia} scan, so catalogue Einstein radii of faint sources need
+checking transit by transit.
 \end{abstract}
 
 \section{Introduction}
@@ -215,8 +217,10 @@ Osirysia & 6727552728557265536 & 3.4 & 7.6 (5.6) & disfavoured, ${\sim}2.4\sigma
 Tuonysia & 4274948109837878528 & 3.2 & 4.8 (4.1) & disfavoured, ${\sim}2\sigma$ \\
 Tartarysia, Oyasia & & 10.3, 4.9 & 3--7 (1.4--2) & mildly disfavoured \\
 Erebysia, Ereshkysia, Hadysia & & 4.4, 4.0, 4.0 & $\le1.6$ & consistent \\
-Izanamisia & 4511290951726598656 & 5.8 & 1.6 & supported: $M=5.2\,(4.5$--$6.0)$ \\
-Donnisia & 4258874624245218304 & 3.4 & 0.0 & supported: $M=3.8\,(3.3$--$4.3)$ \\
+Izanamisia & 4511290951726598656 & 5.8 & 1.6 & consistent: $M=5.2\,(4.5$--$6.0)^a$ \\
+Donnisia & 4258874624245218304 & 3.4 & 0.0 & consistent: $M=3.8\,(3.3$--$4.3)^a$ \\
+\midrule
+\multicolumn{5}{l}{$^a$ With \emph{Gaia}'s Level-3 $\theta_{\rm E}$, not checked transit by transit (see text).}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -227,9 +231,11 @@ $\theta_{\rm E}=1.57\pm0.53$~mas the mass is 1.2--2.1\,$M_\odot$: a neutron star
 not a black hole. This is an independent, space-based confirmation that Gaia's Level-2 parallaxes can be badly
 underestimated for long events, which is exactly where the heaviest lenses live. Events in the catalogue whose
 tiny $\pi_{\rm E}$ implies 20--600\,$M_\odot$ all refit to ordinary lenses below 1\,$M_\odot$. Gaia's selection also
-required $\pi_{\rm E}/\sigma_{\pi_{\rm E}}>1$ and $G_0<19$; the event outside those cuts that survives my tests,
-OGLE-2015-BLG-0142 / KMT-2016-BLG-1369, is a candidate isolated black hole of ${\sim}5\,M_\odot$ and is described
-in a companion paper.
+required $\pi_{\rm E}/\sigma_{\pi_{\rm E}}>1$ and $G_0<19$. One event outside those cuts, OGLE-2015-BLG-0142 /
+KMT-2016-BLG-1369, looked like a $\sim5\,M_\odot$ dark lens in an earlier version of this work, but its Level-3
+$\theta_{\rm E}$ turned out to rest on a single contaminated scan (two transits that are outliers in both photometry
+and astrometry; companion note, version~2). The masses above that use Level-3 $\theta_{\rm E}$ (Izanamisia,
+Donnisia) carry the same caveat until their epoch astrometry is checked transit by transit.
 
 \section{Summary}
 
@@ -244,6 +250,8 @@ quickly.
 \item Gaia DR4 1972851209762785664 is a bright LB-1/HR~6819-like impostor worth a spectrum.
 \item Two of Gaia's eleven black-hole-range dark lenses are not black holes; Level-2 microlensing parallaxes need
 refitting before masses are quoted.
+\item Level-3 Einstein radii also need checking: for a faint source in a crowded field a single contaminated scan
+can produce an apparently significant $\theta_{\rm E}$ (OGLE-2015-BLG-0142). A leave-one-scan-out test is cheap.
 \end{enumerate}
 Not done here, because the archive refused the queries on release week: astrometric orbits with
 $1<f_{M,a}<2\,M_\odot$, the acceleration and spectroscopic-trend solutions, and a bootstrap on the epoch astrometry

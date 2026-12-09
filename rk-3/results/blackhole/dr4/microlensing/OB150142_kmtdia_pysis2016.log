@@ -1,0 +1,28 @@
+datasets: [('Gaia', 55), ('pySIS_CTIO_2016', 750), ('KMT_CTIO_2015', 207), ('pySIS_SAAO_2016', 676), ('KMT_SAAO_2015', 116), ('pySIS_SSO_2016', 512), ('KMT_SSO_2015', 47)]
+  Gaia: clipped 1 of 55
+  pySIS_CTIO_2016: clipped 2 of 750
+  KMT_CTIO_2015: clipped 0 of 207
+  pySIS_SAAO_2016: clipped 3 of 676
+  KMT_SAAO_2015: clipped 0 of 116
+  pySIS_SSO_2016: clipped 3 of 512
+  KMT_SSO_2015: clipped 0 of 47
+  chi2 6075.1: t0 2174.34 u0 +0.0682 tE 216.8 piE (N,E) (-0.0660, +0.0374) |piE| 0.0759
+  Gaia: n=54 chi2=177.7 scale=1.89 fs=459.5 fb=-38.76
+  pySIS_CTIO_2016: n=748 chi2=1142.8 scale=1.24 fs=1.497e+04 fb=-1.583e+04
+  KMT_CTIO_2015: n=207 chi2=1359.8 scale=2.59 fs=1.537e+04 fb=-1.736e+04
+  pySIS_SAAO_2016: n=673 chi2=1163.2 scale=1.32 fs=1.339e+04 fb=-1.42e+04
+  KMT_SAAO_2015: n=116 chi2=334.8 scale=1.73 fs=1.522e+04 fb=-1.65e+04
+  pySIS_SSO_2016: n=509 chi2=1806.5 scale=1.89 fs=1.125e+04 fb=-1.186e+04
+  KMT_SSO_2015: n=47 chi2=90.4 scale=1.45 fs=1.14e+04 fb=-1.223e+04
+tE [183.7789 197.2574 216.9096 236.8571 257.9186]
+u0 [0.0252 0.0543 0.0845 0.116  0.1428]
+|piE| [0.0497 0.0573 0.0656 0.0758 0.0918]
+piE_N [-0.0814 -0.067  -0.057  -0.049  -0.0419]
+piE_E [0.0188 0.0253 0.0322 0.0388 0.046 ]
+Gaia source fraction [0.8677 0.9626 1.0967 1.2582 1.4537]
+
+theta_E (all transits): [-3.9902 -2.7546 -0.0204  2.8629  4.2138] mas; convention weights {'(-1, -1)': 0.27, '(-1, 1)': 0.23, '(1, -1)': 0.27, '(1, 1)': 0.23}
+  M [0.     0.     0.     5.4475 8.1823] Msun; P(M>3) = 0.37; P(M>1.4) = 0.45; 95% upper limit 7.17 Msun
+
+theta_E (without the 2018-10-01 transits): [-2.9507 -1.7403  0.0046  1.7853  3.1002] mas; convention weights {'(-1, -1)': 0.26, '(-1, 1)': 0.24, '(1, -1)': 0.26, '(1, 1)': 0.24}
+  M [0.     0.     0.0081 3.295  5.998 ] Msun; P(M>3) = 0.20; P(M>1.4) = 0.36; 95% upper limit 5.06 Msun

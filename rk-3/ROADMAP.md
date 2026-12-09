@@ -1,6 +1,6 @@
 # From candidate to confirmed discovery: the roadmap
 
-Three discoveries are worth taking all the way: two habitable-zone planet candidates and one black hole. Each has
+Two discoveries are worth taking all the way: two habitable-zone planet candidates. (The black-hole candidate was withdrawn on 2026-12-09; section 3.) Each has
 the same three stages: **test it → confirm it → publish it** (recognition comes from the refereed paper).
 Times are UTC.
 
@@ -48,22 +48,20 @@ nights. On its own, on a small telescope, it cannot decide anything.
 
 ---
 
-## 3. OGLE-2015-BLG-0142: a candidate isolated black hole
+## 3. OGLE-2015-BLG-0142: black-hole candidate withdrawn (2026-12-09)
 
-**Where it stands:** an invisible object of about **5 solar masses** (range 3.8–7.8), about 11,000 light-years away.
-It bent the light of a background star in 2015–16. Nothing that massive can be a normal star and stay invisible,
-which makes it a black-hole candidate. Only one isolated black hole has ever been confirmed (OGLE-2011-BLG-0462). No
-telescope today can confirm this one: the deciding data are **Gaia DR5 (~2030)**.
+**What happened:** KMTNet's microlensing team reviewed the paper and showed that the black-hole mass came from two
+Gaia measurements on 2018 October 1 that are contaminated: they are outliers in both brightness and position.
+The analysis here confirms it. Without them the Gaia data show no significant lensing deflection, so the lens mass
+is not determined: anything from an ordinary small star to a black hole of a few solar masses is allowed. The paper is
+now version 2, a correction (`paper/paper_v2.pdf`).
 
 | ☐ | Step | When | How | Done when |
 |---|---|---|---|---|
-| ☐ | **1. Email OGLE and KMTNet** | This week | Drafts in `SUBMITTING.md`; the version with OGLE data goes to OGLE only. Ask for an arXiv endorsement. | Replies received |
-| ☐ | **2. Claim it publicly (priority)** | This week | Zenodo DOI for the paper, then arXiv (astro-ph.SR), together with the Gaia DR4 note | DOI and arXiv number |
-| ☐ | **3. Submit to a journal** | Within a month | MNRAS Letters, ApJ Letters or the Open Journal of Astrophysics | Paper accepted: a **published candidate** |
-| ☐ | **4. Adaptive-optics image** (strengthens it) | Apply now; observe Apr–Aug 2027 | Proposal 2 in `proposals.pdf` (VLT, Keck or Gemini) | No light from the lens at its predicted position |
-| ☐ | **5. Add OGLE's data** (optional) | If OGLE agrees | Joint paper or an update | Tighter mass |
-| ☐ | **6. Confirmation** | **Gaia DR5, ~2030** | Refit with five more years of Gaia measurements (I can do it then) | Mass above 3 solar masses at high confidence: a **confirmed black hole** |
-| ☐ | **7. Recognition** | After step 6 | Confirmation paper citing your discovery paper | Second isolated black hole ever confirmed |
+| ☐ | **1. Do not post or press version 1** | Now | No Zenodo/arXiv of the old paper; send a correction to anyone who received it | Nothing claims a black hole |
+| ☐ | **2. Reply to KMTNet** | This week | Draft provided: confirm Prof. Dong's finding, share the version-2 paper | Sent |
+| ☐ | 3. Version 2 (optional) | After KMTNet's OK | Post as a short note: it corrects a public claim and warns about Gaia DR4 Einstein radii in crowded fields | Posted |
+| ☐ | 4. Gaia DR5 | ~2030 | Refit with the reprocessed, longer astrometry | A real Einstein radius would reappear, or not |
 
 **Other black holes.** No other *new* black hole survived the tests. One of Gaia's own candidates, **Gaia-BHOI-126**,
 came out stronger than Gaia rated it (a dark companion of at least 3.1 solar masses). Spectra from late February
@@ -76,15 +74,14 @@ yours.
 
 | When | Planet | Black hole |
 |---|---|---|
-| **This week** | Ask NextAstro about Victoria; book TIC 30438054 for Feb 18; book GJ 3426 nights in Europe | Email OGLE/KMTNet; Zenodo DOI; arXiv; submit to a journal |
+| **This week** | Ask NextAstro about Victoria; book TIC 30438054 for Feb 18; book GJ 3426 nights in Europe | Reply to KMTNet; corrections to anyone who received version 1; nothing posted about a black hole |
 | Dec 30, Jan 13, Jan 28 | GJ 3426 transits (Europe) | |
 | Feb 11, Feb 25 | GJ 3426 transits (New Mexico) | |
-| **Feb 18** | **TIC 30438054 transit 1** | AO proposal submitted |
+| **Feb 18** | **TIC 30438054 transit 1** | |
 | Mar 27 or May 3 | TIC 30438054 transit 2 (second filter) | Gaia-BHOI-126 spectra (optional) |
 | Spring 2027 | Sharp images of both stars; validation | |
-| Apr–Aug 2027 | | AO image of the black-hole field |
-| Mid/late 2027 | Planet paper accepted → **TIC 30438054 b / GJ 3426 b** in the NASA Exoplanet Archive | Paper accepted: published candidate |
-| ~2030 | | **Gaia DR5: black hole confirmed (or not)** |
+| Mid/late 2027 | Planet paper accepted → **TIC 30438054 b / GJ 3426 b** in the NASA Exoplanet Archive | |
+| ~2030 | | Gaia DR5: OGLE-2015-BLG-0142 re-tested |
 
 **Reserve:** LP 409-42 (1.6 Earth radii, conservative habitable zone) follows the TIC 30438054 path, but its next
 reachable transits are Dec 25 (2 m telescope in Hawaii) or the 2027–28 season.
