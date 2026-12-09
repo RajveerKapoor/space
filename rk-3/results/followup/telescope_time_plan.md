@@ -6,6 +6,10 @@ recommended package below.
 
 ## The black-hole candidate: telescope time cannot confirm it
 
+**Update 2026-12-09: the candidate is withdrawn.** Its Gaia Einstein radius rests on one contaminated Gaia scan
+(KMTNet review; `../../LOG.md` §52, `../../paper/paper_v2.pdf`). Without that scan the lens mass is 2.5 (0.6–4.7) M☉,
+so there is nothing for telescope time to confirm. The section below is kept as written on 2026-12-02.
+
 OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 (RA 17:56:35.58, Dec −33:56:22.6) is out of reach for this kind of time:
 
 - **The event is over.** It peaked in December 2015 and was back at baseline by 2017. The lens is dark, so there is

@@ -68,20 +68,6 @@ came out stronger than Gaia rated it (a dark companion of at least 3.1 solar mas
 2027 (proposal 3) would confirm it. The credit for finding it stays with Gaia, but a confirmation paper would be
 yours.
 
----|---|---|---|---|
-| ☐ | **1. Email OGLE and KMTNet** | This week | Drafts in `SUBMITTING.md`; the version with OGLE data goes to OGLE only. Ask for an arXiv endorsement. | Replies received |
-| ☐ | **2. Claim it publicly (priority)** | This week | Zenodo DOI for the paper, then arXiv (astro-ph.SR), together with the Gaia DR4 note | DOI and arXiv number |
-| ☐ | **3. Submit to a journal** | Within a month | MNRAS Letters, ApJ Letters or the Open Journal of Astrophysics | Paper accepted: a **published candidate** |
-| ☐ | **4. Adaptive-optics image** (strengthens it) | Apply now; observe Apr–Aug 2027 | Proposal 2 in `proposals.pdf` (VLT, Keck or Gemini) | No light from the lens at its predicted position |
-| ☐ | **5. Add OGLE's data** (optional) | If OGLE agrees | Joint paper or an update | Tighter mass |
-| ☐ | **6. Confirmation** | **Gaia DR5, ~2030** | Refit with five more years of Gaia measurements (I can do it then) | Mass above 3 solar masses at high confidence: a **confirmed black hole** |
-| ☐ | **7. Recognition** | After step 6 | Confirmation paper citing your discovery paper | Second isolated black hole ever confirmed |
-
-**Other black holes.** No other *new* black hole survived the tests. One of Gaia's own candidates, **Gaia-BHOI-126**,
-came out stronger than Gaia rated it (a dark companion of at least 3.1 solar masses). Spectra from late February
-2027 (proposal 3) would confirm it. The credit for finding it stays with Gaia, but a confirmation paper would be
-yours.
-
 ---
 
 ## The order of everything
