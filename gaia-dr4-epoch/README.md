@@ -1,6 +1,6 @@
-# Gaia DR4 epoch data for 11 microlensing events
+# Gaia DR4 epoch data for 12 microlensing events
 
-These are the 11 black-hole-mass-range dark lenses listed in the [RK-3 Gaia DR4 note](../rk-3/paper_dr4/dr4_bh_note.pdf). The nicknames refer to the lenses, while each Gaia DR4 source ID identifies the observed background source. Inclusion does not establish that a lens is a black hole.
+These include the 11 black-hole-mass-range dark lenses listed in the [RK-3 Gaia DR4 note](../rk-3/paper_dr4/dr4_bh_note.pdf) and OGLE-2015-BLG-0142. The nicknames refer to the lenses, while each Gaia DR4 source ID identifies the observed background source. Inclusion does not establish that a lens is a black hole.
 
 Each HDF5 file contains `/timeseries/epoch_astrometry` (including the per-CCD along-scan measurements) and `/timeseries/epoch_photometry` (G, BP and RP, by field-of-view transit). The two source groups were copied from [Bhumi](https://bhumi.flatironinstitute.org/), which serves [Flatiron's ESA partner mirror](https://users.flatironinstitute.org/~gaia/), on 2026-12-13. Bhumi labels the downloads `Gaia DR4`. Column values, types, arrays, and metadata are preserved; no clipping or fitting was applied here. The original download URL and its SHA-256 are embedded in each file. The files are not original ESA DataLink exports.
 
@@ -17,6 +17,7 @@ Each HDF5 file contains `/timeseries/epoch_astrometry` (including the per-CCD al
 | Hadysia | `5961538886031060480` | [GaiaDR4-ULENS-1052](14-GaiaDR4-ULENS-1052_5961538886031060480.h5) | [HDF5](https://bhumi.flatironinstitute.org/dr4/api/download/5961538886031060480) | 84 / 84 |
 | Izanamisia | `4511290951726598656` | [GaiaDR4-ULENS-0826](10-GaiaDR4-ULENS-0826_4511290951726598656.h5) | [HDF5](https://bhumi.flatironinstitute.org/dr4/api/download/4511290951726598656) | 101 / 99 |
 | Donnisia | `4258874624245218304` | [GaiaDR4-ULENS-0866](12-GaiaDR4-ULENS-0866_4258874624245218304.h5) | [HDF5](https://bhumi.flatironinstitute.org/dr4/api/download/4258874624245218304) | 97 / 97 |
+| OGLE-2015-BLG-0142 | `4042386316815947648` | [HDF5 epoch tables](3-OGLE-2015-BLG-0142_4042386316815947648.h5) | [HDF5](https://bhumi.flatironinstitute.org/dr4/api/download/4042386316815947648) | 57 / 57 |
 
 The event-to-source mapping was checked against [Gaia DR4 documentation, Table 15.7](https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu7var/sec_cu7var_ml/ssec_cu7var_ml_qa.html) and the [microlensing catalogue](https://www.astrouw.edu.pl/~wyrzykow/GaiaDR4/). For Gaia data and units, see the [DR4 data model](https://gea.esac.esa.int/archive/documentation/GDR4/). Keep source and transit IDs as exact 64-bit integers or strings.
 
