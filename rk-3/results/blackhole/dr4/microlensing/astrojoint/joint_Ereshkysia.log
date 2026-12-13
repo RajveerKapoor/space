@@ -1,0 +1,12 @@
+Ereshkysia (Gaia DR4 5866151549352731648): joint G photometry + AL astrometry, free blending at any offset; percentiles 2.3/16/50/84/97.7
+[u0<0] max lnL -247.40 (chi2 494.8), lnZ -257.03, acceptance 0.43, autocorrelation 152 steps of 10000
+  fs 0.252/0.582/0.801/0.944/0.992; u0 -1.66/-1.62/-1.52/-1.34/-0.913; tE 224/241/263/293/369 d; piE 0.0111/0.0246/0.0421/0.0574/0.0749
+  theta_E -4.43/-2.48/-1.59/-0.792/-0.0282 mas; M 0/0/0/0/0 Msun; P(M>3) 0.007
+  mu_rel,hel 0.0137/0.157/0.423/2.24/4.57 mas/yr; D_L 3.41/5.09/7.91/18/31.5 kpc; lens pm (-5.1, -0.9) mas/yr; tangential peculiar velocity 18.1/39.9/72.5/234/387 km/s; P(>50) 0.758, P(>100) 0.394
+[u0>0] max lnL -244.66 (chi2 489.3), lnZ -255.91, acceptance 0.43, autocorrelation 165 steps of 10000
+  fs 0.381/0.574/0.8/0.944/0.991; u0 1.11/1.33/1.51/1.61/1.66; tE 176/186/200/220/250 d; piE 0.0162/0.0291/0.0416/0.0552/0.071
+  theta_E 0.439/1.15/1.94/2.95/4.53 mas; M 1.32/3.02/5.65/10.7/22.3 Msun; P(M>3) 0.843
+  mu_rel,hel 0.881/1.91/3.18/4.66/6.59 mas/yr; D_L 2.39/3.15/4.5/7.46/15.5 kpc; lens pm (-5.4, 2.3) mas/yr; tangential peculiar velocity 47.5/70/100/161/253 km/s; P(>50) 0.967, P(>100) 0.500
+Combined: Z(u0<0)/Z(u0>0) = 0.33 -> weight 0.25 on u0<0
+  M 0/0/4.45/9.19/20.2 Msun; P(M>3) 0.641; P(M>2.5) 0.685
+  D_L 2.47/3.34/5.06/9.84/28.8 kpc; tangential peculiar velocity 26.4/62.8/97.1/174/333 km/s; P(>50) 0.916

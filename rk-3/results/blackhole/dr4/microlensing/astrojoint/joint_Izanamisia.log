@@ -1,0 +1,12 @@
+Izanamisia (Gaia DR4 4511290951726598656): joint G photometry + AL astrometry, free blending at any offset; percentiles 2.3/16/50/84/97.7
+[u0<0] max lnL -76.75 (chi2 153.5), lnZ -94.25, acceptance 0.46, autocorrelation 164 steps of 10000
+  fs 0.672/0.804/0.911/0.976/0.996; u0 -0.655/-0.645/-0.62/-0.574/-0.513; tE 95.3/96.6/99.2/104/113 d; piE 0.0765/0.0911/0.106/0.12/0.133
+  theta_E 4.16/4.76/5.53/6.37/7.48 mas; M 4.35/5.22/6.39/8.08/11 Msun; P(M>3) 1.000
+  mu_rel,hel 13.7/15.7/18/20.4/22.9 mas/yr; D_L 0.858/0.983/1.15/1.4/1.71 kpc; lens pm (-20.4, -6.5) mas/yr; tangential peculiar velocity 85.7/97.4/111/132/159 km/s; P(>50) 1.000, P(>100) 0.789
+[u0>0] max lnL -77.54 (chi2 155.1), lnZ -94.77, acceptance 0.46, autocorrelation 127 steps of 10000
+  fs 0.714/0.835/0.93/0.981/0.996; u0 0.536/0.591/0.63/0.651/0.658; tE 84/85.7/88.3/92.9/100 d; piE 0.125/0.144/0.167/0.187/0.21
+  theta_E 4.02/4.69/5.39/6.16/6.98 mas; M 2.67/3.24/3.94/4.93/6.28 Msun; P(M>3) 0.915
+  mu_rel,hel 13.9/16/18.4/20.7/23 mas/yr; D_L 0.634/0.729/0.848/0.996/1.2 kpc; lens pm (-20.7, -9.2) mas/yr; tangential peculiar velocity 68.4/77.1/87.8/101/116 km/s; P(>50) 1.000, P(>100) 0.183
+Combined: Z(u0<0)/Z(u0>0) = 1.68 -> weight 0.63 on u0<0
+  M 2.93/3.76/5.49/7.47/10.2 Msun; P(M>3) 0.969; P(M>2.5) 0.994
+  D_L 0.683/0.822/1.03/1.3/1.64 kpc; tangential peculiar velocity 72.5/84.7/103/125/153 km/s; P(>50) 1.000

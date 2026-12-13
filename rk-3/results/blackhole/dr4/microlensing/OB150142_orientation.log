@@ -1,0 +1,23 @@
+4042386316815947648 54 transits; scans 28
+L3 2.7316015 0.72510266 flag_neg 0.0
+L2 u0 -0.0288281222214971 piE -0.15385973 0.051509723 tE 236.84737
+Gaia traj (1, 1) -2.08+-0.98 dchi2 4.5
+Gaia traj (1, -1) -3.05+-1.49 dchi2 4.2
+Gaia traj (-1, 1) +2.08+-0.98 dchi2 4.5
+Gaia traj (-1, -1) +3.05+-1.49 dchi2 4.2
+suspect transits 2 [3198.10715774 3198.18118565]
+pysis2016 all (-1, -1): thetaE [0.12 1.27 2.44 3.59 4.7 ] median-of-fits +2.38  P(th>0) 0.98  M95 8.37 P(M>3) 0.75
+pysis2016 all (-1, 1): thetaE [0.01 1.11 2.17 3.28 4.22] median-of-fits +2.17  P(th>0) 0.98  M95 7.52 P(M>3) 0.69
+pysis2016 clean (-1, -1): thetaE [-0.58  0.41  1.41  2.46  3.47] median-of-fits +1.40  P(th>0) 0.93  M95 6.03 P(M>3) 0.43
+pysis2016 clean (-1, 1): thetaE [-0.65  0.27  1.22  2.17  3.15] median-of-fits +1.23  P(th>0) 0.90  M95 5.51 P(M>3) 0.35
+chain shape (16000, 5) u0 med 0.08452840296150078
+combined all (-1, -1): thetaE [0.11 1.41 2.77 4.04 5.25] median-of-fits +2.70  P(th>0) 0.98  M95 5.01 P(M>3) 0.42
+combined all (-1, 1): thetaE [-0.09  1.05  2.13  3.24  4.23] median-of-fits +2.11  P(th>0) 0.97  M95 4.08 P(M>3) 0.23
+combined clean (-1, -1): thetaE [-0.66  0.48  1.62  2.85  3.92] median-of-fits +1.61  P(th>0) 0.93  M95 3.66 P(M>3) 0.13
+combined clean (-1, 1): thetaE [-0.75  0.19  1.16  2.16  3.1 ] median-of-fits +1.17  P(th>0) 0.89  M95 2.93 P(M>3) 0.04
+chain shape (16000, 5) u0 med -0.013155949057639935
+split all (-1, -1): thetaE [0.19 1.5  2.86 4.13 5.42] median-of-fits +2.81  P(th>0) 0.98  M95 8.45 P(M>3) 0.63
+split all (-1, 1): thetaE [0.01 1.16 2.24 3.38 4.36] median-of-fits +2.22  P(th>0) 0.98  M95 6.68 P(M>3) 0.45
+split clean (-1, -1): thetaE [-0.64  0.53  1.71  2.94  4.13] median-of-fits +1.69  P(th>0) 0.93  M95 5.85 P(M>3) 0.31
+split clean (-1, 1): thetaE [-0.67  0.27  1.26  2.26  3.23] median-of-fits +1.26  P(th>0) 0.91  M95 4.84 P(M>3) 0.20
+chain shape (16000, 5) u0 med 0.009937572865429336

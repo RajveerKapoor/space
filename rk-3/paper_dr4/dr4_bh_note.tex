@@ -19,11 +19,12 @@ Gaia-BHOI-126 is the clearest, at 3.1--6.7\,$M_\odot$. (2) For orbits longer tha
 \texttt{nss\_masses} overstates companion masses about threefold. (3) A $G=8.3$ giant with $f(M)=4.7\,M_\odot$
 (Gaia DR4 1972851209762785664) is an LB-1-like impostor. (4) I refitted the per-CCD epoch astrometry of Gaia's
 11 tentative black-hole-mass dark lenses, transit by transit. Only Izanamisia (Gaia DR4 4511290951726598656) keeps
-a black-hole mass: $\theta_{\rm E}=4.65\pm0.50$~mas, stable when any one visit is left out, and with my parallax
-refit $M=5.1\,(4.4$--$5.9)\,M_\odot$ within ${\sim}1.9$~kpc, too heavy to hide as a star. It is the strongest
-isolated black-hole candidate in DR4, pending a check for blended light. Donnisia's Einstein radius rests on one
-three-day visit, Erebysia's is not reproduced by its own epoch data, and the other eight are below 3\,$M_\odot$
-or consistent with $\theta_{\rm E}=0$. (5) Across the catalogue, 74 Level-3 Einstein radii are unphysically
+a black-hole mass, independently confirming Kaczmarek et al.: its Einstein radius is stable when any one visit is
+left out, a joint photometric-astrometric fit shows that blended light could only raise its mass, and with both
+signs of $u_0$ $M=5.5\,(3.8$--$7.5)\,M_\odot$ at ${\sim}1$~kpc. The lens moves ${\sim}100$~km\,s$^{-1}$
+($\ge72$ at 97.7\%) faster than local disc stars, a hint of a natal kick. Donnisia's Einstein radius rests on one
+visit, Erebysia's is not reproduced by its own epoch data, and the other eight are below 3\,$M_\odot$ or
+consistent with $\theta_{\rm E}=0$. (5) Across the catalogue, 74 Level-3 Einstein radii are unphysically
 negative at ${>}5\sigma$, 70 of them in fits with $\chi^2/{\rm dof}\ge2$; such values should be treated as
 unconfirmed.
 \end{abstract}
@@ -271,7 +272,7 @@ out, in units of the full-data $\sigma$; ``clean'': along my no-blending paralla
 \toprule
 Lens & Level 3 & Gaia traj. & visit & clean ($n_{\rm s}$) & $\pi_{\rm E}$ & $M$ & Verdict \\
 \midrule
-Izanamisia & $4.71\pm0.36$ & $4.77\pm0.51$ & $0.6\sigma$ & $4.65\pm0.50$ (0) & 0.112 & 5.1 (4.4--5.9) & \textbf{survives} \\
+Izanamisia & $4.71\pm0.36$ & $4.77\pm0.51$ & $0.6\sigma$ & $4.65\pm0.50$ (0) & 0.112 & 5.1 (4.4--5.9)$^b$ & \textbf{survives} \\
 Donnisia   & $4.15\pm0.40$ & $4.21\pm0.71$ & $3.8\sigma$ & $-0.26\pm1.04$ (9) & 0.135 & 0.0 (0--1.6) & one visit \\
 Erebysia   & $5.20\pm0.69$ & $2.12\pm0.59$ & $1.7\sigma$ & $0.82\pm0.45$ (10) & 0.099 & 1.1 (0.2--1.8) & not reproduced \\
 Ereshkysia & $0.84\pm0.40$ & $1.07\pm0.42$ & $1.2\sigma$ & $0.92\pm0.39$ (1) & 0.045 & 2.2 (0.9--4.0) & NS/BH, weak \\
@@ -284,6 +285,7 @@ Oyasia     & $0.73\pm0.51$ & $0.25\pm0.48$ & $0.6\sigma$ & $-0.20\pm0.42$ (0) & 
 Tartarysia & $0.51\pm0.22$ & $0.44\pm0.23$ & $1.1\sigma$ & $0.03\pm0.17$ (1) & 0.34 & 0.02 (0--0.1) & $\theta_{\rm E}\approx0$ \\
 \midrule
 \multicolumn{8}{l}{$^a$ Free-blending fit, preferred by $\Delta\chi^2\approx42$; without blending $\pi_{\rm E}=0.050$ and $M=2.0\,(1.0$--$3.4)$.}\\
+\multicolumn{8}{l}{$^b$ No blending, $u_0<0$. With free blending and both signs of $u_0$: $5.5\,(3.8$--$7.5)$ (Section~\ref{sec:iza}).}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -292,16 +294,14 @@ Tartarysia & $0.51\pm0.22$ & $0.44\pm0.23$ & $1.1\sigma$ & $0.03\pm0.17$ (1) & 0
 ($\chi^2/{\rm dof}=1.15$), no transit is flagged or a photometric outlier, the lensing term improves $\chi^2$ by 86
 (${\sim}9\sigma$), and leaving out any one visit moves $\theta_{\rm E}$ by at most $0.6\sigma$ (4.55--5.06~mas). A
 Student-$t$ fit gives $4.83\pm0.48$~mas. My parallax fit to the G light curve ($\chi^2/{\rm dof}=1.09$,
-$t_{\rm E}=95$~d) gives $\pi_{\rm E}=0.112\,(0.099$--$0.124)$, so $M=5.1\,(4.4$--$5.9)\,M_\odot$ and
-$P(M>3\,M_\odot)>0.99$. Then $\pi_{\rm rel}=\theta_{\rm E}\pi_{\rm E}\approx0.52$~mas puts the lens within
-${\sim}1.9$~kpc ($l=47.5^\circ$, $b=+8.8^\circ$). A $5\,M_\odot$ main-sequence star (late B, $M_V\approx-1$; \citealt{PecautMamajek2013}) there would
-have $G\approx10$ before extinction, against a total baseline of $G=18.5$: it would need more than 8~mag of
-extinction to hide. The lens is therefore dark, and too heavy for a white dwarf or a neutron star. The caveat is
-blending: like Gaia's Level 2, the mass assumes all baseline light comes from the source, and the free-blending fit
-did not converge on the G data alone. Light from an unrelated star would change $t_{\rm E}$ and $\pi_{\rm E}$.
-Archival ground-based photometry of the 2016 event, if any exists, and high-resolution imaging would settle it. If they confirm it,
-Izanamisia would be the second isolated stellar-mass black hole with a measured mass, after OGLE-2011-BLG-0462
-\citep{Sahu2022,Lam2022}.
+$t_{\rm E}=95$~d) gives $\pi_{\rm E}=0.112\,(0.099$--$0.124)$ and $M=5.1\,(4.4$--$5.9)\,M_\odot$. Kaczmarek et
+al.\ (\citeyear{Kaczmarek2026}), in a joint photometric-astrometric analysis of the DR4 dark-lens candidates that
+appeared while this note was being revised, report $5.44^{+0.82}_{-0.70}\,M_\odot$ at
+$1.51^{+0.40}_{-0.29}$~kpc and call Izanamisia the second isolated black hole with a measured mass, after
+OGLE-2011-BLG-0462 \citep{Sahu2022,Lam2022}. The event is also in the DR3 microlensing catalogue
+\citep{Wyrzykowski2023}, as GaiaDR3-ULENS-197 \citep{Kaczmarek2026}. The transit-level tests here are an
+independent check of that result; Section~\ref{sec:iza} adds a blending test, the $u_0$ degeneracy and the lens's
+velocity.
 
 \paragraph{Donnisia.} Gaia's $4.15\pm0.40$~mas is reproduced along its trajectory ($4.21\pm0.71$~mas), but it
 depends on one visit: 23 of the 95 transits, taken over three days in 2018 November (HJD 2458445--2458448), at the
@@ -313,11 +313,71 @@ mass is not supported.
 \paragraph{Erebysia, Ereshkysia and the rest.} Erebysia's light curve is poorly fitted by any point-lens model
 ($\chi^2/{\rm dof}=19$), nine of its transits are multi-peaked, and its own epoch astrometry gives less than half
 of Gaia's Einstein radius. Ereshkysia's $\theta_{\rm E}$ is stable but only $2.2\sigma$, giving
-$M=2.2\,(0.9$--$4.0)\,M_\odot$: a neutron star or a light black hole, not a detection. Arawnisia's $\theta_{\rm E}$
+$M=2.2\,(0.9$--$4.0)\,M_\odot$ without blending: a neutron star or a light black hole, not a detection. It is the
+one lens whose mass the joint free-blending fit of Section~\ref{sec:iza} moves noticeably, to $M=4.5\,(0$--$9.2)\,M_\odot$ with $P(M>3\,M_\odot)=0.64$ (its $u_0<0$ solution gives $\theta_{\rm E}<0$), so it
+deserves a second look but is not a candidate on these data. Arawnisia's $\theta_{\rm E}$
 is robust, but its blended light-curve fit makes it a $0.15\,M_\odot$ lens, confirming the photometric refutation
 in Table~\ref{tab:lenses}. Yamisia's Level-3 value depends partly on one visit and falls to zero along my parallax
 trajectory, in line with \emph{Spitzer}. For the remaining five, $\theta_{\rm E}$ is
 consistent with zero, and $P(M>3\,M_\odot)\le0.01$.
+
+\subsection{Izanamisia: blending, the \texorpdfstring{$u_0$}{u0} degeneracy and a fast-moving black hole}\label{sec:iza}
+
+\paragraph{Joint fit with any blend.} Blending is the usual way a microlensing mass goes wrong: unlensed light
+changes $t_{\rm E}$ and $\pi_{\rm E}$, and the G light curve alone barely constrains it (a fit with the source
+contributing a fraction $f_{\rm s}=0.5$ of the baseline light is worse by only $\Delta\chi^2=3.7$). The astrometry
+does constrain it, because blended light dilutes the centroid shift by $g=f_{\rm s}A/(f_{\rm s}A+1-f_{\rm s})$ and
+changes its time dependence. I therefore fitted the G fluxes and the AL centroids together, with
+$F(t)=F_0[f_{\rm s}A(t)+1-f_{\rm s}]$ and an AL shift of the total-light centroid
+\begin{equation}
+\Delta x(t)=g(t)\,\theta_{\rm E}\,\frac{\boldsymbol{u}(t)}{u^2+2}+\boldsymbol{\Delta}\,[g(t)-f_{\rm s}],
+\end{equation}
+projected on the scan direction, where $\boldsymbol{\Delta}$ is the offset between the source and the blend. This
+covers any unlensed light at any position, the lens's own light included. $F_0$, the five astrometric parameters,
+$\theta_{\rm E}$ and $\boldsymbol{\Delta}$ are linear and profiled; $(t_0,u_0,t_{\rm E},\boldsymbol{\pi}_{\rm E},
+f_{\rm s}\in(0,1])$ are sampled with \texttt{emcee} \citep{ForemanMackey2013}, separately for $u_0<0$ and
+$u_0>0$, and the two are combined with Laplace-approximation evidences.
+
+\paragraph{Results.} The data want little blended light: $f_{\rm s}=0.91\,(0.80$--$0.98)$, with
+$f_{\rm s}>0.67$ at 97.7\%. That matches Gaia's Level-1 value, $f_{{\rm s},G}=1.00\pm0.06$, and
+Kaczmarek et al.'s 1.02, and the BP and RP epoch fluxes give $f_{\rm s}=0.83\pm0.14$ and $0.96\pm0.19$ along the
+same trajectory, so the event is achromatic. More importantly, every blend the data allow \emph{raises} the
+mass: blending lengthens $t_{\rm E}$, lowers $\pi_{\rm E}$ and, through $g$, raises $\theta_{\rm E}$. Blending
+cannot turn Izanamisia into a star-mass lens. What does matter is the sign of $u_0$, which the G photometry leaves
+almost open. The $u_0<0$ solution gives $\pi_{\rm E}=0.106\,(0.091$--$0.120)$,
+$\theta_{\rm E}=5.5\,(4.8$--$6.4)$~mas and $M=6.4\,(5.2$--$8.1)\,M_\odot$; the $u_0>0$ solution fits worse by
+$\Delta\chi^2=1.6$ and gives $\pi_{\rm E}=0.167\,(0.144$--$0.187)$ and $M=3.9\,(3.2$--$4.9)\,M_\odot$. With evidence
+weights 0.63 and 0.37,
+\begin{equation}
+M=5.5\,(3.8\text{--}7.5)\,M_\odot,\quad P(M>3\,M_\odot)=0.97,\quad P(M>2.5\,M_\odot)=0.99,
+\end{equation}
+in agreement with Kaczmarek et al. The no-blending, $u_0<0$ value in Table~\ref{tab:transits} is the upper branch;
+the $u_0>0$ branch is the main reason the mass is not more precise. Gaia DR5's longer astrometric baseline may help
+separate the two. The lens is dark: $\pi_{\rm rel}=\theta_{\rm E}\pi_{\rm E}=0.58$~mas ($u_0<0$) or 0.89~mas ($u_0>0$) puts it
+at $D_{\rm L}=1.03\,(0.82$--$1.30)$~kpc ($l=47.5^\circ$, $b=+8.8^\circ$). A $4\,M_\odot$ main-sequence star there
+(late B, $M_V\approx-0.5$; \citealt{PecautMamajek2013}) would be $G\approx10$ before extinction, against
+$G=18.5$ for the whole baseline and at most a third of that light from any blend.
+
+\paragraph{A fast-moving black hole.} The Einstein radius and timescale give a large relative proper motion,
+$\mu_{\rm rel}=\theta_{\rm E}/t_{\rm E}\approx20$~mas\,yr$^{-1}$ (18 heliocentric), directed along
+$\boldsymbol{\pi}_{\rm E}$. Adding the source's proper motion from Level 3, $(\mu_{\alpha*},\mu_\delta)=
+(-2.52,-7.69)$~mas\,yr$^{-1}$, gives the lens's own proper motion, about $(-20.5,-7)$~mas\,yr$^{-1}$, and with
+$D_{\rm L}=1/(\pi_{\rm rel}+\varpi_{\rm s})$ ($\varpi_{\rm s}=0.28\pm0.11$~mas) its tangential velocity. Against a
+star on a circular orbit at the same position (flat rotation curve, 236~km\,s$^{-1}$; \texttt{astropy}
+Galactocentric defaults), the lens's tangential peculiar velocity is
+\begin{equation}
+v_{\perp,{\rm pec}}=103\,(85\text{--}125)~{\rm km\,s^{-1}},\qquad v_{\perp,{\rm pec}}>72~{\rm km\,s^{-1}}\ \text{at 97.7\%},
+\end{equation}
+111 (97--132) and 88 (77--101)~km\,s$^{-1}$ in the two $u_0$ solutions. The result does not hinge on the
+direction of $\boldsymbol{\pi}_{\rm E}$: reversing it gives 90--110~km\,s$^{-1}$, because $\mu_{\rm rel}$ is four
+times larger than the source's own peculiar motion. That is several times the velocity dispersion of the thin
+disc ${\sim}150$~pc above the plane, and only the radial component is missing, so the full peculiar velocity can
+only be larger. Two readings fit: Izanamisia belongs to the thick disc or halo, or it received a natal kick of
+order 100~km\,s$^{-1}$ when it formed. The second would make it a rare direct constraint on
+the natal kick of a black hole that is not in a binary. Two cautions apply. The microlensing rate scales with
+$\mu_{\rm rel}$, so fast lenses are over-represented among detected events. And the velocity rests on a single
+Gaia-only event and on the source parallax. The lens's darkness can be tested directly: in about ten years it will
+be ${\sim}0.2''$ from the source, and high-resolution imaging that finds nothing there would confirm it.
 
 \subsection{When to trust a Level-3 Einstein radius}
 
@@ -344,10 +404,12 @@ companion of 3.1--6.7\,$M_\odot$ and deserves the solid label once a spectrum co
 quickly.
 \item Gaia DR4 1972851209762785664 is a bright LB-1/HR~6819-like impostor worth a spectrum.
 \item Of Gaia's eleven black-hole-range dark lenses, only Izanamisia keeps a black-hole mass after a
-transit-by-transit refit of its epoch astrometry: $M=5.1\,(4.4$--$5.9)\,M_\odot$, dark, within ${\sim}1.9$~kpc. It
-is the strongest isolated black-hole candidate in DR4 and needs ground-based photometry and high-resolution imaging
-to rule out blended light. Donnisia's Einstein radius rests on one visit, Erebysia's is not reproduced by its own
-data, and the other eight are below $3\,M_\odot$ or consistent with $\theta_{\rm E}=0$.
+transit-by-transit refit of its epoch astrometry, confirming Kaczmarek et al.\ (\citeyear{Kaczmarek2026}). A joint
+fit with any blend gives $M=5.5\,(3.8$--$7.5)\,M_\odot$ and $P(M>3\,M_\odot)=0.97$ at ${\sim}1$~kpc; blending can
+only raise the mass, and the remaining uncertainty is the sign of $u_0$. The lens moves ${\sim}100$~km\,s$^{-1}$
+relative to local disc stars, which points to a natal kick or a thick-disc or halo origin. Donnisia's Einstein
+radius rests on one visit, Erebysia's is not reproduced by its own data, and the other eight are below
+$3\,M_\odot$ or consistent with $\theta_{\rm E}=0$.
 \item Level-2 microlensing parallaxes need refitting before masses are quoted, and Level-3 Einstein radii need
 checking: a single contaminated scan or visit can produce an apparently significant $\theta_{\rm E}$
 (OGLE-2015-BLG-0142, Donnisia). Level-3 values with $\chi^2/{\rm dof}\ge2$ include unphysical negative values at
@@ -358,9 +420,10 @@ $1<f_{M,a}<2\,M_\odot$, the acceleration and spectroscopic-trend solutions, and 
 of the long-period orbits.
 
 \paragraph{Data availability.} All inputs are public \emph{Gaia} DR4 tables and epoch data. The epoch data of
-the eleven lenses are in \texttt{gaia-dr4-epoch/}.\\ Code and result tables are at
-\url{https://github.com/RajveerKapoor/space}, under \texttt{rk-3/blackhole/} (the transit-level test is
-\texttt{dr4\_ml\_lens\_scan.py}) and \texttt{rk-3/results/blackhole/dr4/}.
+the eleven lenses are in \texttt{gaia-dr4-epoch/} of the repository
+\url{https://github.com/RajveerKapoor/space},\\ which also holds the code, under \texttt{rk-3/blackhole/}, and the
+result tables, under \texttt{rk-3/results/blackhole/dr4/}. The transit-level test is \texttt{dr4\_ml\_lens\_scan.py};
+the joint fit and kinematics are \texttt{dr4\_ml\_astrojoint.py}.
 
 \paragraph{Acknowledgements.} This work has made use of data from the European Space Agency (ESA) mission
 \emph{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the \emph{Gaia} Data Processing and Analysis
@@ -381,6 +444,7 @@ Anthropic). The author is responsible for the content.
 \bibitem[Gaia DR4 documentation(2026)]{GaiaDR4doc} Gaia DR4 documentation 2026, Chapter on variability: microlensing (ESA/DPAC), \url{https://gea.esac.esa.int/archive/documentation/GDR4/}
 \bibitem[Gaia DR4 known issues(2026)]{GaiaDR4issues} Gaia DR4 known issues 2026, \url{https://www.cosmos.esa.int/web/gaia/dr4-known-issues}
 \bibitem[Gould(2000)]{Gould2000} Gould, A. 2000, ApJ, 542, 785
+\bibitem[Kaczmarek et al.(2026)]{Kaczmarek2026} Kaczmarek, Z., Wyrzykowski, {\L}., Wicker, M., Kruszy{\'n}ska, K., \& Rybicki, K.~A. 2026, arXiv:2612.06217
 \bibitem[Lam et al.(2022)]{Lam2022} Lam, C.~Y., Lu, J.~R., Udalski, A., et al. 2022, ApJL, 933, L23
 \bibitem[Liu et al.(2019)]{Liu2019} Liu, J., Zhang, H., Howard, A.~W., et al. 2019, Nature, 575, 618
 \bibitem[Pecaut \& Mamajek(2013)]{PecautMamajek2013} Pecaut, M.~J., \& Mamajek, E.~E. 2013, ApJS, 208, 9
@@ -388,6 +452,7 @@ Anthropic). The author is responsible for the content.
 \bibitem[Rivinius et al.(2020)]{Rivinius2020} Rivinius, Th., Baade, D., Hadrava, P., Heida, M., \& Klement, R. 2020, A\&A, 637, L3
 \bibitem[Sahu et al.(2022)]{Sahu2022} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2022, ApJ, 933, 83
 \bibitem[Shenar et al.(2020)]{Shenar2020} Shenar, T., Bodensteiner, J., Abdul-Masih, M., et al. 2020, A\&A, 639, L6
+\bibitem[Wyrzykowski et al.(2023)]{Wyrzykowski2023} Wyrzykowski, {\L}., Kruszy{\'n}ska, K., Rybicki, K.~A., et al. 2023, A\&A, 674, A23
 \end{thebibliography}
 
 \end{document}

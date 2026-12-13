@@ -2691,3 +2691,20 @@ interpretation therefore depends on them. KMTNet then provided image stamps of t
 - **Proposal 2** (AO imaging of the field) withdrawn.
 - **Lesson for DR4 Level-3 θE:** for faint sources in crowded fields, check leave-one-scan-out stability and the
   epoch photometry before using the catalogue value. Gaia's own tentative dark-lens list uses the same Level-3 values.
+
+## 53. 2026-12-13: Izanamisia with free blending, and the correction paper's orientation sentence
+
+- **Izanamisia, joint photometric + astrometric fit with any blend** (`blackhole/dr4_ml_astrojoint.py`, results in
+  `results/blackhole/dr4/microlensing/astrojoint/`). Blending is limited by the astrometry (fs 0.91, 0.80–0.98, for
+  u0<0) and can only raise the mass. Combining the two signs of u0 by evidence (0.63 on u0<0):
+  M = 5.5 (3.8–7.5) M☉, P(M>3) = 0.97, D_L ≈ 1.0 kpc. Achromatic in BP/RP. Independently confirms Kaczmarek et al.
+  2026 (arXiv:2612.06217), who found it first (5.44 M☉ at 1.51 kpc).
+- **Velocity:** ~100 km/s (≥72 at 97.7%) relative to a circular-orbit disc star at the lens position. A thick-disc
+  or halo orbit, or a natal kick of order 100 km/s; not proven.
+- **Ereshkysia** with free blending: M = 4.5 (0–9.2), P(M>3) = 0.64. Not a candidate.
+- **OGLE-2015-BLG-0142 epoch file** (from Instinct, `gaia-dr4-epoch/3-...h5`) reproduces the paper's θE exactly
+  (`blackhole/dr4_ml_ob150142_orient.py`, `OB150142_orientation.log`). Along Gaia's own trajectory the calibrated
+  orientation gives +3.05 ± 1.49 mas, matching Level 3 (2.73 ± 0.73); the mirror gives −3.05. So the paper's
+  quoted values are in Gaia's convention, not a choice favouring detection. The old sentence claiming that
+  marginalising over orientations makes θE consistent with zero was wrong and is replaced. Conclusions unchanged
+  (θE = 1.4 ± 1.0 mas without the 2018-10-01 scan, M < 6.1 M☉ at 95%).

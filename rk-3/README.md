@@ -229,8 +229,11 @@ Gaia's own lists, re-tested with DR4's epoch data:
 - **Microlensing.** Gaia's tentative black-hole-lens "Arawnisia" (1863548552693642496) is refuted: its photometry
   demands π_E ≈ 0.8, i.e. a ~0.13 M☉ lens. A transit-by-transit refit of all 11 black-hole-range lenses' epoch
   astrometry (`blackhole/dr4_ml_lens_scan.py`, results in `results/blackhole/dr4/microlensing/lens_scan/`) leaves
-  one: **"Izanamisia"** (4511290951726598656), θE = 4.65 ± 0.50 mas, M = 5.1 (4.4–5.9) M☉, dark, within ~1.9 kpc;
-  blended light still to be ruled out. "Donnisia"'s θE rests on one 3-day visit; "Erebysia"'s is not reproduced.
+  one: **"Izanamisia"** (4511290951726598656), independently confirming Kaczmarek et al. (2026, arXiv:2612.06217).
+  A joint photometry + astrometry fit with any blend (`blackhole/dr4_ml_astrojoint.py`) gives M = 5.5 (3.8–7.5) M☉,
+  P(M > 3) = 0.97, at ~1 kpc; blending can only raise the mass. The lens moves ~100 km/s (≥ 72 at 97.7%) faster than
+  local disc stars: a natal kick, or a thick-disc/halo origin. "Donnisia"'s θE rests on one 3-day visit; "Erebysia"'s
+  is not reproduced.
 - **Binaries.** All 8 solid Gaia black holes with RVs pass the RV test. Three "uncertain" candidates are
   disfavoured by their RVs, and three show a luminous companion. **Gaia-BHOI-126** (4050270953275933440) passes
   the dark-companion light test: its companion is ≥ 3.1 M☉ for any giant mass, and no single or twin normal star
