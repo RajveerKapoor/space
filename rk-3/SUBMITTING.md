@@ -23,7 +23,7 @@ KMTNet that used to be here are obsolete (the KMTNet email was sent; KMTNet's re
 
 ## 3. The Gaia DR4 note (`paper_dr4/dr4_bh_note.pdf`)
 
-Uses only public Gaia data and a published Spitzer parallax, so it can be posted directly: arXiv (astro-ph.SR, source
+Uses only public Gaia data (the 11 lenses' epoch files are in `gaia-dr4-epoch/`) and a published Spitzer parallax, so it can be posted directly: arXiv (astro-ph.SR, source
 in `paper_dr4/dist/`), then a journal such as *A&A* (research note), *MNRAS* or the Open Journal of Astrophysics.
 It now records the withdrawal of the OGLE-2015-BLG-0142 candidate.
 

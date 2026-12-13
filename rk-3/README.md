@@ -34,7 +34,7 @@ was **withdrawn on 2026-12-09**: its Gaia Einstein radius rests on one contamina
 |---|---|---|
 | OGLE-2015-BLG-0142 paper, **version 2 (correction, 2026-12-09)**: "The Gaia DR4 Einstein radius of OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 rests on one contaminated scan" (Gaia + KMTNet, including KMTNet's 2015 commissioning images) | [paper/paper_v2.pdf](paper/paper_v2.pdf); arXiv source [paper/dist/](paper/dist/) | replaces version 1, which claimed a ~5 M☉ black hole |
 | Planet paper: "Temperate planet candidates from a blind search of 166 000 M dwarfs in TESS full-frame images" | [paper_planets/hz_candidates.pdf](paper_planets/hz_candidates.pdf) | ready to submit to a journal |
-| Research note: Gaia DR4 black-hole candidates re-tested with epoch RVs and microlensing photometry | [paper_dr4/dr4_bh_note.pdf](paper_dr4/dr4_bh_note.pdf); arXiv source [paper_dr4/dist/](paper_dr4/dist/) | ready to post |
+| Research note: Gaia DR4 black-hole candidates re-tested with epoch RVs, photometry and astrometry | [paper_dr4/dr4_bh_note.pdf](paper_dr4/dr4_bh_note.pdf); arXiv source [paper_dr4/dist/](paper_dr4/dist/) | ready to post |
 | Observing proposals: HZ transits; AO imaging of the dark lens; spectra of Gaia-BHOI-126 and an LB-1-like impostor | [proposals/proposals.pdf](proposals/proposals.pdf) | drafts |
 | **Roadmap: from candidate to confirmed discovery** (TIC 30438054, GJ 3426) | [ROADMAP.md](ROADMAP.md) | start here |
 | Everything worth testing, in detail (incl. the Feb 11 NextAstro check) | [CHECKLIST.md](CHECKLIST.md) | reference |
@@ -227,7 +227,10 @@ tests.
 
 Gaia's own lists, re-tested with DR4's epoch data:
 - **Microlensing.** Gaia's tentative black-hole-lens "Arawnisia" (1863548552693642496) is refuted: its photometry
-  demands π_E ≈ 0.8, i.e. a ~0.13 M☉ lens. "Izanamisia" (5.2 M☉) and "Donnisia" (3.8 M☉) are supported.
+  demands π_E ≈ 0.8, i.e. a ~0.13 M☉ lens. A transit-by-transit refit of all 11 black-hole-range lenses' epoch
+  astrometry (`blackhole/dr4_ml_lens_scan.py`, results in `results/blackhole/dr4/microlensing/lens_scan/`) leaves
+  one: **"Izanamisia"** (4511290951726598656), θE = 4.65 ± 0.50 mas, M = 5.1 (4.4–5.9) M☉, dark, within ~1.9 kpc;
+  blended light still to be ruled out. "Donnisia"'s θE rests on one 3-day visit; "Erebysia"'s is not reproduced.
 - **Binaries.** All 8 solid Gaia black holes with RVs pass the RV test. Three "uncertain" candidates are
   disfavoured by their RVs, and three show a luminous companion. **Gaia-BHOI-126** (4050270953275933440) passes
   the dark-companion light test: its companion is ≥ 3.1 M☉ for any giant mass, and no single or twin normal star

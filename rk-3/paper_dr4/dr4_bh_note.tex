@@ -2,34 +2,30 @@
 \begin{document}
 
 \begin{center}
-{\Large\bfseries \emph{Gaia} DR4 black-hole candidates re-tested\\ with the DR4 epoch radial velocities and microlensing photometry}\\[10pt]
+{\Large\bfseries \emph{Gaia} DR4 black-hole candidates re-tested\\ with the DR4 epoch radial velocities, photometry and astrometry}\\[10pt]
 {\large Rajveer Kapoor}\\[2pt]
 {\small Independent researcher}\\[4pt]
-{\small December 2026 (revised December 9)}
+{\small December 2026 (revised December 13)}
 \end{center}
 
 \begin{abstract}
 \noindent
-\emph{Gaia} DR4 publishes 126 binary black-hole candidates, a mass catalogue for 4.35 million non-single stars,
-epoch radial velocities and 1\,360 microlensing events with astrometric Einstein radii. I used the epoch data to
-test the published candidates and to look for black holes outside them. (1) Of Gaia's black-hole table, all eight
-``solid'' black holes with RVS epochs pass a dark-companion test that compares the RV amplitude with the one the
-astrometric orbit predicts, and all 16 candidates Gaia refuted as inconsistent with the RVs fail it. The 18
-``uncertain'' candidates split: three are not supported by their RVs, three have luminous companions, and twelve
-are consistent with dark companions, nine of them with companion masses above 3\,$M_\odot$ for any primary mass.
-Gaia-BHOI-126 is the clearest: a $3.1$--$6.7\,M_\odot$ companion that supplies at most 10\% of the light, which
-rules out a single main-sequence star and disfavours a twin pair. (2) For astrometric orbits longer than the
-${\sim}1\,900$-day baseline, the \texttt{nss\_masses} companion masses are three times too high (median ratio
-0.36), so apparent new heavy dark companions there are mostly ordinary. (3) Forty-two heavy dark companions outside
-the table have RV-confirmed orbits, but all orbit luminous giants whose masses DR4 cannot pin down; at a primary
-mass of $0.9\,M_\odot$ their companions fall to 1.5--3.8\,$M_\odot$. (4) A G\,=\,8.3 giant with $f(M)=4.7\,M_\odot$
-(Gaia DR4 1972851209762785664) has a luminous but under-luminous companion, like the black-hole impostors LB-1 and
-HR~6819. (5) Of Gaia's 11 tentative black-hole-mass dark lenses, a refit of the \emph{Gaia} photometry refutes
-one (Arawnisia, $\sim$0.13\,$M_\odot$) and the published \emph{Spitzer} parallax refutes another (Yamisia,
-1.2--2.1\,$M_\odot$), while two (Izanamisia, Donnisia) are consistent with their catalogue masses. No new black hole
-was found. A candidate proposed in an earlier version of this work (OGLE-2015-BLG-0142) did not survive: its
-Level-3 Einstein radius rests on one contaminated \emph{Gaia} scan, so catalogue Einstein radii of faint sources need
-checking transit by transit.
+\emph{Gaia} DR4 publishes 126 binary black-hole candidates, masses for 4.35 million non-single stars, epoch radial
+velocities and astrometry, and 1\,360 microlensing events with astrometric Einstein radii. I used the epoch data to
+test the published candidates. (1) All eight ``solid'' black holes in Gaia's table with RVS epochs pass a
+dark-companion test that compares the RV amplitude with the one the astrometric orbit predicts, and all 16 that
+Gaia refuted fail it. Of the 18 ``uncertain'' candidates, twelve are consistent with dark companions;
+Gaia-BHOI-126 is the clearest, at 3.1--6.7\,$M_\odot$. (2) For orbits longer than the ${\sim}1\,900$-day baseline,
+\texttt{nss\_masses} overstates companion masses about threefold. (3) A $G=8.3$ giant with $f(M)=4.7\,M_\odot$
+(Gaia DR4 1972851209762785664) is an LB-1-like impostor. (4) I refitted the per-CCD epoch astrometry of Gaia's
+11 tentative black-hole-mass dark lenses, transit by transit. Only Izanamisia (Gaia DR4 4511290951726598656) keeps
+a black-hole mass: $\theta_{\rm E}=4.65\pm0.50$~mas, stable when any one visit is left out, and with my parallax
+refit $M=5.1\,(4.4$--$5.9)\,M_\odot$ within ${\sim}1.9$~kpc, too heavy to hide as a star. It is the strongest
+isolated black-hole candidate in DR4, pending a check for blended light. Donnisia's Einstein radius rests on one
+three-day visit, Erebysia's is not reproduced by its own epoch data, and the other eight are below 3\,$M_\odot$
+or consistent with $\theta_{\rm E}=0$. (5) Across the catalogue, 74 Level-3 Einstein radii are unphysically
+negative at ${>}5\sigma$, 70 of them in fits with $\chi^2/{\rm dof}\ge2$; such values should be treated as
+unconfirmed.
 \end{abstract}
 
 \section{Introduction}
@@ -220,7 +216,7 @@ Erebysia, Ereshkysia, Hadysia & & 4.4, 4.0, 4.0 & $\le1.6$ & consistent \\
 Izanamisia & 4511290951726598656 & 5.8 & 1.6 & consistent: $M=5.2\,(4.5$--$6.0)^a$ \\
 Donnisia & 4258874624245218304 & 3.4 & 0.0 & consistent: $M=3.8\,(3.3$--$4.3)^a$ \\
 \midrule
-\multicolumn{5}{l}{$^a$ With \emph{Gaia}'s Level-3 $\theta_{\rm E}$, not checked transit by transit (see text).}\\
+\multicolumn{5}{l}{$^a$ With \emph{Gaia}'s Level-3 $\theta_{\rm E}$; Section~\ref{sec:transits} checks it transit by transit (Donnisia fails).}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -234,8 +230,107 @@ tiny $\pi_{\rm E}$ implies 20--600\,$M_\odot$ all refit to ordinary lenses below
 required $\pi_{\rm E}/\sigma_{\pi_{\rm E}}>1$ and $G_0<19$. One event outside those cuts, OGLE-2015-BLG-0142 /
 KMT-2016-BLG-1369, looked like a $\sim5\,M_\odot$ dark lens in an earlier version of this work, but its Level-3
 $\theta_{\rm E}$ turned out to rest on a single contaminated scan (two transits that are outliers in both photometry
-and astrometry; companion note, version~2). The masses above that use Level-3 $\theta_{\rm E}$ (Izanamisia,
-Donnisia) carry the same caveat until their epoch astrometry is checked transit by transit.
+and astrometry; companion paper). Section~\ref{sec:transits} applies the same check to all eleven lenses.
+
+
+\subsection{Transit by transit: the Einstein radii of the eleven lenses}\label{sec:transits}
+
+\paragraph{Data and fit.} For each lens I used the DR4 per-CCD along-scan (AL) centroids and the G epoch
+photometry, as served by the Flatiron Institute's \emph{Gaia} DR4 mirror (Bhumi). CCDs not used by AGIS were
+dropped, the rest were averaged per field-of-view transit, and the AGIS source excess noise was added in quadrature.
+The model is the companion paper's: five astrometric parameters plus the centroid shift
+$\theta_{\rm E}\,\boldsymbol{u}/(u^2+2)$ projected on the scan direction, linear in $\theta_{\rm E}$ once the
+trajectory $\boldsymbol{u}(t)$ is fixed. A ``visit'' is a run of transits with no gap longer than 0.2~d (one to
+three days of consecutive scans in nearly the same direction).
+
+\paragraph{Validation and orientation.} Photometry alone leaves the orientation of the trajectory open, and the
+four mirror choices give different signed $\theta_{\rm E}$. Gaia's Level-3 values are signed (298 of 1\,360 are
+negative), so I fixed the orientation by refitting each lens along Gaia's own Level-2 trajectory and asking which
+choice reproduces Gaia's Level-3 values. One choice does, for ten of the eleven lenses ($\chi^2=12.8$ for 11
+values; the next best gives 16.9 and the other two 372 and 500). It is used throughout, so no orientation is
+chosen to favour a detection. My uncertainties, with the excess noise included, match Gaia's (median ratio 0.97).
+The exception is Erebysia: its own epoch data give $\theta_{\rm E}=2.12\pm0.59$~mas along Gaia's trajectory, not
+Gaia's $5.20\pm0.69$~mas, and Gaia's Level-3 fit to it has $\chi^2/{\rm dof}=24$.
+
+\paragraph{Tests.} For every lens I then (i) left out one visit at a time along Gaia's trajectory, (ii) refitted
+the G photometry with annual parallax (no blending, as Gaia's Level 2; free blending where the sampler converged)
+and refitted $\theta_{\rm E}$ along that trajectory, (iii) repeated that without ``suspect'' transits, those Gaia
+flags as blended or multi-peaked or whose G flux is a $>3\sigma$ outlier from the light-curve model (the
+OGLE-2015-BLG-0142 failure mode), and (iv) propagated the photometric posterior into
+$M=\theta_{\rm E}/(\kappa\pi_{\rm E})$, with negative $\theta_{\rm E}$ draws counted as $M=0$.
+Table~\ref{tab:transits} gives the results.
+
+\begin{table}[h]
+\centering\small
+\caption{Transit-level Einstein radii of Gaia DR4's eleven black-hole-range dark lenses. $\theta_{\rm E}$ in mas.
+``Gaia traj.'': along Gaia's Level-2 trajectory, all transits; ``visit'': the largest change when one visit is left
+out, in units of the full-data $\sigma$; ``clean'': along my no-blending parallax fit, without suspect transits
+($n_{\rm s}$ of them). $M$: median and 16--84th percentiles over my parallax posterior, $M_\odot$.}
+\label{tab:transits}
+\begin{tabular}{lrrrrrrl}
+\toprule
+Lens & Level 3 & Gaia traj. & visit & clean ($n_{\rm s}$) & $\pi_{\rm E}$ & $M$ & Verdict \\
+\midrule
+Izanamisia & $4.71\pm0.36$ & $4.77\pm0.51$ & $0.6\sigma$ & $4.65\pm0.50$ (0) & 0.112 & 5.1 (4.4--5.9) & \textbf{survives} \\
+Donnisia   & $4.15\pm0.40$ & $4.21\pm0.71$ & $3.8\sigma$ & $-0.26\pm1.04$ (9) & 0.135 & 0.0 (0--1.6) & one visit \\
+Erebysia   & $5.20\pm0.69$ & $2.12\pm0.59$ & $1.7\sigma$ & $0.82\pm0.45$ (10) & 0.099 & 1.1 (0.2--1.8) & not reproduced \\
+Ereshkysia & $0.84\pm0.40$ & $1.07\pm0.42$ & $1.2\sigma$ & $0.92\pm0.39$ (1) & 0.045 & 2.2 (0.9--4.0) & NS/BH, weak \\
+Arawnisia  & $0.82\pm0.18$ & $0.85\pm0.17$ & $1.3\sigma$ & $0.86\pm0.19$ (6) & 0.79$^a$ & 0.15 (0.11--0.18)$^a$ & refuted \\
+Yamisia    & $1.57\pm0.53$ & $1.71\pm0.50$ & $2.4\sigma$ & $0.06\pm0.44$ (1) & 0.47 & 0.04 (0--0.3) & refuted \\
+Tuonysia   & $1.15\pm0.83$ & $0.83\pm0.54$ & $1.9\sigma$ & $0.29\pm0.52$ (0) & 0.145 & 0.3 (0--0.8) & $\theta_{\rm E}\approx0$ \\
+Osirysia   & $0.88\pm0.43$ & $0.67\pm0.46$ & $0.7\sigma$ & $-0.98\pm0.57$ (2) & 0.67 & 0 (0--0) & $\theta_{\rm E}\approx0$ \\
+Hadysia    & $0.51\pm0.44$ & $0.24\pm0.42$ & $0.8\sigma$ & $-0.95\pm0.44$ (0) & 0.15 & 0 (0--0.6) & $\theta_{\rm E}\approx0$ \\
+Oyasia     & $0.73\pm0.51$ & $0.25\pm0.48$ & $0.6\sigma$ & $-0.20\pm0.42$ (0) & 0.053 & 0 (0--0.7) & $\theta_{\rm E}\approx0$ \\
+Tartarysia & $0.51\pm0.22$ & $0.44\pm0.23$ & $1.1\sigma$ & $0.03\pm0.17$ (1) & 0.34 & 0.02 (0--0.1) & $\theta_{\rm E}\approx0$ \\
+\midrule
+\multicolumn{8}{l}{$^a$ Free-blending fit, preferred by $\Delta\chi^2\approx42$; without blending $\pi_{\rm E}=0.050$ and $M=2.0\,(1.0$--$3.4)$.}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Izanamisia.} This is the one lens whose black-hole mass survives every test. Its Level-3 fit is good
+($\chi^2/{\rm dof}=1.15$), no transit is flagged or a photometric outlier, the lensing term improves $\chi^2$ by 86
+(${\sim}9\sigma$), and leaving out any one visit moves $\theta_{\rm E}$ by at most $0.6\sigma$ (4.55--5.06~mas). A
+Student-$t$ fit gives $4.83\pm0.48$~mas. My parallax fit to the G light curve ($\chi^2/{\rm dof}=1.09$,
+$t_{\rm E}=95$~d) gives $\pi_{\rm E}=0.112\,(0.099$--$0.124)$, so $M=5.1\,(4.4$--$5.9)\,M_\odot$ and
+$P(M>3\,M_\odot)>0.99$. Then $\pi_{\rm rel}=\theta_{\rm E}\pi_{\rm E}\approx0.52$~mas puts the lens within
+${\sim}1.9$~kpc ($l=47.5^\circ$, $b=+8.8^\circ$). A $5\,M_\odot$ main-sequence star (late B, $M_V\approx-1$; \citealt{PecautMamajek2013}) there would
+have $G\approx10$ before extinction, against a total baseline of $G=18.5$: it would need more than 8~mag of
+extinction to hide. The lens is therefore dark, and too heavy for a white dwarf or a neutron star. The caveat is
+blending: like Gaia's Level 2, the mass assumes all baseline light comes from the source, and the free-blending fit
+did not converge on the G data alone. Light from an unrelated star would change $t_{\rm E}$ and $\pi_{\rm E}$.
+Archival ground-based photometry of the 2016 event, if any exists, and high-resolution imaging would settle it. If they confirm it,
+Izanamisia would be the second isolated stellar-mass black hole with a measured mass, after OGLE-2011-BLG-0462
+\citep{Sahu2022,Lam2022}.
+
+\paragraph{Donnisia.} Gaia's $4.15\pm0.40$~mas is reproduced along its trajectory ($4.21\pm0.71$~mas), but it
+depends on one visit: 23 of the 95 transits, taken over three days in 2018 November (HJD 2458445--2458448), at the
+trajectory's largest predicted shift. Most of those transits lie above the five-parameter fit, by up to 3.4$\sigma$. Without them
+$\theta_{\rm E}=1.50\pm0.86$~mas. Along my parallax trajectory the all-transit value is $1.51\pm0.90$~mas and,
+without the nine suspect transits, $-0.26\pm1.04$~mas. Its Level-3 fit has $\chi^2/{\rm dof}=3.1$. The black-hole
+mass is not supported.
+
+\paragraph{Erebysia, Ereshkysia and the rest.} Erebysia's light curve is poorly fitted by any point-lens model
+($\chi^2/{\rm dof}=19$), nine of its transits are multi-peaked, and its own epoch astrometry gives less than half
+of Gaia's Einstein radius. Ereshkysia's $\theta_{\rm E}$ is stable but only $2.2\sigma$, giving
+$M=2.2\,(0.9$--$4.0)\,M_\odot$: a neutron star or a light black hole, not a detection. Arawnisia's $\theta_{\rm E}$
+is robust, but its blended light-curve fit makes it a $0.15\,M_\odot$ lens, confirming the photometric refutation
+in Table~\ref{tab:lenses}. Yamisia's Level-3 value depends partly on one visit and falls to zero along my parallax
+trajectory, in line with \emph{Spitzer}. For the remaining five, $\theta_{\rm E}$ is
+consistent with zero, and $P(M>3\,M_\odot)\le0.01$.
+
+\subsection{When to trust a Level-3 Einstein radius}
+
+An Einstein radius cannot be negative, so the catalogue's negative values measure how often a ``significant''
+Level-3 $\theta_{\rm E}$ is spurious. Of the 1\,276 events with a non-zero error, 245 have
+$\theta_{\rm E}/\sigma>5$ and 74 have $\theta_{\rm E}/\sigma<-5$. The negative tail comes almost entirely from
+poorly fitted events. Split by the Level-3 $\chi^2/{\rm dof}$, events below 2 have 42 values above $+5\sigma$
+and only 4 below $-5\sigma$. Events at 2 or above (574 of them) have 203 above and 70 below. Rescaling the errors
+by $\sqrt{\chi^2/{\rm dof}}$ does not fix this: 22 values remain below $-5\sigma$ against 55 above. The two lenses
+that failed here, Donnisia ($\chi^2/{\rm dof}=3.1$) and Erebysia (24), are on the wrong side of the cut, and
+Izanamisia (1.15) is on the right side. A practical rule follows: \emph{treat a Level-3 Einstein radius with
+$\chi^2/{\rm dof}\ge2$ as unconfirmed, and check any black-hole-mass lens by leaving out one visit at a time.} The
+test takes seconds per event with the code released here.
 
 \section{Summary}
 
@@ -248,24 +343,32 @@ companion of 3.1--6.7\,$M_\odot$ and deserves the solid label once a spectrum co
 \item A minimum-wobble test (RV-derived $a_1\sin i$ against RUWE and excess noise) disposes of RV-only claims
 quickly.
 \item Gaia DR4 1972851209762785664 is a bright LB-1/HR~6819-like impostor worth a spectrum.
-\item Two of Gaia's eleven black-hole-range dark lenses are not black holes; Level-2 microlensing parallaxes need
-refitting before masses are quoted.
-\item Level-3 Einstein radii also need checking: for a faint source in a crowded field a single contaminated scan
-can produce an apparently significant $\theta_{\rm E}$ (OGLE-2015-BLG-0142). A leave-one-scan-out test is cheap.
+\item Of Gaia's eleven black-hole-range dark lenses, only Izanamisia keeps a black-hole mass after a
+transit-by-transit refit of its epoch astrometry: $M=5.1\,(4.4$--$5.9)\,M_\odot$, dark, within ${\sim}1.9$~kpc. It
+is the strongest isolated black-hole candidate in DR4 and needs ground-based photometry and high-resolution imaging
+to rule out blended light. Donnisia's Einstein radius rests on one visit, Erebysia's is not reproduced by its own
+data, and the other eight are below $3\,M_\odot$ or consistent with $\theta_{\rm E}=0$.
+\item Level-2 microlensing parallaxes need refitting before masses are quoted, and Level-3 Einstein radii need
+checking: a single contaminated scan or visit can produce an apparently significant $\theta_{\rm E}$
+(OGLE-2015-BLG-0142, Donnisia). Level-3 values with $\chi^2/{\rm dof}\ge2$ include unphysical negative values at
+${>}5\sigma$ about a third as often as positive ones and should be treated as unconfirmed.
 \end{enumerate}
 Not done here, because the archive refused the queries on release week: astrometric orbits with
 $1<f_{M,a}<2\,M_\odot$, the acceleration and spectroscopic-trend solutions, and a bootstrap on the epoch astrometry
 of the long-period orbits.
 
-\paragraph{Data availability.} All inputs are public \emph{Gaia} DR4 tables and epoch data. Code and result
-tables are at \url{https://github.com/RajveerKapoor/space} under \texttt{rk-3/code/blackhole/} and
-\texttt{rk-3/results/blackhole/dr4/}.
+\paragraph{Data availability.} All inputs are public \emph{Gaia} DR4 tables and epoch data. The epoch data of
+the eleven lenses are in \texttt{gaia-dr4-epoch/}.\\ Code and result tables are at
+\url{https://github.com/RajveerKapoor/space}, under \texttt{rk-3/blackhole/} (the transit-level test is
+\texttt{dr4\_ml\_lens\_scan.py}) and \texttt{rk-3/results/blackhole/dr4/}.
 
 \paragraph{Acknowledgements.} This work has made use of data from the European Space Agency (ESA) mission
 \emph{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the \emph{Gaia} Data Processing and Analysis
 Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been
 provided by national institutions, in particular the institutions participating in the \emph{Gaia} Multilateral
-Agreement. The analysis software was developed with the assistance of an AI coding assistant (Claude,
+Agreement. This research has made use of Bhumi
+(\url{https://bhumi.flatironinstitute.org}), a web-based viewer for \emph{Gaia} data developed at the Flatiron
+Institute, and the institute's \emph{Gaia} DR4 mirror. The analysis software was developed with the assistance of an AI coding assistant (Claude,
 Anthropic). The author is responsible for the content.
 
 \begin{thebibliography}{99}
@@ -278,10 +381,12 @@ Anthropic). The author is responsible for the content.
 \bibitem[Gaia DR4 documentation(2026)]{GaiaDR4doc} Gaia DR4 documentation 2026, Chapter on variability: microlensing (ESA/DPAC), \url{https://gea.esac.esa.int/archive/documentation/GDR4/}
 \bibitem[Gaia DR4 known issues(2026)]{GaiaDR4issues} Gaia DR4 known issues 2026, \url{https://www.cosmos.esa.int/web/gaia/dr4-known-issues}
 \bibitem[Gould(2000)]{Gould2000} Gould, A. 2000, ApJ, 542, 785
+\bibitem[Lam et al.(2022)]{Lam2022} Lam, C.~Y., Lu, J.~R., Udalski, A., et al. 2022, ApJL, 933, L23
 \bibitem[Liu et al.(2019)]{Liu2019} Liu, J., Zhang, H., Howard, A.~W., et al. 2019, Nature, 575, 618
 \bibitem[Pecaut \& Mamajek(2013)]{PecautMamajek2013} Pecaut, M.~J., \& Mamajek, E.~E. 2013, ApJS, 208, 9
 \bibitem[Poleski et al.(2016)]{Poleski2016} Poleski, R., Zhu, W., Christie, G.~W., et al. 2016, ApJ, 823, 63
 \bibitem[Rivinius et al.(2020)]{Rivinius2020} Rivinius, Th., Baade, D., Hadrava, P., Heida, M., \& Klement, R. 2020, A\&A, 637, L3
+\bibitem[Sahu et al.(2022)]{Sahu2022} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2022, ApJ, 933, 83
 \bibitem[Shenar et al.(2020)]{Shenar2020} Shenar, T., Bodensteiner, J., Abdul-Masih, M., et al. 2020, A\&A, 639, L6
 \end{thebibliography}
 

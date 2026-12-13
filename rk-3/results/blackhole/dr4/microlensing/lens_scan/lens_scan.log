@@ -1,0 +1,130 @@
+Step 0: theta_E along Gaia's Level-2 trajectory, per convention, vs Gaia's signed Level-3 value (mas)
+  Tartarysia  L3 +0.51+-0.22 | (1, 1): -0.13+-0.21 (1, -1): -0.44+-0.23 (-1, 1): +0.13+-0.21 (-1, -1): +0.44+-0.23
+  Izanamisia  L3 +4.71+-0.36 | (1, 1): -3.35+-0.53 (1, -1): -4.77+-0.51 (-1, 1): +3.35+-0.53 (-1, -1): +4.77+-0.51
+  Tuonysia    L3 +1.15+-0.83 | (1, 1): -0.97+-0.59 (1, -1): -0.83+-0.54 (-1, 1): +0.97+-0.59 (-1, -1): +0.83+-0.54
+  Donnisia    L3 +4.15+-0.40 | (1, 1): -3.27+-0.86 (1, -1): -4.21+-0.71 (-1, 1): +3.27+-0.86 (-1, -1): +4.21+-0.71
+  Osirysia    L3 +0.88+-0.43 | (1, 1): -0.34+-0.52 (1, -1): -0.67+-0.46 (-1, 1): +0.34+-0.52 (-1, -1): +0.67+-0.46
+  Hadysia     L3 +0.51+-0.44 | (1, 1): -0.90+-0.58 (1, -1): -0.24+-0.42 (-1, 1): +0.90+-0.58 (-1, -1): +0.24+-0.42
+  Yamisia     L3 +1.57+-0.53 | (1, 1): -1.15+-0.46 (1, -1): -1.71+-0.50 (-1, 1): +1.15+-0.46 (-1, -1): +1.71+-0.50
+  Arawnisia   L3 +0.82+-0.18 | (1, 1): -0.94+-0.19 (1, -1): -0.85+-0.17 (-1, 1): +0.94+-0.19 (-1, -1): +0.85+-0.17
+  Erebysia    L3 +5.20+-0.69 | (1, 1): -2.61+-0.65 (1, -1): -2.12+-0.59 (-1, 1): +2.61+-0.65 (-1, -1): +2.12+-0.59
+  Ereshkysia  L3 +0.84+-0.40 | (1, 1): -0.54+-0.36 (1, -1): -1.07+-0.42 (-1, 1): +0.54+-0.36 (-1, -1): +1.07+-0.42
+  Oyasia      L3 +0.73+-0.51 | (1, 1): -0.18+-0.44 (1, -1): -0.25+-0.48 (-1, 1): +0.18+-0.44 (-1, -1): +0.25+-0.48
+  chi2 of agreement with Level 3: (1, 1): 371.9, (1, -1): 499.7, (-1, 1): 16.9, (-1, -1): 12.8  -> adopt (-1, -1)
+
+=== Tartarysia (Gaia DR4 4117363771228134400) ===
+60 transits in 29 scans; 5-parameter chi2 = 98.4/55; Gaia Level 3: theta_E = +0.515 +- 0.225 mas
+A. Gaia trajectory: theta_E +0.44 +- 0.23 (dchi2 3.7); leave-one-scan-out +0.18 to +0.56 (largest shift 1.1 sigma, scan at HJD 2457486.5); Student-t +0.43 +- 0.24
+B. G refit (noblend): n = 63, chi2/dof = 5.08, tE = 47.4 d, pi_E = 0.340 (0.190-0.737), fs = 1.00
+C. [noblend] my trajectory: theta_E +0.02 +- 0.17 (dchi2 0.0); without 1 suspect transits (blended 0, multipeak 0, G outliers 1) +0.03 +- 0.17; leave-one-scan-out -0.28 to +0.14 (largest shift 1.7 sigma)
+D. [noblend] all  : theta_E -0.18/+0.05/+0.29 mas, P(theta_E>0) 0.58; M 0.00/0.01/0.13 Msun, P(M>2) 0.00, P(M>3) 0.00
+D. [noblend] clean: theta_E -0.19/+0.07/+0.30 mas, P(theta_E>0) 0.64; M 0.00/0.02/0.12 Msun, P(M>2) 0.00, P(M>3) 0.00
+B. G refit (blend): n = 63, chi2/dof = 5.00, tE = 116.0 d, pi_E = 0.177 (0.106-0.398), fs = 0.01
+C. [blend] my trajectory: theta_E -0.17 +- 0.13 (dchi2 1.7); without 1 suspect transits (blended 0, multipeak 0, G outliers 1) -0.15 +- 0.13; leave-one-scan-out -0.27 to -0.06 (largest shift 0.8 sigma)
+D. [blend] all  : theta_E -0.36/-0.05/+0.24 mas, P(theta_E>0) 0.43; M 0.00/0.00/0.16 Msun, P(M>2) 0.00, P(M>3) 0.00
+D. [blend] clean: theta_E -0.35/-0.04/+0.21 mas, P(theta_E>0) 0.42; M 0.00/0.00/0.11 Msun, P(M>2) 0.00, P(M>3) 0.00
+
+=== Izanamisia (Gaia DR4 4511290951726598656) ===
+94 transits in 46 scans; 5-parameter chi2 = 142.2/89; Gaia Level 3: theta_E = +4.711 +- 0.359 mas
+A. Gaia trajectory: theta_E +4.77 +- 0.51 (dchi2 86.1); leave-one-scan-out +4.55 to +5.06 (largest shift 0.6 sigma, scan at HJD 2457551.5); Student-t +4.83 +- 0.48
+B. G refit (noblend): n = 99, chi2/dof = 1.09, tE = 95.2 d, pi_E = 0.112 (0.099-0.124), fs = 1.00
+C. [noblend] my trajectory: theta_E +4.65 +- 0.50 (dchi2 85.7); without 0 suspect transits (blended 0, multipeak 0, G outliers 0) +4.65 +- 0.50; leave-one-scan-out +4.44 to +4.94 (largest shift 0.6 sigma)
+D. [noblend] all  : theta_E +4.13/+4.64/+5.16 mas, P(theta_E>0) 1.00; M 4.40/5.10/5.99 Msun, P(M>2) 1.00, P(M>3) 1.00
+D. [noblend] clean: theta_E +4.09/+4.66/+5.12 mas, P(theta_E>0) 1.00; M 4.36/5.12/5.92 Msun, P(M>2) 1.00, P(M>3) 1.00
+B. G refit (blend): n = 99, chi2/dof = 1.04, tE = 24.1 d, pi_E = 0.881 (0.881-0.881), fs = 43.95  [chain stuck at a bound: not used]
+
+=== Tuonysia (Gaia DR4 4274948109837878528) ===
+60 transits in 28 scans; 5-parameter chi2 = 51.6/55; Gaia Level 3: theta_E = +1.151 +- 0.830 mas
+A. Gaia trajectory: theta_E +0.83 +- 0.54 (dchi2 2.4); leave-one-scan-out -0.19 to +1.07 (largest shift 1.9 sigma, scan at HJD 2458712.8); Student-t +0.60 +- 0.52
+B. G refit (noblend): n = 64, chi2/dof = 1.17, tE = 111.5 d, pi_E = 0.145 (0.106-0.186), fs = 1.00
+C. [noblend] my trajectory: theta_E +0.29 +- 0.52 (dchi2 0.3); without 0 suspect transits (blended 0, multipeak 0, G outliers 0) +0.29 +- 0.52; leave-one-scan-out -0.47 to +0.69 (largest shift 1.4 sigma)
+D. [noblend] all  : theta_E -0.31/+0.33/+0.93 mas, P(theta_E>0) 0.69; M 0.00/0.27/0.77 Msun, P(M>2) 0.01, P(M>3) 0.00
+D. [noblend] clean: theta_E -0.37/+0.35/+0.88 mas, P(theta_E>0) 0.69; M 0.00/0.28/0.77 Msun, P(M>2) 0.00, P(M>3) 0.00
+B. G refit (blend): n = 64, chi2/dof = 1.16, tE = 43.4 d, pi_E = 0.303 (0.303-0.303), fs = 28.81  [chain stuck at a bound: not used]
+
+=== Donnisia (Gaia DR4 4258874624245218304) ===
+95 transits in 33 scans; 5-parameter chi2 = 153.4/90; Gaia Level 3: theta_E = +4.152 +- 0.395 mas
+A. Gaia trajectory: theta_E +4.21 +- 0.71 (dchi2 35.7); leave-one-scan-out +1.50 to +4.64 (largest shift 3.8 sigma, scan at HJD 2458446.6); Student-t +3.99 +- 0.70
+B. G refit (noblend): n = 96, chi2/dof = 3.50, tE = 114.5 d, pi_E = 0.135 (0.123-0.146), fs = 1.00
+C. [noblend] my trajectory: theta_E +1.51 +- 0.90 (dchi2 2.8); without 9 suspect transits (blended 0, multipeak 1, G outliers 8) -0.26 +- 1.04; leave-one-scan-out +0.61 to +3.74 (largest shift 2.5 sigma)
+D. [noblend] all  : theta_E -0.54/+1.49/+3.07 mas, P(theta_E>0) 0.79; M 0.00/1.38/2.85 Msun, P(M>2) 0.34, P(M>3) 0.13
+D. [noblend] clean: theta_E -2.43/-0.31/+1.72 mas, P(theta_E>0) 0.46; M 0.00/0.00/1.61 Msun, P(M>2) 0.10, P(M>3) 0.03
+B. G refit (blend): n = 97, chi2/dof = 4.53, tE = 1248.6 d, pi_E = 0.035 (0.022-0.050), fs = 0.01
+C. [blend] my trajectory: theta_E -3.79 +- 3.20 (dchi2 1.4); without 8 suspect transits (blended 0, multipeak 1, G outliers 7) -8.11 +- 3.46; leave-one-scan-out -7.52 to +1.35 (largest shift 1.6 sigma)
+D. [blend] all  : theta_E -9.77/-3.71/+0.65 mas, P(theta_E>0) 0.18; M 0.00/0.00/2.21 Msun, P(M>2) 0.17, P(M>3) 0.16
+D. [blend] clean: theta_E -18.03/-7.44/-3.66 mas, P(theta_E>0) 0.04; M 0.00/0.00/0.00 Msun, P(M>2) 0.03, P(M>3) 0.03
+
+=== Osirysia (Gaia DR4 6727552728557265536) ===
+83 transits in 27 scans; 5-parameter chi2 = 90.0/78; Gaia Level 3: theta_E = +0.878 +- 0.428 mas
+A. Gaia trajectory: theta_E +0.67 +- 0.46 (dchi2 2.1); leave-one-scan-out +0.34 to +0.89 (largest shift 0.7 sigma, scan at HJD 2457134.2); Student-t +0.77 +- 0.46
+B. G refit (noblend): n = 89, chi2/dof = 1.35, tE = 70.3 d, pi_E = 0.674 (0.243-0.814), fs = 1.00
+C. [noblend] my trajectory: theta_E -0.73 +- 0.54 (dchi2 1.8); without 2 suspect transits (blended 0, multipeak 1, G outliers 1) -0.98 +- 0.57; leave-one-scan-out -1.03 to -0.36 (largest shift 0.7 sigma)
+D. [noblend] all  : theta_E -1.27/-0.70/-0.08 mas, P(theta_E>0) 0.13; M 0.00/0.00/0.00 Msun, P(M>2) 0.01, P(M>3) 0.01
+D. [noblend] clean: theta_E -1.57/-0.90/-0.35 mas, P(theta_E>0) 0.07; M 0.00/0.00/0.00 Msun, P(M>2) 0.01, P(M>3) 0.01
+B. G refit (blend): n = 89, chi2/dof = 1.32, tE = 98.0 d, pi_E = 0.477 (0.312-0.660), fs = 0.46
+C. [blend] my trajectory: theta_E -0.62 +- 0.50 (dchi2 1.5); without 1 suspect transits (blended 0, multipeak 1, G outliers 0) -0.65 +- 0.52; leave-one-scan-out -0.93 to -0.25 (largest shift 0.8 sigma)
+D. [blend] all  : theta_E -1.23/-0.63/-0.05 mas, P(theta_E>0) 0.13; M 0.00/0.00/0.00 Msun, P(M>2) 0.00, P(M>3) 0.00
+D. [blend] clean: theta_E -1.25/-0.62/-0.14 mas, P(theta_E>0) 0.12; M 0.00/0.00/0.00 Msun, P(M>2) 0.00, P(M>3) 0.00
+
+=== Hadysia (Gaia DR4 5961538886031060480) ===
+81 transits in 36 scans; 5-parameter chi2 = 71.3/76; Gaia Level 3: theta_E = +0.515 +- 0.435 mas
+A. Gaia trajectory: theta_E +0.24 +- 0.42 (dchi2 0.3); leave-one-scan-out +0.01 to +0.59 (largest shift 0.8 sigma, scan at HJD 2458059.6); Student-t +0.39 +- 0.41
+B. G refit (noblend): n = 84, chi2/dof = 0.90, tE = 86.7 d, pi_E = 0.148 (0.078-0.286), fs = 1.00
+C. [noblend] my trajectory: theta_E -0.95 +- 0.44 (dchi2 4.7); without 0 suspect transits (blended 0, multipeak 0, G outliers 0) -0.95 +- 0.44; leave-one-scan-out -1.11 to -0.47 (largest shift 1.1 sigma)
+D. [noblend] all  : theta_E -1.29/-0.68/+0.41 mas, P(theta_E>0) 0.23; M 0.00/0.00/0.42 Msun, P(M>2) 0.01, P(M>3) 0.01
+D. [noblend] clean: theta_E -1.32/-0.73/+0.56 mas, P(theta_E>0) 0.24; M 0.00/0.00/0.59 Msun, P(M>2) 0.03, P(M>3) 0.01
+B. G refit (blend): n = 84, chi2/dof = 0.90, tE = 94.9 d, pi_E = 0.180 (0.103-0.329), fs = 1.06
+C. [blend] my trajectory: theta_E -0.98 +- 0.45 (dchi2 4.8); without 0 suspect transits (blended 0, multipeak 0, G outliers 0) -0.98 +- 0.45; leave-one-scan-out -1.14 to -0.49 (largest shift 1.1 sigma)
+D. [blend] all  : theta_E -1.39/-0.84/-0.14 mas, P(theta_E>0) 0.13; M 0.00/0.00/0.00 Msun, P(M>2) 0.01, P(M>3) 0.01
+D. [blend] clean: theta_E -1.39/-0.86/-0.10 mas, P(theta_E>0) 0.14; M 0.00/0.00/0.00 Msun, P(M>2) 0.02, P(M>3) 0.00
+
+=== Yamisia (Gaia DR4 4048864055145726976) ===
+56 transits in 29 scans; 5-parameter chi2 = 86.4/51; Gaia Level 3: theta_E = +1.574 +- 0.530 mas
+A. Gaia trajectory: theta_E +1.71 +- 0.50 (dchi2 11.9); leave-one-scan-out +1.27 to +2.92 (largest shift 2.4 sigma, scan at HJD 2457132.5); Student-t +1.73 +- 0.48
+B. G refit (noblend): n = 61, chi2/dof = 2.64, tE = 58.2 d, pi_E = 0.474 (0.256-0.666), fs = 1.00
+C. [noblend] my trajectory: theta_E +0.07 +- 0.44 (dchi2 0.0); without 1 suspect transits (blended 0, multipeak 0, G outliers 1) +0.06 +- 0.44; leave-one-scan-out -3.02 to +0.52 (largest shift 7.0 sigma)
+D. [noblend] all  : theta_E -0.46/+0.19/+0.88 mas, P(theta_E>0) 0.60; M 0.00/0.05/0.28 Msun, P(M>2) 0.01, P(M>3) 0.00
+D. [noblend] clean: theta_E -0.45/+0.16/+0.84 mas, P(theta_E>0) 0.60; M 0.00/0.04/0.28 Msun, P(M>2) 0.00, P(M>3) 0.00
+B. G refit (blend): n = 61, chi2/dof = 2.58, tE = 14.2 d, pi_E = 2.231 (2.231-2.231), fs = 126.80  [chain stuck at a bound: not used]
+
+=== Arawnisia (Gaia DR4 1863548552693642496) ===
+118 transits in 54 scans; 5-parameter chi2 = 154.4/113; Gaia Level 3: theta_E = +0.825 +- 0.180 mas
+A. Gaia trajectory: theta_E +0.85 +- 0.17 (dchi2 24.1); leave-one-scan-out +0.69 to +1.07 (largest shift 1.3 sigma, scan at HJD 2458715.5); Student-t +0.85 +- 0.16
+B. G refit (noblend): n = 122, chi2/dof = 3.24, tE = 81.1 d, pi_E = 0.050 (0.035-0.066), fs = 1.00
+C. [noblend] my trajectory: theta_E +0.86 +- 0.19 (dchi2 19.8); without 6 suspect transits (blended 0, multipeak 0, G outliers 6) +0.86 +- 0.19; leave-one-scan-out +0.80 to +0.90 (largest shift 0.3 sigma)
+D. [noblend] all  : theta_E +0.45/+0.86/+1.13 mas, P(theta_E>0) 0.98; M 0.91/2.08/3.37 Msun, P(M>2) 0.52, P(M>3) 0.23
+D. [noblend] clean: theta_E +0.46/+0.85/+1.12 mas, P(theta_E>0) 0.97; M 0.99/2.02/3.44 Msun, P(M>2) 0.51, P(M>3) 0.23
+B. G refit (blend): n = 122, chi2/dof = 2.87, tE = 190.1 d, pi_E = 0.793 (0.730-0.855), fs = 0.73
+C. [blend] my trajectory: theta_E +0.99 +- 0.20 (dchi2 24.6); without 5 suspect transits (blended 0, multipeak 0, G outliers 5) +0.94 +- 0.20; leave-one-scan-out +0.81 to +1.13 (largest shift 0.9 sigma)
+D. [blend] all  : theta_E +0.78/+0.99/+1.22 mas, P(theta_E>0) 1.00; M 0.12/0.16/0.19 Msun, P(M>2) 0.00, P(M>3) 0.00
+D. [blend] clean: theta_E +0.73/+0.95/+1.14 mas, P(theta_E>0) 1.00; M 0.11/0.15/0.18 Msun, P(M>2) 0.00, P(M>3) 0.00
+
+=== Erebysia (Gaia DR4 5864390372320262144) ===
+91 transits in 47 scans; 5-parameter chi2 = 172.3/86; Gaia Level 3: theta_E = +5.201 +- 0.686 mas
+A. Gaia trajectory: theta_E +2.12 +- 0.59 (dchi2 12.8); leave-one-scan-out +1.11 to +2.53 (largest shift 1.7 sigma, scan at HJD 2457028.7); Student-t +2.38 +- 0.55
+B. G refit (noblend): n = 112, chi2/dof = 19.43, tE = 116.5 d, pi_E = 0.099 (0.092-0.105), fs = 1.00
+C. [noblend] my trajectory: theta_E +0.83 +- 0.44 (dchi2 3.6); without 10 suspect transits (blended 0, multipeak 9, G outliers 1) +0.82 +- 0.45; leave-one-scan-out +0.40 to +2.08 (largest shift 2.9 sigma)
+D. [noblend] all  : theta_E +0.25/+0.86/+1.51 mas, P(theta_E>0) 0.91; M 0.30/1.06/1.93 Msun, P(M>2) 0.13, P(M>3) 0.01
+D. [noblend] clean: theta_E +0.20/+0.90/+1.46 mas, P(theta_E>0) 0.91; M 0.23/1.12/1.83 Msun, P(M>2) 0.11, P(M>3) 0.01
+B. G refit (blend): n = 112, chi2/dof = 19.24, tE = 195.8 d, pi_E = 0.048 (0.039-0.057), fs = 0.34
+C. [blend] my trajectory: theta_E +0.67 +- 0.43 (dchi2 2.5); without 10 suspect transits (blended 0, multipeak 9, G outliers 1) +0.78 +- 0.45; leave-one-scan-out +0.52 to +1.59 (largest shift 2.2 sigma)
+D. [blend] all  : theta_E -0.07/+0.73/+1.43 mas, P(theta_E>0) 0.82; M 0.00/1.88/3.53 Msun, P(M>2) 0.47, P(M>3) 0.24
+D. [blend] clean: theta_E +0.02/+0.77/+1.52 mas, P(theta_E>0) 0.84; M 0.04/1.97/3.75 Msun, P(M>2) 0.49, P(M>3) 0.30
+
+=== Ereshkysia (Gaia DR4 5866151549352731648) ===
+148 transits in 65 scans; 5-parameter chi2 = 194.5/143; Gaia Level 3: theta_E = +0.836 +- 0.401 mas
+A. Gaia trajectory: theta_E +1.07 +- 0.42 (dchi2 6.4); leave-one-scan-out +0.74 to +1.56 (largest shift 1.2 sigma, scan at HJD 2457516.8); Student-t +1.20 +- 0.42
+B. G refit (noblend): n = 154, chi2/dof = 2.07, tE = 187.1 d, pi_E = 0.045 (0.030-0.060), fs = 1.00
+C. [noblend] my trajectory: theta_E +0.99 +- 0.39 (dchi2 6.5); without 1 suspect transits (blended 0, multipeak 0, G outliers 1) +0.92 +- 0.39; leave-one-scan-out +0.73 to +1.44 (largest shift 1.2 sigma)
+D. [noblend] all  : theta_E +0.41/+0.87/+1.38 mas, P(theta_E>0) 0.97; M 1.25/2.33/4.18 Msun, P(M>2) 0.61, P(M>3) 0.33
+D. [noblend] clean: theta_E +0.33/+0.86/+1.28 mas, P(theta_E>0) 0.95; M 0.89/2.24/4.04 Msun, P(M>2) 0.58, P(M>3) 0.34
+B. G refit (blend): n = 154, chi2/dof = 2.06, tE = 117.5 d, pi_E = 0.064 (0.064-0.064), fs = 6.07  [chain stuck at a bound: not used]
+
+=== Oyasia (Gaia DR4 4061907492762646912) ===
+78 transits in 30 scans; 5-parameter chi2 = 104.4/73; Gaia Level 3: theta_E = +0.729 +- 0.509 mas
+A. Gaia trajectory: theta_E +0.25 +- 0.48 (dchi2 0.3); leave-one-scan-out -0.04 to +0.51 (largest shift 0.6 sigma, scan at HJD 2457872.9); Student-t +0.11 +- 0.47
+B. G refit (noblend): n = 81, chi2/dof = 1.84, tE = 144.6 d, pi_E = 0.053 (0.034-0.076), fs = 1.00
+C. [noblend] my trajectory: theta_E -0.20 +- 0.42 (dchi2 0.2); without 0 suspect transits (blended 0, multipeak 0, G outliers 0) -0.20 +- 0.42; leave-one-scan-out -0.36 to +0.02 (largest shift 0.5 sigma)
+D. [noblend] all  : theta_E -0.69/-0.21/+0.40 mas, P(theta_E>0) 0.34; M 0.00/0.00/0.90 Msun, P(M>2) 0.04, P(M>3) 0.01
+D. [noblend] clean: theta_E -0.69/-0.19/+0.36 mas, P(theta_E>0) 0.36; M 0.00/0.00/0.74 Msun, P(M>2) 0.03, P(M>3) 0.01
+B. G refit (blend): n = 81, chi2/dof = 1.81, tE = 60.3 d, pi_E = 0.132 (0.132-0.132), fs = 21.02  [chain stuck at a bound: not used]
