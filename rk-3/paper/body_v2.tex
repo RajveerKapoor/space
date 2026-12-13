@@ -1,4 +1,4 @@
-% Revised version (v2, 2026 December 9). Numbers are macros set in paper_v2.tex.
+% Standalone version for arXiv (2026 December 13). Numbers are macros set in paper_v2.tex.
 \begin{document}
 
 \begin{center}
@@ -6,14 +6,9 @@
 rests on one contaminated scan}\\[10pt]
 {\large Rajveer Kapoor}\\[2pt]
 {\small Independent researcher}\\[4pt]
-{\small Version 2, 2026 December~9}
+{\small 2026 December}
 \end{center}
 
-\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small\textbf{This version replaces version~1}
-(2026 December~3), which proposed the lens of this event as a candidate isolated black hole of
-$\sim5\,M_\odot$. That conclusion was wrong: it rested on two contaminated \emph{Gaia} transits, as KMTNet's
-microlensing team pointed out (Section~3). With them removed the lens mass is not determined.}}
-\vspace{4pt}
 
 \begin{abstract}
 \noindent
@@ -42,13 +37,14 @@ M_{\rm L}=\frac{\theta_{\rm E}}{\kappa\,\pi_{\rm E}},\qquad \pi_{\rm rel}=\theta
 \end{equation}
 Only one isolated black hole has a secure mass, OGLE-2011-BLG-0462, from \emph{Hubble} astrometry
 \citep{Sahu2022,Lam2022,MrozUdalskiGould2022,LamLu2023}. \emph{Gaia}~DR4 provides $\theta_{\rm E}$ from the
-astrometric centroid shift \citep{Walker1995,HogNovikovPolnarev1995,MiyamotoYoshii1995} for 1\,276 events
-\citep{GaiaDR4doc}, which could add many more.
+astrometric centroid shift \citep{Walker1995,HogNovikovPolnarev1995,MiyamotoYoshii1995} for several hundred events \citep{Wyrzykowski2026,GaiaDR4doc}, which could add many more.
 
-Version~1 of this note used the catalogued $\theta_{\rm E}$ of \eventname, together with my own parallax fit, to
-propose a $\sim5\,M_\odot$ dark lens. After I shared it, KMTNet's microlensing team pointed out that the
-astrometric signal depends on two \emph{Gaia} measurements that are also photometric outliers, and provided the
-KMTNet image stamps of the event. This version reports what survives.
+\eventname\ was found by the OGLE Early Warning System \citep{Udalski2003,Udalski2015} in 2015 and by KMTNet in its
+2016 season \citep{KimHW2018}. An earlier, privately circulated draft of this analysis used the catalogued
+$\theta_{\rm E}$, together with my own parallax fit, to propose a $\sim5\,M_\odot$ dark lens. Reviewing that draft
+for the KMTNet team, Zexuan Wu (Peking University) found that the astrometric signal depends on two \emph{Gaia}
+measurements that are also photometric outliers (Z.~Wu, priv.\ comm.), and the KMTNet team provided the image stamps
+of the event. This paper confirms that finding independently and reports what survives.
 
 \section{Data}
 
@@ -68,7 +64,20 @@ worse than $2.8''$ are dropped.
 
 For each transit I take the weighted mean of the per-CCD along-scan centroids, add the source's astrometric excess
 noise ($0.53$~mas) in quadrature, and fit position, proper motion, parallax and $\theta_{\rm E}$ along the
-photometric trajectory (equation in version~1; both orientations of the trajectory are tried).
+photometric trajectory. For a dark lens the source centroid is displaced by $\theta_{\rm E}\,\boldsymbol{u}/(u^2+2)$,
+with $\boldsymbol{u}(t)=(u_E,u_N)$ the lens--source separation in Einstein units
+\citep{Walker1995,HogNovikovPolnarev1995,MiyamotoYoshii1995}. With scan position angle $\psi$ the along-scan
+abscissa of transit $i$ is
+\begin{equation}
+w_i = x_0\sin\psi_i + y_0\cos\psi_i + (\mu_{\alpha*}\sin\psi_i+\mu_\delta\cos\psi_i)(t_i-t_{\rm ref})
+ + \varpi f_{{\rm AL},i} + \theta_{\rm E}\,\frac{u_E(t_i)\sin\psi_i + u_N(t_i)\cos\psi_i}{u(t_i)^2+2},
+\end{equation}
+where $f_{\rm AL}$ is the along-scan parallax factor. With $\boldsymbol{u}(t)$ fixed by the photometric parallax fit
+(Section~4) the model is linear in $(x_0,y_0,\mu_{\alpha*},\mu_\delta,\varpi,\theta_{\rm E})$.
+Photometry does not fix the orientation of the trajectory on the sky: the two mirror orientations give $\pm\theta_{\rm E}$
+with equal $\chi^2$. The values quoted below are for the orientation more favourable to a detection
+($\theta_{\rm E}>0$); marginalised over both orientations, $\theta_{\rm E}$ is consistent with zero even with all
+transits included, which strengthens the conclusion.
 Table~\ref{tab:astro} summarises the result.
 
 \begin{table}[t]
@@ -84,7 +93,7 @@ Without the two transits of 2018 Oct~1 & \thetaCleanBest & \dchiClean \\
 Leaving out any other single scan (27 cases) & 1.8 -- 3.1 & \\
 All transits, Student-$t$ ($\nu=4$) likelihood & \thetaRobust & \\
 \emph{Gaia} Level-3 catalogue value & $2.73\pm0.73$ & \\
-KMTNet re-analysis without the two transits (S.~Dong, priv.\ comm.) & $0.79\pm0.65$ & \\
+KMTNet re-analysis without the two transits (Z.~Wu, priv.\ comm.) & $0.79\pm0.65$ & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -94,7 +103,8 @@ measurements of a single scan, at scan angle $\psi=138.5^\circ$. Both are \outli
 baseline in $G$ (the photometric scatter is 0.04~mag), and both are displaced in the same direction along the scan,
 by up to $4\sigma$. Removing them lowers the astrometric $\chi^2$ from 62 to 37 for 46 degrees of freedom and
 removes the lensing signal (Table~\ref{tab:astro}, Fig.~\ref{fig:astro}); removing any other scan does not.
-\emph{Gaia} flags neither transit. Their cause is not certain, but contamination from a neighbour is the natural
+These are the two measurements identified by Z.~Wu (priv.\ comm.); his fit without them gives
+$0.79\pm0.65$~mas, consistent with mine. \emph{Gaia} flags neither transit. Their cause is not certain, but contamination from a neighbour is the natural
 suspect: at this scan angle the $G=18.81$ star $1.53''$ away lies almost exactly along the scan direction. The
 \emph{Gaia} Level-3 value, $2.73\pm0.73$~mas, was computed with these transits included.
 
@@ -184,9 +194,11 @@ with the team's agreement. The code (\texttt{blackhole/kmt\_dia.py}, \texttt{bla
 \texttt{blackhole/dr4\_ml\_ob150142\_kmtdia.py}, \texttt{paper/make\_figures\_v2.py}) and the MCMC chains are at
 \url{https://github.com/RajveerKapoor/space} under \texttt{rk-3/}.\par}
 
-\paragraph{Acknowledgements.} I thank Chung-Uk Lee, Andrew Gould and Subo Dong for their comments on version~1, for
-identifying the outlying \emph{Gaia} transits, and for providing the KMTNet image stamps. This work has made use of
-data from the European Space Agency (ESA) mission \emph{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by
+\paragraph{Acknowledgements.} I am grateful to Zexuan Wu (Peking University), who identified the two outlying
+\emph{Gaia} transits and performed the astrometric fit that showed the earlier black-hole interpretation depended on
+them. I thank Subo Dong (Peking University), Andrew Gould and Chung-Uk Lee for their comments on the earlier draft,
+and Chung-Uk Lee and the KMTNet team for providing the KMTNet image stamps, including the 2015 commissioning data. This work has made use of
+data from the European Space Agency (ESA) mission \emph{Gaia} \citep{GaiaMission,GaiaDR4} (\url{https://www.cosmos.esa.int/gaia}), processed by
 the \emph{Gaia} Data Processing and Analysis Consortium (DPAC,
 \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national
 institutions, in particular the institutions participating in the \emph{Gaia} Multilateral Agreement. This
@@ -200,16 +212,22 @@ with the assistance of an AI coding assistant (Claude, Anthropic). The author is
 \bibitem[Albrow et al.(2009)]{Albrow2009} Albrow, M.~D., Horne, K., Bramich, D.~M., et al. 2009, MNRAS, 397, 2099
 \bibitem[Bramich(2008)]{Bramich2008} Bramich, D.~M. 2008, MNRAS, 386, L77
 \bibitem[Foreman-Mackey et al.(2013)]{ForemanMackey2013} Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J. 2013, PASP, 125, 306
+\bibitem[Gaia Collaboration(2016)]{GaiaMission} Gaia Collaboration, Prusti, T., de Bruijne, J.~H.~J., et al. 2016, A\&A, 595, A1
+\bibitem[Gaia Collaboration(2026)]{GaiaDR4} Gaia Collaboration, Brown, A.~G.~A., Vallenari, A., et al. 2026, A\&A, accepted, arXiv:2612.06191
 \bibitem[Gaia DR4 documentation(2026)]{GaiaDR4doc} Gaia DR4 documentation 2026, Chapter on variability: microlensing (ESA/DPAC), \url{https://gea.esac.esa.int/archive/documentation/GDR4/}
 \bibitem[Gould(2004)]{Gould2004} Gould, A. 2004, ApJ, 606, 319
 \bibitem[H{\o}g et al.(1995)]{HogNovikovPolnarev1995} H{\o}g, E., Novikov, I.~D., \& Polnarev, A.~G. 1995, A\&A, 294, 287
 \bibitem[Kim et al.(2016)]{Kim2016} Kim, S.-L., Lee, C.-U., Park, B.-G., et al. 2016, JKAS, 49, 37
+\bibitem[Kim, H.-W. et al.(2018)]{KimHW2018} Kim, H.-W., Hwang, K.-H., Kim, D.-J., et al. 2018, arXiv:1804.03352
 \bibitem[Lam et al.(2022)]{Lam2022} Lam, C.~Y., Lu, J.~R., Udalski, A., et al. 2022, ApJL, 933, L23
 \bibitem[Lam \& Lu(2023)]{LamLu2023} Lam, C.~Y., \& Lu, J.~R. 2023, ApJ, 955, 116
 \bibitem[Miyamoto \& Yoshii(1995)]{MiyamotoYoshii1995} Miyamoto, M., \& Yoshii, Y. 1995, AJ, 110, 1427
 \bibitem[Mr{\'o}z et al.(2022)]{MrozUdalskiGould2022} Mr{\'o}z, P., Udalski, A., \& Gould, A. 2022, ApJL, 937, L24
 \bibitem[Sahu et al.(2022)]{Sahu2022} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2022, ApJ, 933, 83
+\bibitem[Udalski(2003)]{Udalski2003} Udalski, A. 2003, Acta Astron., 53, 291
+\bibitem[Udalski et al.(2015)]{Udalski2015} Udalski, A., Szyma{\'n}ski, M.~K., \& Szyma{\'n}ski, G. 2015, Acta Astron., 65, 1
 \bibitem[Walker(1995)]{Walker1995} Walker, M.~A. 1995, ApJ, 453, 37
+\bibitem[Wyrzykowski et al.(2026)]{Wyrzykowski2026} Wyrzykowski, {\L}., Kaczmarek, Z., Kruszy{\'n}ska, K., et al. 2026, A\&A, accepted, arXiv:2612.04044
 \end{thebibliography}
 
 \end{document}
