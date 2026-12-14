@@ -44,8 +44,11 @@ sign convention of the published Einstein radii θE.
     OGLE and ASAS-SN photometry (Kruszyńska et al. 2024) agrees.
   - M = 1.6–1.9 M☉ (68%: 1.3–2.2) at 1.6 kpc. A main-sequence lens would be brighter than the whole blend, so the
     lens is dark (P(dark, M > 1.4 M☉) = 0.84).
-  - It is a candidate isolated neutron star. A very close binary of two K dwarfs is the one alternative the lens
-    light cannot exclude.
+  - With the extinction measured from Gaia field stars, a single main-sequence lens is allowed in only 3–5 % of
+    the posterior. There is no pulsar, γ-ray or X-ray counterpart (L_X ≲ 2 × 10³¹ erg/s).
+  - It is a neutron-star candidate, not a confirmed one. Its transverse velocity, 39 km/s, is low for a neutron
+    star: birth kicks give speeds this low only 1–7 % of the time. A close binary of two K dwarfs, with an orbital
+    period under ~50 days, is not excluded.
 - **Gaia alerts with ground-based parallaxes (Wicker et al. 2026).**
   - Gaia18bmt's ground-based π_E ≈ 0.03 would make it a 2.8 M☉ lens. But Gaia's own light curve rejects that
     trajectory (Δχ² = 75–81) and gives 0.4 M☉. This is unresolved, so it is not a remnant candidate.

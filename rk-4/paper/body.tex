@@ -36,8 +36,10 @@ trajectories, so their published masses are not measurements.
 \textbf{(v)} The catalogue missed a dark lens of neutron-star mass. In GaiaDR3-ULENS-023 the deflection is detected at
 $\nsZ\sigma$, exactly along the trajectory. Once the source blending that the catalogue's parallax model omits is
 included, the light curve gives $\pi_{\rm E}=0.15$--$0.17$, and so does an independent ground-based fit. The lens
-therefore has $M=1.6$--$1.9\,M_\odot$ ($68\%$ range $1.3$--$2.2$) at $1.6$~kpc. It is too faint to be a
-main-sequence star, which makes it a candidate isolated neutron star.
+therefore has $M=1.6$--$1.9\,M_\odot$ ($68\%$ range $1.3$--$2.2$) at $1.6$~kpc. It is too faint to be a single
+main-sequence star and has no X-ray, $\gamma$-ray or pulsar counterpart. It is a neutron-star candidate. Its low
+transverse velocity ($\nsVpecP$~km~s$^{-1}$) would require a weak natal kick, and a close binary of two K dwarfs is
+not yet excluded.
 \textbf{(vi)} The same tests explain my earlier, withdrawn claim of a $\sim5\,M_\odot$ black hole in
 OGLE-2015-BLG-0142, whose signal came from one contaminated scan.
 The verified catalogue, the per-event tests for every event, and the code are public.
@@ -381,16 +383,38 @@ A main-sequence lens of this mass would have $G\approx\nsGlensP$--$\nsGlensM$ ev
 \nsPMSP--\nsPMSM\ of the posterior allows a luminous lens. The probability that the lens is dark and heavier than
 $1.4\,M_\odot$ is \nsPdark.
 
-\paragraph{What it can be.} A dark lens of $1.3$--$2.2\,M_\odot$ is most naturally a neutron star. A massive white
-dwarf fits only the low-mass end of the posterior. The lens light alone cannot exclude one alternative, an
-unresolved binary of two similar K dwarfs. Such a binary would be faint enough in \nsPbinP--\nsPbinM\ of the
-posterior. At $u_0=0.03$, however, a binary lens perturbs the peak unless its separation is below
-$\sim0.1\,\theta_{\rm E}$ ($\sim0.3$~au). The \emph{Gaia} point taken 0.7~d after the peak, at a magnification
-of 33, matches the single-lens model to $0.8\sigma$, and the ground-based light curve also fits a single lens
-\citep{Kruszynska2024}. GaiaDR3-ULENS-023 is therefore a candidate isolated neutron star with a measured mass. To my
-knowledge, no isolated neutron star has yet had its mass measured by astrometric microlensing. A densely sampled
-light curve of the 2016 peak would rule a close binary in or out, and DR5 would add five more years of epoch
-astrometry.
+\paragraph{The dust in front of the lens.} The limit above puts all the dust of the sightline in front of the
+lens. The \emph{Gaia}~DR3 stars within $6'$ measure less. At the lens distance the 84th percentile of their GSP-Phot
+extinctions \citep{Andrae2023} is $A_G=\nsALfP$ (distances from parallaxes where $\varpi/\sigma_\varpi>5$; the
+profile is forced to rise with distance). With this extinction a single main-sequence lens is allowed in only
+\nsPMSfP--\nsPMSfM\ of the posterior.
+
+\paragraph{No counterpart.} No radio pulsar \citep{Manchester2005}, no \emph{Fermi} source \citep{Abdollahi2022},
+and no \emph{Chandra}, \emph{XMM-Newton} or \emph{Swift} X-ray source lies within $15'$ of the event. The nearest
+eRASS1 source \citep{Merloni2024} is $143''$ away. At 1.6~kpc the eRASS1 sensitivity
+($\approx5\times10^{-14}$~erg~s$^{-1}$~cm$^{-2}$) means $L_X\lesssim2\times10^{31}$~erg~s$^{-1}$. That excludes an
+accreting compact object or a young, hot neutron star. An old, cold neutron star would not be seen.
+
+\paragraph{What it can be.} A dark lens of $1.3$--$2.2\,M_\odot$ is most naturally a neutron star. A single white
+dwarf fits only the low-mass end of the posterior. Two findings call for caution. First, the lens moves slowly. The
+relative proper motion (direction of $\boldsymbol{\pi}_{\rm E}$, size $\theta_{\rm E}/t_{\rm E}$, converted to the
+heliocentric frame) plus the DR4 proper motion of the source gives the motion of the lens. Relative to a circular
+Galactic orbit at $D_{\rm L}$ its transverse velocity is $\nsVpecP$~km~s$^{-1}$ (68\% range \nsVpecRange). The same
+calculation for the source gives 8~km~s$^{-1}$, as it should for a disc star. Projected on the sky, the neutron-star
+birth kicks of \citet{Hobbs2005} and \citet{Verbunt2017} give speeds this low in only \nsKickHP\% and \nsKickVP\% of
+cases. Disc stars and white dwarfs move like this routinely, so the velocity alone favours them by factors of
+\nsLRVP--\nsLRHP. If the lens is a neutron star, its kick was weak. Second, an unresolved binary of two similar K
+dwarfs is faint enough in \nsPbinfP--\nsPbinfM\ of the posterior, even with the measured extinction. At $u_0=0.03$,
+however, a binary lens perturbs the peak unless its separation is below $\sim0.1\,\theta_{\rm E}$ ($\sim0.3$~au,
+orbital period $\lesssim50$~d). The \emph{Gaia} point taken 0.7~d after the peak, at a magnification of 33, matches
+the single-lens model to $0.8\sigma$, and the ground-based light curve also fits a single lens
+\citep{Kruszynska2024}. Only a few per cent of K dwarfs have a near-equal companion on such an orbit. A close pair of
+white dwarfs with a combined mass above the Chandrasekhar limit would be a rarer third option.
+GaiaDR3-ULENS-023 is therefore a dark lens of neutron-star mass, but its nature is not settled. Neutron-star masses
+have so far been measured only in binaries \citep{Kaczmarek2026}. If this lens is a neutron star, it is the first
+isolated one with a measured mass. Three observations would settle it. A densely sampled light curve of the 2016 peak
+would test a close binary. Adaptive-optics imaging, once lens and source have separated (at $\approx4.5$~mas~yr$^{-1}$),
+would detect or exclude a luminous lens within about a decade. DR5 will add five more years of epoch astrometry.
 
 \paragraph{\emph{Gaia} alerts with ground-based parallaxes.} \citet{Wicker2026} fitted ground-based and \emph{Gaia}
 light curves of 56 \emph{Gaia} Science Alerts events. They named Gaia17bdk, Gaia18bmt, Gaia18cik and Gaia18dif as
@@ -491,9 +515,12 @@ for every event, and \path{rk-4/results/error_calibration.json} has $k(G)$.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1pt}\small
+\bibitem[Abdollahi et al.(2022)]{Abdollahi2022} Abdollahi, S., Acero, F., Baldini, L., et al. 2022, ApJS, 260, 53
+\bibitem[Andrae et al.(2023)]{Andrae2023} Andrae, R., Fouesneau, M., Sordo, R., et al. 2023, A\&A, 674, A27
 \bibitem[Foreman-Mackey et al.(2013)]{ForemanMackey2013} Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J. 2013, PASP, 125, 306
 \bibitem[Gaia Collaboration(2026)]{GaiaDR4} Gaia Collaboration 2026, \emph{Gaia} Data Release 4: summary of the contents (ESA/DPAC)
 \bibitem[Gould(2004)]{Gould2004} Gould, A. 2004, ApJ, 606, 319
+\bibitem[Hobbs et al.(2005)]{Hobbs2005} Hobbs, G., Lorimer, D.~R., Lyne, A.~G., \& Kramer, M. 2005, MNRAS, 360, 974
 \bibitem[Howil et al.(2025)]{Howil2025} Howil, K., Wyrzykowski, {\L}., Kruszy{\'n}ska, K., et al. 2025, A\&A, 694, A94
 \bibitem[H{\o}g et al.(1995)]{HogNovikovPolnarev1995} H{\o}g, E., Novikov, I.~D., \& Polnarev, A.~G. 1995, A\&A, 294, 287
 \bibitem[Kaczmarek et al.(2026)]{Kaczmarek2026} Kaczmarek, Z., et al. 2026, arXiv:2612.06217
@@ -501,8 +528,10 @@ for every event, and \path{rk-4/results/error_calibration.json} has $k(G)$.
 \bibitem[Kruszy{\'n}ska et al.(2024)]{Kruszynska2024} Kruszy{\'n}ska, K., Wyrzykowski, {\L}., Rybicki, K.~A., et al. 2024, A\&A, 692, A28
 \bibitem[Lam et al.(2022)]{Lam2022} Lam, C.~Y., Lu, J.~R., Udalski, A., et al. 2022, ApJL, 933, L23
 \bibitem[Lam \& Lu(2023)]{LamLu2023} Lam, C.~Y., \& Lu, J.~R. 2023, ApJ, 955, 116
+\bibitem[Manchester et al.(2005)]{Manchester2005} Manchester, R.~N., Hobbs, G.~B., Teoh, A., \& Hobbs, M. 2005, AJ, 129, 1993
 \bibitem[Masci et al.(2019)]{Masci2019} Masci, F.~J., Laher, R.~R., Rusholme, B., et al. 2019, PASP, 131, 018003
 \bibitem[McGill et al.(2023)]{McGill2023} McGill, P., Anderson, J., Casertano, S., et al. 2023, MNRAS, 520, 259
+\bibitem[Merloni et al.(2024)]{Merloni2024} Merloni, A., Lamer, G., Liu, T., et al. 2024, A\&A, 682, A34
 \bibitem[Miyamoto \& Yoshii(1995)]{MiyamotoYoshii1995} Miyamoto, M., \& Yoshii, Y. 1995, AJ, 110, 1427
 \bibitem[Mr{\'o}z et al.(2022)]{MrozUdalskiGould2022} Mr{\'o}z, P., Udalski, A., \& Gould, A. 2022, ApJL, 937, L24
 \bibitem[Olejak et al.(2026)]{Olejak2026} Olejak, A., Wyrzykowski, {\L}., \& Pucek, M. 2026, arXiv:2612.11908
@@ -510,6 +539,7 @@ for every event, and \path{rk-4/results/error_calibration.json} has $k(G)$.
 \bibitem[Sahu et al.(2017)]{Sahu2017} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2017, Science, 356, 1046
 \bibitem[Sahu et al.(2022)]{Sahu2022} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2022, ApJ, 933, 83
 \bibitem[Schlegel et al.(1998)]{SFD1998} Schlegel, D.~J., Finkbeiner, D.~P., \& Davis, M. 1998, ApJ, 500, 525
+\bibitem[Verbunt et al.(2017)]{Verbunt2017} Verbunt, F., Igoshev, A., \& Cator, E. 2017, A\&A, 608, A57
 \bibitem[Walker(1995)]{Walker1995} Walker, M.~A. 1995, ApJ, 453, 37
 \bibitem[Wicker et al.(2026)]{Wicker2026} Wicker, M., Wyrzykowski, {\L}., et al. 2026, arXiv:2611.24561
 \bibitem[Wyrzykowski et al.(2023)]{Wyrzykowski2023} Wyrzykowski, {\L}., Kruszy{\'n}ska, K., Rybicki, K.~A., et al. 2023, A\&A, 674, A23

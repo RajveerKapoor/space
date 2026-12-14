@@ -140,8 +140,30 @@ OGLE-2015-BLG-0142 claim (rk-3, version 2 of 2026-12-09) is folded in as the cas
   - At u0 = 0.03 such a binary would perturb the peak unless its separation is ≲ 0.1 θE ≈ 0.3 AU.
   - DR4 has one point at A ≈ 33, 0.7 d after t0, that fits the single lens to 0.8σ. The ground light curve also
     fits a single lens.
-- **Verdict.** A dark lens of 1.3–2.2 M☉: most likely an isolated neutron star (P(M > 1.4) ≈ 0.84), otherwise a
-  massive white dwarf or a very close dwarf binary. A candidate, not a black hole.
+- **Measured extinction** (`data/ext/gaia_dr3_gspphot_6059816980526317568_6arcmin.csv`, 2,862 DR3 stars within 6′;
+  `lens_light.py` with `AG_FIELD`, `AG_PCT=84`):
+  - Field stars at 1.5–1.7 kpc have A_G ≈ 0.3 (median). The 84th-percentile profile, forced to rise with distance,
+    gives A_L ≈ 0.6 at D_L.
+  - P(single MS lens allowed) = 0.03 / 0.05. P(twin K-dwarf binary allowed) = 0.42 / 0.55 (97.7th percentile:
+    0.56 / 0.72).
+- **No counterpart within 15′:** ATNF pulsars, 4FGL, CSC, 4XMM, 2SXPS (HEASARC TAP).
+  - The nearest eRASS1 source is 143″ away; 2RXS has one source 15′ away.
+  - At 1.6 kpc: L_X ≲ 2 × 10³¹ erg/s. That excludes accretion or a young cooling NS, not an old NS.
+- **Kinematics** (`code/lens_kinematics.py`, `results/ulens023/kinematics_{p,m}.json`):
+  - μ_rel,geo = 5.8 mas/yr along π_E. The heliocentric correction is π_rel v⊕,⊥, with v⊕,⊥ = (−2.95 E, 5.19 N) AU/yr.
+  - Adding μ_S(DR4) = (−6.70, −0.85) gives μ_L ≈ (−2.2, −0.6) mas/yr. A circular orbit at D_L gives (−7.4, −0.8).
+  - v_pec,⊥ = 39 (34–44) km/s. The same calculation for the source gives 8 km/s.
+  - NS birth kicks projected on the sky give v⊥ below the 84th percentile in 1.4 % (Hobbs+05, σ = 265) or 7 %
+    (Verbunt+17 bimodal) of cases. The likelihood ratio, star (σ⊥ = 30) vs NS, is 7–33.
+- **Literature.**
+  - Neither arXiv:2612.04044 (DR4 catalogue; Table 3 lists 17 NS and 11 BH mass candidates) nor arXiv:2612.06217
+    (Kaczmarek+, the 28 remnant candidates) lists 6059816980526317568.
+  - Kaczmarek+ state that NS masses have so far come only from binaries.
+- **Verdict (revised).** A dark lens of 1.3–2.2 M☉, missed by the catalogue. A neutron star needs a weak natal kick.
+  A close (P ≲ 50 d) near-twin K-dwarf binary is not excluded, and a super-Chandrasekhar double white dwarf is a
+  rarer option. A neutron-star candidate, not a confirmed neutron star and not a black hole.
+  - Decisive follow-up: densely sampled peak photometry (ground archives), AO imaging once the lens and source
+    separate (μ_rel,hel ≈ 4.5 mas/yr), and DR5.
 
 ## 8. Gaia Science Alerts with ground-based parallaxes (code/wicker_dr4.py, trajectory_grid.py)
 
