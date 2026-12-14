@@ -1,7 +1,7 @@
 """OGLE-2015-BLG-0142 / KMT-2016-BLG-1369: parallax fit with our own KMTNet difference imaging (2015-2017) + Gaia G.
 
 Datasets (no OGLE photometry):
-  * Gaia DR4 G epoch photometry, without the two transits of 2018 Oct 1 (HJD 2458395.6) that are outliers in both
+  * Gaia DR4 G epoch photometry, without the two transits of 2018 Oct 4 (HJD 2458395.6) that are outliers in both
     the photometry and the astrometry (KMTNet review, S. Dong, Dec 2026; reproduced in dr4_ml_astro_outliers.py);
   * KMTNet CTIO, SAAO and SSO I-band difference photometry from the image stamps (kmt_dia.py), 2015 commissioning
     season (the rise) + 2016 (the decline) + 2017 (baseline); frames with FWHM > 7 pixels dropped.
@@ -45,7 +45,7 @@ def load_dia(path, fwhm_max=7.0, clip=5.0):
 
 
 def datasets(dia_dir, pysis_dir=None, split=False):
-    """Gaia G (without the 2018 Oct 1 transits) + KMTNet: our difference photometry for all seasons (optionally with
+    """Gaia G (without the 2018 Oct 4 transits) + KMTNet: our difference photometry for all seasons (optionally with
     2015 split off), or KMTNet's pySIS photometry for 2016 plus our difference photometry for the 2015 rise."""
     tg, fg, eg = M.load(SID)
     keep = np.abs(tg - T_SUSPECT) > 1.0
@@ -150,7 +150,7 @@ def main(dia_dir, astro_csv, prefix, nstep=4000, nwalk=40):
     e = np.sqrt(tr.e.values ** 2 + tr.excess.values ** 2)
     proto = lambda t: M.Event(SID, t, np.ones_like(t), np.ones_like(t), t0par, False)
     sus = np.abs(tr.t.values - T_SUSPECT) < 1.0
-    for label, sel in (("all transits", np.ones(len(tr), bool)), ("without the 2018-10-01 transits", ~sus)):
+    for label, sel in (("all transits", np.ones(len(tr), bool)), ("without the 2018-10-04 transits", ~sus)):
         th, pi = [], []
         for conv in ((-1, 1), (-1, -1), (1, 1), (1, -1)):
             for k in rng.choice(len(ch), 150, replace=False):

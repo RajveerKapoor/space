@@ -51,7 +51,7 @@ nights. On its own, on a small telescope, it cannot decide anything.
 ## 3. OGLE-2015-BLG-0142: black-hole candidate withdrawn (2026-12-09)
 
 **What happened:** KMTNet's microlensing team reviewed the paper and showed that the black-hole mass came from two
-Gaia measurements on 2018 October 1 that are contaminated: they are outliers in both brightness and position.
+Gaia measurements on 2018 October 4 that are contaminated: they are outliers in both brightness and position.
 The analysis here confirms it. Without them the Gaia data show no significant lensing deflection, so the lens mass
 is not determined: anything from an ordinary small star to a black hole of a few solar masses is allowed. The paper is
 now version 2, a correction (`paper/paper_v2.pdf`).

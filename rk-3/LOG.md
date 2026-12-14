@@ -2606,7 +2606,7 @@ interpretation therefore depends on them. KMTNet then provided image stamps of t
 
 ### 52.1 The outlying Gaia scan, reproduced (`blackhole/dr4_ml_astro_outliers.py`)
 
-- **The two transits** are HJD 2458395.607 and 2458395.681 (2018 Oct 1): the preceding and following fields of view
+- **The two transits** are HJD 2458395.607 and 2458395.681 (2018 Oct 4; misdated Oct 1 here originally, see §53): the preceding and following fields of view
   of one scan, at scan angle ψ = 138.5°.
   - Both are 0.054–0.060 mag brighter than the 2017–2020 median G (scatter 0.040).
   - Both are displaced the same way along the scan; one is the largest residual (−4.0σ).
@@ -2616,7 +2616,7 @@ interpretation therefore depends on them. KMTNet then provided image stamps of t
 | Data | θE (mas) | Δχ² vs no lensing |
 |---|---|---|
 | All 54 transits | 2.37 ± 0.98 | 5.8 |
-| Without the 2018 Oct 1 scan | 1.39 ± 1.00 | 1.9 |
+| Without the 2018 Oct 4 scan | 1.39 ± 1.00 | 1.9 |
 | Leaving out any other single scan (27 cases) | 1.80–3.06 | |
 | All transits, Student-t (ν = 4) | 2.0 ± 0.9 | |
 | *Gaia* Level 3 (catalogue) | 2.73 ± 0.73 | |
@@ -2662,7 +2662,7 @@ interpretation therefore depends on them. KMTNet then provided image stamps of t
 
 ### 52.3 Parallax and mass (`blackhole/dr4_ml_ob150142_kmtdia.py`; no OGLE data)
 
-| Fit (all with Gaia G, without the 2018 Oct 1 points) | u0 | tE (d) | πE |
+| Fit (all with Gaia G, without the 2018 Oct 4 points) | u0 | tE (d) | πE |
 |---|---|---|---|
 | **KMTNet pySIS 2016 + my DIA 2015 (adopted)** | 0.085 ± 0.031 | 217 ± 20 | **0.066 (+0.010/−0.008)** |
 | My DIA 2015–17, one data set per site | −0.013 | 229 | 0.123 (0.112–0.134) |
@@ -2671,7 +2671,7 @@ interpretation therefore depends on them. KMTNet then provided image stamps of t
 
 - **The parallax is reduction-dependent at the factor-2 level.** KMTNet's pipeline photometry is adopted for 2016.
   The conclusions rest on θE, not πE.
-- **Mass along the adopted trajectory, without the 2018 Oct 1 scan, best orientation:**
+- **Mass along the adopted trajectory, without the 2018 Oct 4 scan, best orientation:**
   - θE = 1.36 (0.32–2.50) mas;
   - M = 2.5 (0.6–4.7) M☉, below 6.1 M☉ at 95%;
   - P(M > 3 M☉) = 0.41, set mainly by the flat θE prior.
@@ -2691,3 +2691,16 @@ interpretation therefore depends on them. KMTNet then provided image stamps of t
 - **Proposal 2** (AO imaging of the field) withdrawn.
 - **Lesson for DR4 Level-3 θE:** for faint sources in crowded fields, check leave-one-scan-out stability and the
   epoch photometry before using the catalogue value. Gaia's own tentative dark-lens list uses the same Level-3 values.
+
+## 53. Erratum: the contaminated scan is on 2018 October 4, not October 1 (2026-12-14)
+
+- While re-dating the leave-one-scan-out minimum in the RK-4 audit, I found that the two contaminated transits,
+  HJD 2458395.607 and 2458395.681 (Gaia time 3198.1 d after J2010.0), fall on **2018 October 4** (02:34 and 04:21
+  UTC). JD 2458392.5 is October 1. Version 2 of the paper and this log had converted the date wrongly.
+- Nothing else changes: the transits, the numbers and the conclusions are the same. Only the calendar date was wrong.
+- Fixed in `paper/body_v2.tex`, `paper/make_figures_v2.py`, `blackhole/dr4_ml_ob150142_kmtdia.py`, the READMEs, the
+  ROADMAP and §52 above.
+  - The KMTNet data needed to rerun `make_figures_v2.py` are not in this container, so the legend text of
+    `build/fig_lightcurve_C.pdf` and `build/fig_posterior_C.pdf` was corrected directly in the PDF. Only the digit
+    changed.
+- Rebuilt `paper/paper_v2.pdf`, `paper/paper_noOGLE.pdf` (the same document) and `paper/dist/arxiv_paper_v2.tar.gz`.

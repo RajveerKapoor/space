@@ -4,7 +4,7 @@
 on one contaminated scan". It **withdraws** the black-hole claim of version 1.
 
 Version 1 called the lens a candidate black hole. The KMTNet team (C.-U. Lee, A. Gould, S. Dong) pointed out that the
-*Gaia* Einstein radius depends on two transits of a single scan (2018 October 1) that are also photometric outliers.
+*Gaia* Einstein radius depends on two transits of a single scan (2018 October 4) that are also photometric outliers.
 Version 2 confirms this transit by transit, adds KMTNet 2015–2017 difference imaging, and finds a lens mass of
 2.5 (0.6–4.7) M☉ (< 6.1 M☉ at 95%), which does not identify the lens. Details: `../LOG.md`, section 52.
 
@@ -28,7 +28,7 @@ python ../blackhole/kmt_dia.py DIA_DIR CTIO STAMP_DIR...      # likewise SAAO, S
 # 2. Outlier tests on the Gaia DR4 epoch astrometry (leave-one-scan-out, Student-t, photometric agreement)
 python ../blackhole/dr4_ml_astro_outliers.py <epoch_astrometry.csv> <chain.csv> <epoch_photometry.csv>
 
-# 3. Parallax fit: Gaia (without the 2018-10-01 scan) + KMTNet pySIS 2016 + own DIA 2015
+# 3. Parallax fit: Gaia (without the 2018-10-04 scan) + KMTNet pySIS 2016 + own DIA 2015
 #    (without PYSIS_DIR it uses the own DIA for all seasons; SPLIT2015=1 splits 2015 from 2016-17)
 PYSIS_DIR=<kmt pysis dir> python ../blackhole/dr4_ml_ob150142_kmtdia.py DIA_DIR <epoch_astrometry.csv> \
        ../results/blackhole/dr4/microlensing/OB150142_kmtdia_pysis2016

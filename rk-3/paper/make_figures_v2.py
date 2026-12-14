@@ -1,7 +1,7 @@
 """Figures for the revised OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 paper (v2, 2026 December):
 Gaia DR4 + our own KMTNet difference imaging (2015-2017), no OGLE data.
 
-  fig_lightcurve_C : magnification vs time, Gaia (the two 2018 Oct 1 transits shown open) and KMTNet CTIO/SAAO/SSO
+  fig_lightcurve_C : magnification vs time, Gaia (the two 2018 Oct 4 transits shown open) and KMTNet CTIO/SAAO/SSO
                      (daily bins), best parallax model; residuals below.
   fig_astrometry_C : Gaia along-scan positions after removing position, proper motion and parallax, split into the
                      two scan-angle families; the lensing shift for theta_E from all transits and without the two
@@ -74,7 +74,7 @@ def main(dia_dir, prefix, astro_csv, outdir, pysis_dir=None):
             ar.errorbar(year(t), a - mod, ea, fmt="o", ms=3, color=colour(name), lw=0.6, zorder=5)
             fsus = fg[sus]
             ax.plot(year(tg[sus]), (fsus - fb) / fs, "o", mfc="none", mec="0.4", ms=5, zorder=6,
-                    label="Gaia, 2018 Oct 1 (excluded)")
+                    label="Gaia, 2018 Oct 4 (excluded)")
         else:
             b = daily(t, a, ea); bm = daily(t, mod, np.ones_like(mod))
             lab = name.replace("pySIS_", "KMTNet pySIS ").replace("KMT_", "KMTNet DIA ").replace("_", " ")
@@ -118,7 +118,7 @@ def main(dia_dir, prefix, astro_csv, outdir, pysis_dir=None):
         bad = sel & sus_a
         if bad.any():
             ax.errorbar(year(tr.t.values[bad]), lens_part[bad], e[bad], fmt="x", ms=6, color="0.45", lw=0.6,
-                        label="2018 Oct 1 (excluded)")
+                        label="2018 Oct 4 (excluded)")
         tdense = np.linspace(tr.t.values.min() - 30, tr.t.values.max() + 30, 600)
         dpsi = np.radians(np.median(psi[sel]))
         fake = pd.DataFrame(dict(t=tdense, psi=np.full(tdense.size, dpsi)))
@@ -141,7 +141,7 @@ def main(dia_dir, prefix, astro_csv, outdir, pysis_dir=None):
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.0, 2.7))
     bins = np.linspace(-3, 7, 41)
     a1.hist(th_all, bins, histtype="step", color="0.5", ls="--", density=True, label="all transits")
-    a1.hist(th_c, bins, histtype="step", color="k", density=True, label="without 2018 Oct 1")
+    a1.hist(th_c, bins, histtype="step", color="k", density=True, label="without 2018 Oct 4")
     a1.axvline(0, color="0.7", lw=0.6)
     a1.set_xlabel(r"$\theta_{\rm E}$ (mas)"); a1.set_ylabel("posterior density"); a1.legend(fontsize=7)
     mb = np.linspace(0, 12, 31)

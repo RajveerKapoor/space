@@ -20,7 +20,7 @@ microlensing team pointed out (Section~3). With them removed the lens mass is no
 \emph{Gaia}~DR4 gives astrometric Einstein radii $\theta_{\rm E}$ for hundreds of microlensing events, a new route to
 the masses of dark lenses. For the long bulge event \eventname\ (\emph{Gaia}~DR4~4042386316815947648) the
 catalogue gives $\theta_{\rm E}=2.73\pm0.73$~mas, which with a microlens parallax would make the lens a
-$\sim5\,M_\odot$ dark object. I show that this signal comes from a single \emph{Gaia} scan on 2018 October~1:
+$\sim5\,M_\odot$ dark object. I show that this signal comes from a single \emph{Gaia} scan on 2018 October~4:
 its two transits (one per field of view) are \outlierphot~mag too bright and are the largest along-scan outliers.
 With all 54 transits my refit gives $\theta_{\rm E}=\thetaAll$~mas; without those two it gives
 $\theta_{\rm E}=\thetaClean$~mas ($\Delta\chi^2=\dchiClean$), while removing any other scan leaves $1.8$--$3.1$~mas. I also reduce the KMTNet image
@@ -80,7 +80,7 @@ Table~\ref{tab:astro} summarises the result.
 Data & $\theta_{\rm E}$ (mas) & $\Delta\chi^2$ vs.\ no lensing \\
 \midrule
 All 54 transits & \thetaAllBest & \dchiAll \\
-Without the two transits of 2018 Oct~1 & \thetaCleanBest & \dchiClean \\
+Without the two transits of 2018 Oct~4 & \thetaCleanBest & \dchiClean \\
 Leaving out any other single scan (27 cases) & 1.8 -- 3.1 & \\
 All transits, Student-$t$ ($\nu=4$) likelihood & \thetaRobust & \\
 \emph{Gaia} Level-3 catalogue value & $2.73\pm0.73$ & \\
@@ -89,7 +89,7 @@ KMTNet re-analysis without the two transits (S.~Dong, priv.\ comm.) & $0.79\pm0.
 \end{tabular}
 \end{table}
 
-The two transits of 2018 October~1 (HJD~2458395.61 and 2458395.68) are the preceding- and following-field-of-view
+The two transits of 2018 October~4 (HJD~2458395.61 and 2458395.68) are the preceding- and following-field-of-view
 measurements of a single scan, at scan angle $\psi=138.5^\circ$. Both are \outlierphot~mag brighter than the
 baseline in $G$ (the photometric scatter is 0.04~mag), and both are displaced in the same direction along the scan,
 by up to $4\sigma$. Removing them lowers the astrometric $\chi^2$ from 62 to 37 for 46 degrees of freedom and
@@ -102,7 +102,7 @@ suspect: at this scan angle the $G=18.81$ star $1.53''$ away lies almost exactly
 \centering
 \includegraphics[width=0.92\textwidth]{build/fig_astrometry_C.pdf}
 \caption{\emph{Gaia} along-scan positions per transit after removing position, proper motion and parallax, in the
-two families of scan angle. Grey crosses: the two transits of 2018 October~1. Lines: the microlensing shift for
+two families of scan angle. Grey crosses: the two transits of 2018 October~4. Lines: the microlensing shift for
 $\theta_{\rm E}$ fitted without them (solid) and with them (dashed), projected at each family's median scan angle.}
 \label{fig:astro}
 \end{figure}
@@ -110,7 +110,7 @@ $\theta_{\rm E}$ fitted without them (solid) and with them (dashed), projected a
 \section{Microlens parallax from KMTNet and \emph{Gaia}}
 
 I fit a point-source point-lens model with annual parallax (geocentric formalism, \citealt{Gould2004}) to the
-\emph{Gaia} photometry (without the two 2018 October~1 points), my KMTNet difference photometry of the 2015 rise and
+\emph{Gaia} photometry (without the two 2018 October~4 points), my KMTNet difference photometry of the 2015 rise and
 KMTNet's pipeline photometry of 2016, each data set with its own source and blend flux and its own error scaling, and sample the posterior with \texttt{emcee}
 \citep{ForemanMackey2013}. The 2015 commissioning data cover the rise from $A\approx1.1$ to $\approx2.5$ and the
 2016 data the decline, so the parallax no longer rests on two \emph{Gaia} epochs. The result is in
@@ -120,7 +120,7 @@ Table~\ref{tab:fit} and Fig.~\ref{fig:lc}. \splitsentence
 \centering
 \includegraphics[width=0.92\textwidth]{build/fig_lightcurve_C.pdf}
 \caption{Light curve of \eventname\ in units of magnification: \emph{Gaia} $G$ (red; open grey: the excluded
-2018 October~1 points), my KMTNet difference photometry of the 2015 commissioning season (squares) and KMTNet's
+2018 October~4 points), my KMTNet difference photometry of the 2015 commissioning season (squares) and KMTNet's
 pipeline photometry of 2016 (dots), from CTIO, SAAO and SSO (daily bins), with the parallax model. The peak, in December 2015, fell near solar conjunction.}
 \label{fig:lc}
 \end{figure}
@@ -139,7 +139,7 @@ $t_{\rm E}$ (d) & $\tE$ \\
 $\pi_{{\rm E},N}$, $\pi_{{\rm E},E}$ & \piEN, \piEE \\
 $\pi_{\rm E}$ & $\piEval$ \\
 \emph{Gaia} source fraction & \fsGaia \\
-$\theta_{\rm E}$ (mas), without the 2018 Oct~1 transits & $\thetaClean$ \\
+$\theta_{\rm E}$ (mas), without the 2018 Oct~4 transits & $\thetaClean$ \\
 $M_{\rm L}$ ($M_\odot$) & \Mclean; $<\Mupper$ (95\%) \\
 \bottomrule
 \end{tabular}
@@ -157,7 +157,7 @@ white dwarf, a neutron star or a black hole of a few solar masses. The data do n
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{build/fig_posterior_C.pdf}
-\caption{Left: $\theta_{\rm E}$ posterior with (dashed) and without (solid) the two 2018 October~1 transits. Right:
+\caption{Left: $\theta_{\rm E}$ posterior with (dashed) and without (solid) the two 2018 October~4 transits. Right:
 lens-mass posterior without them (the part with $\theta_{\rm E}>0$), with the white-dwarf, neutron-star and
 black-hole ranges; main-sequence lenses above the dotted line are excluded by the absence of blend light.}
 \label{fig:post}

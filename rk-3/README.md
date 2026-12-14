@@ -207,7 +207,7 @@ tests.
 - **Version 1 (2026-12-03)** combined Gaia DR4's catalogue Einstein radius (θE = 2.73 ± 0.73 mas) and my refit
   (2.3 ± 1.1) with a microlens parallax to propose a dark ~5 M☉ lens: a candidate isolated black hole.
 - **KMTNet's review (2026-12-09).** S. Dong (via C.-U. Lee and A. Gould) showed that the astrometric signal comes
-  from the two Gaia transits of 2018 October 1, which are also photometric outliers. I confirm it:
+  from the two Gaia transits of 2018 October 4, which are also photometric outliers. I confirm it:
   - those two transits, one scan, are 0.06 mag too bright and up to 4σ off along the scan;
   - with them θE = 2.37 ± 0.98 mas (Δχ² = 5.8), without them 1.39 ± 1.00 (Δχ² = 1.9);
   - removing any other scan leaves 1.8–3.1.
