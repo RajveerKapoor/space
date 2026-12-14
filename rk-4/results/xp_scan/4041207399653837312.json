@@ -1,0 +1,27 @@
+{
+ "source_id": 4041207399653837312,
+ "datasets": [
+  "Gaia_G(47)",
+  "Gaia_BP(43)",
+  "Gaia_RP(43)"
+ ],
+ "n_astro": 45,
+ "g": 16.040311813354492,
+ "excess": 0.15397270023822784,
+ "astro_err_scale": 1.055402429648947,
+ "err_k": 1.709,
+ "gaia": {
+  "thetaE": 1.5684744,
+  "thetaE_err": 0.2016888,
+  "tE": 114.89809,
+  "u0": -1.064436902798262,
+  "piEN": -0.05759094,
+  "piEE": 0.057605587
+ },
+ "p": {
+  "error": "no physical photometric solution in this branch"
+ },
+ "m": {
+  "error": "no physical photometric solution in this branch"
+ }
+}
