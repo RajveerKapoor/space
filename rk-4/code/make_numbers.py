@@ -355,6 +355,8 @@ def main(prefix, pdir):
         bl = ok[ok.fs_G < 0.8]
         rat = lambda T: np.nanmedian((T.M_50 / T.M_cat_traj).replace([np.inf, -np.inf], np.nan))
         N["xpN"], N["xpOK"], N["xpNbl"] = str(len(X)), str(len(ok)), str(len(bl))
+        import glob
+        N["xpNall"] = str(len(glob.glob(os.path.join(R, "xp_scan", "*.json"))))
         N["xpRatio"], N["xpRatioBl"] = f"{rat(ok):.2f}", f"{rat(bl):.2f}"
         N["xpPiRatio"] = f"{np.nanmedian(ok.piE / ok.piE_cat):.2f}"
     N["nsLOO"] = f"{min(s[b]['astro_map']['loo_min'] for b in 'pm'):.1f}--{max(s[b]['astro_map']['loo_max'] for b in 'pm'):.1f}"
