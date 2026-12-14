@@ -20,8 +20,11 @@ sign convention of the published Einstein radii θE.
   - 51 catalogued θE values are negative, which is unphysical, at more than 5σ.
   - The excess grows with the catalogue's own significance. Many moderate catalogue detections are correlated noise.
 - **Real deflections are present, and point the right way.** Among events whose strongest calibrated signal exceeds
-  4σ, 25 peak within 30° of the photometric trajectory, against 2.7 expected without lensing (about 22 real). This is,
-  to my knowledge, the first detection of the *direction* of astrometric microlensing on a population of events.
+  4σ, 25 peak within 30° of the photometric trajectory, against 2.7 expected without lensing (about 22 real).
+  - Under isotropy, the binomial probability of this is 2.6 × 10⁻¹⁰ (6.2σ); for signals above 3σ, 55 of 100 in the
+    window gives 3.5 × 10⁻¹⁵ (7.8σ).
+  - This is, to my knowledge, the first detection of the *direction* of astrometric microlensing on a population of
+    events.
 - **Few catalogued Einstein radii are confirmed.** Of the 187 events with a catalogued θE above 5σ, only 15 (8%) pass
   every test. Twelve of them keep their deflection when their photometry is refitted independently. Apart from
   Izanamisia, their lens masses are 0.4–1.7 M☉: ordinary stars and white dwarfs.
@@ -34,6 +37,19 @@ sign convention of the published Einstein radii θE.
   - Velysia (12.6 M☉), Acherysia (13.1 M☉), Nyxia, Arawnisia and Erebysia show no deflection along their own
     trajectories, so their published masses are not measurements.
   - None of the Gaia team's ten other dark-lens candidates is a black hole.
+- **A dark lens of neutron-star mass that the catalogue missed: GaiaDR3-ULENS-023** (Gaia DR4 6059816980526317568).
+  - θE = 2.2–2.3 ± 0.4 mas at 5.5σ, exactly along the trajectory, and stable under single-scan removal.
+  - The catalogue's parallax model has no blend term, so it gives π_E = 0.27 and an ordinary 0.6 M☉ lens. With
+    blending in G, BP and RP (the no-blend fit is worse by Δχ² ≈ 1,500), π_E = 0.15–0.17. An independent fit with
+    OGLE and ASAS-SN photometry (Kruszyńska et al. 2024) agrees.
+  - M = 1.6–1.9 M☉ (68%: 1.3–2.2) at 1.6 kpc. A main-sequence lens would be brighter than the whole blend, so the
+    lens is dark (P(dark, M > 1.4 M☉) = 0.84).
+  - It is a candidate isolated neutron star. A very close binary of two K dwarfs is the one alternative the lens
+    light cannot exclude.
+- **Gaia alerts with ground-based parallaxes (Wicker et al. 2026).**
+  - Gaia18bmt's ground-based π_E ≈ 0.03 would make it a 2.8 M☉ lens. But Gaia's own light curve rejects that
+    trajectory (Δχ² = 75–81) and gives 0.4 M☉. This is unresolved, so it is not a remnant candidate.
+  - No other alert lens is a black hole.
 - **No new black hole.** The best-aligned new event (4102798575018377600) is a 3.5σ lens of about 1 M☉.
 - **OGLE-2015-BLG-0142**, the black hole I claimed and then withdrew (rk-3, version 2), fails the same tests. This
   campaign also found that version 2 had misdated the contaminated scan: it is **2018 October 4**, not October 1.
@@ -45,7 +61,7 @@ sign convention of the published Einstein radii θE.
 
 | What | File |
 |---|---|
-| Campaign paper: "Which way does the light bend? A direction test of Gaia DR4 astrometric microlensing confirms one isolated black hole and few of the catalogued Einstein radii" | [paper/rk4_direction_test.pdf](paper/rk4_direction_test.pdf); arXiv source [paper/dist/arxiv_rk4.tar.gz](paper/dist/arxiv_rk4.tar.gz) |
+| Campaign paper: "Which way does the light bend? A direction test of Gaia DR4 astrometric microlensing confirms one isolated black hole and few of the catalogued Einstein radii, and finds a dark lens of neutron-star mass" | [paper/rk4_direction_test.pdf](paper/rk4_direction_test.pdf); arXiv source [paper/dist/arxiv_rk4.tar.gz](paper/dist/arxiv_rk4.tar.gz) |
 | The correction it builds on: "The Gaia DR4 Einstein radius of OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 rests on one contaminated scan" (version 2) | [../rk-3/paper/paper_v2.pdf](../rk-3/paper/paper_v2.pdf); arXiv source [../rk-3/paper/dist/arxiv_paper_v2.tar.gz](../rk-3/paper/dist/arxiv_paper_v2.tar.gz) |
 
 ## Data products
@@ -93,6 +109,35 @@ CALIB_GZ=../results/error_calibration_gz.json python3 population_tests.py ../res
 bash run_cal.sh
 ```
 
+The neutron-star-mass lens GaiaDR3-ULENS-023 (Gaia DR4 6059816980526317568), run from `code/`:
+
+```bash
+GAIA_XP=1 CALIB=1 python3 candidate_audit.py ../results/xp_cal 6059816980526317568
+```
+
+```bash
+for b in p m; do GAIA_XP=1 CALIB=1 python3 lens_light.py ../results/xp_cal 6059816980526317568 $b 1.77 0.283 0.070; done
+```
+
+```bash
+python3 noblend_test.py ../results/ulens023/noblend.json 6059816980526317568
+```
+
+```bash
+for s in 1 -1; do GRID=-0.20,0.30,0.005 python3 trajectory_grid.py ../results/ulens023/grid_$([ $s = 1 ] && echo p || echo m).json 6059816980526317568 $s -0.05 0.01 0.01 0.16 0.01 0.01; done
+```
+
+```bash
+python3 fig_ulens023.py ../paper/figs/fig_ulens023.pdf
+```
+
+The Gaia Science Alerts with ground-based parallaxes (Wicker et al. 2026; the alert epoch files go to the
+git-ignored `data/epoch_alerts/`):
+
+```bash
+python3 wicker_dr4.py ../results/wicker/wicker_dr4.csv
+```
+
 ```bash
 python3 make_numbers.py ../results/population_tests ../paper && python3 verified_refit_summary.py && python3 make_numbers.py ../results/population_tests ../paper
 ```
@@ -102,7 +147,10 @@ python3 make_numbers.py ../results/population_tests ../paper && python3 verified
 - `validate_conventions.py` and `gaia_l3_repro.py` check the sign convention.
 - `population_audit.py` runs the battery on every event.
 - `run_cal.sh` runs the calibrated candidate refits from `results/cal_queue.txt`.
-- The figures come from `fig_population.py` and `fig_candidates.py`. The paper builds with
+- `GAIA_XP=1` adds the G_BP and G_RP epoch photometry to a refit. `noblend_test.py` compares blended and
+  unblended parallax models. `trajectory_grid.py` profiles the lens mass over (πE,N, πE,E), with an optional
+  external parallax prior. `wicker_dr4.py` measures θE along the published trajectories of the alert events.
+- The figures come from `fig_population.py`, `fig_candidates.py` and `fig_ulens023.py`. The paper builds with
   `pdflatex main.tex` (run twice) in `paper/`.
 
 ## Data policy

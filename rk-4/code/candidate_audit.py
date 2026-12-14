@@ -82,6 +82,11 @@ def run(out_dir, sid, ztf_files, nwalk=32, nstep=int(os.environ.get("NSTEP", "30
     ra, dec = np.radians(a["ra0"]), np.radians(a["dec0"])
     t0par = row.t0par if np.isfinite(row.t0par) else row.paczynski2_tmax
     sets = [J.DS("Gaia_G", ph["t"], ph["f"], ph["fe"], U.Geometry(ph["t"], ra, dec, t0par))]
+    if os.environ.get("GAIA_XP"):  # Gaia BP and RP epoch photometry as two more data sets (own source/blend fluxes)
+        for band in ("bp", "rp"):
+            x = U.load_photometry_band(path, band)
+            if len(x["t"]) >= 20:
+                sets.append(J.DS(f"Gaia_{band.upper()}", x["t"], x["f"], x["fe"], U.Geometry(x["t"], ra, dec, t0par)))
     for z in ztf_files:
         sets += J.load_ztf(z, ra, dec, t0par)
     geo = U.Geometry(a["t"], ra, dec, t0par)

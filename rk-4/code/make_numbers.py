@@ -7,6 +7,7 @@ import os
 import sys
 
 import numpy as np
+from scipy import stats
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -81,6 +82,7 @@ def main(prefix, pdir):
     N["NcalFrozen"] = str(sum(b["n"] for b in cal))
     cfull = pd.read_csv(cf)
     import event_audit as E
+    import ulens as U
     cfull["wc"] = cfull.w / cfull.g.apply(E.calib_k)
     d12 = os.path.join(R, "population_done12.csv")
     if os.path.exists(d12):
@@ -106,6 +108,9 @@ def main(prefix, pdir):
             sig = int(np.sum(m & (np.abs(ph2) <= 30)))
             ctrl = np.mean([np.sum(m & (np.abs(((ph2 - c) + 180) % 360 - 180) <= 30)) for c in (90, 180, 270)])
             N["Nreal" + tag + "GZ"] = f"{sig - ctrl:.0f}"
+            # binomial tail probability of the window count under isotropy (7 of the 36 rotation angles)
+            pb = stats.binom.sf(sig - 1, int(m.sum()), 7 / 36)
+            N["sigBin" + tag + "GZ"] = f"{stats.norm.isf(pb):.1f}"
         vA = set(d.source_id[d.verified.fillna(False).astype(bool)])
         vB = set(g2.source_id[g2.verified.fillna(False).astype(bool)])
         N["NverGZ"], N["NverGZcommon"], N["NverGZnew"] = str(len(vB)), str(len(vA & vB)), str(len(vB - vA))
@@ -122,6 +127,9 @@ def main(prefix, pdir):
         tag = {3: "Three", 4: "Four", 5: "Five", 7: "Seven"}[k]
         N["Ndir" + tag], N["Nwin" + tag], N["Nctrl" + tag] = str(int(m.sum())), str(sig), f"{ctrl:.1f}"
         N["Nreal" + tag], N["purity" + tag] = f"{sig - ctrl:.0f}", f"{1 - ctrl / max(sig, 1):.2f}"
+        pb = stats.binom.sf(sig - 1, int(m.sum()), 7 / 36)
+        N["pBin" + tag] = f"{pb:.1e}".replace("e-0", "e-").replace("e-", "\\times10^{-") + "}"
+        N["sigBin" + tag] = f"{stats.norm.isf(pb):.1f}"
     with open(os.path.join(pdir, "tab_direction.tex"), "w") as f:
         f.write("\\begin{tabular}{rrrrrr}\n\\toprule\n$z_{\\max}>$ & events & in window & control & excess & purity \\\\\n"
                 "\\midrule\n")
@@ -264,6 +272,74 @@ def main(prefix, pdir):
     N["thetaNewAmap"] = f"{A['thetaE']:.1f}\\pm{A['thetaE_err']:.1f}"
     N["MNewA"] = pm(Jn["M"], 1)
     N["piENewA"] = f"{P['piE'][1]:.2f}^{{+{P['piE'][2] - P['piE'][1]:.2f}}}_{{-{P['piE'][1] - P['piE'][0]:.2f}}}"
+    # GaiaDR3-ULENS-023 (Gaia DR4 6059816980526317568): G+BP+RP refit, no-blend test, lens light, ground pi_E prior
+    from calib_gz import calib_k_gz
+    sid = 6059816980526317568
+    s = json.load(open(os.path.join(R, "xp_cal", f"{sid}.json")))
+    nbt = json.load(open(os.path.join(R, "ulens023", "noblend.json")))
+    ll = {b: json.load(open(os.path.join(R, "xp_cal", f"{sid}_lenslight_{b}.json"))) for b in "pm"}
+    gr = {b: json.load(open(os.path.join(R, "ulens023", f"grid_{b}.json"))) for b in "pm"}
+    bp = s["branch_prob"]
+    kr = E.calib_k(s["g"]) / calib_k_gz(s["g"], s["gaia"]["thetaE"] / s["gaia"]["thetaE_err"],
+                                       os.path.join(R, "error_calibration_gz.json"))
+    zs = [s[b]["astro_map"]["thetaE"] / s[b]["astro_map"]["thetaE_err"] for b in "pm"]
+    N["nsG"] = f"{s['g']:.1f}"
+    N["nsZ"], N["nsZGZ"] = f"{min(zs):.1f}", f"{min(zs) * kr:.1f}"
+    for b, T in (("p", "P"), ("m", "M")):
+        A, P = s[b]["astro_map"], s[b]["phot"]
+        N["nsTheta" + T] = f"{A['thetaE']:.2f}\\pm{A['thetaE_err']:.2f}"
+        N["nsPiE" + T] = f"{P['piE'][1]:.3f}\\pm{(P['piE'][2] - P['piE'][0]) / 2:.3f}"
+        N["nsTE" + T] = f"{P['tE'][1]:.0f}"
+        N["nsM" + T] = pm(ll[b]["M"], 2)
+        N["nsMg" + T] = pm(next(p["M"] for p in gr[b]["posteriors"] if p["label"] == "external pi_E + astrometry"), 2)
+        N["nsPdark" + T] = f"{ll[b]['P_dark_and_M_gt_1p4']:.2f}"
+        N["nsPMS" + T] = f"{ll[b]['P_MS_allowed']:.2f}"
+        N["nsPbin" + T] = f"{ll[b]['P_MSbinary_allowed']:.2f}"
+        N["nsGlens" + T] = f"{ll[b]['G_lens_if_MS'][2]:.1f}"
+        N["nsBranch" + T] = f"{bp[b]:.2f}"
+    N["nsLOO"] = f"{min(s[b]['astro_map']['loo_min'] for b in 'pm'):.1f}--{max(s[b]['astro_map']['loo_max'] for b in 'pm'):.1f}"
+    N["nsPhi"] = f"{s['p']['astro_map']['phi_rot_best']:.0f}"
+    N["nsFsG"], N["nsFsBP"], N["nsFsRP"] = (f"{nbt['p']['blend']['fs'][k]:.2f}" for k in ("G", "BP", "RP"))
+    dch = sorted(nbt[b]["dchi2"] for b in "pm")
+    N["nsDchiNB"] = f"{dch[0]:,.0f}\\text{{--}}{dch[1]:,.0f}".replace(",", "\\,")
+    N["nsPiENB"] = f"{min(nbt[b]['noblend']['piE'] for b in 'pm'):.2f}--{max(nbt[b]['noblend']['piE'] for b in 'pm'):.2f}"
+    N["nsCatTheta"] = f"{s['gaia']['thetaE']:.2f}\\pm{s['gaia']['thetaE_err']:.2f}"
+    N["nsCatPiE"] = f"{np.hypot(s['gaia']['piEN'], s['gaia']['piEE']):.2f}"
+    N["nsCatM"] = f"{s['gaia']['thetaE'] / (U.KAPPA * np.hypot(s['gaia']['piEN'], s['gaia']['piEE'])):.1f}"
+    N["nsFsCat"] = f"{nbt['catalogue']['fs_G_paczynski1']:.2f}"
+    N["nsDL"] = pm(ll["p"]["D_L_kpc"], 1)
+    N["nsGblend"] = f"{ll['p']['G_blend'][2]:.1f}"
+    N["nsAG"] = f"{ll['p']['A_Gmax']:.2f}"
+    N["nsPiS"] = f"{ll['p']['piS'][0]:.3f}\\pm{ll['p']['piS'][1]:.3f}"
+    N["nsPdark"] = f"{sum(bp[b] * ll[b]['P_dark_and_M_gt_1p4'] for b in 'pm'):.2f}"
+    N["nsPgtOnefour"] = f"{sum(bp[b] * ll[b]['P_M_gt_1p4'] for b in 'pm'):.2f}"
+    # Gaia18bmt: Gaia photometry against the ground-based trajectory
+    gb = {b: json.load(open(os.path.join(R, "gaia18bmt", f"grid_{b}.json"))) for b in "pm"}
+    dcb = sorted(gb[b]["at_external"]["dchi2_phot"] for b in "pm")
+    N["bmtDchi"] = f"{dcb[0]:.0f}\\text{{--}}{dcb[1]:.0f}"
+    N["bmtThetaPub"] = f"{gb['p']['at_external']['thetaE']:.1f}\\pm{gb['p']['at_external']['thetaE_err']:.1f}"
+    pg = {p["label"]: p for p in gb["p"]["posteriors"]}
+    N["bmtMext"] = pm(pg["external pi_E + astrometry"]["M"], 1)
+    N["bmtMgaia"] = pm(pg["Gaia phot + astrometry"]["M"], 2)
+    N["bmtPiEgaia"] = pm(pg["Gaia phot + astrometry"]["piE"], 2)
+    # Gaia Science Alerts along their published ground+Gaia trajectories (Wicker et al. 2026)
+    wf = os.path.join(R, "wicker", "wicker_dr4.csv")
+    if os.path.exists(wf):
+        w = pd.read_csv(wf)
+        w = w[w.best_sign.astype(bool)]
+        N["NwickerDR"] = str(w.name.nunique())
+        th = lambda r: f"{r.thetaE:.1f}\\pm{r.thetaE_err:.1f}"
+        one = lambda n, m="A": w[(w.name == n) & (w.model == m)].iloc[0]
+        N["wBdkTheta"], N["wCikTheta"] = th(one("Gaia17bdk")), th(one("Gaia18cik"))
+        N["wDifThetaA"], N["wDifThetaB"] = th(one("Gaia18dif")), th(one("Gaia18dif", "B"))
+        N["wDifMup"] = f"{min(one('Gaia18dif').M97, one('Gaia18dif', 'B').M97):.1f}--{max(one('Gaia18dif').M97, one('Gaia18dif', 'B').M97):.1f}"
+        hi = w[w.z > 3].sort_values("z", ascending=False)
+        N["NwickerThree"] = str(hi.name.nunique())
+        for n, tag in (("Gaia19dae", "Dae"), ("Gaia18dep", "Dep"), ("Gaia18cov", "Cov")):
+            r = one(n)
+            N["w" + tag + "Z"], N["w" + tag + "M"] = f"{r.z:.1f}", f"{r.M50:.1f}"
+            N["w" + tag + "Dchi"] = f"{r.dchi2_phot:.0f}"
+        N["wMaxPgtTwoDet"] = f"{w[w.z > 2].P_M_gt2.max():.2f}"
     with open(os.path.join(pdir, "numbers.tex"), "w") as f:
         for k, val in N.items():
             if not any(c in val for c in ("$", "%", "--")) and any(c in val for c in ("^", "\\pm", "_")):

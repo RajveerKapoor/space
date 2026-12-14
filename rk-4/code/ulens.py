@@ -134,6 +134,17 @@ def load_photometry(path):
     return dict(t=t[ok], f=fl[ok], fe=fe[ok], transit_id=tid[ok])
 
 
+def load_photometry_band(path, band):
+    """BP or RP epoch photometry (band = 'bp' or 'rp'): t, flux, flux error (valid positive fluxes only)."""
+    with h5py.File(path, "r") as f:
+        p = f["timeseries/epoch_photometry"]
+        t = p[f"{band}_obs_time"][:].astype(float)
+        fl = p[f"{band}_flux"][:].astype(float)
+        fe = p[f"{band}_flux_error"][:].astype(float)
+    ok = np.isfinite(t) & np.isfinite(fl) & np.isfinite(fe) & (fl > 0) & (fe > 0)
+    return dict(t=t[ok], f=fl[ok], fe=fe[ok])
+
+
 def scan_groups(t, gap=0.5):
     """Group transits into scans: the preceding/following fields of view of one scan are ~0.07 d apart."""
     order = np.argsort(t)

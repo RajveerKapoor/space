@@ -103,7 +103,67 @@ OGLE-2015-BLG-0142 claim (rk-3, version 2 of 2026-12-09) is folded in as the cas
 - This is consistent with the version-2 correction (rk-3/paper/paper_v2.pdf). Its numbers are quoted in the campaign
   paper, not re-derived.
 
-## 7. Data notes
+## 7. A dark lens of neutron-star mass: GaiaDR3-ULENS-023 (code/candidate_audit.py with GAIA_XP, trajectory_grid.py, lens_light.py)
+
+- **Identity.** Gaia DR4 6059816980526317568 (G = 16.0, l = 302.3°, b = +4.0°) is GaiaDR3-ULENS-023 in the DR3
+  microlensing catalogue (Wyrzykowski et al. 2023; VizieR J/A+A/674/A23, CfA mirror).
+  - It peaked on 2016-12-04 at A ≈ 33.
+  - It was never a Gaia Science Alert (I/358/scalerts empty) and has no TNS entry within 10″. The TNS search does
+    find Gaia18bmt and Gaia18cov, so the empty result is real.
+  - It is not on the Gaia DR4 team's dark-lens list. Kruszyńska et al. (2024) analysed it with OGLE and ASAS-SN
+    photometry, without θE, and did not list it as a dark-lens candidate.
+- **Why the catalogue missed it.** The DR4 parallax model (paczynski2) has no blending and gives π_E = 0.27, so
+  the catalogue θE of 1.25 mas implies ≈ 0.6 M☉. The no-blend model is wrong for this event:
+  - with source and blend fluxes free in G, BP and RP, the no-blend fit is worse by Δχ² = 1,456 (u0 < 0) and
+    1,739 (u0 > 0), with errors rescaled;
+  - the catalogue's own blended, no-parallax model (paczynski1) gives f_s,G = 0.43.
+- **Photometric trajectory**, fitted on Gaia G+BP+RP (`results/xp_cal/`):
+  - π_E = 0.152 ± 0.002 (u0 > 0) or 0.166 ± 0.002 (u0 < 0); tE = 146 or 139 d; u0 = ±0.030;
+  - f_s = 0.54 in G, BP and RP alike, so the blend has the source's colour;
+  - branch probabilities 0.60 / 0.40.
+  - Independent check, the Kruszyńska et al. (2024) fit with Gaia DR3 + OGLE I + ASAS-SN V: (π_EN, π_EE) =
+    (−0.05, 0.16) ± 0.01, tE = 136 ± 6 d, u0 = 0.03, f_b = 0.40. This agrees with mine. I use their published
+    numbers only, not the OGLE data.
+- **Astrometry.** θE = 2.30 ± 0.42 mas (u0 > 0) or 2.22 ± 0.41 mas (u0 < 0), 5.5σ with k(G) and with k(G,|z|).
+  - φ_best = 0: the signal peaks exactly along the trajectory.
+  - Leave-one-scan-out range 2.1–2.4 mas.
+- **Mass.**
+  - DR4 photometry + astrometry: M = 1.86 (1.48–2.24) M☉ for u0 > 0, 1.65 (1.31–1.98) for u0 < 0.
+  - Kruszyńska π_E + DR4 astrometry: 1.54 (1.19–1.91) and 1.62 (1.26–2.02) (`results/ulens023/`).
+  - For u0 < 0 the DR4 photometric best fit sits exactly at the ground π_E (Δχ² = 0).
+- **Lens light** (A_G ≤ 1.77 = 1.3 × SFD; π_S = 0.283 ± 0.070 mas from DR4):
+  - D_L = 1.6 (1.4–1.9) kpc. A main-sequence lens of that mass would have G ≈ 15.1–15.4, brighter than the whole
+    blend (G ≈ 16.86).
+  - P(MS allowed) = 0.08 (u0 > 0) / 0.13 (u0 < 0); P(dark and M > 1.4 M☉) = 0.89 / 0.77, about 0.84 weighted.
+- **Caveat.** An unresolved close binary of two similar K dwarfs is faint enough to hide in the blend: allowed in
+  68 % / 83 % of draws.
+  - At u0 = 0.03 such a binary would perturb the peak unless its separation is ≲ 0.1 θE ≈ 0.3 AU.
+  - DR4 has one point at A ≈ 33, 0.7 d after t0, that fits the single lens to 0.8σ. The ground light curve also
+    fits a single lens.
+- **Verdict.** A dark lens of 1.3–2.2 M☉: most likely an isolated neutron star (P(M > 1.4) ≈ 0.84), otherwise a
+  massive white dwarf or a very close dwarf binary. A candidate, not a black hole.
+
+## 8. Gaia Science Alerts with ground-based parallaxes (code/wicker_dr4.py, trajectory_grid.py)
+
+- Wicker et al. (2026, arXiv:2611.24561) fitted ground + Gaia light curves of 56 GSA events from 2017–2019. Their
+  Tables 3–5 are in `data/ext/wicker2026_table3to5.json`; the DR3 cross-match (IRSA TAP, 1.4″) is in
+  `data/ext/wicker2026_dr3_xmatch.json`. 42 of the 56 are in gaiadr4.vari_microlensing.
+- **Gaia18bmt** (5892248423489188352, verified, θE = 0.76 ± 0.16 mas):
+  - The ground-based π_E = 0.03 ± 0.02 would make it a 2.8 (1.4–6.3) M☉ lens.
+  - But Gaia's own G photometry (130 points; baseline stable to 0.003 mag per season) rejects that trajectory by
+    Δχ² = 81 / 75 (u0 > 0 / u0 < 0), with t0, u0 and tE re-optimised. It prefers π_E = 0.23 ± 0.02 and so
+    0.42 M☉. The asymmetry is in the wings (0.026 mag between −76 d and +79 d).
+  - Along the published trajectory the DR4 θE is −0.4 ± 0.3 mas. The astrometric direction matches Gaia's π_E
+    direction.
+  - Unresolved without the ground photometry, so Gaia18bmt is not a remnant candidate.
+- **Gaia18dif:** θE = −0.35 ± 0.60 mas with π_E ≈ 0.09–0.10, so it is not a black hole.
+- **Gaia17bdk, Gaia18cik:** no detection.
+- **Gaia19dae** (= Arawnisia): the ground π_E (0.16–0.24) confirms it is not a black hole.
+- **Gaia18ajz** (Howil et al. 2025, not in the DR4 catalogue; epoch data fetched from the Flatiron mirror):
+  - The Gaia + ZTF fit gives tE ≈ 296 d and π_E = 0.17, and θE = 1.6 ± 3.7 mas (`results/alerts_cal/`).
+  - A ~5 M☉ lens would need ~7 mas, so it cannot be tested. An ~11 M☉ lens would need ~15 mas and is 3.7σ away.
+
+## 9. Data notes
 
 - Epoch HDF5 files come from the Flatiron mirror (`code/fetch_epochs.py`, generic User-Agent). They are not
   committed (`.gitignore`).

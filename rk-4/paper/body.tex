@@ -1,8 +1,9 @@
 \begin{document}
 
 \begin{center}
-{\Large\bfseries Which way does the light bend? A direction test of \emph{Gaia}~DR4 astrometric microlensing\\[3pt]
-confirms one isolated black hole and few of the catalogued Einstein radii}\\[10pt]
+{\Large\bfseries Which way does the light bend? A direction test of \emph{Gaia}~DR4\\[3pt]
+astrometric microlensing confirms one isolated black hole and few of the\\[3pt]
+catalogued Einstein radii, and finds a dark lens of neutron-star mass}\\[10pt]
 {\large Rajveer Kapoor}\\[2pt]
 {\small Independent researcher}\\[4pt]
 {\small 2026 December}
@@ -24,14 +25,20 @@ median factor of \errRatio, and \NcatNegFive\ catalogued values are \emph{negati
 $5\sigma$.
 \textbf{(ii)} Real deflections are nevertheless present. Among events whose strongest calibrated signal exceeds
 $4\sigma$, \NwinFour\ peak within $30^\circ$ of the photometric trajectory, against \NctrlFour\ expected without
-lensing. This is the first detection of the direction of astrometric microlensing on a population of events.
+lensing, a binomial probability of \pBinFour\ ($\sigBinFour\sigma$; $\sigBinThree\sigma$ for signals above $3\sigma$).
+This is the first detection of the direction of astrometric microlensing on a population of events.
 \textbf{(iii)} Of the \NcatFive\ events with a catalogued $\theta_{\rm E}$ above $5\sigma$, only \NverCatFive\
 (\fracVerCatFive) pass all tests.
 \textbf{(iv)} Of the eight published isolated black-hole candidates, one is confirmed: Izanamisia, a dark lens of
 \MIza~$M_\odot$ detected at $\zIzan\sigma$. Two (Anubysia, Asphodelysia) show $\zAsph$--$\zAnub\sigma$ deflections
 whose strongest signal lies $40$--$60^\circ$ off the trajectory, and remain unconfirmed. The other five, including both lenses reported above $12\,M_\odot$, show no deflection along their own
 trajectories, so their published masses are not measurements.
-\textbf{(v)} The same tests explain my earlier, withdrawn claim of a $\sim5\,M_\odot$ black hole in
+\textbf{(v)} The catalogue missed a dark lens of neutron-star mass. In GaiaDR3-ULENS-023 the deflection is detected at
+$\nsZ\sigma$, exactly along the trajectory. Once the source blending that the catalogue's parallax model omits is
+included, the light curve gives $\pi_{\rm E}=0.15$--$0.17$, and so does an independent ground-based fit. The lens
+therefore has $M=1.6$--$1.9\,M_\odot$ ($68\%$ range $1.3$--$2.2$) at $1.6$~kpc. It is too faint to be a
+main-sequence star, which makes it a candidate isolated neutron star.
+\textbf{(vi)} The same tests explain my earlier, withdrawn claim of a $\sim5\,M_\odot$ black hole in
 OGLE-2015-BLG-0142, whose signal came from one contaminated scan.
 The verified catalogue, the per-event tests for every event, and the code are public.
 \end{abstract}
@@ -67,8 +74,9 @@ trajectory on the sky is the direction of the parallax vector $\boldsymbol{\pi}_
 determines without any astrometry. Rotating the model trajectory away from that direction destroys a real signal; a
 spurious one is no more likely to be strongest along the trajectory than in any other direction.
 Section~\ref{sec:method} sets out the data, conventions, tests and error calibration. Section~\ref{sec:pop} gives
-the population results, Section~\ref{sec:bh} the black-hole candidates, Section~\ref{sec:ob150142} the case of
-OGLE-2015-BLG-0142, and Section~\ref{sec:disc} the implications.
+the population results, Section~\ref{sec:bh} the black-hole candidates, Section~\ref{sec:ns} a dark lens of
+neutron-star mass that the catalogue missed and the \emph{Gaia} alerts with ground-based parallaxes,
+Section~\ref{sec:ob150142} the case of OGLE-2015-BLG-0142, and Section~\ref{sec:disc} the implications.
 
 \section{Data and method}\label{sec:method}
 
@@ -213,7 +221,11 @@ shrinks to what noise predicts: \NmeNegFive\ events below $-5\sigma$, against \N
 \paragraph{Real deflections are present.} Figure~\ref{fig:direction} shows $\phi_{\rm best}$. The signals pile up at
 $\phi=0$, as lensing requires, and Table~\ref{tab:dir} gives the counts. At $z_{\max}>4$, \NwinFour\ events fall in
 the signal window against a control mean of \NctrlFour, so about \NrealFour\ are real deflections along the lens
-trajectory, with a purity of \purityFour. At $z_{\max}>3$ the excess is \NrealThree\ events. To my knowledge this is
+trajectory, with a purity of \purityFour. At $z_{\max}>3$ the excess is \NrealThree\ events. Under isotropy each
+event falls in the window with probability $7/36$, so the binomial probability of the observed counts is
+\pBinThree\ ($\sigBinThree\sigma$) at $z_{\max}>3$, \pBinFour\ ($\sigBinFour\sigma$) at $z_{\max}>4$ and \pBinFive\
+($\sigBinFive\sigma$) at $z_{\max}>5$; with $k(G,|z|)$ the first two become $\sigBinThreeGZ\sigma$ and
+$\sigBinFourGZ\sigma$. To my knowledge this is
 the first detection of the \emph{direction} of astrometric microlensing on a population of events. It shows directly
 that \emph{Gaia} measures gravitational deflections for tens of microlensing events. With $k$ calibrated in bins of
 $G$ and catalogued $|z|$, the excess is \NrealFourGZ\ at $z_{\max}>4$ and \NrealThreeGZ\ at $z_{\max}>3$.
@@ -324,6 +336,84 @@ along its trajectory and stable under every single-scan removal, but only at $\z
 \emph{Gaia}+ZTF photometric fit gives $\pi_{\rm E}=\piENewA$, not the catalogue's $0.004$, so the lens mass is $\MNewA~M_\odot$, consistent with a star or
 a white dwarf. The catalogue's near-zero parallax would have made it a $\sim60\,M_\odot$ lens.
 
+\section{A dark lens of neutron-star mass}\label{sec:ns}
+
+\paragraph{GaiaDR3-ULENS-023} (\emph{Gaia}~DR4~6059816980526317568, $G=\nsG$, $l=302.3^\circ$, $b=+4.0^\circ$) is one
+of the verified events (Table~\ref{tab:verified}). It peaked on 2016 December~4 at a magnification of about 33. It is
+in the \emph{Gaia}~DR3 microlensing catalogue \citep{Wyrzykowski2023}. It was never a \emph{Gaia} Science Alert, has
+no entry in the Transient Name Server, and is not among the dark-lens candidates of \citet{GaiaDR4ML} or
+\citet{Kruszynska2024}. The catalogue gives $\theta_{\rm E}=\nsCatTheta$~mas and, from its parallax model,
+$\pi_{\rm E}=\nsCatPiE$, which together imply an ordinary $\nsCatM\,M_\odot$ lens.
+
+\paragraph{The parallax.} The catalogue's parallax model has no blend flux, and this event is strongly blended: the
+catalogue's own blended model without parallax gives a source fraction $f_{s,G}=\nsFsCat$. I fitted the $G$,
+$G_{\rm BP}$ and $G_{\rm RP}$ epoch photometry jointly, each band with its own source and blend flux. The source
+fraction is the same in all three bands ($\nsFsG$, $\nsFsBP$ and $\nsFsRP$), as microlensing requires, and the blend
+has the colour of the source. The unblended model is worse by $\Delta\chi^2=\nsDchiNB$. The blended fit gives
+$\pi_{\rm E}=\nsPiEP$ ($u_0>0$, $t_{\rm E}=\nsTEP$~d) or $\nsPiEM$ ($u_0<0$, $t_{\rm E}=\nsTEM$~d), with branch
+probabilities \nsBranchP\ and \nsBranchM. An independent fit to \emph{Gaia}~DR3, OGLE and ASAS-SN photometry
+\citep{Kruszynska2024} found $(\pi_{{\rm E},N},\pi_{{\rm E},E})=(-0.05,0.16)\pm0.01$, $t_{\rm E}=136\pm6$~d,
+$u_0=0.03$ and a blend fraction of $0.40$. Both fits agree.
+
+\paragraph{The deflection.} Along this trajectory the epoch astrometry gives $\theta_{\rm E}=\nsThetaP$~mas
+($u_0>0$) or $\nsThetaM$~mas ($u_0<0$). That is $\nsZ\sigma$ with the calibrated errors and $\nsZGZ\sigma$ with
+$k(G,|z|)$. The signal peaks at $\phi=\nsPhi^\circ$, exactly along the trajectory. It stays within \nsLOO~mas when any
+single scan is removed. Along the catalogue's unblended trajectory the same data give $1.39\pm0.31$~mas
+(Table~\ref{tab:verified}). The difference comes from the blend, which dilutes the centroid shift.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_ulens023.pdf}
+\caption{GaiaDR3-ULENS-023. (a) The $G$, $G_{\rm BP}$ and $G_{\rm RP}$ epoch photometry, each converted to
+magnification with its own source and blend flux, and the blended parallax model ($u_0>0$). (b) Direction test: the
+deflection is strongest exactly along the trajectory ($\phi=0$) and follows the curve expected for a real signal.
+(c) Lens-mass posterior from the \emph{Gaia} light curve (both $u_0$ branches, with their probabilities) and from
+the ground-based parallax of \citet{Kruszynska2024}. The shading marks typical neutron-star masses. The dotted line
+is the maximum white-dwarf mass.}
+\label{fig:ulens023}
+\end{figure}
+
+\paragraph{The mass.} The joint posterior (Fig.~\ref{fig:ulens023}) gives $M=\nsMP\,M_\odot$ ($u_0>0$) and $\nsMM\,M_\odot$ ($u_0<0$). With the
+ground-based parallax of \citet{Kruszynska2024} instead of the \emph{Gaia} light curve, $M=\nsMgP$ and
+$\nsMgM\,M_\odot$. The lens lies at $D_{\rm L}=\nsDL$~kpc (source parallax $\nsPiS$~mas from the DR4 astrometry).
+A main-sequence lens of this mass would have $G\approx\nsGlensP$--$\nsGlensM$ even with all the dust in front of it
+($A_G\le\nsAG$, $1.3\times$SFD). That is brighter than the whole blend ($G\approx\nsGblend$). Only
+\nsPMSP--\nsPMSM\ of the posterior allows a luminous lens. The probability that the lens is dark and heavier than
+$1.4\,M_\odot$ is \nsPdark.
+
+\paragraph{What it can be.} A dark lens of $1.3$--$2.2\,M_\odot$ is most naturally a neutron star. A massive white
+dwarf fits only the low-mass end of the posterior. The lens light alone cannot exclude one alternative, an
+unresolved binary of two similar K dwarfs. Such a binary would be faint enough in \nsPbinP--\nsPbinM\ of the
+posterior. At $u_0=0.03$, however, a binary lens perturbs the peak unless its separation is below
+$\sim0.1\,\theta_{\rm E}$ ($\sim0.3$~au). The \emph{Gaia} point taken 0.7~d after the peak, at a magnification
+of 33, matches the single-lens model to $0.8\sigma$, and the ground-based light curve also fits a single lens
+\citep{Kruszynska2024}. GaiaDR3-ULENS-023 is therefore a candidate isolated neutron star with a measured mass. To my
+knowledge, no isolated neutron star has yet had its mass measured by astrometric microlensing. A densely sampled
+light curve of the 2016 peak would rule a close binary in or out, and DR5 would add five more years of epoch
+astrometry.
+
+\paragraph{\emph{Gaia} alerts with ground-based parallaxes.} \citet{Wicker2026} fitted ground-based and \emph{Gaia}
+light curves of 56 \emph{Gaia} Science Alerts events. They named Gaia17bdk, Gaia18bmt, Gaia18cik and Gaia18dif as
+possible massive or dark lenses whose DR4 $\theta_{\rm E}$ would test their prior-based masses. Of the 56,
+\NwickerDR\ are in the DR4 catalogue, and I measured $\theta_{\rm E}$ along each published trajectory.
+
+Gaia18bmt is verified ($\theta_{\rm E}=0.76\pm0.16$~mas). Its ground-based $\pi_{\rm E}=0.03\pm0.02$ would make it
+a $\bmtMext\,M_\odot$ lens. But \emph{Gaia}'s own light curve, whose baseline is stable to $0.003$~mag, rejects
+that trajectory by $\Delta\chi^2=\bmtDchi$. It prefers $\pi_{\rm E}=\bmtPiEgaia$, i.e.\ $\bmtMgaia\,M_\odot$. Along
+the published trajectory the astrometry gives $\theta_{\rm E}=\bmtThetaPub$~mas, and the astrometric signal points
+along \emph{Gaia}'s trajectory instead. Until the two light curves are reconciled, Gaia18bmt is not a remnant
+candidate. Along their published trajectories, Gaia17bdk ($\theta_{\rm E}=\wBdkTheta$~mas), Gaia18cik ($\wCikTheta$~mas)
+and Gaia18dif ($\wDifThetaA$ and $\wDifThetaB$~mas for its two models) show no deflection. Gaia18dif's parallax is
+well measured, so its lens is below \wDifMup~$M_\odot$ (97.7th percentile) and is not a black hole. Only
+\NwickerThree\ alerts have a deflection above $3\sigma$ along a published trajectory. Gaia19dae, which is Arawnisia,
+reaches $\wDaeZ\sigma$ and $\wDaeM\,M_\odot$, which confirms that it is not a black hole. Gaia18dep reaches
+$\wDepZ\sigma$ and $\wDepM\,M_\odot$, but its published trajectory disagrees with \emph{Gaia}'s photometry
+($\Delta\chi^2=\wDepDchi$). Gaia18cov, verified along \emph{Gaia}'s trajectory, gives $\wCovM\,M_\odot$ along the
+published one. None of the alert lenses is a black hole. Gaia18ajz, a photometric black-hole candidate outside the
+DR4 catalogue \citep{Howil2025}, gives $\theta_{\rm E}=1.6\pm3.7$~mas along its \emph{Gaia}+ZTF trajectory
+($\pi_{\rm E}=0.17$). That is too noisy to test a $\sim5\,M_\odot$ lens, which needs $\sim7$~mas, but it places a
+$\sim11\,M_\odot$ lens ($\sim15$~mas) $3.7\sigma$ away.
+
 \section{The case of OGLE-2015-BLG-0142}\label{sec:ob150142}
 
 The catalogue gives $\theta_{\rm E}=2.73\pm0.73$~mas for OGLE-2015-BLG-0142/KMT-2016-BLG-1369 (\emph{Gaia}~DR4
@@ -355,6 +445,11 @@ conservative sample of \citet{Olejak2026} (OGLE-2011-BLG-0462, Izanamisia, Velys
 are secure and one is unconfirmed. The extended sample also loses Nyxia and Arawnisia. Inferences that rely on the
 $12$--$13\,M_\odot$ lenses should be revisited.
 
+\paragraph{Neutron stars and blending.} GaiaDR3-ULENS-023 shows that the catalogue's parallax model can hide a
+remnant as well as invent one. Without a blend term its $\pi_{\rm E}$ is biased high for blended events, so the
+lens mass comes out too low. A dark-lens search on DR4 should refit the parallax with blending, and in all three
+\emph{Gaia} bands, before it ranks the candidates.
+
 \paragraph{Recommendations.} For users of DR4 Level-3 Einstein radii: include the excess noise and inflate the
 errors further (by $k(G)$ here), analyse both $u_0$ branches, drop single scans, and above all check the direction.
 For DR5, which adds five years of epochs and reprocessed transits, the same tests will confirm or remove the remaining
@@ -362,8 +457,9 @@ candidates. Velysia and Acherysia would need $\theta_{\rm E}\gtrsim1.5$~mas alon
 holes.
 
 \paragraph{Limitations.} The direction test needs a measured parallax direction, so short events without one are not
-tested. The trajectory is taken from \emph{Gaia} photometry, plus ZTF for three events; ground-based survey light
-curves would sharpen it. The error calibration is statistical: it fixes the typical error scale in each magnitude bin,
+tested. The trajectory is taken from \emph{Gaia} photometry, plus ZTF for three events and the BP and RP light
+curves for GaiaDR3-ULENS-023; ground-based survey light curves would sharpen it. Where published ground-based
+parallaxes exist, they agree with \emph{Gaia} for GaiaDR3-ULENS-023 but not for Gaia18bmt. The error calibration is statistical: it fixes the typical error scale in each magnitude bin,
 not the error of any single event. The verified threshold is deliberately strict and misses real but weaker
 deflections; the excess in Table~\ref{tab:dir} is the better estimate of their number.
 
@@ -398,9 +494,11 @@ for every event, and \path{rk-4/results/error_calibration.json} has $k(G)$.
 \bibitem[Foreman-Mackey et al.(2013)]{ForemanMackey2013} Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J. 2013, PASP, 125, 306
 \bibitem[Gaia Collaboration(2026)]{GaiaDR4} Gaia Collaboration 2026, \emph{Gaia} Data Release 4: summary of the contents (ESA/DPAC)
 \bibitem[Gould(2004)]{Gould2004} Gould, A. 2004, ApJ, 606, 319
+\bibitem[Howil et al.(2025)]{Howil2025} Howil, K., Wyrzykowski, {\L}., Kruszy{\'n}ska, K., et al. 2025, A\&A, 694, A94
 \bibitem[H{\o}g et al.(1995)]{HogNovikovPolnarev1995} H{\o}g, E., Novikov, I.~D., \& Polnarev, A.~G. 1995, A\&A, 294, 287
 \bibitem[Kaczmarek et al.(2026)]{Kaczmarek2026} Kaczmarek, Z., et al. 2026, arXiv:2612.06217
 \bibitem[Kapoor(2026)]{Kapoor2026} Kapoor, R. 2026, The \emph{Gaia} DR4 Einstein radius of OGLE-2015-BLG-0142/KMT-2016-BLG-1369 rests on one contaminated scan (version 2), \url{https://github.com/RajveerKapoor/space/tree/main/rk-3/paper}
+\bibitem[Kruszy{\'n}ska et al.(2024)]{Kruszynska2024} Kruszy{\'n}ska, K., Wyrzykowski, {\L}., Rybicki, K.~A., et al. 2024, A\&A, 692, A28
 \bibitem[Lam et al.(2022)]{Lam2022} Lam, C.~Y., Lu, J.~R., Udalski, A., et al. 2022, ApJL, 933, L23
 \bibitem[Lam \& Lu(2023)]{LamLu2023} Lam, C.~Y., \& Lu, J.~R. 2023, ApJ, 955, 116
 \bibitem[Masci et al.(2019)]{Masci2019} Masci, F.~J., Laher, R.~R., Rusholme, B., et al. 2019, PASP, 131, 018003
@@ -413,6 +511,8 @@ for every event, and \path{rk-4/results/error_calibration.json} has $k(G)$.
 \bibitem[Sahu et al.(2022)]{Sahu2022} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2022, ApJ, 933, 83
 \bibitem[Schlegel et al.(1998)]{SFD1998} Schlegel, D.~J., Finkbeiner, D.~P., \& Davis, M. 1998, ApJ, 500, 525
 \bibitem[Walker(1995)]{Walker1995} Walker, M.~A. 1995, ApJ, 453, 37
+\bibitem[Wicker et al.(2026)]{Wicker2026} Wicker, M., Wyrzykowski, {\L}., et al. 2026, arXiv:2611.24561
+\bibitem[Wyrzykowski et al.(2023)]{Wyrzykowski2023} Wyrzykowski, {\L}., Kruszy{\'n}ska, K., Rybicki, K.~A., et al. 2023, A\&A, 674, A23
 \bibitem[Wyrzykowski et al.(2026)]{GaiaDR4ML} Wyrzykowski, {\L}., et al. 2026, arXiv:2612.04044
 \bibitem[Zurlo et al.(2018)]{Zurlo2018} Zurlo, A., Gratton, R., Mesa, D., et al. 2018, MNRAS, 480, 236
 \end{thebibliography}

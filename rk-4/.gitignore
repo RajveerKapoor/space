@@ -1,5 +1,6 @@
 # raw Gaia DR4 epoch HDF5 (re-download with code/fetch_epochs.py)
 data/epoch/
+data/epoch_alerts/
 data/fetch.log
 # superseded (pre-calibration) runs and intermediate population files
 results/candidates/

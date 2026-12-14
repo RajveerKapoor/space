@@ -75,6 +75,9 @@ def main(rundir, sid, br, agmax, pis_m, pis_s, ztf):
     mg = np.interp(mass, MS_MASS, MS_MG)
     g_lens = mg + 5 * np.log10(100 * dl) + agmax
     allowed = g_lens >= g_blend
+    # an unresolved equal-mass binary of two main-sequence stars (much fainter than one star of the total mass)
+    g_bin = np.interp(mass / 2, MS_MASS, MS_MG) - 2.5 * np.log10(2) + 5 * np.log10(100 * dl) + agmax
+    allowed_bin = g_bin >= g_blend
     q = lambda x: np.round(np.percentile(x, [2.3, 16, 50, 84, 97.7]), 3).tolist()
     out = dict(source_id=sid, branch=br, A_Gmax=agmax, piS=[pis_m, pis_s], G_base=float(g_base),
                fsG=q(fsG[idx]), G_blend=q(g_blend[g_blend < 90]) if (g_blend < 90).any() else None,
@@ -83,7 +86,11 @@ def main(rundir, sid, br, agmax, pis_m, pis_s, ztf):
                P_dark_and_M_gt_1p2=float(np.mean(~allowed & (mass > 1.2))),
                P_dark_and_M_gt_2=float(np.mean(~allowed & (mass > 2))),
                P_dark_and_M_gt_3=float(np.mean(~allowed & (mass > 3))),
-               P_M_gt_3=float(np.mean(mass > 3)), ess=float(1 / (w ** 2).sum()))
+               P_M_gt_3=float(np.mean(mass > 3)), P_M_gt_1p4=float(np.mean(mass > 1.4)),
+               P_dark_and_M_gt_1p4=float(np.mean(~allowed & (mass > 1.4))),
+               P_MSbinary_allowed=float(allowed_bin.mean()),
+               P_dark_vs_MS_and_MSbinary_and_M_gt_1p4=float(np.mean(~allowed & ~allowed_bin & (mass > 1.4))),
+               ess=float(1 / (w ** 2).sum()))
     print(json.dumps(out, indent=1))
     json.dump(out, open(os.path.join(rundir, f"{sid}_lenslight_{br}.json"), "w"), indent=1)
 
