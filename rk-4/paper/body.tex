@@ -2,8 +2,8 @@
 
 \begin{center}
 {\Large\bfseries Which way does the light bend? A direction test of \emph{Gaia}~DR4\\[3pt]
-astrometric microlensing confirms one isolated black hole and few of the\\[3pt]
-catalogued Einstein radii, and finds a dark lens of neutron-star mass}\\[10pt]
+astrometric microlensing confirms one isolated black hole\\[3pt]
+and few of the catalogued Einstein radii}\\[10pt]
 {\large Rajveer Kapoor}\\[2pt]
 {\small Independent researcher}\\[4pt]
 {\small 2026 December}
@@ -33,13 +33,13 @@ This is the first detection of the direction of astrometric microlensing on a po
 \MIza~$M_\odot$ detected at $\zIzan\sigma$. Two (Anubysia, Asphodelysia) show $\zAsph$--$\zAnub\sigma$ deflections
 whose strongest signal lies $40$--$60^\circ$ off the trajectory, and remain unconfirmed. The other five, including both lenses reported above $12\,M_\odot$, show no deflection along their own
 trajectories, so their published masses are not measurements.
-\textbf{(v)} The catalogue missed a dark lens of neutron-star mass. In GaiaDR3-ULENS-023 the deflection is detected at
-$\nsZ\sigma$, exactly along the trajectory. Once the source blending that the catalogue's parallax model omits is
-included, the light curve gives $\pi_{\rm E}=0.15$--$0.17$, and so does an independent ground-based fit. The lens
-therefore has $M=1.6$--$1.9\,M_\odot$ ($68\%$ range $1.3$--$2.2$) at $1.6$~kpc. It is too faint to be a single
-main-sequence star and has no X-ray, $\gamma$-ray or pulsar counterpart. It is a neutron-star candidate. Its low
-transverse velocity ($\nsVpecP$~km~s$^{-1}$) would require a weak natal kick. Its light curve excludes binary lenses wider than
-$\sim0.7$~au, but a closer pair of K dwarfs is not yet excluded.
+\textbf{(v)} Blending can both hide and mimic a dark lens. In GaiaDR3-ULENS-023 the deflection is
+detected at $\nsZ\sigma$, exactly along the trajectory. The catalogue's parallax model omits the blend light, and
+refitting with it lowers $\pi_{\rm E}$ from $0.27$ to $0.15$--$0.17$, in agreement with an independent ground-based
+fit. If the blend light came from an unrelated star, the lens would be a dark $1.6$--$1.9\,M_\odot$ object: a
+neutron-star candidate. But a lens that supplies the blend light itself shifts the centroid differently, and a
+self-consistent ${\sim}1.1\,M_\odot$ main-sequence lens fits the astrometry just as well. The colour of the blend
+and the lens velocity agree with that star. Dark-lens claims for blended events must test this case.
 \textbf{(vi)} The same tests explain my earlier, withdrawn claim of a $\sim5\,M_\odot$ black hole in
 OGLE-2015-BLG-0142, whose signal came from one contaminated scan.
 The verified catalogue, the per-event tests for every event, and the code are public.
@@ -76,8 +76,8 @@ trajectory on the sky is the direction of the parallax vector $\boldsymbol{\pi}_
 determines without any astrometry. Rotating the model trajectory away from that direction destroys a real signal; a
 spurious one is no more likely to be strongest along the trajectory than in any other direction.
 Section~\ref{sec:method} sets out the data, conventions, tests and error calibration. Section~\ref{sec:pop} gives
-the population results, Section~\ref{sec:bh} the black-hole candidates, Section~\ref{sec:ns} a dark lens of
-neutron-star mass that the catalogue missed and the \emph{Gaia} alerts with ground-based parallaxes,
+the population results, Section~\ref{sec:bh} the black-hole candidates, Section~\ref{sec:ns} how blending hides
+and mimics dark lenses, with the \emph{Gaia} alerts that have ground-based parallaxes,
 Section~\ref{sec:ob150142} the case of OGLE-2015-BLG-0142, and Section~\ref{sec:disc} the implications.
 
 \section{Data and method}\label{sec:method}
@@ -303,8 +303,10 @@ $\theta_{\rm E}=\thetaAnubMap$~mas ($\zAnub\sigma$) in its preferred $u_0<0$ bra
 $40^\circ$ from the trajectory. With the blend-shift term the value drops to $1.6\pm1.1$~mas, a concern for a source with $\sim50\%$ blend light. Its \emph{Gaia} light curve also
 admits an extremely blended solution ($t_{\rm E}\sim3000$~d, $f_s\approx0.1$) with no deflection along it. On equal
 error scales the photometry prefers that solution by $\Delta\chi^2=2.6$, but the astrometry favours the standard one.
-If the deflection is real, the lens is dark and $M=\MAnub~M_\odot$, about half the published $8.5\,M_\odot$, because
-the refitted parallax is three times larger. Asphodelysia (4056592213195572736) has
+If the deflection is real and the blend light unrelated, $M=\MAnub~M_\odot$, about half the published
+$8.5\,M_\odot$, because the refitted parallax is three times larger. But a self-consistent luminous main-sequence lens
+of $\anubLumM\,M_\odot$ that supplies the blend light fits the astrometry nearly as well
+($\Delta\chi^2=\anubLumDchi$; Section~\ref{sec:ns}), so even a real deflection would not make it a black hole. Asphodelysia (4056592213195572736) has
 $\theta_{\rm E}=\thetaAsphMap$~mas ($\zAsph\sigma$) in the $u_0<0$ branch, stable to leave-one-scan-out, but its
 strongest signal lies $60^\circ$ from the trajectory; the other branch gives a negative value. Its mass, if the
 deflection is real, is $\MAsph~M_\odot$. Both lenses would be dark black holes of $\sim4$--$5\,M_\odot$ if confirmed,
@@ -338,14 +340,14 @@ along its trajectory and stable under every single-scan removal, but only at $\z
 \emph{Gaia}+ZTF photometric fit gives $\pi_{\rm E}=\piENewA$, not the catalogue's $0.004$, so the lens mass is $\MNewA~M_\odot$, consistent with a star or
 a white dwarf. The catalogue's near-zero parallax would have made it a $\sim60\,M_\odot$ lens.
 
-\section{A dark lens of neutron-star mass}\label{sec:ns}
+\section{Blending hides and mimics dark lenses}\label{sec:ns}
 
 \paragraph{GaiaDR3-ULENS-023} (\emph{Gaia}~DR4~6059816980526317568, $G=\nsG$, $l=302.3^\circ$, $b=+4.0^\circ$) is one
 of the verified events (Table~\ref{tab:verified}). It peaked on 2016 December~4 at a magnification of about 33. It is
-in the \emph{Gaia}~DR3 microlensing catalogue \citep{Wyrzykowski2023}. It was never a \emph{Gaia} Science Alert, has
-no entry in the Transient Name Server, and is not among the dark-lens candidates of \citet{GaiaDR4ML} or
-\citet{Kruszynska2024}. The catalogue gives $\theta_{\rm E}=\nsCatTheta$~mas and, from its parallax model,
-$\pi_{\rm E}=\nsCatPiE$, which together imply an ordinary $\nsCatM\,M_\odot$ lens.
+in the \emph{Gaia}~DR3 microlensing catalogue \citep{Wyrzykowski2023}, was never a \emph{Gaia} Science Alert, and is
+not among the dark-lens candidates of \citet{GaiaDR4ML}, \citet{Kaczmarek2026} or \citet{Kruszynska2024}. The
+catalogue gives $\theta_{\rm E}=\nsCatTheta$~mas and, from its parallax model, $\pi_{\rm E}=\nsCatPiE$, which
+together imply an ordinary $\nsCatM\,M_\odot$ lens.
 
 \paragraph{The parallax.} The catalogue's parallax model has no blend flux, and this event is strongly blended: the
 catalogue's own blended model without parallax gives a source fraction $f_{s,G}=\nsFsCat$. I fitted the $G$,
@@ -353,15 +355,16 @@ $G_{\rm BP}$ and $G_{\rm RP}$ epoch photometry jointly, each band with its own s
 fraction is the same in all three bands ($\nsFsG$, $\nsFsBP$ and $\nsFsRP$), as microlensing requires, and the blend
 has the colour of the source. The unblended model is worse by $\Delta\chi^2=\nsDchiNB$. The blended fit gives
 $\pi_{\rm E}=\nsPiEP$ ($u_0>0$, $t_{\rm E}=\nsTEP$~d) or $\nsPiEM$ ($u_0<0$, $t_{\rm E}=\nsTEM$~d), with branch
-probabilities \nsBranchP\ and \nsBranchM. An independent fit to \emph{Gaia}~DR3, OGLE and ASAS-SN photometry
-\citep{Kruszynska2024} found $(\pi_{{\rm E},N},\pi_{{\rm E},E})=(-0.05,0.16)\pm0.01$, $t_{\rm E}=136\pm6$~d,
-$u_0=0.03$ and a blend fraction of $0.40$. Both fits agree.
+probabilities \nsBranchP\ and \nsBranchM. Adding the public ASAS-SN $V$ light curve \citep{Shappee2014,Jayasinghe2019},
+which samples the peak (Fig.~\ref{fig:ulens023}), gives $\pi_{\rm E}=\binPiEASASSN$. An independent fit to
+\emph{Gaia}~DR3, OGLE and ASAS-SN photometry \citep{Kruszynska2024} found $(\pi_{{\rm E},N},\pi_{{\rm E},E})=
+(-0.05,0.16)\pm0.01$, $t_{\rm E}=136\pm6$~d, $u_0=0.03$ and a blend fraction of $0.40$. All these fits agree.
 
-\paragraph{The deflection.} Along this trajectory the epoch astrometry gives $\theta_{\rm E}=\nsThetaP$~mas
-($u_0>0$) or $\nsThetaM$~mas ($u_0<0$). That is $\nsZ\sigma$ with the calibrated errors and $\nsZGZ\sigma$ with
-$k(G,|z|)$. The signal peaks at $\phi=\nsPhi^\circ$, exactly along the trajectory. It stays within \nsLOO~mas when any
-single scan is removed. Along the catalogue's unblended trajectory the same data give $1.39\pm0.31$~mas
-(Table~\ref{tab:verified}). The difference comes from the blend, which dilutes the centroid shift.
+\paragraph{The deflection.} Along this trajectory, with the blend light placed at the source position, the epoch
+astrometry gives $\theta_{\rm E}=\nsThetaP$~mas ($u_0>0$) or $\nsThetaM$~mas ($u_0<0$). That is $\nsZ\sigma$ with the
+calibrated errors and $\nsZGZ\sigma$ with $k(G,|z|)$. The signal peaks at $\phi=\nsPhi^\circ$, exactly along the
+trajectory, and stays within \nsLOO~mas when any single scan is removed. Along the catalogue's unblended trajectory
+the same data give $1.39\pm0.31$~mas (Table~\ref{tab:verified}).
 
 \begin{figure}[t]
 \centering
@@ -370,60 +373,44 @@ single scan is removed. Along the catalogue's unblended trajectory the same data
 $V$ light curve \citep{Shappee2014,Jayasinghe2019}, each converted to magnification with its own source and blend
 flux, and the blended parallax model ($u_0>0$). The inset shows $\pm12$~d around the peak. (b) Direction test: the
 deflection is strongest exactly along the trajectory ($\phi=0$) and follows the curve expected for a real signal.
-(c) Lens-mass posterior from the \emph{Gaia} light curve (both $u_0$ branches, with their probabilities) and from
-the ground-based parallax of \citet{Kruszynska2024}. The shading marks typical neutron-star masses. The dotted line
-is the maximum white-dwarf mass.}
+(c) Lens mass if the lens is dark (blend light at the source position): posteriors from the \emph{Gaia}
+light curve (both $u_0$ branches, with their probabilities) and from the ground-based parallax of
+\citet{Kruszynska2024}. The hatched band is the self-consistent luminous main-sequence lens, which supplies the blend
+light and fits the astrometry equally well.}
 \label{fig:ulens023}
 \end{figure}
 
-\paragraph{The mass.} The joint posterior (Fig.~\ref{fig:ulens023}) gives $M=\nsMP\,M_\odot$ ($u_0>0$) and $\nsMM\,M_\odot$ ($u_0<0$). With the
-ground-based parallax of \citet{Kruszynska2024} instead of the \emph{Gaia} light curve, $M=\nsMgP$ and
-$\nsMgM\,M_\odot$. The lens lies at $D_{\rm L}=\nsDL$~kpc (source parallax $\nsPiS$~mas from the DR4 astrometry).
-A main-sequence lens of this mass would have $G\approx\nsGlensP$--$\nsGlensM$ even with all the dust in front of it
-($A_G\le\nsAG$, $1.3\times$SFD). That is brighter than the whole blend ($G\approx\nsGblend$). Only
-\nsPMSP--\nsPMSM\ of the posterior allows a luminous lens. The probability that the lens is dark and heavier than
-$1.4\,M_\odot$ is \nsPdark.
+\paragraph{A dark lens?} With the blend light at the source position, the joint posterior gives $M=\nsMP\,M_\odot$
+($u_0>0$) and $\nsMM\,M_\odot$ ($u_0<0$) at $D_{\rm L}=\nsDL$~kpc, and $\nsMgP$--$\nsMgM\,M_\odot$ with the
+ground-based parallax. A main-sequence star of that mass would be brighter than the whole blend, even behind all
+the dust of the sightline. Taken at face value, this is a dark lens of neutron-star mass. No pulsar
+\citep{Manchester2005}, $\gamma$-ray source \citep{Abdollahi2022} or X-ray source lies within $15'$; the nearest
+eRASS1 source \citep{Merloni2024} is $143''$ away.
 
-\paragraph{The dust in front of the lens.} The limit above puts all the dust of the sightline in front of the
-lens. The \emph{Gaia}~DR3 stars within $6'$ measure less. At the lens distance the 84th percentile of their GSP-Phot
-extinctions \citep{Andrae2023} is $A_G=\nsALfP$ (distances from parallaxes where $\varpi/\sigma_\varpi>5$; the
-profile is forced to rise with distance). With this extinction a single main-sequence lens is allowed in only
-\nsPMSfP--\nsPMSfM\ of the posterior.
+\paragraph{Or a luminous one.} That argument is not self-consistent. If the blend light comes from the lens itself, a
+fraction $f_L$ of the baseline flux sits at the lens position. The centroid of all the light then moves, relative to
+its unlensed position, by $\theta_{\rm E}\,\boldsymbol{u}\,g(u)$ with
+\begin{equation}
+g(u)=\frac{f_s A\,(u^2+3)/(u^2+2)+f_b}{f_s A+f_L+f_b}-(f_s+f_b),\qquad f_s+f_L+f_b=1,
+\end{equation}
+where $\boldsymbol{u}$ is the source position relative to the lens and $f_b$ the flux of any unrelated blend. For
+$f_L=0$ this is the diluted template used so far. For $f_L>0$ the shift near the peak is larger, so the same data give
+a smaller $\theta_{\rm E}$. With all the blend light from the lens, $\theta_{\rm E}=\lumThetaP$~mas ($u_0>0$) and
+$\lumThetaM$~mas ($u_0<0$), and the fit is as good as the dark-lens fit ($\Delta\chi^2=\lumDchiAll$). I then imposed
+full self-consistency. For a main-sequence lens of mass $M$: $\theta_{\rm E}=\kappa M\pi_{\rm E}$, then $D_{\rm L}$,
+then its magnitude through the extinction measured from \emph{Gaia}~DR3 field stars within $6'$ \citep[median, 84th and 97.7th percentiles at each distance;][]{Andrae2023}, then $f_L$; this model has no free parameter. A
+$\lumM\,M_\odot$ star at $\lumDL$~kpc, with $G=\lumGL$ (a fraction \lumFL\ of the baseline flux, i.e.\ most of the
+blend), fits the astrometry as well as the dark lens: $\Delta\chi^2=$~\lumDchi. Its colour agrees too: a
+$1.1\,M_\odot$ dwarf reddened by the field-star extinction has $G_{\rm BP}-G_{\rm RP}\approx1.2$, the colour of the
+blend. The lens moves at $\nsVpecP$~km~s$^{-1}$ relative to Galactic rotation, typical of a disc star. The
+equal-mass close binary, the other alternative, fits as well (point-source binary-lens fits \citep{WittMao1995} to the peak, which ASAS-SN samples at
+$\pm3.5$--$6.5$~d, exclude separations above $\sim0.2\,\theta_{\rm E}$ but not closer pairs), but no binary is needed.
 
-\paragraph{No counterpart.} No radio pulsar \citep{Manchester2005}, no \emph{Fermi} source \citep{Abdollahi2022},
-and no \emph{Chandra}, \emph{XMM-Newton} or \emph{Swift} X-ray source lies within $15'$ of the event. The nearest
-eRASS1 source \citep{Merloni2024} is $143''$ away. At 1.6~kpc the eRASS1 sensitivity
-($\approx5\times10^{-14}$~erg~s$^{-1}$~cm$^{-2}$) means $L_X\lesssim2\times10^{31}$~erg~s$^{-1}$. That excludes an
-accreting compact object or a young, hot neutron star. An old, cold neutron star would not be seen.
-
-\paragraph{What it can be.} A dark lens of $1.3$--$2.2\,M_\odot$ is most naturally a neutron star. A single white
-dwarf fits only the low-mass end of the posterior. Two findings call for caution. First, the lens moves slowly. The
-relative proper motion (direction of $\boldsymbol{\pi}_{\rm E}$, size $\theta_{\rm E}/t_{\rm E}$, converted to the
-heliocentric frame) plus the DR4 proper motion of the source gives the motion of the lens. Relative to a circular
-Galactic orbit at $D_{\rm L}$ its transverse velocity is $\nsVpecP$~km~s$^{-1}$ (68\% range \nsVpecRange). The same
-calculation for the source gives 8~km~s$^{-1}$, as it should for a disc star. Projected on the sky, the neutron-star
-birth kicks of \citet{Hobbs2005} and \citet{Verbunt2017} give speeds this low in only \nsKickHP\% and \nsKickVP\% of
-cases. Disc stars and white dwarfs move like this routinely, so the velocity alone favours them by factors of
-\nsLRVP--\nsLRHP. If the lens is a neutron star, its kick was weak. Second, an unresolved binary of two similar K
-dwarfs is faint enough in \nsPbinfP--\nsPbinfM\ of the posterior, even with the measured extinction. At $u_0=0.03$, however, a binary lens perturbs the
-peak, so I tested binary lenses directly. The public ASAS-SN light curve samples the peak at $-4.5$, $-3.5$, $+4.5$ and
-$+6.5$~d (Fig.~\ref{fig:ulens023}, inset), and \emph{Gaia} has a point at $+0.7$~d. I refitted the $G$, $G_{\rm BP}$,
-$G_{\rm RP}$ and ASAS-SN light curves with point-source binary lenses \citep{WittMao1995} of mass ratio 1 and 0.5,
-on a grid of separations $s$ (in units of $\theta_{\rm E}$) and of 12 orientations, with all trajectory parameters
-free. Binaries with $s\ge\binSexcl$ are excluded ($\Delta\chi^2\ge\binDchiExcl$). An equal-mass binary at $s=0.2$ is
-disfavoured by $\Delta\chi^2\approx21$--$23$, and below $s\approx0.14$ binaries fit as well as a single lens. The best
-binary improves $\chi^2$ by \binBestImprove\ for three more parameters, but the gain comes entirely from three ASAS-SN
-points near the peak; without them it vanishes. A close binary therefore needs $a\lesssim\binAmax$~au, i.e.\ an orbital
-period $\lesssim\binPmax$~d. A pair with mass ratio 0.5 would also be too bright, since its $1.1\,M_\odot$ primary alone
-would outshine the blend, so only near-twins remain. About 5\% of Sun-like stars have a companion with such a short period
-\citep{Raghavan2010}, and only some of those are near-twins. With the ASAS-SN data the parallax is unchanged
-($\pi_{\rm E}=\binPiEASASSN$, $M=\binMASSASSN\,M_\odot$ for $u_0>0$). A close pair of
-white dwarfs with a combined mass above the Chandrasekhar limit would be a rarer third option.
-GaiaDR3-ULENS-023 is therefore a dark lens of neutron-star mass, but its nature is not settled. Neutron-star masses
-have so far been measured only in binaries \citep{Kaczmarek2026}. If this lens is a neutron star, it is the first
-isolated one with a measured mass. Three observations would settle it. A light curve of the 2016 peak sampled within a day of its maximum (survey
-archives may hold one) would test the remaining close binaries. Adaptive-optics imaging, once lens and source have separated (at $\approx4.5$~mas~yr$^{-1}$),
-would detect or exclude a luminous lens within about a decade. DR5 will add five more years of epoch astrometry.
+\paragraph{Verdict.} GaiaDR3-ULENS-023 has a real deflection, and the catalogue underestimates its Einstein radius
+because its parallax model ignores the blend. But the data do not show that the lens is dark: an ordinary
+${\sim}1.1\,M_\odot$ star explains the light curve, the deflection, the blend flux and its colour. A densely sampled
+peak, or adaptive-optics imaging once lens and source have separated (at $\approx4.5$~mas~yr$^{-1}$, within about a
+decade), would show the lens light directly.
 
 \paragraph{\emph{Gaia} alerts with ground-based parallaxes.} \citet{Wicker2026} fitted ground-based and \emph{Gaia}
 light curves of 56 \emph{Gaia} Science Alerts events. They named Gaia17bdk, Gaia18bmt, Gaia18cik and Gaia18dif as
@@ -478,10 +465,12 @@ conservative sample of \citet{Olejak2026} (OGLE-2011-BLG-0462, Izanamisia, Velys
 are secure and one is unconfirmed. The extended sample also loses Nyxia and Arawnisia. Inferences that rely on the
 $12$--$13\,M_\odot$ lenses should be revisited.
 
-\paragraph{Neutron stars and blending.} GaiaDR3-ULENS-023 shows that the catalogue's parallax model can hide a
-remnant as well as invent one. Without a blend term its $\pi_{\rm E}$ is biased high for blended events, so the
-lens mass comes out too low. A dark-lens search on DR4 should refit the parallax with blending, and in all three
-\emph{Gaia} bands, before it ranks the candidates.
+\paragraph{Blending.} The catalogue's parallax model has no blend term, so for blended events its $\pi_{\rm E}$ is
+biased high and its lens mass low. Correcting this is necessary but not sufficient: the dilution of the centroid
+shift depends on where the blend light sits. If it may come from the lens, the deflection must be refitted with the
+luminous-lens centroid and the lens brightness imposed self-consistently, as for GaiaDR3-ULENS-023 and Anubysia
+above. Without this step a blended event can pass for a dark remnant. A dark-lens search on DR4 should refit the
+parallax with blending in all three \emph{Gaia} bands, and then test the luminous-lens alternative.
 
 \paragraph{Recommendations.} For users of DR4 Level-3 Einstein radii: include the excess noise and inflate the
 errors further (by $k(G)$ here), analyse both $u_0$ branches, drop single scans, and above all check the direction.
@@ -492,7 +481,9 @@ holes.
 \paragraph{Limitations.} The direction test needs a measured parallax direction, so short events without one are not
 tested. The trajectory is taken from \emph{Gaia} photometry, plus ZTF for three events and the BP and RP light
 curves for GaiaDR3-ULENS-023; ground-based survey light curves would sharpen it. Where published ground-based
-parallaxes exist, they agree with \emph{Gaia} for GaiaDR3-ULENS-023 but not for Gaia18bmt. The error calibration is statistical: it fixes the typical error scale in each magnitude bin,
+parallaxes exist, they agree with \emph{Gaia} for GaiaDR3-ULENS-023 but not for Gaia18bmt. The lens-light tests of
+the other candidates place the blend at the source position; for Izanamisia and Asphodelysia, whose light curves
+leave no room for blend light, this does not matter. The error calibration is statistical: it fixes the typical error scale in each magnitude bin,
 not the error of any single event. The verified threshold is deliberately strict and misses real but weaker
 deflections; the excess in Table~\ref{tab:dir} is the better estimate of their number.
 
@@ -529,7 +520,6 @@ for every event, and \path{rk-4/results/error_calibration.json} has $k(G)$.
 \bibitem[Foreman-Mackey et al.(2013)]{ForemanMackey2013} Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J. 2013, PASP, 125, 306
 \bibitem[Gaia Collaboration(2026)]{GaiaDR4} Gaia Collaboration 2026, \emph{Gaia} Data Release 4: summary of the contents (ESA/DPAC)
 \bibitem[Gould(2004)]{Gould2004} Gould, A. 2004, ApJ, 606, 319
-\bibitem[Hobbs et al.(2005)]{Hobbs2005} Hobbs, G., Lorimer, D.~R., Lyne, A.~G., \& Kramer, M. 2005, MNRAS, 360, 974
 \bibitem[Howil et al.(2025)]{Howil2025} Howil, K., Wyrzykowski, {\L}., Kruszy{\'n}ska, K., et al. 2025, A\&A, 694, A94
 \bibitem[H{\o}g et al.(1995)]{HogNovikovPolnarev1995} H{\o}g, E., Novikov, I.~D., \& Polnarev, A.~G. 1995, A\&A, 294, 287
 \bibitem[Jayasinghe et al.(2019)]{Jayasinghe2019} Jayasinghe, T., Stanek, K.~Z., Kochanek, C.~S., et al. 2019, MNRAS, 486, 1907
@@ -546,12 +536,10 @@ for every event, and \path{rk-4/results/error_calibration.json} has $k(G)$.
 \bibitem[Mr{\'o}z et al.(2022)]{MrozUdalskiGould2022} Mr{\'o}z, P., Udalski, A., \& Gould, A. 2022, ApJL, 937, L24
 \bibitem[Olejak et al.(2026)]{Olejak2026} Olejak, A., Wyrzykowski, {\L}., \& Pucek, M. 2026, arXiv:2612.11908
 \bibitem[Pecaut \& Mamajek(2013)]{PecautMamajek2013} Pecaut, M.~J., \& Mamajek, E.~E. 2013, ApJS, 208, 9
-\bibitem[Raghavan et al.(2010)]{Raghavan2010} Raghavan, D., McAlister, H.~A., Henry, T.~J., et al. 2010, ApJS, 190, 1
 \bibitem[Sahu et al.(2017)]{Sahu2017} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2017, Science, 356, 1046
 \bibitem[Sahu et al.(2022)]{Sahu2022} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2022, ApJ, 933, 83
 \bibitem[Schlegel et al.(1998)]{SFD1998} Schlegel, D.~J., Finkbeiner, D.~P., \& Davis, M. 1998, ApJ, 500, 525
 \bibitem[Shappee et al.(2014)]{Shappee2014} Shappee, B.~J., Prieto, J.~L., Grupe, D., et al. 2014, ApJ, 788, 48
-\bibitem[Verbunt et al.(2017)]{Verbunt2017} Verbunt, F., Igoshev, A., \& Cator, E. 2017, A\&A, 608, A57
 \bibitem[Walker(1995)]{Walker1995} Walker, M.~A. 1995, ApJ, 453, 37
 \bibitem[Wicker et al.(2026)]{Wicker2026} Wicker, M., Wyrzykowski, {\L}., et al. 2026, arXiv:2611.24561
 \bibitem[Witt \& Mao(1995)]{WittMao1995} Witt, H.~J., \& Mao, S. 1995, ApJL, 447, L105

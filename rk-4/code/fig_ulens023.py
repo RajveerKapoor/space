@@ -144,18 +144,20 @@ def main(out):
     for b, ls, lab in (("p", "-", r"$u_0>0$"), ("m", "--", r"$u_0<0$")):
         Mj = mass_draws(s, b, a, geo, e_res, sets, rng)
         ax.hist(Mj, bins, density=True, histtype="step", color=INK, ls=ls, lw=0.9,
-                label=f"{lab}, Gaia ({s['branch_prob'][b]:.2f})")
+                label=f"dark, {lab} ({s['branch_prob'][b]:.2f})")
     Mg = np.r_[grid_draws("p", rng), grid_draws("m", rng)]
-    ax.hist(Mg, bins, density=True, histtype="step", color=BLUE, lw=0.9, label="ground $\\pi_{\\rm E}$")
-    ax.axvspan(1.2, 2.0, color="0.92", zorder=0)
-    ax.axvline(1.38, color=ACC, lw=0.6, ls=":", label="WD mass limit")
+    ax.hist(Mg, bins, density=True, histtype="step", color=BLUE, lw=0.9, label="dark, ground $\\pi_{\\rm E}$")
+    # the self-consistent luminous main-sequence lens (luminous_lens_test.py), which fits equally well
+    lum = json.load(open(os.path.join(R, "ulens023", "luminous_lens.json")))
+    best = [g["best_possible"]["M"] for b in "pm" for g in lum["branches"][b]["ms_grid"]]
+    ax.axvspan(min(best), max(best), facecolor="none", edgecolor=ACC, hatch="////", lw=0.0, zorder=0,
+               label="luminous MS lens")
     ax.set_ylim(0, ax.get_ylim()[1] * 1.9)
-    ax.text(1.6, 0.6 * ax.get_ylim()[1], "typical NS", fontsize=6, color=GREY, ha="center", va="top")
     ax.set_xlim(0, 4)
     ax.set_xlabel(r"lens mass ($M_\odot$)")
     ax.set_ylabel("posterior density")
     ax.legend(frameon=False, fontsize=6, loc="upper right", bbox_to_anchor=(1.0, 1.0))
-    ax.set_title("(c) lens mass", fontsize=7.5)
+    ax.set_title("(c) lens mass: dark or luminous", fontsize=7.5)
     fig.tight_layout()
     fig.savefig(out)
 

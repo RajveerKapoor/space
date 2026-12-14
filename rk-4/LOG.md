@@ -103,7 +103,7 @@ OGLE-2015-BLG-0142 claim (rk-3, version 2 of 2026-12-09) is folded in as the cas
 - This is consistent with the version-2 correction (rk-3/paper/paper_v2.pdf). Its numbers are quoted in the campaign
   paper, not re-derived.
 
-## 7. A dark lens of neutron-star mass: GaiaDR3-ULENS-023 (code/candidate_audit.py with GAIA_XP, trajectory_grid.py, lens_light.py)
+## 7. GaiaDR3-ULENS-023: a neutron-star candidate, retracted (code/candidate_audit.py with GAIA_XP, trajectory_grid.py, lens_light.py, luminous_lens_test.py)
 
 - **Identity.** Gaia DR4 6059816980526317568 (G = 16.0, l = 302.3°, b = +4.0°) is GaiaDR3-ULENS-023 in the DR3
   microlensing catalogue (Wyrzykowski et al. 2023; VizieR J/A+A/674/A23, CfA mirror).
@@ -186,6 +186,30 @@ OGLE-2015-BLG-0142 claim (rk-3, version 2 of 2026-12-09) is folded in as the cas
   rarer option. A neutron-star candidate, not a confirmed neutron star and not a black hole.
   - Decisive follow-up: densely sampled peak photometry (ground archives), AO imaging once the lens and source
     separate (μ_rel,hel ≈ 4.5 mas/yr), and DR5.
+- **Luminous-lens test: the neutron-star claim is retracted** (code/luminous_lens_test.py →
+  results/ulens023/luminous_lens.json).
+  - The flaw. The lens-light test above asked whether a main-sequence star *with the dark-lens θE* would fit in
+    the blend. That is not self-consistent. If the blend light comes from the lens, the light centroid moves by
+    θE u g(u), with g(u) = [fs A (u²+3)/(u²+2) + fb]/(fs A + fL + fb) − (fs + fb) and fs + fL + fb = 1. For fL = 0
+    this is the diluted template used throughout (checked: maximum difference 1.4e-15). For fL > 0 the shift near
+    the peak is larger, so the same data need a smaller θE.
+  - All blend light from the lens, θE free: θE = 1.68 ± 0.34 mas (p) / 1.65 ± 0.33 (m), Δχ² = −0.9 against the
+    dark fit (2.30 ± 0.47 / 2.22 ± 0.45).
+  - Fully self-consistent main-sequence lens (no free parameter): M → θE = κ M π_E → D_L → G_L through the
+    measured field extinction (median, 84th, 97.7th percentiles) → fL. Best: M = 0.95–1.2 M☉, D_L = 1.8–2.1 kpc,
+    G_L = 16.9–17.4, fL = 0.27–0.42 (most of the blend). Δχ² = −0.7 to +1.6 against the dark lens. Not
+    distinguishable.
+  - The colour agrees: a 1.1 M☉ dwarf behind the field extinction has BP−RP ≈ 1.21; the blend has 1.20.
+  - Its 39 km/s transverse velocity is ordinary for a thin-disc star; no X-ray, γ-ray or pulsar counterpart was
+    expected.
+  - **Verdict (final).** GaiaDR3-ULENS-023 is fully consistent with an ordinary ~1.1 M☉ main-sequence star that
+    supplies most of the blend light. The dark-lens / neutron-star claim does not survive and is withdrawn from
+    the paper. What remains is methodological: a dark-lens claim for a blended event must fit the luminous-lens
+    centroid self-consistently, not test the brightness of a star with the dark-lens θE.
+  - Anubysia (5254312773454650880, m branch, field extinction from its own 6′ GSP-Phot sample): a self-consistent
+    luminous main-sequence lens of 1.15–1.7 M☉ fits within Δχ² = 0.5–2.7, so even a real deflection would not
+    establish a black hole. Izanamisia and Asphodelysia have fs ≈ 1.27 (no blend light), so their conclusions do
+    not change.
 
 ## 8. Gaia Science Alerts with ground-based parallaxes (code/wicker_dr4.py, trajectory_grid.py)
 

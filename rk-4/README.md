@@ -37,18 +37,15 @@ sign convention of the published Einstein radii θE.
   - Velysia (12.6 M☉), Acherysia (13.1 M☉), Nyxia, Arawnisia and Erebysia show no deflection along their own
     trajectories, so their published masses are not measurements.
   - None of the Gaia team's ten other dark-lens candidates is a black hole.
-- **A dark lens of neutron-star mass that the catalogue missed: GaiaDR3-ULENS-023** (Gaia DR4 6059816980526317568).
+- **Blending hides and mimics dark lenses: GaiaDR3-ULENS-023** (Gaia DR4 6059816980526317568).
   - θE = 2.2–2.3 ± 0.4 mas at 5.5σ, exactly along the trajectory, and stable under single-scan removal.
-  - The catalogue's parallax model has no blend term, so it gives π_E = 0.27 and an ordinary 0.6 M☉ lens. With
-    blending in G, BP and RP (the no-blend fit is worse by Δχ² ≈ 1,500), π_E = 0.15–0.17. An independent fit with
-    OGLE and ASAS-SN photometry (Kruszyńska et al. 2024) agrees.
-  - M = 1.6–1.9 M☉ (68%: 1.3–2.2) at 1.6 kpc. A main-sequence lens would be brighter than the whole blend, so the
-    lens is dark (P(dark, M > 1.4 M☉) = 0.84).
-  - With the extinction measured from Gaia field stars, a single main-sequence lens is allowed in only 3–5 % of
-    the posterior. There is no pulsar, γ-ray or X-ray counterpart (L_X ≲ 2 × 10³¹ erg/s).
-  - It is a neutron-star candidate, not a confirmed one. Its transverse velocity, 39 km/s, is low for a neutron
-    star: birth kicks give speeds this low only 1–7 % of the time. A close binary of two K dwarfs, with an orbital
-    period under ~50 days, is not excluded.
+  - The catalogue's parallax model has no blend term, so it gives π_E = 0.27. With blending in G, BP and RP (the
+    no-blend fit is worse by Δχ² ≈ 1,500), π_E = 0.15–0.17, confirmed with public ASAS-SN photometry.
+  - Treated as dark, the lens would be a 1.6–1.9 M☉ object, too heavy to hide as a star: a neutron-star candidate.
+  - **That claim is retracted.** Fitted self-consistently, with the lens supplying the blend light, an ordinary
+    0.95–1.2 M☉ main-sequence star at 1.8–2.1 kpc fits the astrometry as well (Δχ² = −0.7 to +1.6) and matches
+    the blend's colour. A dark-lens claim for a blended event must test this case.
+  - The same test shows a luminous 1.15–1.7 M☉ star fits Anubysia's astrometry nearly as well.
 - **Gaia alerts with ground-based parallaxes (Wicker et al. 2026).**
   - Gaia18bmt's ground-based π_E ≈ 0.03 would make it a 2.8 M☉ lens. But Gaia's own light curve rejects that
     trajectory (Δχ² = 75–81) and gives 0.4 M☉. This is unresolved, so it is not a remnant candidate.
@@ -64,7 +61,7 @@ sign convention of the published Einstein radii θE.
 
 | What | File |
 |---|---|
-| Campaign paper: "Which way does the light bend? A direction test of Gaia DR4 astrometric microlensing confirms one isolated black hole and few of the catalogued Einstein radii, and finds a dark lens of neutron-star mass" | [paper/rk4_direction_test.pdf](paper/rk4_direction_test.pdf); arXiv source [paper/dist/arxiv_rk4.tar.gz](paper/dist/arxiv_rk4.tar.gz) |
+| Campaign paper: "Which way does the light bend? A direction test of Gaia DR4 astrometric microlensing confirms one isolated black hole and few of the catalogued Einstein radii" | [paper/rk4_direction_test.pdf](paper/rk4_direction_test.pdf); arXiv source [paper/dist/arxiv_rk4.tar.gz](paper/dist/arxiv_rk4.tar.gz) |
 | The correction it builds on: "The Gaia DR4 Einstein radius of OGLE-2015-BLG-0142 / KMT-2016-BLG-1369 rests on one contaminated scan" (version 2) | [../rk-3/paper/paper_v2.pdf](../rk-3/paper/paper_v2.pdf); arXiv source [../rk-3/paper/dist/arxiv_paper_v2.tar.gz](../rk-3/paper/dist/arxiv_paper_v2.tar.gz) |
 
 ## Data products
@@ -112,7 +109,7 @@ CALIB_GZ=../results/error_calibration_gz.json python3 population_tests.py ../res
 bash run_cal.sh
 ```
 
-The neutron-star-mass lens GaiaDR3-ULENS-023 (Gaia DR4 6059816980526317568), run from `code/`:
+GaiaDR3-ULENS-023 (Gaia DR4 6059816980526317568), run from `code/`:
 
 ```bash
 GAIA_XP=1 CALIB=1 python3 candidate_audit.py ../results/xp_cal 6059816980526317568
@@ -128,6 +125,14 @@ python3 noblend_test.py ../results/ulens023/noblend.json 6059816980526317568
 
 ```bash
 for s in 1 -1; do GRID=-0.20,0.30,0.005 python3 trajectory_grid.py ../results/ulens023/grid_$([ $s = 1 ] && echo p || echo m).json 6059816980526317568 $s -0.05 0.01 0.01 0.16 0.01 0.01; done
+```
+
+```bash
+python3 luminous_lens_test.py ../results/ulens023/luminous_lens.json
+```
+
+```bash
+python3 luminous_lens_test.py ../results/candidates_cal/5254312773454650880_luminous.json 5254312773454650880 ../results/candidates_cal 0.112 0.054 ../data/ext/gaia_dr3_gspphot_5254312773454650880_6arcmin.csv
 ```
 
 ```bash

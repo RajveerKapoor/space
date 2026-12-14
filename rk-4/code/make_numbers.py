@@ -330,6 +330,24 @@ def main(prefix, pdir):
         N["binAmax"] = f"{a_au:.1f}"
         N["binPmax"] = f"{365.25 * np.sqrt(a_au ** 3 / mt):.0f}"
         N["binMASSASSN"] = f"{mt:.2f}"
+    lum = json.load(open(os.path.join(R, "ulens023", "luminous_lens.json")))
+    for b, T in (("p", "P"), ("m", "M")):
+        Lb = lum["branches"][b]
+        N["lumTheta" + T] = f"{Lb['all_blend_is_lens']['thetaE']:.2f}\\pm{Lb['all_blend_is_lens']['err']:.2f}"
+    best = [g["best_possible"] for b in "pm" for g in lum["branches"][b]["ms_grid"]]
+    rng_ = lambda k, f: f"{f(min(x[k] for x in best))}\\text{{--}}{f(max(x[k] for x in best))}"
+    N["lumM"] = rng_("M", lambda v: f"{v:.2f}".rstrip("0").rstrip("."))
+    N["lumDL"] = rng_("D_L", lambda v: f"{v:.1f}")
+    N["lumFL"] = rng_("f_L", lambda v: f"{v:.2f}")
+    N["lumGL"] = rng_("G_L", lambda v: f"{v:.1f}")
+    N["lumDchi"] = (f"{min(x['dchi2'] for x in best):+.1f}".replace("-", "$-$") + "\\ to\\ "
+                    + f"{max(x['dchi2'] for x in best):+.1f}".replace("+", "$+$"))
+    N["lumDchiAll"] = f"{max(lum['branches'][b]['all_blend_is_lens']['dchi2'] for b in 'pm'):.1f}"
+    la = json.load(open(os.path.join(R, "candidates_cal", "5254312773454650880_luminous.json")))
+    ba = [g["best_possible"] for g in la["branches"]["m"]["ms_grid"]]
+    N["anubLumM"] = (f"{min(x['M'] for x in ba):.2f}".rstrip("0").rstrip(".") + "\\text{--}"
+                     + f"{max(x['M'] for x in ba):.1f}")
+    N["anubLumDchi"] = f"{min(x['dchi2'] for x in ba):.1f}\\text{{--}}{max(x['dchi2'] for x in ba):.1f}"
     N["nsLOO"] = f"{min(s[b]['astro_map']['loo_min'] for b in 'pm'):.1f}--{max(s[b]['astro_map']['loo_max'] for b in 'pm'):.1f}"
     N["nsPhi"] = f"{s['p']['astro_map']['phi_rot_best']:.0f}"
     N["nsFsG"], N["nsFsBP"], N["nsFsRP"] = (f"{nbt['p']['blend']['fs'][k]:.2f}" for k in ("G", "BP", "RP"))
