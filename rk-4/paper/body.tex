@@ -38,8 +38,8 @@ $\nsZ\sigma$, exactly along the trajectory. Once the source blending that the ca
 included, the light curve gives $\pi_{\rm E}=0.15$--$0.17$, and so does an independent ground-based fit. The lens
 therefore has $M=1.6$--$1.9\,M_\odot$ ($68\%$ range $1.3$--$2.2$) at $1.6$~kpc. It is too faint to be a single
 main-sequence star and has no X-ray, $\gamma$-ray or pulsar counterpart. It is a neutron-star candidate. Its low
-transverse velocity ($\nsVpecP$~km~s$^{-1}$) would require a weak natal kick, and a close binary of two K dwarfs is
-not yet excluded.
+transverse velocity ($\nsVpecP$~km~s$^{-1}$) would require a weak natal kick. Its light curve excludes binary lenses wider than
+$\sim0.7$~au, but a closer pair of K dwarfs is not yet excluded.
 \textbf{(vi)} The same tests explain my earlier, withdrawn claim of a $\sim5\,M_\odot$ black hole in
 OGLE-2015-BLG-0142, whose signal came from one contaminated scan.
 The verified catalogue, the per-event tests for every event, and the code are public.
@@ -366,8 +366,9 @@ single scan is removed. Along the catalogue's unblended trajectory the same data
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figs/fig_ulens023.pdf}
-\caption{GaiaDR3-ULENS-023. (a) The $G$, $G_{\rm BP}$ and $G_{\rm RP}$ epoch photometry, each converted to
-magnification with its own source and blend flux, and the blended parallax model ($u_0>0$). (b) Direction test: the
+\caption{GaiaDR3-ULENS-023. (a) The $G$, $G_{\rm BP}$ and $G_{\rm RP}$ epoch photometry and the public ASAS-SN
+$V$ light curve \citep{Shappee2014,Jayasinghe2019}, each converted to magnification with its own source and blend
+flux, and the blended parallax model ($u_0>0$). The inset shows $\pm12$~d around the peak. (b) Direction test: the
 deflection is strongest exactly along the trajectory ($\phi=0$) and follows the curve expected for a real signal.
 (c) Lens-mass posterior from the \emph{Gaia} light curve (both $u_0$ branches, with their probabilities) and from
 the ground-based parallax of \citet{Kruszynska2024}. The shading marks typical neutron-star masses. The dotted line
@@ -404,16 +405,24 @@ calculation for the source gives 8~km~s$^{-1}$, as it should for a disc star. Pr
 birth kicks of \citet{Hobbs2005} and \citet{Verbunt2017} give speeds this low in only \nsKickHP\% and \nsKickVP\% of
 cases. Disc stars and white dwarfs move like this routinely, so the velocity alone favours them by factors of
 \nsLRVP--\nsLRHP. If the lens is a neutron star, its kick was weak. Second, an unresolved binary of two similar K
-dwarfs is faint enough in \nsPbinfP--\nsPbinfM\ of the posterior, even with the measured extinction. At $u_0=0.03$,
-however, a binary lens perturbs the peak unless its separation is below $\sim0.1\,\theta_{\rm E}$ ($\sim0.3$~au,
-orbital period $\lesssim50$~d). The \emph{Gaia} point taken 0.7~d after the peak, at a magnification of 33, matches
-the single-lens model to $0.8\sigma$, and the ground-based light curve also fits a single lens
-\citep{Kruszynska2024}. Only a few per cent of K dwarfs have a near-equal companion on such an orbit. A close pair of
+dwarfs is faint enough in \nsPbinfP--\nsPbinfM\ of the posterior, even with the measured extinction. At $u_0=0.03$, however, a binary lens perturbs the
+peak, so I tested binary lenses directly. The public ASAS-SN light curve samples the peak at $-4.5$, $-3.5$, $+4.5$ and
+$+6.5$~d (Fig.~\ref{fig:ulens023}, inset), and \emph{Gaia} has a point at $+0.7$~d. I refitted the $G$, $G_{\rm BP}$,
+$G_{\rm RP}$ and ASAS-SN light curves with point-source binary lenses \citep{WittMao1995} of mass ratio 1 and 0.5,
+on a grid of separations $s$ (in units of $\theta_{\rm E}$) and of 12 orientations, with all trajectory parameters
+free. Binaries with $s\ge\binSexcl$ are excluded ($\Delta\chi^2\ge\binDchiExcl$). An equal-mass binary at $s=0.2$ is
+disfavoured by $\Delta\chi^2\approx21$--$23$, and below $s\approx0.14$ binaries fit as well as a single lens. The best
+binary improves $\chi^2$ by \binBestImprove\ for three more parameters, but the gain comes entirely from three ASAS-SN
+points near the peak; without them it vanishes. A close binary therefore needs $a\lesssim\binAmax$~au, i.e.\ an orbital
+period $\lesssim\binPmax$~d. A pair with mass ratio 0.5 would also be too bright, since its $1.1\,M_\odot$ primary alone
+would outshine the blend, so only near-twins remain. About 5\% of Sun-like stars have a companion with such a short period
+\citep{Raghavan2010}, and only some of those are near-twins. With the ASAS-SN data the parallax is unchanged
+($\pi_{\rm E}=\binPiEASASSN$, $M=\binMASSASSN\,M_\odot$ for $u_0>0$). A close pair of
 white dwarfs with a combined mass above the Chandrasekhar limit would be a rarer third option.
 GaiaDR3-ULENS-023 is therefore a dark lens of neutron-star mass, but its nature is not settled. Neutron-star masses
 have so far been measured only in binaries \citep{Kaczmarek2026}. If this lens is a neutron star, it is the first
-isolated one with a measured mass. Three observations would settle it. A densely sampled light curve of the 2016 peak
-would test a close binary. Adaptive-optics imaging, once lens and source have separated (at $\approx4.5$~mas~yr$^{-1}$),
+isolated one with a measured mass. Three observations would settle it. A light curve of the 2016 peak sampled within a day of its maximum (survey
+archives may hold one) would test the remaining close binaries. Adaptive-optics imaging, once lens and source have separated (at $\approx4.5$~mas~yr$^{-1}$),
 would detect or exclude a luminous lens within about a decade. DR5 will add five more years of epoch astrometry.
 
 \paragraph{\emph{Gaia} alerts with ground-based parallaxes.} \citet{Wicker2026} fitted ground-based and \emph{Gaia}
@@ -523,6 +532,7 @@ for every event, and \path{rk-4/results/error_calibration.json} has $k(G)$.
 \bibitem[Hobbs et al.(2005)]{Hobbs2005} Hobbs, G., Lorimer, D.~R., Lyne, A.~G., \& Kramer, M. 2005, MNRAS, 360, 974
 \bibitem[Howil et al.(2025)]{Howil2025} Howil, K., Wyrzykowski, {\L}., Kruszy{\'n}ska, K., et al. 2025, A\&A, 694, A94
 \bibitem[H{\o}g et al.(1995)]{HogNovikovPolnarev1995} H{\o}g, E., Novikov, I.~D., \& Polnarev, A.~G. 1995, A\&A, 294, 287
+\bibitem[Jayasinghe et al.(2019)]{Jayasinghe2019} Jayasinghe, T., Stanek, K.~Z., Kochanek, C.~S., et al. 2019, MNRAS, 486, 1907
 \bibitem[Kaczmarek et al.(2026)]{Kaczmarek2026} Kaczmarek, Z., et al. 2026, arXiv:2612.06217
 \bibitem[Kapoor(2026)]{Kapoor2026} Kapoor, R. 2026, The \emph{Gaia} DR4 Einstein radius of OGLE-2015-BLG-0142/KMT-2016-BLG-1369 rests on one contaminated scan (version 2), \url{https://github.com/RajveerKapoor/space/tree/main/rk-3/paper}
 \bibitem[Kruszy{\'n}ska et al.(2024)]{Kruszynska2024} Kruszy{\'n}ska, K., Wyrzykowski, {\L}., Rybicki, K.~A., et al. 2024, A\&A, 692, A28
@@ -536,12 +546,15 @@ for every event, and \path{rk-4/results/error_calibration.json} has $k(G)$.
 \bibitem[Mr{\'o}z et al.(2022)]{MrozUdalskiGould2022} Mr{\'o}z, P., Udalski, A., \& Gould, A. 2022, ApJL, 937, L24
 \bibitem[Olejak et al.(2026)]{Olejak2026} Olejak, A., Wyrzykowski, {\L}., \& Pucek, M. 2026, arXiv:2612.11908
 \bibitem[Pecaut \& Mamajek(2013)]{PecautMamajek2013} Pecaut, M.~J., \& Mamajek, E.~E. 2013, ApJS, 208, 9
+\bibitem[Raghavan et al.(2010)]{Raghavan2010} Raghavan, D., McAlister, H.~A., Henry, T.~J., et al. 2010, ApJS, 190, 1
 \bibitem[Sahu et al.(2017)]{Sahu2017} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2017, Science, 356, 1046
 \bibitem[Sahu et al.(2022)]{Sahu2022} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2022, ApJ, 933, 83
 \bibitem[Schlegel et al.(1998)]{SFD1998} Schlegel, D.~J., Finkbeiner, D.~P., \& Davis, M. 1998, ApJ, 500, 525
+\bibitem[Shappee et al.(2014)]{Shappee2014} Shappee, B.~J., Prieto, J.~L., Grupe, D., et al. 2014, ApJ, 788, 48
 \bibitem[Verbunt et al.(2017)]{Verbunt2017} Verbunt, F., Igoshev, A., \& Cator, E. 2017, A\&A, 608, A57
 \bibitem[Walker(1995)]{Walker1995} Walker, M.~A. 1995, ApJ, 453, 37
 \bibitem[Wicker et al.(2026)]{Wicker2026} Wicker, M., Wyrzykowski, {\L}., et al. 2026, arXiv:2611.24561
+\bibitem[Witt \& Mao(1995)]{WittMao1995} Witt, H.~J., \& Mao, S. 1995, ApJL, 447, L105
 \bibitem[Wyrzykowski et al.(2023)]{Wyrzykowski2023} Wyrzykowski, {\L}., Kruszy{\'n}ska, K., Rybicki, K.~A., et al. 2023, A\&A, 674, A23
 \bibitem[Wyrzykowski et al.(2026)]{GaiaDR4ML} Wyrzykowski, {\L}., et al. 2026, arXiv:2612.04044
 \bibitem[Zurlo et al.(2018)]{Zurlo2018} Zurlo, A., Gratton, R., Mesa, D., et al. 2018, MNRAS, 480, 236

@@ -159,6 +159,28 @@ OGLE-2015-BLG-0142 claim (rk-3, version 2 of 2026-12-09) is folded in as the cas
   - Neither arXiv:2612.04044 (DR4 catalogue; Table 3 lists 17 NS and 11 BH mass candidates) nor arXiv:2612.06217
     (Kaczmarek+, the 28 remnant candidates) lists 6059816980526317568.
   - Kaczmarek+ state that NS masses have so far come only from binaries.
+- **Binary-lens test** (`code/binary_peak_test.py`, `binary_peak_inspect.py`; `results/ulens023/binary_peak*.json`):
+  - Data: Gaia G/BP/RP plus the public ASAS-SN V light curve (`data/asassn/ulens023_AP53935397.csv`, 178 points,
+    peak sampled at −4.5, −3.5, +4.5, +6.5 d). Gaia has one point at +0.7 d.
+  - Point-source binary lens (Witt & Mao 1995 quintic, batched companion matrices). Validated: s → 0 reproduces the
+    single lens to 1e-4, and the wide-binary limit reproduces a single lens of one component.
+  - Grid: q = 1 and 0.5; s = 0.02–1.0; 12 orientations; t0, u0, tE, π_E refitted; error scales fixed at the single
+    lens; no clipping within 25 d of the peak.
+  - Results (min Δχ² over orientation, binary − single):
+
+    | s | p, q=0.5 | p, q=1 | m, q=0.5 | m, q=1 |
+    |---|---|---|---|---|
+    | 0.10 | −8.3 | −6.4 | −2.1 | −2.4 |
+    | 0.14 | −15.2 | −9.3 | −3.1 | −3.3 |
+    | 0.20 | −3.4 | +21.4 | +8.5 | +23.0 |
+    | 0.30 | +531 | +565 | +247 | +547 |
+
+  - The −15 improvement comes entirely from three ASAS-SN points at −3.5, −4.5 and +4.5 d (single-lens residuals
+    +2.6, +2.1, −2.2σ). Without the ASAS-SN points within 10 d of the peak, Δχ² = +0.4. Not significant.
+  - Allowed: s ≲ 0.2, i.e. a ≲ 0.7 au, P ≲ 165 d. A q = 0.5 pair (1.1 + 0.6 M☉) is too bright with the measured
+    extinction, so only near-twins survive.
+  - With ASAS-SN included, π_E = 0.155 (p) / 0.168 (m), so M = 1.83 M☉ (p). This confirms the parallax with public
+    ground data.
 - **Verdict (revised).** A dark lens of 1.3–2.2 M☉, missed by the catalogue. A neutron star needs a weak natal kick.
   A close (P ≲ 50 d) near-twin K-dwarf binary is not excluded, and a super-Chandrasekhar double white dwarf is a
   rarer option. A neutron-star candidate, not a confirmed neutron star and not a black hole.

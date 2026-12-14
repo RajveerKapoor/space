@@ -76,12 +76,45 @@ def main(out):
         m = np.abs(ph["t"] - p[0]) < 500
         ax.plot(ph["t"][m] - p[0], A[m], mk, ms=2.0, mfc="none" if band != "g" else col, mec=col, mew=0.5,
                 label={"g": "$G$", "bp": "$G_{\\rm BP}$", "rp": "$G_{\\rm RP}$"}[band], zorder=2)
+    # public ASAS-SN V light curve (ground-based observer), converted with its own source and blend flux
+    import pandas as pd
+    d = pd.read_csv(os.path.join(R, "..", "data", "asassn", "ulens023_AP53935397.csv"))
+    d = d[(d.flux_err > 0) & (d.mag_err < 0.25)]
+    t = d.hjd.values - U.JD0
+    ds = J.DS("asassn", t, d.flux.values, d.flux_err.values, U.Geometry(t, ra, dec, t0par, scale=1.0))
+    c = ds.lin(ds.A(p))
+    m = np.abs(t - p[0]) < 500
+    ax.plot(t[m] - p[0], ((d.flux.values - c[1]) / c[0])[m], "D", ms=1.6, mfc="none", mec="#b07a2a", mew=0.5,
+            label="ASAS-SN $V$", zorder=1.5)
+    # zoom on the peak, where a binary lens would show
+    ins = ax.inset_axes([0.08, 0.50, 0.36, 0.46])
+    tz = np.linspace(p[0] - 12, p[0] + 12, 600)
+    gz = U.Geometry(tz, ra, dec, t0par)
+    tz_, bz_, _, _ = U.trajectory(gz, p)
+    ins.plot(tz - p[0], U.magnification(np.hypot(tz_, bz_)), "-", color=ACC, lw=0.8)
+    for band, mk, col in (("g", "o", INK), ("bp", "s", BLUE), ("rp", "^", GREY)):
+        ph = U.load_photometry(path) if band == "g" else U.load_photometry_band(path, band)
+        dz = J.DS(band, ph["t"], ph["f"], ph["fe"], U.Geometry(ph["t"], ra, dec, t0par))
+        cz = dz.lin(dz.A(p))
+        mz = np.abs(ph["t"] - p[0]) < 12
+        ins.plot(ph["t"][mz] - p[0], ((ph["f"] - cz[1]) / cz[0])[mz], mk, ms=2.2,
+                 mfc="none" if band != "g" else col, mec=col, mew=0.5)
+    mz = np.abs(t - p[0]) < 12
+    ins.plot(t[mz] - p[0], ((d.flux.values - c[1]) / c[0])[mz], "D", ms=2.0, mfc="none", mec="#b07a2a", mew=0.5)
+    ins.set_xlim(-12, 12)
+    ins.set_yscale("log")
+    ins.set_ylim(6, 45)
+    ins.tick_params(labelsize=5, length=1.5, pad=1)
+    ins.set_yticks([10, 30])
+    ins.set_yticklabels(["10", "30"])
+    ins.minorticks_off()
+    ins.set_xticks([-10, 0, 10])
     ax.set_yscale("log")
     ax.set_xlim(-500, 500)
     ax.set_ylim(0.8, 50)
     ax.set_xlabel(r"$t-t_0$ (d)")
     ax.set_ylabel(r"$(F-F_{\rm b})/F_{\rm s}$")
-    ax.legend(frameon=False, fontsize=6.5, loc="upper right", handletextpad=0.2)
+    ax.legend(frameon=False, fontsize=6, loc="upper right", handletextpad=0.2, borderaxespad=0.2)
     ax.set_title(rf"(a) $\pi_{{\rm E}}={P['piE'][1]:.3f}$, $t_{{\rm E}}={P['tE'][1]:.0f}$ d, $f_s={P['fsG_map']:.2f}$",
                  fontsize=7.5)
     # (b) direction test

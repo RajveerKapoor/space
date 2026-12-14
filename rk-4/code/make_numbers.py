@@ -309,6 +309,27 @@ def main(prefix, pdir):
         N["nsLRV" + T] = f"{kn['L_thin_disk_star'] / kn['L_NS_Verbunt']:.0f}"
     kn = json.load(open(os.path.join(R, "ulens023", "kinematics_p.json")))
     N["nsVpecRange"] = f"{kn['v_pec_perp'][1]:.0f}--{kn['v_pec_perp'][3]:.0f}"
+    bpk = os.path.join(R, "ulens023", "binary_peak.json")
+    if os.path.exists(bpk):
+        bt = json.load(open(bpk))
+        g = pd.DataFrame(bt["grid"])
+        best = g.groupby(["branch", "q", "s"]).dchi2.min().reset_index()
+        # largest separation still allowed (min over orientations of dchi2 < 25) for an equal-mass binary
+        ok = best[(best.q == 1.0) & (best.dchi2 < 25)]
+        smax = ok.s.max()
+        bad = best[(best.s > smax)]
+        N["binSmax"] = f"{smax:.1f}"
+        N["binDchiExcl"] = f"{bad[bad.s == bad.s.min()].dchi2.min():.0f}"
+        N["binSexcl"] = f"{bad.s.min():.1f}"
+        N["binBestImprove"] = f"{-best.dchi2.min():.0f}"
+        N["binPiEASASSN"] = f"{bt['single']['p']['piE']:.3f}"
+        th = s["p"]["astro_map"]["thetaE"]
+        dl = 1 / (th * bt["single"]["p"]["piE"] + 0.283)
+        a_au = smax * th * dl  # mas * kpc = au
+        mt = th / (U.KAPPA * bt["single"]["p"]["piE"])
+        N["binAmax"] = f"{a_au:.1f}"
+        N["binPmax"] = f"{365.25 * np.sqrt(a_au ** 3 / mt):.0f}"
+        N["binMASSASSN"] = f"{mt:.2f}"
     N["nsLOO"] = f"{min(s[b]['astro_map']['loo_min'] for b in 'pm'):.1f}--{max(s[b]['astro_map']['loo_max'] for b in 'pm'):.1f}"
     N["nsPhi"] = f"{s['p']['astro_map']['phi_rot_best']:.0f}"
     N["nsFsG"], N["nsFsBP"], N["nsFsRP"] = (f"{nbt['p']['blend']['fs'][k]:.2f}" for k in ("G", "BP", "RP"))
