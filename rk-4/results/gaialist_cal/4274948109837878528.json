@@ -1,0 +1,29 @@
+{
+ "source_id": 4274948109837878528,
+ "datasets": [
+  "Gaia_G(64)",
+  "ZTF_zg_435116100013428(407)",
+  "ZTF_zr_435216100025385(897)",
+  "ZTF_zi_435316100105485(84)",
+  "ZTF_zr_1480207100126460(34)"
+ ],
+ "n_astro": 60,
+ "g": 18.54424285888672,
+ "excess": 0.0,
+ "astro_err_scale": 1.0,
+ "err_k": 1.263,
+ "gaia": {
+  "thetaE": 1.1506162,
+  "thetaE_err": 0.830295,
+  "tE": 99.00933,
+  "u0": -0.8082980898237981,
+  "piEN": 0.0165787,
+  "piEE": 0.043854002
+ },
+ "p": {
+  "error": "no physical photometric solution in this branch"
+ },
+ "m": {
+  "error": "no physical photometric solution in this branch"
+ }
+}

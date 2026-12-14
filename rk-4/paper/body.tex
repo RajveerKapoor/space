@@ -1,0 +1,420 @@
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Which way does the light bend? A direction test of \emph{Gaia}~DR4 astrometric microlensing\\[3pt]
+confirms one isolated black hole and few of the catalogued Einstein radii}\\[10pt]
+{\large Rajveer Kapoor}\\[2pt]
+{\small Independent researcher}\\[4pt]
+{\small 2026 December}
+\end{center}
+
+\begin{abstract}
+\noindent
+A lens deflects the light of its source along their relative trajectory, and the light curve alone fixes the
+direction of that trajectory through the microlens parallax. This gives a null test that the astrometric data cannot
+fake. A real astrometric microlensing signal must be strongest when the model trajectory points the way photometry
+says, while bad scans, blends and calibration errors have no preferred direction relative to the lens. Rotating the
+trajectory by $90^\circ$ also gives, for every event, a pure-noise measurement that calibrates the errors. I apply
+these tests, together with leave-one-scan-out, heavy-tailed-likelihood and blend-shift checks, to the transit-level
+\emph{Gaia}~DR4 epoch astrometry of \Nastro\ of the \Nevents\ catalogued microlensing events, after verifying from
+first principles the sign convention of the published Einstein radii $\theta_{\rm E}$.
+\textbf{(i)} The along-scan errors, even with the excess noise and $\chi^2$ rescaling, are too small by a factor of
+\kFaint\ for faint and \kBright\ for bright sources. The catalogued $\theta_{\rm E}$ uncertainties are too small by a
+median factor of \errRatio, and \NcatNegFive\ catalogued values are \emph{negative} (unphysical) at more than
+$5\sigma$.
+\textbf{(ii)} Real deflections are nevertheless present. Among events whose strongest calibrated signal exceeds
+$4\sigma$, \NwinFour\ peak within $30^\circ$ of the photometric trajectory, against \NctrlFour\ expected without
+lensing. This is the first detection of the direction of astrometric microlensing on a population of events.
+\textbf{(iii)} Of the \NcatFive\ events with a catalogued $\theta_{\rm E}$ above $5\sigma$, only \NverCatFive\
+(\fracVerCatFive) pass all tests.
+\textbf{(iv)} Of the eight published isolated black-hole candidates, one is confirmed: Izanamisia, a dark lens of
+\MIza~$M_\odot$ detected at $\zIzan\sigma$. Two (Anubysia, Asphodelysia) show $\zAsph$--$\zAnub\sigma$ deflections
+whose strongest signal lies $40$--$60^\circ$ off the trajectory, and remain unconfirmed. The other five, including both lenses reported above $12\,M_\odot$, show no deflection along their own
+trajectories, so their published masses are not measurements.
+\textbf{(v)} The same tests explain my earlier, withdrawn claim of a $\sim5\,M_\odot$ black hole in
+OGLE-2015-BLG-0142, whose signal came from one contaminated scan.
+The verified catalogue, the per-event tests for every event, and the code are public.
+\end{abstract}
+
+\section{Introduction}
+
+An isolated stellar remnant is visible only through its gravity. Microlensing weighs it when both the angular
+Einstein radius $\theta_{\rm E}$ and the microlens parallax $\pi_{\rm E}$ are measured,
+\begin{equation}
+M=\frac{\theta_{\rm E}}{\kappa\,\pi_{\rm E}},\qquad \pi_{\rm rel}=\theta_{\rm E}\,\pi_{\rm E},\qquad
+\kappa=8.144~{\rm mas}\,M_\odot^{-1}.
+\label{eq:mass}
+\end{equation}
+Only one isolated black hole has such a secure mass, OGLE-2011-BLG-0462, from \emph{Hubble} astrometry
+\citep{Sahu2022,Lam2022,MrozUdalskiGould2022,LamLu2023}. The astrometric shift of the source centroid
+\citep{Walker1995,HogNovikovPolnarev1995,MiyamotoYoshii1995} gives $\theta_{\rm E}$ directly, and \emph{Gaia}~DR4
+publishes it for \Nevents\ microlensing events \citep{GaiaDR4ML}. Within days of the release, eight of these lenses
+were proposed as isolated black holes \citep{Kaczmarek2026}, and eleven were listed as dark-lens candidates by the
+\emph{Gaia} team \citep{GaiaDR4ML}. The black-hole sample has already entered population studies of isolated black
+holes \citep{Olejak2026}.
+
+The published $\theta_{\rm E}$ come from a fit to per-transit astrometric normal points along the photometric
+trajectory, without the astrometric excess noise \citep{GaiaDR4ML}. A spurious $\theta_{\rm E}$ can come from a few
+bad transits, from unmodelled blending, or from an error model that is too optimistic. A microlensing fit cannot tell
+these apart from a real deflection by $\chi^2$ alone. I learned this the hard way. In version~1 of a note on
+OGLE-2015-BLG-0142 I used the catalogued $\theta_{\rm E}$ to propose a $\sim5\,M_\odot$ black hole. KMTNet's team
+then showed that the signal came from one contaminated \emph{Gaia} scan, and I withdrew the claim
+(\citealt{Kapoor2026}; Section~\ref{sec:ob150142}).
+
+This paper turns that lesson into a test that can be applied to every event. Its core is a property of lensing that
+no instrumental error shares: the light is deflected \emph{along the lens--source trajectory}. The direction of that
+trajectory on the sky is the direction of the parallax vector $\boldsymbol{\pi}_{\rm E}$, which the light curve
+determines without any astrometry. Rotating the model trajectory away from that direction destroys a real signal; a
+spurious one is no more likely to be strongest along the trajectory than in any other direction.
+Section~\ref{sec:method} sets out the data, conventions, tests and error calibration. Section~\ref{sec:pop} gives
+the population results, Section~\ref{sec:bh} the black-hole candidates, Section~\ref{sec:ob150142} the case of
+OGLE-2015-BLG-0142, and Section~\ref{sec:disc} the implications.
+
+\section{Data and method}\label{sec:method}
+
+\subsection{Epoch astrometry and photometry}
+
+For each event I use the \emph{Gaia}~DR4 epoch astrometry and $G$ photometry \citep{GaiaDR4}. For every
+field-of-view transit I take the inverse-variance mean of the per-CCD along-scan (AL) centroids that were used by the
+astrometric solution, requiring at least three CCDs, at the mean barycentric time of the CCDs. The AL abscissa of a
+sky offset $(\Delta\alpha_*,\Delta\delta)$ is $w=\Delta\alpha_*\sin\psi+\Delta\delta\cos\psi$, with $\psi$ the scan
+angle. Each transit error is the formal one with the source's astrometric excess noise added in quadrature. All errors
+are then scaled so that the best fit has $\chi^2/{\rm dof}=1$ when it is larger, and finally multiplied by the
+calibration factor $k(G)$ of Section~\ref{sec:calib}. Of the \Nevents\ events, \Nastro\ have epoch astrometry (one download failed).
+
+\subsection{Model and sign convention}
+
+The source moves with position, proper motion and parallax (five parameters). For a dark lens, the lens adds the
+centroid shift
+\begin{equation}
+\Delta\boldsymbol{\theta}=\theta_{\rm E}\,\frac{\boldsymbol{u}}{u^2+2},\qquad
+\boldsymbol{u}=\tau\,\hat{\boldsymbol m}+\beta\,\hat{\boldsymbol n},
+\label{eq:shift}
+\end{equation}
+where $\boldsymbol u$ is the source position relative to the lens in units of $\theta_{\rm E}$,
+$\hat{\boldsymbol m}=\boldsymbol\pi_{\rm E}/\pi_{\rm E}$ points along the lens--source relative proper motion, and
+$\tau$ and $\beta$ include the annual parallax in the geocentric formalism of \citet{Gould2004}, with \emph{Gaia}'s
+orbit around L2. With $\boldsymbol u$ defined this way, a physical lens has $\theta_{\rm E}>0$. A blended source is
+diluted by $f_sA/(f_sA+1-f_s)$. Given the trajectory, $\theta_{\rm E}$ enters linearly and is fitted together with
+the five source parameters by weighted least squares.
+
+I verified the convention independently of the catalogue in two ways. The parallax factors computed from the
+observer's barycentric position reproduce \emph{Gaia}'s published AL parallax factors with correlation
+$0.999997$. A direct two-image simulation of the light centroid agrees with equation~(\ref{eq:shift}) to better than
+$10^{-3}$~mas for positive $\theta_{\rm E}$. Refitting the catalogue's own trajectories for a test set of 68
+events, I reproduce the published $\theta_{\rm E}$ with correlation \corrRepro\ and the same sign in \signRepro\ of
+cases. The catalogue therefore uses the same convention, and a negative catalogued $\theta_{\rm E}$ is a deflection
+in the unphysical direction.
+
+The photometric trajectory has a twofold ambiguity, the sign of the impact parameter $u_0$. For events with
+$|u_0|\gtrsim0.5$ the two branches can give opposite signs of $\theta_{\rm E}$, so I analyse both. As described in
+\citet{GaiaDR4ML}, the catalogue keeps one branch per event and prefers the one with positive $\theta_{\rm E}$, so
+its values are biased towards positive.
+
+\subsection{Tests}\label{sec:tests}
+
+For each event and each $u_0$ branch, along the catalogue's photometric trajectory, I compute:
+\begin{itemize}
+\item $z=\theta_{\rm E}/\sigma_{\theta_{\rm E}}$ with the error model above;
+\item a Student-$t$ ($\nu=4$) fit, which down-weights single bad transits;
+\item leave-one-scan-out: the fit is repeated without each scan (transits closer than 0.5~d), and the smallest
+$\theta_{\rm E}$ is kept, the check that exposed OGLE-2015-BLG-0142;
+\item a blend-shift fit, which adds as a nuisance term the centroid motion of a blended pair, $(A-1)/(f_sA+1-f_s)$
+along a free fixed direction on the sky;
+\item the \textbf{direction test}. The model trajectory is rotated on the sky about the lens by an angle $\phi$, in
+$10^\circ$ steps, and $z(\phi)$ is recomputed. Rotation by $180^\circ$ reverses the sign. A real deflection peaks at
+$\phi\approx0$. For a pure signal, $z(\phi)=z(0)\,C(\phi)$, where $C(\phi)$ is the correlation of the rotated and
+unrotated templates after the five-parameter source motion has been projected out. A spurious signal is fixed on the
+sky or in time and peaks at a direction unrelated to the lens.
+\end{itemize}
+The direction test needs a trajectory direction, so the \Npizero\ events for which the catalogue fixed
+$\pi_{\rm E}=0$ get only a direction-free significance (the maximum of $z(\phi)$). For the remaining \Ndir\ events,
+let $z_{\max}$ be the largest $z(\phi)$ in either branch and $\phi_{\rm best}$ its angle. Without real deflections,
+$\phi_{\rm best}$ is uniformly distributed. I count events with $|\phi_{\rm best}|\le30^\circ$ (the signal window,
+7 of the 36 angles). As a control, I take the mean count in three windows of the same width centred on $90^\circ$,
+$180^\circ$ and $270^\circ$.
+
+An event is \emph{verified} if, in at least one branch:
+\begin{itemize}
+\item $z(0)>4$;
+\item the Student-$t$ value exceeds $3.5\sigma$;
+\item the leave-one-scan-out minimum and the blend-shift value both exceed $3\sigma$;
+\item $|\phi_{\rm best}|\le30^\circ$;
+\item the rms residual of $z(\phi)$ about $z(0)C(\phi)$ is below 2.
+\end{itemize}
+All significances use calibrated errors.
+
+\subsection{Error calibration}\label{sec:calib}
+
+The rotation also calibrates the errors. Rotating the trajectory by $90^\circ$ gives a template that a lens along the
+trajectory cannot excite, except through its overlap $C(90^\circ)$ with the unrotated one. Therefore
+\begin{equation}
+w=\frac{z(90^\circ)-z(0)\,C(90^\circ)}{\sqrt{1-C(90^\circ)^2}}
+\end{equation}
+is distributed as $N(0,1)$ for every event if the errors are right, whatever its true $\theta_{\rm E}$. Over the
+\Ncalib\ events with a direction, the robust (median-absolute-deviation) scatter of $w$ is \kAll, not 1, and
+\wTailFrac\ of the events have $|w|>3$, against 0.3\% for a normal distribution. Without the excess noise the scatter
+is larger still. Errors that are uncorrelated from transit to transit would give $w\sim N(0,1)$ after the $\chi^2$
+rescaling. The excess therefore points to residuals correlated over the weeks-to-months timescale of a lensing
+template, such as attitude or calibration errors shared by consecutive scans. These are invisible to a per-transit
+$\chi^2$. I multiply all astrometric errors by $k(G)$, the scatter of $w$ in bins of $G$. It was fixed on the
+\NcalFrozen\ events with a direction among the first 1\,010 analysed: $k\approx\kBright$ for $G<17$ and
+$\approx\kFaint$ for fainter sources.
+
+The calibration passed two later checks. First, the epoch data had been downloaded in order of decreasing catalogued
+significance, so the last \NnewCal\ events with a direction, all with catalogued $|z|<\zcNewMax$, were analysed only
+after $k(G)$ was fixed. Their raw scatter is only \wNewRaw, and the frozen calibration brings it to \wNewCal. The error
+excess therefore depends on the event as well as on $G$. Among faint sources it rises from \kFzLow\ for catalogued
+$|z|<1$ to \kFzMid\ for catalogued $|z|$ between 5 and 10, and it is \kFzHigh\ above 10; among bright sources it is
+\kBzMin--\kBzMax\ throughout. This is what one expects if correlated noise, rather than lensing, produces many of the
+catalogued detections of moderate significance. Noise that raises $z$ along the trajectory also raises it across the
+trajectory, where a lens cannot. Because $w$ is insensitive to a lens along the trajectory, conditioning on the
+catalogued $|z|$ is not circular. Second, the negative half of the $z$ distribution over both $u_0$ branches, which
+real lenses do not populate, has a scale of \sNegHalf\ (its median $|z|$ divided by 0.674). The calibrated errors are
+therefore, if anything, slightly conservative. As a robustness check, I repeated every test with $k$ calibrated in
+bins of both $G$ and catalogued $|z|$ (Sections~\ref{sec:pop} and~\ref{sec:bh}).
+
+\subsection{Candidate masses}
+
+For the black-hole candidates I refit the photometry: \emph{Gaia} $G$ and, where available, ZTF $g$ and $r$
+\citep{Masci2019}. The model is a point source and point lens with annual parallax, separate source and blend fluxes
+for each data set, error rescaling, and both $u_0$ branches, sampled with \texttt{emcee} \citep{ForemanMackey2013}.
+Every posterior draw of the trajectory is weighted by the calibrated astrometric likelihood marginalised over
+$\theta_{\rm E}\ge0$ (flat prior), and $\theta_{\rm E}$ is then drawn from its truncated normal. This gives the joint
+posterior of $\theta_{\rm E}$, $\pi_{\rm E}$ and $M$. The two branches are weighted by their photometric likelihood
+and mean astrometric weight. For a non-detection this posterior is an upper limit that depends on the prior; I quote
+its 97.7th percentile.
+
+A luminous lens is tested against the blend light. With $\pi_{\rm rel}=\theta_{\rm E}\pi_{\rm E}$ and the source
+parallax, each posterior draw gives the lens distance. A main-sequence star of that mass \citep{PecautMamajek2013},
+made 0.3~mag fainter and dimmed by the full line-of-sight extinction (1.3 times the \citealt{SFD1998} value, so that
+the lens is as faint as it could be), must not outshine the blend flux $(1-f_{s,G})F_{\rm base}$ of that draw.
+
+\section{Population results}\label{sec:pop}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_mirror.pdf}
+\caption{Significance of $\theta_{\rm E}$ for the \Ndir\ events with a trajectory direction. Left: as catalogued.
+Right: this work, along the same trajectory and $u_0$ branch, with excess noise, rescaling and the calibration
+$k(G)$. Red: negative (unphysical) values. Dashed: the negative side mirrored onto the positive side, an estimate of
+the spurious positive tail.}
+\label{fig:mirror}
+\end{figure}
+
+\paragraph{The catalogue errors are too small.} Of the \Nastro\ events, \NcatNeg\ have a negative catalogued
+$\theta_{\rm E}$, with a median significance of \medNegZ$\sigma$ (Fig.~\ref{fig:mirror}). Among events with a
+trajectory direction, \NcatNegFive\ are below $-5\sigma$. A physical lens cannot produce a negative
+$\theta_{\rm E}$. The catalogue's branch choice favours positive values, so the negative tail
+\emph{underestimates} the spurious positive one. With the excess noise and the calibration included, my uncertainties
+are a median \errRatio\ times the catalogued ones (\errRatioUncal\ without the calibration). The negative tail then
+shrinks to what noise predicts: \NmeNegFive\ events below $-5\sigma$, against \NmePosFive\ above $+5\sigma$.
+
+\paragraph{Real deflections are present.} Figure~\ref{fig:direction} shows $\phi_{\rm best}$. The signals pile up at
+$\phi=0$, as lensing requires, and Table~\ref{tab:dir} gives the counts. At $z_{\max}>4$, \NwinFour\ events fall in
+the signal window against a control mean of \NctrlFour, so about \NrealFour\ are real deflections along the lens
+trajectory, with a purity of \purityFour. At $z_{\max}>3$ the excess is \NrealThree\ events. To my knowledge this is
+the first detection of the \emph{direction} of astrometric microlensing on a population of events. It shows directly
+that \emph{Gaia} measures gravitational deflections for tens of microlensing events. With $k$ calibrated in bins of
+$G$ and catalogued $|z|$, the excess is \NrealFourGZ\ at $z_{\max}>4$ and \NrealThreeGZ\ at $z_{\max}>3$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_direction.pdf}
+\caption{Direction test (calibrated errors). Left: angle between the strongest astrometric signal and the
+photometric lens trajectory, for three thresholds; dotted lines show the isotropic expectation. Right: $z_{\max}$
+against $\phi_{\rm best}$, jittered by $\pm3.5^\circ$ within each $10^\circ$ step, with the signal window (red) and
+the control windows (grey).}
+\label{fig:direction}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Direction test. For each threshold: the number of events whose strongest calibrated signal (either $u_0$
+branch, any rotation) exceeds $z_{\max}$; the number that peak within $30^\circ$ of the lens trajectory; the mean
+number in three control windows of the same width; and the excess.}
+\label{tab:dir}
+\input{tab_direction}
+\end{table}
+
+\paragraph{But most catalogued detections are not confirmed.} Of the \NcatFive\ events with a catalogued
+$\theta_{\rm E}$ above $5\sigma$, \NmeFiveOfCatFive\ remain above $5\sigma$ along the same trajectory and branch, and
+\NmeLtTwoOfCatFive\ fall below $2\sigma$. The full battery verifies \Nverified\ events, all with a catalogued value
+above $5\sigma$: \fracVerCatFive\ of that set. Table~\ref{tab:verified} lists them. Most are bright ($G<17$)
+sources. With the alternative calibration, \NverGZcommon\ of them remain verified and \NverGZnew\ events close to
+the thresholds join. I then refitted each verified event's photometry independently, with blending
+free. For \NverRefit\ of them the deflection stays above $3\sigma$ and aligned along the refitted trajectory. Apart
+from Izanamisia, their joint lens masses lie between \verMmin\ and \verMmax~$M_\odot$: ordinary stars and white
+dwarfs. For the others the refit settles on a different, usually strongly blended, photometric solution along which
+the deflection is not seen, so their trajectories, and hence their masses, remain uncertain. Among the \Npizero\ events with $\pi_{\rm E}=0$,
+which have no direction, \NpizeroFive\ have a direction-free $z_{\max}>5$.
+
+\section{The isolated black-hole candidates}\label{sec:bh}
+
+Table~\ref{tab:bh} summarises the eight candidates of \citet{Kaczmarek2026}, with OGLE-2015-BLG-0142 as a known
+failure. Figure~\ref{fig:cand} shows their direction tests along the refitted trajectories.
+
+\begin{table*}[t]
+\centering
+\caption{Published isolated black-hole candidates, refitted with calibrated errors. $M_{\rm K}$: mass from
+\citet{Kaczmarek2026}. Branch: preferred $u_0$ branch, with its probability. $\theta_{\rm E}$: along the best-fit
+trajectory of that branch, with $z(0)$, the angle of the strongest signal, and the leave-one-scan-out minimum. $M$:
+joint posterior median and 16th--84th percentiles where a deflection is seen, and the 97.7\% upper limit otherwise.}
+\label{tab:bh}
+\input{tab_bh}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_candidates.pdf}
+\caption{Direction test for the black-hole candidates and OGLE-2015-BLG-0142 along their best-fit
+trajectories (preferred branch, calibrated errors). Points: $z(\phi)$. Line: $z(0)C(\phi)$, the curve that a pure
+lensing signal at $\phi=0$ would follow. Izanamisia follows it. Several others have their strongest signal
+$50$--$140^\circ$ away from the trajectory and little or nothing along it.}
+\label{fig:cand}
+\end{figure}
+
+\paragraph{Confirmed: Izanamisia} (\emph{Gaia}~DR4~4511290951726598656). The deflection is
+$\theta_{\rm E}=\thetaIzaMap$~mas ($\zIzan\sigma$ with calibrated errors). It peaks $10^\circ$ from the trajectory,
+follows the expected rotation curve, and survives every leave-one-scan-out fit (\looIza~mas) as well as the
+Student-$t$ and blend-shift fits. The astrometry prefers the $u_0<0$ branch at odds of several thousand. The joint
+mass is \MIza~$M_\odot$, with $P(M>3\,M_\odot)=\PIzanThree$. A main-sequence lens of that mass, at the distance
+implied by $\pi_{\rm rel}$ and dimmed by the maximal extinction, would have $G\approx11$ (97.7th percentile 12.8),
+while the photometry allows at most $G\approx19.7$ of blend light. This agrees with \citet{GaiaDR4ML} and \citet{Kaczmarek2026}.
+With $k$ calibrated in bins of $G$ and catalogued $|z|$ the detection is at $\zIzanGZ\sigma$. Izanamisia is a secure
+isolated black hole, the second after OGLE-2011-BLG-0462.
+
+\paragraph{Unconfirmed: Anubysia and Asphodelysia.} Anubysia (5254312773454650880) has
+$\theta_{\rm E}=\thetaAnubMap$~mas ($\zAnub\sigma$) in its preferred $u_0<0$ branch, but its strongest signal lies
+$40^\circ$ from the trajectory. With the blend-shift term the value drops to $1.6\pm1.1$~mas, a concern for a source with $\sim50\%$ blend light. Its \emph{Gaia} light curve also
+admits an extremely blended solution ($t_{\rm E}\sim3000$~d, $f_s\approx0.1$) with no deflection along it. On equal
+error scales the photometry prefers that solution by $\Delta\chi^2=2.6$, but the astrometry favours the standard one.
+If the deflection is real, the lens is dark and $M=\MAnub~M_\odot$, about half the published $8.5\,M_\odot$, because
+the refitted parallax is three times larger. Asphodelysia (4056592213195572736) has
+$\theta_{\rm E}=\thetaAsphMap$~mas ($\zAsph\sigma$) in the $u_0<0$ branch, stable to leave-one-scan-out, but its
+strongest signal lies $60^\circ$ from the trajectory; the other branch gives a negative value. Its mass, if the
+deflection is real, is $\MAsph~M_\odot$. Both lenses would be dark black holes of $\sim4$--$5\,M_\odot$ if confirmed,
+but at $\zAsph$--$\zAnub\sigma$ neither is established. The alternative calibration moves them to $\zAnubGZ\sigma$
+(Anubysia) and $\zAsphGZ\sigma$ (Asphodelysia).
+
+\paragraph{No deflection along the trajectory: Velysia, Acherysia, Nyxia, Arawnisia, Erebysia.} The two heaviest
+published candidates, Velysia ($12.6\,M_\odot$) and Acherysia ($13.1\,M_\odot$), have $\theta_{\rm E}$ consistent
+with zero along their refitted trajectories. Their astrometry carries a $\approx2$--$2.5\sigma$ signal, but
+$100$--$140^\circ$ away from the trajectory, where no lens can put it (Fig.~\ref{fig:cand}). Along \emph{Gaia}'s own
+trajectory Velysia gives $1.8$~mas, but that value falls to $0.7$~mas when one scan is removed. Nyxia shows the same
+pattern. Arawnisia, joined here with its ZTF light curve (ZTF19aavnrqt), has its strongest signal $70^\circ$ off its
+trajectory. Erebysia's value ranges from $1.7$ to $6.3$~mas as single scans are removed. For these five events, the published masses rest
+on $\theta_{\rm E}$ values that are not detected along the direction a lens would deflect. Their masses are upper
+limits set by the $\theta_{\rm E}$ prior (Table~\ref{tab:bh}).
+
+\paragraph{The \emph{Gaia} team's list.} I refitted the other ten dark-lens candidates of \citet{GaiaDR4ML} the same
+way (Table~\ref{tab:gaialist}). None has a confirmed deflection that implies a black hole. Donnisia's $\theta_{\rm E}$
+falls from $2.9$ to $0.9$~mas without one scan, and \emph{Gaia} and ZTF photometry give $\pi_{\rm E}\approx0.55$, so
+its joint mass is $0.6\,M_\odot$. Tartarysia and Hecatysia have refitted
+parallaxes of $0.3$--$2.3$, which make them sub-solar. Balorysia's preferred branch gives a negative $\theta_{\rm E}$.
+The others have no significant deflection.
+
+\input{tab_gaialist}
+
+\paragraph{No new black hole.} A search of the population for well-aligned deflections with small catalogued
+parallaxes, outside the published lists, finds no new black-hole candidate. The best-aligned such event,
+\emph{Gaia}~DR4~4102798575018377600 ($G=17.0$, peak 2019 March), has $\theta_{\rm E}=\thetaNewAmap$~mas exactly
+along its trajectory and stable under every single-scan removal, but only at $\zNewA\sigma$ with calibrated errors
+($\zNewAGZ\sigma$ with the alternative calibration). ZTF independently caught the decline of the event, and the joint
+\emph{Gaia}+ZTF photometric fit gives $\pi_{\rm E}=\piENewA$, not the catalogue's $0.004$, so the lens mass is $\MNewA~M_\odot$, consistent with a star or
+a white dwarf. The catalogue's near-zero parallax would have made it a $\sim60\,M_\odot$ lens.
+
+\section{The case of OGLE-2015-BLG-0142}\label{sec:ob150142}
+
+The catalogue gives $\theta_{\rm E}=2.73\pm0.73$~mas for OGLE-2015-BLG-0142/KMT-2016-BLG-1369 (\emph{Gaia}~DR4
+4042386316815947648). Together with the microlens parallax, this suggested a $\sim5\,M_\odot$ dark lens, as I proposed
+in version~1 of \citet{Kapoor2026}. The signal comes from one scan, on 2018 October~4. Its two transits are $0.06$~mag
+too bright and are the largest AL outliers, and a $G=18.8$ neighbour $1.5''$ away lies along that scan direction.
+Without them $\theta_{\rm E}=1.4\pm1.0$~mas. With KMTNet photometry ($\pi_{\rm E}=0.066$) the mass is
+$2.5^{+2.2}_{-1.9}\,M_\odot$, below $6.1\,M_\odot$ at 95\% confidence, so no black hole is indicated
+\citep{Kapoor2026}. The event fails the present battery twice. Its leave-one-scan-out minimum (\looOB~mas) is
+reached at that scan, and the direction test gives only $z(0)=\zOGLE$, with the flat rotation curve of a weakly
+constrained trajectory (Fig.~\ref{fig:cand}). It is not verified.
+
+\section{Discussion}\label{sec:disc}
+
+\paragraph{What is robust.} The direction test is model-independent where it matters. A systematic error has no
+reason to align with a direction set by the light curve, while a deflection must. Its outcome is therefore a direct
+check on the physical interpretation of every astrometric microlensing signal in DR4, and its control windows
+calibrate the false-positive rate empirically. The large excess of aligned signals shows that \emph{Gaia} measures
+astrometric microlensing for tens of events, several times more than all previous astrometric measurements of
+$\theta_{\rm E}$ combined \citep{Sahu2017,Zurlo2018,Sahu2022,Lam2022,McGill2023}. That most catalogued $>5\sigma$
+values fail shows that the catalogue's per-event errors and its branch choice must not be taken at face value. The
+$90^\circ$ rotation gives a per-event noise sample. The scatter of that sample shows that the DR4 along-scan errors
+of microlensed sources, even with the excess noise, are too small for signals that last weeks to months.
+
+\paragraph{Isolated black holes.} Izanamisia ($5.0\,M_\odot$) and OGLE-2011-BLG-0462
+\citep[$6$--$8\,M_\odot$;][]{Sahu2022,LamLu2023,MrozUdalskiGould2022} are secure. Anubysia and Asphodelysia would add
+two more of $\sim4$--$5\,M_\odot$ if confirmed. No isolated black hole above $8\,M_\odot$ is supported by DR4. Of the
+conservative sample of \citet{Olejak2026} (OGLE-2011-BLG-0462, Izanamisia, Velysia, Anubysia, Acherysia), two members
+are secure and one is unconfirmed. The extended sample also loses Nyxia and Arawnisia. Inferences that rely on the
+$12$--$13\,M_\odot$ lenses should be revisited.
+
+\paragraph{Recommendations.} For users of DR4 Level-3 Einstein radii: include the excess noise and inflate the
+errors further (by $k(G)$ here), analyse both $u_0$ branches, drop single scans, and above all check the direction.
+For DR5, which adds five years of epochs and reprocessed transits, the same tests will confirm or remove the remaining
+candidates. Velysia and Acherysia would need $\theta_{\rm E}\gtrsim1.5$~mas along their trajectories to be black
+holes.
+
+\paragraph{Limitations.} The direction test needs a measured parallax direction, so short events without one are not
+tested. The trajectory is taken from \emph{Gaia} photometry, plus ZTF for three events; ground-based survey light
+curves would sharpen it. The error calibration is statistical: it fixes the typical error scale in each magnitude bin,
+not the error of any single event. The verified threshold is deliberately strict and misses real but weaker
+deflections; the excess in Table~\ref{tab:dir} is the better estimate of their number.
+
+{\sloppy
+\paragraph{Data availability.} \emph{Gaia}~DR4 data are from the ESA \emph{Gaia} archive (epoch data through the
+Flatiron Institute mirror), and ZTF light curves are from IRSA. The verified catalogue, the per-event test results for
+all events, the error calibration, the MCMC chains and all code are at \url{https://github.com/RajveerKapoor/space}
+under \texttt{rk-4/}. No OGLE or KMTNet photometry is used or redistributed here; the OGLE-2015-BLG-0142 results are
+quoted from \citet{Kapoor2026}.\par}
+
+\paragraph{Acknowledgements.} I thank Chung-Uk Lee, Andrew Gould and Subo Dong for identifying the contaminated
+transits of OGLE-2015-BLG-0142, which motivated this work. This work has made use of data from the European Space
+Agency (ESA) mission \emph{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the \emph{Gaia} Data
+Processing and Analysis Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the
+DPAC has been provided by national institutions, in particular the institutions participating in the \emph{Gaia}
+Multilateral Agreement. Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch
+Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. This research has made use of
+the NASA/IPAC Infrared Science Archive. The analysis software was developed with the assistance of an AI coding
+assistant (Claude, Anthropic). The author is responsible for the content.
+
+\appendix
+\section{Tables}\label{app:table}
+
+Table~\ref{tab:verified} lists the verified events. The machine-readable version is
+\path{rk-4/results/verified_catalogue.csv}. \path{rk-4/results/population_tests_table.csv} has every test statistic
+for every event, and \path{rk-4/results/error_calibration.json} has $k(G)$.
+
+\input{tab_verified}
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\small
+\bibitem[Foreman-Mackey et al.(2013)]{ForemanMackey2013} Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J. 2013, PASP, 125, 306
+\bibitem[Gaia Collaboration(2026)]{GaiaDR4} Gaia Collaboration 2026, \emph{Gaia} Data Release 4: summary of the contents (ESA/DPAC)
+\bibitem[Gould(2004)]{Gould2004} Gould, A. 2004, ApJ, 606, 319
+\bibitem[H{\o}g et al.(1995)]{HogNovikovPolnarev1995} H{\o}g, E., Novikov, I.~D., \& Polnarev, A.~G. 1995, A\&A, 294, 287
+\bibitem[Kaczmarek et al.(2026)]{Kaczmarek2026} Kaczmarek, Z., et al. 2026, arXiv:2612.06217
+\bibitem[Kapoor(2026)]{Kapoor2026} Kapoor, R. 2026, The \emph{Gaia} DR4 Einstein radius of OGLE-2015-BLG-0142/KMT-2016-BLG-1369 rests on one contaminated scan (version 2), \url{https://github.com/RajveerKapoor/space/tree/main/rk-3/paper}
+\bibitem[Lam et al.(2022)]{Lam2022} Lam, C.~Y., Lu, J.~R., Udalski, A., et al. 2022, ApJL, 933, L23
+\bibitem[Lam \& Lu(2023)]{LamLu2023} Lam, C.~Y., \& Lu, J.~R. 2023, ApJ, 955, 116
+\bibitem[Masci et al.(2019)]{Masci2019} Masci, F.~J., Laher, R.~R., Rusholme, B., et al. 2019, PASP, 131, 018003
+\bibitem[McGill et al.(2023)]{McGill2023} McGill, P., Anderson, J., Casertano, S., et al. 2023, MNRAS, 520, 259
+\bibitem[Miyamoto \& Yoshii(1995)]{MiyamotoYoshii1995} Miyamoto, M., \& Yoshii, Y. 1995, AJ, 110, 1427
+\bibitem[Mr{\'o}z et al.(2022)]{MrozUdalskiGould2022} Mr{\'o}z, P., Udalski, A., \& Gould, A. 2022, ApJL, 937, L24
+\bibitem[Olejak et al.(2026)]{Olejak2026} Olejak, A., Wyrzykowski, {\L}., \& Pucek, M. 2026, arXiv:2612.11908
+\bibitem[Pecaut \& Mamajek(2013)]{PecautMamajek2013} Pecaut, M.~J., \& Mamajek, E.~E. 2013, ApJS, 208, 9
+\bibitem[Sahu et al.(2017)]{Sahu2017} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2017, Science, 356, 1046
+\bibitem[Sahu et al.(2022)]{Sahu2022} Sahu, K.~C., Anderson, J., Casertano, S., et al. 2022, ApJ, 933, 83
+\bibitem[Schlegel et al.(1998)]{SFD1998} Schlegel, D.~J., Finkbeiner, D.~P., \& Davis, M. 1998, ApJ, 500, 525
+\bibitem[Walker(1995)]{Walker1995} Walker, M.~A. 1995, ApJ, 453, 37
+\bibitem[Wyrzykowski et al.(2026)]{GaiaDR4ML} Wyrzykowski, {\L}., et al. 2026, arXiv:2612.04044
+\bibitem[Zurlo et al.(2018)]{Zurlo2018} Zurlo, A., Gratton, R., Mesa, D., et al. 2018, MNRAS, 480, 236
+\end{thebibliography}
+
+\end{document}

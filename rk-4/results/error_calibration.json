@@ -1,0 +1,41 @@
+{
+ "note": "error-scale calibration k(G) from the 90-degree rotation residuals (calib_errors.py); multiply astrometric errors by k",
+ "bins": [
+  {
+   "g_lo": 0,
+   "g_hi": 15,
+   "n": 22,
+   "k": 1.724
+  },
+  {
+   "g_lo": 15,
+   "g_hi": 16,
+   "n": 61,
+   "k": 1.683
+  },
+  {
+   "g_lo": 16,
+   "g_hi": 17,
+   "n": 123,
+   "k": 1.709
+  },
+  {
+   "g_lo": 17,
+   "g_hi": 18,
+   "n": 224,
+   "k": 1.309
+  },
+  {
+   "g_lo": 18,
+   "g_hi": 19,
+   "n": 275,
+   "k": 1.263
+  },
+  {
+   "g_lo": 19,
+   "g_hi": 21,
+   "n": 137,
+   "k": 1.331
+  }
+ ]
+}

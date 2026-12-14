@@ -1,0 +1,10 @@
+with excess noise: n=1149 robust std(w)=1.335 std=1.442; |C90|<0.9: robust std 1.324 (n=1137); frac |w|>3: 0.042 (Gauss 0.003); median s 1.10
+_noexc: n=1149 robust std(w)=1.400 std=1.516; |C90|<0.9: robust std 1.401 (n=1134); frac |w|>3: 0.054 (Gauss 0.003); median s 1.24
+gbin
+(0, 15]     1.71
+(15, 16]    1.65
+(16, 17]    1.58
+(17, 18]    1.25
+(18, 19]    1.28
+(19, 21]    1.17
+Name: w, dtype: float64

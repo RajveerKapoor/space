@@ -1,0 +1,32 @@
+# raw Gaia DR4 epoch HDF5 (re-download with code/fetch_epochs.py)
+data/epoch/
+data/fetch.log
+# superseded (pre-calibration) runs and intermediate population files
+results/candidates/
+results/candidates_fs05/
+results/newcand/
+results/newcand_ztf/
+results/verified_refit/
+results/joint/
+results/audit/
+results/population_partial.csv
+results/population_part2.csv
+results/population_part3.csv
+results/population_done12.csv
+results/population_tmp.csv
+results/poptest_*
+results/mirror_partial_*
+results/calib_errors_tmp.csv
+results/*.log
+!results/population_tests.log
+!results/calib_errors_full.log
+!results/population_tests_gz.log
+# LaTeX build artefacts and drafts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/figs_draft/
+__pycache__/
+paper/dist/*
+!paper/dist/arxiv_rk4.tar.gz
+paper/main.pdf

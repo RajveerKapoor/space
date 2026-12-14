@@ -1,0 +1,40 @@
+events with epoch astrometry: 1359; with a Gaia trajectory direction (pi_E != 0): 1149; pi_E = 0 (direction-free only): 210
+
+[1] Mirror test (z = theta_E / sigma, sigma = formal (+) excess noise, rescaled to chi2/dof = 1)
+ k  gaia_cat_pos  gaia_cat_neg  gaia_branch_pos  gaia_branch_neg  both_pos  both_neg  spurious_frac  gauss_expect
+ 2           425           113              128               27     108.5      23.0          0.212         26.14
+ 3           310            78               49                7      40.5       4.5          0.111          1.55
+ 4           241            59               22                2      17.0       1.5          0.088          0.04
+ 5           187            51                6                0       4.0       0.0          0.000          0.00
+ 7           134            44                1                0       0.5       0.0          0.000          0.00
+10            85            33                0                0       0.0       0.0            NaN          0.00
+    empirical error scale (negative half vs half-normal): s = 0.88
+    fraction positive: Gaia's chosen branch 0.661, other branch 0.609
+
+[2] Direction test: rotation angle of the strongest signal, for direction-free z_max > k
+    k=4 Gaia branch : n=  31; |phi|<=30: 0.81 (uniform 0.17); |phi|>=150: 0.06
+    k=4 other branch: n=  20; |phi|<=30: 0.60 (uniform 0.17); |phi|>=150: 0.05
+    k=5 Gaia branch : n=  10; |phi|<=30: 1.00 (uniform 0.17); |phi|>=150: 0.00
+    k=5 other branch: n=   4; |phi|<=30: 1.00 (uniform 0.17); |phi|>=150: 0.00
+    k=7 Gaia branch : n=   1; |phi|<=30: 1.00 (uniform 0.17); |phi|>=150: 0.00
+
+[2b] Combined (best of both branches) direction test; control windows centred at 90, 180, 270 deg
+    z_max >  3: n= 100; in |phi|<=30:   55; control mean   9.7 ([np.int64(14), np.int64(8), np.int64(7)]); excess (real, direction-consistent)   45.3; purity 0.82
+    z_max >  4: n=  37; in |phi|<=30:   25; control mean   2.7 ([np.int64(3), np.int64(2), np.int64(3)]); excess (real, direction-consistent)   22.3; purity 0.89
+    z_max >  5: n=  11; in |phi|<=30:   11; control mean   0.0 ([np.int64(0), np.int64(0), np.int64(0)]); excess (real, direction-consistent)   11.0; purity 1.00
+    z_max >  7: n=   1; in |phi|<=30:    1; control mean   0.0 ([np.int64(0), np.int64(0), np.int64(0)]); excess (real, direction-consistent)    1.0; purity 1.00
+    z_max > 10: n=   0; in |phi|<=30:    0; control mean   0.0 ([np.int64(0), np.int64(0), np.int64(0)]); excess (real, direction-consistent)    0.0; purity 1.00
+
+[4] Verified sample: in a branch, z(0) > 4, Student-t z > 3.5, leave-one-scan-out z_min > 3, blend-shift z > 3, peak within 30 deg, rotation residual rms < 2
+    gaia branch: 15
+    flip branch: 9
+    either branch: 15 events (both: 9); Gaia catalogue z > 5 among them: 15
+    Gaia catalogue z > 5 (events with a direction): 187; verified fraction 0.08
+
+[5] pi_E = 0 events (210): direction-free z_max > 5: 0, > 7: 0 (no trajectory direction, so no direction test and no mass)
+
+[3] Gaia catalogue significance vs this work (events with a direction, Gaia's branch)
+    Gaia z > 3: 310; this work (Gaia's own trajectory and branch) z > 3: 49, z < 2: 207
+    Gaia z > 5: 187; this work (Gaia's own trajectory and branch) z > 5: 6, z < 2: 120
+    Gaia catalogue negative theta_E (all events): 298 of 1359; median |z| of those: 2.0
+    median error ratio (this work / Gaia): 1.91; 84th pct 3.76
