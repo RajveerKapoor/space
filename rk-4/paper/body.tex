@@ -260,7 +260,28 @@ the thresholds join. I then refitted each verified event's photometry independen
 free. For \NverRefit\ of them the deflection stays above $3\sigma$ and aligned along the refitted trajectory. Apart
 from Izanamisia, their joint lens masses lie between \verMmin\ and \verMmax~$M_\odot$: ordinary stars and white
 dwarfs. For the others the refit settles on a different, usually strongly blended, photometric solution along which
-the deflection is not seen, so their trajectories, and hence their masses, remain uncertain. Among the \Npizero\ events with $\pi_{\rm E}=0$,
+the deflection is not seen, so their trajectories, and hence their masses, remain uncertain.
+
+To look for heavy lenses that the catalogue's unblended parallax model hides, I refitted all \xpNall\ events with a
+physical deflection above $3\sigma$ in the same way, from their $G$, $G_{\rm BP}$ and $G_{\rm RP}$ light curves with
+separate source and blend fluxes in each band. \xpN\ have a physical blended solution, and along it \xpOK\ keep
+$\theta_{\rm E}\geq3\sigma$. Their masses change from the catalogue-trajectory values by a median factor of only
+\xpRatio\ (\xpRatioBl\ for the \xpNbl\ strongly blended ones, $f_{s,G}<0.8$). Four exceed $2\,M_\odot$: Izanamisia,
+Anubysia, Arawnisia and 1824543515127797376. Arawnisia's \emph{Gaia}-only blended solution ($t_{\rm E}\approx3600$~d,
+$f_{s,G}\approx0.1$) is excluded by its ZTF light curve, which gives an unblended event with $t_{\rm E}\approx80$--85~d and
+no deflection. 1824543515127797376 is in neither published candidate list. With its ZTF light curve \citep{Masci2019},
+and the dilution of every posterior draw set by that draw's own source fraction, its best joint solution is blended
+($f_{s,G}\approx\nbFs$), with $\theta_{\rm E}=\nbTheta$~mas and a dark lens of $\nbM~M_\odot$ ($P(M>3\,M_\odot)=\nbPMthree$).
+A self-consistent luminous main-sequence lens fits worse by $\Delta\chi^2=\nbLumDchi$. It is nonetheless not a
+candidate. Its photometry leaves the trajectory direction unconstrained, so the direction test has no power. One scan
+carries \nbShare\% of the signal; without it $\theta_{\rm E}=\nbLOO$~mas. In that scan a \emph{Gaia}~DR3 star
+($G=18.5$) $1.5''$ away lies $0.4''$ beyond the across-scan edge of the window and only $0.16''$ from the source
+along scan, the geometry in which its light can leak in. The source's large image-fit harmonic amplitude (0.44) shows
+that its windows are disturbed, probably by this neighbour. A model in which
+the neighbour's light leaks in, with a scan-angle-dependent leaked fraction and no lensing, improves the fit by as much
+as the lens does ($\Delta\chi^2=\nbDchiLeak$ against \nbDchiLens). The rescan therefore finds no new heavy dark lens.
+
+Among the \Npizero\ events with $\pi_{\rm E}=0$,
 which have no direction, \NpizeroFive\ have a direction-free $z_{\max}>5$.
 
 \section{The isolated black-hole candidates}\label{sec:bh}

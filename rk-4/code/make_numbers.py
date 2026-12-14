@@ -359,6 +359,23 @@ def main(prefix, pdir):
         N["xpNall"] = str(len(glob.glob(os.path.join(R, "xp_scan", "*.json"))))
         N["xpRatio"], N["xpRatioBl"] = f"{rat(ok):.2f}", f"{rat(bl):.2f}"
         N["xpPiRatio"] = f"{np.nanmedian(ok.piE / ok.piE_cat):.2f}"
+    vt = os.path.join(R, "vet", "1824543515127797376_m.json")
+    if os.path.exists(vt):
+        V = {b: json.load(open(os.path.join(R, "vet", f"1824543515127797376_{b}.json"))) for b in "pm"}
+        NB = {b: json.load(open(os.path.join(R, "vet", f"1824543515127797376_neighbour_{b}.json"))) for b in "pm"}
+        LP = {b: json.load(open(os.path.join(R, "luminous_post", f"1824543515127797376_{b}.json"))) for b in "pm"}
+        mm = V["m"]["M_joint"]
+        N["nbM"] = f"{mm[2]:.0f}\\,({mm[1]:.0f}\\text{{--}}{mm[3]:.0f})"
+        N["nbPMthree"] = f"{V['m']['P_M_gt3']:.2f}"
+        d0 = NB["m"]["draws"][0]
+        N["nbTheta"] = f"{d0['thetaE'][0]:.1f}\\pm{d0['thetaE'][1]:.1f}"
+        N["nbFs"] = f"{V['m']['top_draws'][0]['fs']:.2f}"
+        lumd = sorted(LP[b]["dchi2_luminous_minus_dark"] for b in "pm")
+        N["nbLumDchi"] = f"{lumd[0]:.1f}\\text{{--}}{lumd[1]:.1f}"
+        N["nbDchiLens"] = f"{d0['dchi2_lens']:.1f}"
+        N["nbDchiLeak"] = f"{d0['dchi2_leak4_only']:.1f}"
+        N["nbShare"] = f"{100 * sum(t['share'] for t in d0['top_contributors'][:2]):.0f}"
+        N["nbLOO"] = f"{V['m']['top_draws'][0]['loo_min']:.1f}\\pm{V['m']['top_draws'][0]['loo_min_err']:.1f}"
     N["nsLOO"] = f"{min(s[b]['astro_map']['loo_min'] for b in 'pm'):.1f}--{max(s[b]['astro_map']['loo_max'] for b in 'pm'):.1f}"
     N["nsPhi"] = f"{s['p']['astro_map']['phi_rot_best']:.0f}"
     N["nsFsG"], N["nsFsBP"], N["nsFsRP"] = (f"{nbt['p']['blend']['fs'][k]:.2f}" for k in ("G", "BP", "RP"))

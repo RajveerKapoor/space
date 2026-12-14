@@ -211,6 +211,41 @@ OGLE-2015-BLG-0142 claim (rk-3, version 2 of 2026-12-09) is folded in as the cas
     establish a black hole. Izanamisia and Asphodelysia have fs ≈ 1.27 (no blend light), so their conclusions do
     not change.
 
+## 7b. Blended rescan of all events with a deflection above 3σ, and the one new lead (code/xp_scan_summary.py, vet_posterior.py, luminous_posterior.py, neighbour_test.py)
+
+- **Rescan** (`results/xp_scan/`, summary in `results/xp_scan/summary.csv`): all 117 events with a physical
+  deflection above 3σ refitted from Gaia G, BP and RP with separate source/blend fluxes per band.
+  - 108 have a physical blended solution (9 have none with Gaia data alone); 38 keep θE ≥ 3σ along it.
+  - Mass change from the catalogue trajectory: median factor 1.06 (16–84 %: 0.65–1.74); 1.30 for the 7 strongly
+    blended ones (fs,G < 0.8). π_E blended/catalogue: median 1.04. Blending does not hide a population of heavy lenses.
+  - Above 2 M☉: Izanamisia (5.2), Arawnisia (2.9), 1824543515127797376 (2.4), Anubysia (2.1).
+  - Arawnisia: the Gaia-only blended solution (tE ≈ 3600 d, fs ≈ 0.1) is a degeneracy; its ZTF light curve gives
+    tE ≈ 80–85 d, fs ≈ 1.2 and no deflection (results/candidates_cal).
+- **1824543515127797376** (RA 296.5278, Dec +18.5294; l = 55.6, b = −3.1; G = 17.8). In neither arXiv:2612.04044 nor
+  arXiv:2612.06217. Flagged in rk-3 as degenerate (M 1.7 or 3.2).
+  - Public ZTF light curve (IRSA; 83 r + 50 g points, 2018–2025) covers the event (peak 2019 July, +0.45 mag in r).
+  - Gaia G/BP/RP + ZTF (candidates_cal): u0 < 0 branch preferred (0.74). With the MAP source fraction for every draw
+    (as candidate_audit does) M = 3.3 (1.9–6.2) M☉.
+  - The source fraction is poorly constrained (0.15–1.17), so the dilution must follow each draw: vet_posterior.py.
+    Then M = 7.1 (3.4–14.4) M☉ (u0 < 0), P(M > 3) = 0.88; best draws: fs ≈ 0.55, tE ≈ 97 d, π_E ≈ 0.07,
+    θE = 4.7 ± 1.2 mas (z = 4.3), Student-t 4.0, blend-shift 4.6 ± 1.1.
+    Controls with the same script: Izanamisia 5.2 M☉ at z = 7.4 (LOO 4.6 ± 0.6); ULENS-023 1.85 M☉ at z = 5.45.
+  - Posterior luminous-lens test (luminous_posterior.py; validated on ULENS-023: Δχ² = +0.2, M = 1.1, as before):
+    a luminous main-sequence lens fits worse by Δχ² = 4.4 (u0 > 0) to 7.5 (u0 < 0).
+  - **But it is not a candidate.**
+    - The photometric posterior leaves the trajectory direction unconstrained (α spans the full circle); the
+      astrometry chooses it, so the direction test has no power.
+    - One scan (t = 3622, two transits, A ≈ 1.1) carries 43 % of the signal; without it θE = 3.2 ± 1.4.
+    - A DR3 star (1824543515127797248, G = 18.47, no BP−RP) lies 1.49″ away at PA 83°. In the t = 3622 scan it is
+      0.16″ from the source along scan and 1.48″ across, i.e. 0.4″ beyond the across-scan window edge, where its
+      light can leak in. Source flags: ipd_gof_harmonic_amplitude 0.44, ipd_frac_high_gof 18 %, two multi-peak
+      transits, astrometric excess noise 0.25 mas.
+    - A leak model (AL offset of the neighbour / source flux, leaked fraction k0 + k1 cos2ψ + k2 sin2ψ + k3 cos4ψ +
+      k4 sin4ψ) with no lensing improves χ² by 14.9, against 14.2 for the lens (neighbour_test.py,
+      results/vet/). Lens given leak: 11.6.
+  - Verdict: no new heavy dark lens. The lead cannot be separated from a neighbour artefact with DR4; DR5 (more
+    epochs after the event) can test it.
+
 ## 8. Gaia Science Alerts with ground-based parallaxes (code/wicker_dr4.py, trajectory_grid.py)
 
 - Wicker et al. (2026, arXiv:2611.24561) fitted ground + Gaia light curves of 56 GSA events from 2017–2019. Their

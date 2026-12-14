@@ -1,0 +1,67 @@
+{
+ "source_id": 1824543515127797376,
+ "branch": "m",
+ "ess": 1553.298819594463,
+ "fsG_joint": [
+  0.11,
+  0.25,
+  0.447,
+  0.761,
+  1.144
+ ],
+ "thetaE_joint": [
+  1.872,
+  3.213,
+  5.375,
+  9.05,
+  16.877
+ ],
+ "piE_joint": [
+  0.021,
+  0.058,
+  0.102,
+  0.155,
+  0.223
+ ],
+ "M_joint": [
+  1.522,
+  3.394,
+  7.147,
+  14.43,
+  36.421
+ ],
+ "P_M_gt2": 0.955,
+ "P_M_gt3": 0.878,
+ "P_M_gt5": 0.6885,
+ "alpha_joint_deg": [
+  -178.913,
+  -173.052,
+  -152.725,
+  171.134,
+  178.914
+ ],
+ "alpha_phot_deg": [
+  -176.552,
+  -147.73,
+  118.476,
+  159.883,
+  176.631
+ ],
+ "top_draws_median": {
+  "z": 4.26,
+  "loo_min": 3.477,
+  "frac_rot_exceed": 0.0,
+  "M": 8.76,
+  "fs": 0.517,
+  "alpha_deg": -167.9
+ },
+ "loo_sig_median": 2.1996359223300974
+}
+{'fs': 0.577, 'tE': 96.6, 'piE': 0.0725, 'thetaE': np.float64(4.712), 'err': np.float64(1.095), 'z': np.float64(4.3), 'thetaE_t': np.float64(4.03), 'loo_min': np.float64(3.242), 'loo_min_err': np.float64(1.429), 'blendshift': np.float64(4.56), 'blendshift_err': np.float64(1.106), 'z_phys': np.float64(4.3), 'z_rot_best': 4.3, 'phi_rot_best': 0.0, 'frac_rot_exceed': 0.0, 'M': 7.98, 'alpha_deg': -166.7, 'dchi2_post': -0.0}
+{'fs': 0.553, 'tE': 96.8, 'piE': 0.0673, 'thetaE': np.float64(4.836), 'err': np.float64(1.132), 'z': np.float64(4.27), 'thetaE_t': np.float64(4.136), 'loo_min': np.float64(3.305), 'loo_min_err': np.float64(1.465), 'blendshift': np.float64(4.673), 'blendshift_err': np.float64(1.143), 'z_phys': np.float64(4.27), 'z_rot_best': 4.27, 'phi_rot_best': 0.0, 'frac_rot_exceed': 0.0, 'M': 8.82, 'alpha_deg': -164.3, 'dchi2_post': 0.06}
+{'fs': 0.602, 'tE': 93.5, 'piE': 0.0547, 'thetaE': np.float64(4.548), 'err': np.float64(1.063), 'z': np.float64(4.28), 'thetaE_t': np.float64(3.887), 'loo_min': np.float64(3.111), 'loo_min_err': np.float64(1.377), 'blendshift': np.float64(4.394), 'blendshift_err': np.float64(1.074), 'z_phys': np.float64(4.28), 'z_rot_best': 4.28, 'phi_rot_best': 0.0, 'frac_rot_exceed': 0.0, 'M': 10.21, 'alpha_deg': -164.9, 'dchi2_post': 0.18}
+{'fs': 0.534, 'tE': 97.5, 'piE': 0.0742, 'thetaE': np.float64(4.98), 'err': np.float64(1.171), 'z': np.float64(4.25), 'thetaE_t': np.float64(4.258), 'loo_min': np.float64(3.38), 'loo_min_err': np.float64(1.538), 'blendshift': np.float64(4.835), 'blendshift_err': np.float64(1.178), 'z_phys': np.float64(4.25), 'z_rot_best': 4.25, 'phi_rot_best': 0.0, 'frac_rot_exceed': 0.0, 'M': 8.25, 'alpha_deg': -166.7, 'dchi2_post': 0.21}
+{'fs': 0.543, 'tE': 99.5, 'piE': 0.0732, 'thetaE': np.float64(4.976), 'err': np.float64(1.159), 'z': np.float64(4.29), 'thetaE_t': np.float64(4.26), 'loo_min': np.float64(3.41), 'loo_min_err': np.float64(1.542), 'blendshift': np.float64(4.833), 'blendshift_err': np.float64(1.166), 'z_phys': np.float64(4.29), 'z_rot_best': 4.29, 'phi_rot_best': 0.0, 'frac_rot_exceed': 0.0, 'M': 8.35, 'alpha_deg': -170.5, 'dchi2_post': 0.25}
+{'fs': 0.433, 'tE': 107.8, 'piE': 0.0341, 'thetaE': np.float64(6.041), 'err': np.float64(1.407), 'z': np.float64(4.3), 'thetaE_t': np.float64(5.193), 'loo_min': np.float64(4.139), 'loo_min_err': np.float64(1.914), 'blendshift': np.float64(5.89), 'blendshift_err': np.float64(1.412), 'z_phys': np.float64(4.3), 'z_rot_best': 4.3, 'phi_rot_best': 350.0, 'frac_rot_exceed': 0.0, 'M': 21.73, 'alpha_deg': -174.8, 'dchi2_post': 0.27}
+{'fs': 0.46, 'tE': 105.3, 'piE': 0.0828, 'thetaE': np.float64(5.647), 'err': np.float64(1.327), 'z': np.float64(4.26), 'thetaE_t': np.float64(4.841), 'loo_min': np.float64(3.825), 'loo_min_err': np.float64(1.783), 'blendshift': np.float64(5.516), 'blendshift_err': np.float64(1.331), 'z_phys': np.float64(4.26), 'z_rot_best': 4.26, 'phi_rot_best': 350.0, 'frac_rot_exceed': 0.0, 'M': 8.37, 'alpha_deg': -172.0, 'dchi2_post': 0.28}
+{'fs': 0.465, 'tE': 104.6, 'piE': 0.0745, 'thetaE': np.float64(5.583), 'err': np.float64(1.305), 'z': np.float64(4.28), 'thetaE_t': np.float64(4.781), 'loo_min': np.float64(3.809), 'loo_min_err': np.float64(1.733), 'blendshift': np.float64(5.421), 'blendshift_err': np.float64(1.313), 'z_phys': np.float64(4.28), 'z_rot_best': 4.28, 'phi_rot_best': 0.0, 'frac_rot_exceed': 0.0, 'M': 9.2, 'alpha_deg': -168.6, 'dchi2_post': 0.31}

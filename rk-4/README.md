@@ -50,7 +50,10 @@ sign convention of the published Einstein radii θE.
   - Gaia18bmt's ground-based π_E ≈ 0.03 would make it a 2.8 M☉ lens. But Gaia's own light curve rejects that
     trajectory (Δχ² = 75–81) and gives 0.4 M☉. This is unresolved, so it is not a remnant candidate.
   - No other alert lens is a black hole.
-- **No new black hole.** The best-aligned new event (4102798575018377600) is a 3.5σ lens of about 1 M☉.
+- **No new black hole.** The best-aligned new event (4102798575018377600) is a 3.5σ lens of about 1 M☉. A blended
+  G+BP+RP refit of all 117 events with a deflection above 3σ finds no heavy lens hidden by the catalogue's unblended
+  parallax model. Its one new lead, 1824543515127797376 (a dark lens of 7 (3–14) M☉ if real), fails: one scan carries
+  43 % of the signal, and a neighbour 1.5″ away whose light can leak into the windows explains the astrometry as well.
 - **OGLE-2015-BLG-0142**, the black hole I claimed and then withdrew (rk-3, version 2), fails the same tests. This
   campaign also found that version 2 had misdated the contaminated scan: it is **2018 October 4**, not October 1.
   The date is now corrected in rk-3 (rk-3/LOG.md §53). Nothing else changes.
@@ -137,6 +140,28 @@ python3 luminous_lens_test.py ../results/candidates_cal/5254312773454650880_lumi
 
 ```bash
 python3 fig_ulens023.py ../paper/figs/fig_ulens023.pdf
+```
+
+The blended rescan summary and the lead 1824543515127797376 (with its public ZTF light curve), from `code/`:
+
+```bash
+python3 xp_scan_summary.py ../results/xp_scan ../results/population_full.csv ../results/xp_scan/summary.csv
+```
+
+```bash
+GAIA_XP=1 CALIB=1 python3 candidate_audit.py ../results/candidates_cal 1824543515127797376 ../data/ztf/ztf_1824543515127797376.csv
+```
+
+```bash
+for b in m p; do GAIA_XP=1 python3 vet_posterior.py ../results/candidates_cal 1824543515127797376 $b ../results/vet/1824543515127797376_$b.json ../data/ztf/ztf_1824543515127797376.csv; done
+```
+
+```bash
+for b in m p; do GAIA_XP=1 python3 luminous_posterior.py ../results/candidates_cal 1824543515127797376 $b 0.060 0.072 ../data/ext/gaia_dr3_gspphot_1824543515127797376_6arcmin.csv 84 ../results/luminous_post/1824543515127797376_$b.json ../data/ztf/ztf_1824543515127797376.csv; done
+```
+
+```bash
+for b in m p; do GAIA_XP=1 python3 neighbour_test.py ../results/candidates_cal 1824543515127797376 $b 1475.7 185.4 ../results/vet/1824543515127797376_neighbour_$b.json ../data/ztf/ztf_1824543515127797376.csv; done
 ```
 
 The Gaia Science Alerts with ground-based parallaxes (Wicker et al. 2026; the alert epoch files go to the

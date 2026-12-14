@@ -1,0 +1,41 @@
+{
+ "source_id": 1824543515127797376,
+ "branch": "p",
+ "piS": [
+  0.06,
+  0.072
+ ],
+ "field": "../data/ext/gaia_dr3_gspphot_1824543515127797376_6arcmin.csv",
+ "pct": 84.0,
+ "G_base": 17.849743,
+ "ndraw": 1500,
+ "frac_draws_luminous_possible": 0.836,
+ "fsG": [
+  0.17,
+  0.489,
+  1.01
+ ],
+ "best_dark": {
+  "chi_tot": 414.497705897213,
+  "chi_ph": 366.3367744355144,
+  "chi_astro": 48.16093146169858,
+  "thetaE": 6.849251932373585,
+  "thetaE_err": 2.0315147630549126,
+  "fsG": 0.31335849097791,
+  "M": 4.245196771477174
+ },
+ "best_luminous": {
+  "chi_tot": 418.88280254515456,
+  "chi_ph": 366.98753220973765,
+  "chi_astro": 51.89527033541689,
+  "M": 0.8499999999999999,
+  "fsG": 0.7586648873377692
+ },
+ "dchi2_luminous_minus_dark": 4.385096647941566,
+ "log_bayes_dark_over_luminous": 3.1592077857317955,
+ "M_luminous_best_per_draw": [
+  0.55,
+  1.05,
+  1.4
+ ]
+}
