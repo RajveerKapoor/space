@@ -1,0 +1,175 @@
+# rk-5 plan: pre-registered tests (written before the runs below)
+
+The goal is (a), (b) or (c) from the brief. Anything less is recorded as a checkpoint.
+The map is in [SOLUTION_SPACE.md](SOLUTION_SPACE.md).
+
+**Order of work.** Cheap kill tests come first. The one candidate that could give a class-(c) statement comes next.
+The heavy model search (G3/G5) waits until the cheap tests show where the remaining room is.
+
+**Disclosure.** One screening number was computed before this file was written: `code/age_factor.py`, giving
+A = H0 t0 ≤ 0.955 ± 0.010. The criteria for K1 below were set with that number known. They are stated so that it
+cannot pass K1 by itself: K1 also needs the stellar-age side and a stress test of the systematics.
+
+---
+
+## K1: age–ladder squeeze (the class-(c) candidate)
+
+**Class 𝒞_E, defined precisely.** It contains every explanation in which all of the following hold:
+
+1. At z ≤ 2.4, light travels through a flat FLRW metric and distance duality holds. BAO and SNe then measure the
+   real E(z) = H(z)/H0. A single SN M_B applies at z > 0.023.
+2. The real global expansion rate today equals the ladder value. There is no local/global split, and the ladder is
+   not biased.
+3. At z > 2.4, every component has ρ ≥ 0. Components with w < 0 make up at most a fraction f_x of the density at
+   z = 2.4.
+4. Proper time obeys dt = −dz / ((1+z) H).
+
+𝒞_E contains:
+- EDE, NEDE, ADE and the other pre-recombination fluids;
+- varying m_e and α;
+- modified recombination and PMFs;
+- ΔN_eff and dark radiation (SIDR, WZDR);
+- the mirror/scaling-symmetry route;
+- dark-sector interactions active only before z = 2.4;
+- any late-time dark energy that fits DESI + SNe.
+
+𝒞_E excludes:
+- local voids;
+- ladder systematics;
+- CDDR violation;
+- backreaction and non-FLRW geometry;
+- negative energy densities at z > 2.4 beyond what is allowed for in the stress test;
+- stellar-age systematics beyond those published.
+
+**Prediction of the class.** t_U = A / H0 with A ≤ A_max(f_x). A comes from DESI DR2 BAO + SNe, using a free-form
+(piecewise-linear) H(z).
+
+**Test.** Compare t_U(H0_ladder) with published lower bounds on the age of the Universe:
+- globular clusters (Valcin+ 2025 GC-III and 2026 GC-IV);
+- field subgiants (Banik+ 2026);
+- MSTO/SGB stars (Tomasetti+ 2025).
+
+Add a second clock that is also blind to pre-recombination physics: cosmic chronometers, H0_CC = H(z)_CC / E(z).
+
+**SUCCESS (decisive (c)).** Both of these must hold:
+- There is no H0 within 2σ of both the ladder and the conservative age bound. The conservative bound is GC-III with
+  its full systematic.
+- The class is excluded at ≥ 3σ. This must hold for the conservative ladder value (SH0ES R22, 73.04 ± 1.04) and
+  across f_x ∈ [0, 0.3], including a negative-Λ allowance of Ω_Λ− = −0.7 at z > 2.4.
+
+**KILL.** Either of these kills K1:
+- The exclusion is < 2σ for any one published age set with its full systematic.
+- A 2σ-compatible window exists for the conservative inputs.
+
+**PARTIAL.** Anything in between. It is then reported as a checkpoint ("strong but not decisive").
+
+**Prior work (credited).**
+- Bernal+ 2021, "The trouble with H0" (arXiv:2102.05066).
+- Vagnozzi, Pacucci & Loeb 2021 (arXiv:2105.10421).
+- Boylan-Kolchin & Weisz 2021.
+- Cimatti & Moresco 2023.
+- Tomasetti+ 2025 (arXiv:2509.02692).
+- Banik+ 2026 (arXiv:2607.00764). It uses ΛCDM with a DESI Ω_m prior and finds 12.91 ± 0.18 Gyr for early-time
+  solutions.
+- Cooray & Melchiorri 2026 (arXiv:2611.38373). It names ages as a breaker of the scaling symmetry.
+
+**What is new here, if anything.** The late-time shape is model-independent (free-form H(z) with DESI DR2 and SNe),
+not ΛCDM. The tail has an explicit bound. The class is stated precisely. A second early-invariant clock (CC) is
+added, so that this is a two-sided "window" statement against the ladder. This is incremental, and it is described
+that way.
+
+## K2: local void / low-z M_B step (gap G2): kill test
+
+**Logic.** A void, or any physics confined to z < z_min, cannot change two quantities:
+- M_B inferred from SNe at z > z_min tied to BAO geometry;
+- M_B of the calibrators, which comes from geometric distances and not from redshifts.
+
+**Test.** Run the inverse-ladder M_B for z_min ∈ {0.023, 0.05, 0.07, 0.10, 0.15, 0.20, 0.30}.
+
+**SUCCESS for G2** (the void stays viable): ΔM_B = M_cal − M_IDL falls below 2σ for z_min at or beyond the
+proposed void edge (KBC, z ≈ 0.07).
+
+**KILL:** ΔM_B ≥ 3σ for every z_min ≥ 0.07.
+
+**Prior work.**
+- Efstathiou 2021 ("To H0 or not to H0").
+- Camarena & Marra 2021.
+- Huang+ 2024 (arXiv:2401.14170).
+- Nájera, Banik & Desmond 2026 (arXiv:2610.23657). They find that DES-only SNe allow a late-time ΔH(z) at z < 0.09,
+  but legacy SNe do not, and that the legacy-sample offset is 0.065 ± 0.039 mag.
+
+## K3: SN host population (gap G4): kill test
+
+**Logic.** If M_B depends on host or progenitor properties not removed by standardisation, then the calibrators
+(late-type, star-forming hosts) differ from the Hubble flow.
+
+**Test.** Compute the inverse-ladder M_B using only high-z SNe whose host stellar mass lies within the calibrators'
+range. Split by host mass at log M = 10.
+
+**SUCCESS for G4:** the calibrator-matched ΔM_B falls below 2σ.
+
+**KILL:** the matched ΔM_B stays ≥ 3σ, and the high-/low-mass split differs by < 0.05 mag.
+
+**Prior work.**
+- Riess+ 2022, which uses spiral hosts only.
+- The TITAN DR1 study (arXiv:2604.16597). It finds a 0.15 Gyr difference in progenitor age between rungs 2 and 3.
+- Chung+ 2025–26; Wiseman+ 2026.
+
+## Deferred: G3/G5 model search with full CMB likelihoods
+
+This starts only if K1 fails. If K1 holds, it caps every model in 𝒞_E, and a (b) solution is no longer possible
+within 𝒞_E.
+
+## G6 addendum: cross-survey SN photometric offset (added before running; prompted by Nájera+ 2026)
+
+**Hypothesis.** The calibrator SNe come mostly from legacy low-z photometric systems (CfA, CSP, LOSS, SOUSA). The
+high-z SNe that fix M_B(IDL) come from modern systems (PS1, DES, SNLS, SDSS). An offset between the two would appear
+as ΔM_B.
+
+**Test.** Fit the inverse ladder with one M_B per survey group and a shared H(z). For each group s, compare its own
+calibrators with its own Hubble-flow SNe: Δ_s = M_cal,s − M_HF,s. A zero-point offset cancels inside one system.
+
+**KILL.** Δ_s ≈ 0.17 (consistent within 2σ) in every legacy system with ≥ 3 calibrator rows.
+
+**SUPPORT.** At least one system has Δ_s consistent with 0, and the systems disagree with each other at ≥ 3σ.
+
+**Caveats, stated in advance.**
+- Calibrator M uses Pantheon+ CEPH_DIST with an approximate 0.05 mag host-distance error. This is not the R22 GLS fit.
+- Low-z groups have M_HF tied to the high-z groups only through the shared H(z) at z < 0.3. That link is anchored by
+  SDSS and PS1, which overlap both ranges.
+
+## G6 result (2026-12-15)
+
+**KILLED.** Δ_s = 0.168–0.233 in all six legacy groups: CfA, CSP, LOSS, SOUSA, LOWZ, Foundation.
+
+Legacy and modern M_HF agree to ≈ 0.03 mag: legacy −19.43 to −19.46; PS1 −19.430; DES −19.457; SNLS −19.410.
+
+## G7 addendum: standardisation covariate shift (added before running)
+
+**Hypothesis.** Calibrators differ from Hubble-flow SNe in colour c, stretch x1 or host mass. An unmodelled residual
+slope on any of these, i.e. a dust-law, progenitor-age proxy or mass-step error, would produce ΔM_B.
+
+**Test.**
+1. Regress the Hubble-flow inverse-ladder residuals on c, x1 and log M, with a step at 10.
+2. Predict the shift as Σ slope_k × (⟨k⟩_cal − ⟨k⟩_HF).
+3. Separately, compute ΔM_B in bins of c and x1, using calibrator rows in the same bin.
+
+**KILL.** The predicted |shift| is < 0.05 mag (less than a third of 0.17), and ΔM_B ≥ 3σ in every well-populated bin.
+
+**SUPPORT.** The predicted shift is ≥ 0.10 mag, or ΔM_B is consistent with 0 in a well-populated bin.
+
+---
+
+# Results (2026-12-15), scored against the criteria above
+
+| Test | Pre-registered verdict | Key numbers |
+|---|---|---|
+| K1 age–ladder squeeze | **KILLED as decisive (c)**; partial | Window open: GC-III vs SH0ES R22 is 2.44σ at f_x ≤ 0.06 and 2.27σ at f_x ≤ 0.10. f_x ≤ 0.3 gives 1.2–2.0σ. The ≥ 3σ cases need the H0DN ladder value together with GC-IV or Banik ages. CC adds about 0.2σ (H0_CC = 66.8 ± 4.0; 64.7 ± 6.0 with the stellar-library term). |
+| K2 local void / z < z_min physics | **KILLED** (the void hypothesis) | ΔM_B = 0.172–0.181 at 5.2–5.4σ for every z_min from 0.023 to 0.40, i.e. with only SNe beyond z = 0.4. |
+| K3 host mass | **KILLED** | Matched to the calibrator mass range: 0.154 ± 0.034 (4.6σ). High- vs low-mass split: 0.033 mag. |
+| G6 cross-survey photometry | **KILLED** | Δ_s = 0.17–0.23 within each of six legacy systems. Legacy vs modern M_HF agree to ≈ 0.03 mag. |
+| G7 covariate shift | **KILLED** on the shift arm; binned arm **underpowered** (criterion flaw) | Predicted shift +0.0014 ± 0.0020 mag against 0.172 needed. Bins have σ ≈ 0.07–0.10, so each is consistent with both 0 and 0.17. Requiring "≥ 3σ in every bin" was a design error: the bins never had that power. |
+| G7b progenitor-age mix from x1 (**post hoc**, model-dependent) | n/a | Young fraction from the Nicolas+21 two-mode stretch model: calibrators 0.63 ± 0.12, Hubble flow (z < 0.15) 0.52 ± 0.06. Even the largest published local-sSFR step (0.163; Rigault+20) implies only +0.018 ± 0.021 mag. |
+
+Two approaches on the class-(c) candidate (K1 and its CC extension) failed to reach the decisive level. Following
+directive 5, the next angle is a different one; see RESULTS.md §4.
