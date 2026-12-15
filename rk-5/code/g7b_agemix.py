@@ -28,6 +28,14 @@ x1 only tells us the age mix through the population model. (2) Pantheon+ m_b_cor
 and BS21 bias corrections, which absorb part of any age effect. (3) Pantheon+ x1 (SALT2 retrained, Brout+22) is not
 identical to the SALT2.4 x1 used by Nicolas+21. (4) The Hubble-flow samples are magnitude-limited and partly
 galaxy-targeted, so their x1 distribution is affected by selection (Malmquist bias favours high x1 at higher z).
+(5) The answer depends on WHICH Hubble-flow sample is relevant, so several are reported:
+    all Pantheon+ HF at 0.023 < z < 0.15 (the referee's comparison);
+    the SH0ES HF sample (USED_IN_SH0ES_HF; sets the SH0ES ladder intercept);
+    all HF at z > 0.023;
+    HF at z > 0.295. BAO starts at z = 0.295, so with a free-form H(z) these SNe fix the inverse-ladder M_IDL
+    that enters Delta M = M_cal - M_IDL. Its x1-based f is an upper estimate because of Malmquist selection.
+Selection variants: none, and |x1| < 2 for every sample (the SH0ES HF cut) with the mixture renormalised over
+the window.
 
 Run from rk-5/code:  python g7b_agemix.py  -> results/g7b_agemix_fits.csv, g7b_agemix_dM.csv, g7b_agemix.json
 """

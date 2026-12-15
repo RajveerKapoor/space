@@ -153,8 +153,13 @@ def run(model_name, ladder, ages, x0=None, maxiter=60, tag=""):
     allp = pnames + NUIS
     base = dict(ombh2=0.02240, omch2=0.1195, theta100=1.04110, logA=3.050, ns=0.968, tau=0.058,
                 fede=0.08, log10zc=3.55, thetai=2.7, A_act=1.0, P_act=1.0, Tcal=1.0, Ecal=1.0)
+    fix = []
     if x0:
+        x0 = dict(x0)
+        fix = list(x0.pop("_fix", []))
         base.update(x0)
+    fixed_vals = {k: base[k] for k in fix}
+    allp = [k for k in allp if k not in fix]  # profile-likelihood support: parameters in _fix are held at x0
     sc = np.array([SCALE[k] for k in allp])
     p0 = np.array([base[k] for k in allp])
     log = open(OUT + f"{model_name}_L{int(ladder)}_A{int(ages)}{tag}.log", "a")
@@ -162,6 +167,7 @@ def run(model_name, ladder, ages, x0=None, maxiter=60, tag=""):
 
     def full(p):
         d = dict(zip(allp, p))
+        d.update(fixed_vals)
         if model_name == "lcdm":
             d.update(fede=0.0, log10zc=3.5, thetai=2.7)
         if model_name == "ede" and not (0 <= d["fede"] <= 0.3 and 3.0 <= d["log10zc"] <= 4.3 and 0.5 <= d["thetai"] <= 3.05):

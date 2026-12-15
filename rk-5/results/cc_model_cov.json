@@ -1,0 +1,93 @@
+{
+ "notes": "H0_CC from 15 Moresco BC03 points, E(z) from DESI DR2 BAO + Pantheon+ free-form fit (Laplace samples). Baseline = 'model-scaled, iterated'. eH0 = sqrt(<GLS var> + var over E samples).",
+ "rows": [
+  {
+   "covariance": "IMF+SPS",
+   "method": "data-scaled (age_squeeze.py)",
+   "H0_bestfit_nodes": 66.97415077514582,
+   "eH0_bestfit_nodes": 3.8670445365519126,
+   "H0": 66.83016669061271,
+   "eH0": 3.948138093147127,
+   "eH0_from_E": 0.8133361068282077,
+   "n_samples": 3000,
+   "chi2_bestfit": 7.956346380582462
+  },
+  {
+   "covariance": "IMF+SPS",
+   "method": "model-scaled, iterated",
+   "H0_bestfit_nodes": 68.21114921500771,
+   "eH0_bestfit_nodes": 3.9290713691395664,
+   "H0": 68.16115019092669,
+   "eH0": 3.9966330419617524,
+   "eH0_from_E": 0.7445757782002839,
+   "n_samples": 3000,
+   "chi2_bestfit": 7.783298197731522
+  },
+  {
+   "covariance": "IMF+SPS",
+   "method": "model-scaled, iterated, fractional diagonal",
+   "H0_bestfit_nodes": 69.37161127823603,
+   "eH0_bestfit_nodes": 3.953383509483714,
+   "H0": 69.44022716971665,
+   "eH0": 4.017632803723739,
+   "eH0_from_E": 0.692561331488438,
+   "n_samples": 3000,
+   "chi2_bestfit": 8.569064255858887
+  },
+  {
+   "covariance": "IMF+SPS",
+   "method": "model-scaled, full Gaussian ML (log-det term; best-fit nodes only)",
+   "H0_bestfit_nodes": 68.05326462496953,
+   "eH0_bestfit_nodes": 4.073512961649778,
+   "H0": NaN,
+   "eH0": NaN,
+   "eH0_from_E": NaN,
+   "n_samples": 0,
+   "chi2_bestfit": NaN
+  },
+  {
+   "covariance": "IMF+SPS +stlib",
+   "method": "data-scaled (age_squeeze.py)",
+   "H0_bestfit_nodes": 65.04657744366531,
+   "eH0_bestfit_nodes": 5.907955123375403,
+   "H0": 64.71315388646502,
+   "eH0": 6.002837370305283,
+   "eH0_from_E": 1.1384537599572575,
+   "n_samples": 3000,
+   "chi2_bestfit": 7.770102895962219
+  },
+  {
+   "covariance": "IMF+SPS +stlib",
+   "method": "model-scaled, iterated",
+   "H0_bestfit_nodes": 68.49726845500815,
+   "eH0_bestfit_nodes": 6.076291241725587,
+   "H0": 68.43374775767653,
+   "eH0": 6.136931670648754,
+   "eH0_from_E": 0.8934993351655219,
+   "n_samples": 3000,
+   "chi2_bestfit": 7.778405079112322
+  },
+  {
+   "covariance": "IMF+SPS +stlib",
+   "method": "model-scaled, iterated, fractional diagonal",
+   "H0_bestfit_nodes": 70.03207805096032,
+   "eH0_bestfit_nodes": 6.166215569069151,
+   "H0": 70.11551266700815,
+   "eH0": 6.224983028913027,
+   "eH0_from_E": 0.795388660231998,
+   "n_samples": 3000,
+   "chi2_bestfit": 8.388454427477456
+  },
+  {
+   "covariance": "IMF+SPS +stlib",
+   "method": "model-scaled, full Gaussian ML (log-det term; best-fit nodes only)",
+   "H0_bestfit_nodes": 68.03318973153804,
+   "eH0_bestfit_nodes": 6.277041631602651,
+   "H0": NaN,
+   "eH0": NaN,
+   "eH0_from_E": NaN,
+   "n_samples": 0,
+   "chi2_bestfit": NaN
+  }
+ ]
+}
