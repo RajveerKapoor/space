@@ -1,13 +1,31 @@
-# rk-5 results: checkpoint 1 (2026-12-15)
+# rk-5 results: checkpoint 2 (2026-12-15)
 
 ## Score against the goal
 
-This is **a checkpoint**: neither (a), (b) nor (c) has been reached yet.
+**Checkpoint 2 (2026-12-15, night): (a), (b) and (c) are all still unmet.** Each statement below is labelled with its strength.
 
-What has been reached: five pre-registered kill tests were run on real public data, and every gap in the map that a
-quick test could reach is now closed. Together they reduce the solution space to two single-cause routes, and both
-already fail the brief's own 2σ standard. That reduction is a candidate (c) statement. It becomes decisive only if the
-early-time route is shown to fail with real CMB likelihoods together with the age constraint (§4).
+- **(b), no.**
+  - EDE, the best-studied single model, fails the pre-registered B-criterion once SPT-3G is included (Q_DMAP = 2.71σ; §5g).
+  - Every other class in SOLUTION_SPACE.md is killed or limited.
+  - The only model that fits the five named datasets in principle is the CGK scaling world (prior art). It predicts t0 = 12.67 Gyr and a true H0 of 73.5, and both are disfavoured at about 2.4–3σ (§5h).
+- **(c), not decisive.**
+  - The pre-registered universal clock test (U1) disfavours every FLRW explanation that raises the true H0 to the ladder value, at Z = 2.4 (2.9σ with a formation delay). The (c) threshold was Z ≥ 4.
+  - **U2** (post hoc) combines that clock with every anchor-independent ruler. The result is H0 = 69.1 ± 1.1 for *any* FLRW model, 2.9σ from the two orthogonal distance-network paths (73.18 ± 0.82).
+  - This is a CMB-free version of the tension. No cosmological model can remove it, so a measurement-level systematic must exist somewhere among the direct local measurements. Its significance is 2.2–2.9σ, depending on the inputs.
+- **(a), not identified.** The weight of evidence points to a distance-network offset of 0.10–0.13 mag:
+  - the ladder-free scale agrees with CMB-ΛCDM within 0.7σ and with mild-EDE fits within 0.6σ;
+  - it gives a CMB-free r_d = 143.9 ± 2.8 Mpc.
+
+  However:
+  - two orthogonal distance-network paths agree with each other;
+  - no physical mechanism has been found;
+  - the user's directive 1 closed further audit of the SH0ES ladder.
+
+**Headline figure:** figures/absolute_scale_triangle.png.
+
+### Checkpoint 1 summary (kept)
+
+Five pre-registered kill tests were run on real public data, and every gap in the map that a quick test could reach was closed. Together they reduced the solution space to two single-cause routes, and both fail the brief's own 2σ standard.
 
 ## 1. The fact everything is tested against
 
