@@ -103,6 +103,8 @@ def build_cmb_model():
                    "Tcal": {"prior": {"min": 0.8, "max": 1.2}}, "Ecal": {"prior": {"min": 0.8, "max": 1.2}}},
         "packages_path": PKG,
     }
+    if os.environ.get("CMB_NO_SPT") == "1":  # variant without SPT-3G D1 (comparison with Poulin et al. 2025)
+        info["likelihood"].pop("spt")
     return get_model(info)
 
 

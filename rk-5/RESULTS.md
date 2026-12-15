@@ -22,11 +22,11 @@ Equivalently, the ladder needs r_d = 135.9 ± 2.0 Mpc.
 
 | Route that could remove ΔM_B | Test | Result |
 |---|---|---|
-| Any physics, geometry or SN systematic confined to z < z_min (local void, late ΔH(z), low-z SN offset) | K2: M_B from SNe at z > z_min only, z_min = 0.023 to 0.40 | ΔM_B = 0.172–0.181, **≥ 5.2σ at every z_min**. Killed. |
-| SN population difference via host mass | K3: Hubble flow matched to the calibrator mass range; mass split | 0.154 ± 0.034 (4.6σ); split 0.033 mag. Killed. |
-| Photometric zero-point offset between legacy and modern surveys (Nájera+ 2026) | G6: calibrators against Hubble flow **within** each photometric system | Δ_s = 0.17–0.23 in all six legacy systems. Legacy and modern Hubble-flow M agree to 0.03. Killed. |
-| Residual standardisation error (colour/dust, stretch, mass step) | G7: covariate shift | Predicts +0.0014 ± 0.0020 mag against 0.172 needed. Killed. The binned arm was underpowered (a design flaw, recorded). |
-| Progenitor-age / local-sSFR mismatch | G7b (**post hoc**, two-mode stretch model) | Calibrator and Hubble-flow young fractions match: 0.63 ± 0.12 vs 0.52 ± 0.06. The largest published step implies ≤ 0.02 mag. |
+| Changes to the expansion history, or Hubble-flow SN systematics, at z > 0.023 that leave the calibrators unchanged (local void, late ΔH(z), low-z Hubble-flow offset) | K2: M_B from SNe at z > z_min only, z_min = 0.023 to 0.40 | ΔM_B = 0.172–0.181, **≥ 5.2σ at every z_min**. The joint GLS with the full covariance (REVIEW_1) gives 0.180 ± 0.034. Killed. *Scope, corrected after REVIEW_1:* a void is killed by construction, since it moves neither side. K2 does **not** test physics that changes luminosities inside the calibrator volume (class L5); T1 tests that. |
+| SN population difference via host mass | K3: Hubble flow matched to the calibrator mass range; mass split | 0.154 ± 0.034 (4.6σ); split 0.033 mag. Matching the full mass distribution (REVIEW_1) gives 0.178 ± 0.034. Killed. *Caveat:* m_b_corr already contains the mass step and the BS21 corrections, so the flat Hubble-flow M across mass bins is partly built in. |
+| Photometric zero-point offset between legacy and modern surveys (Nájera+ 2026) | G6: calibrators against Hubble flow **within** each photometric system | **Corrected (code/g6_gls.py, joint GLS with the full covariance):** combined within-system Δ = 0.199 ± 0.050 (4.0σ), per-system 0.15–0.30, homogeneity χ² = 3.9/6. Killed. The first version weighted calibrators by peculiar-velocity-dominated errors and had no power (REVIEW_1). SOUSA Hubble-flow M is about −19.61, a ≈ 2σ outlier, so "legacy and modern agree to 0.03" is withdrawn. |
+| Residual standardisation error (colour/dust, stretch, mass step) | G7: covariate shift | **Weakened (REVIEW_1).** The regression is nearly circular, because α, β, γ and the bias corrections were fitted on these same SNe. The defensible statement is a lever-arm bound: calibrator and Hubble-flow mean c and x1 differ by ≤ 0.11, so 0.17 mag would need δβ ≈ 10. The binned arm was underpowered (a design flaw, recorded). |
+| Progenitor-age / local-sSFR mismatch | G7b (**post hoc**, two-mode stretch model) | **Withdrawn (REVIEW_1 refuted it).** The parameters were wrong and there was no script. A proper mixture likelihood gives young fractions of about 0.75 (calibrators) and 0.4 (Hubble flow). With the largest published step that is ≈ 0.06 ± 0.03 mag, in the helpful direction: about a third of ΔM_B. Corrected script: code/g7b_agemix.py (pending). |
 
 **Not ours (cited).** The following routes are already excluded in the literature, as listed in SOLUTION_SPACE.md §2:
 - **ΔN_eff, SIDR, WZDR, varying m_e, modified recombination, ΛsCDM, iDM-DE, free reionization:** each ≥ 4σ in H0
@@ -48,9 +48,14 @@ Equivalently, the ladder needs r_d = 135.9 ± 2.0 Mpc.
    indicators changes H0 by < 0.1 km/s/Mpc, at twice the uncertainty. So it cannot be SN-Ia-specific. It would have to sit in the primary distance scale, which
    rk-4 found consistent across three geometric anchors (DR4 zp −1.4 ± 6.4 µas) and three stellar indicators.
 
-**Consequence.** No single-cause class in the map brings every dataset within 2σ. The cheapest remaining world is a
-two-cause one: modest early-time physics giving H0 ≈ 70–71, plus a ≈ 0.05–0.09 mag ladder offset of the size of the
-CCHP−SH0ES difference. This is an inference, not a demonstration.
+3. **A time-like transition in SN luminosity (L5)** inside the calibrator volume. K2 cannot see it (REVIEW_1). T1 allows it only at D_t ≈ 50–60 Mpc, disfavoured there at 2–2.6σ (§5c).
+
+**Consequence (reworded after REVIEW_1).** Each surviving single-cause class is *disfavoured at about 2–3σ*, not excluded:
+- early-time physics: by the ages (about 2.0–3.0σ) and by the CMB (EDE Q_DMAP about 3.1σ with SPT-3G D1, §6);
+- a calibrator-specific offset: by the anchor and indicator consistency, not statistically;
+- L5: at 2–2.6σ.
+
+The SN age-mix term (≈ 0.06 ± 0.03 mag, G7b corrected) means the "second cause" in a two-cause world need not be invisible. The cheapest world is still two-cause: modest early-time physics giving H0 ≈ 70–71, plus a ≈ 0.05–0.09 mag offset on the ladder side, of the size of the CCHP−SH0ES difference or the age-mix term. This is an inference, not a demonstration.
 
 ## 4. Next angle (directive 5: a different method, not more of the same)
 
