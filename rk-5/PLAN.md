@@ -194,3 +194,51 @@ Prior art found while the fits were running (credited; it changes nothing above)
 - arXiv:2610.27209. DESI w0wa against stellar-age lower bounds. Not EDE.
 
 To our knowledge, no published EDE fit includes the stellar-age constraint.
+
+## T1 (pre-registered 2026-12-15, before any computation): time-transition in SN Ia luminosity (map class L5, time-like)
+
+**Why.** REVIEW_1 points out that K2 cannot see physics confined to z ≲ 0.01, and that a luminosity or G_eff transition (L5) is a surviving single cause. The uniform-shift diagnostic (code/shift_shape.py) shows calibrator M is flat with host distance from 7 to 80 Mpc. If L5 is a function of emission epoch, the transition must therefore sit beyond the farthest calibrators. That puts it in the redshift range covered by about 150 non-calibrator Pantheon+ SNe at 0.01 < z < 0.023. Those SNe test it directly, because they are at the same epoch as the calibrators but use redshift distances.
+
+**Prior art.** Marra & Perivolaropoulos 2021 (arXiv:2102.06012); Alestas, Kazantzidis & Perivolaropoulos 2021 (arXiv:2012.13932); Perivolaropoulos & Skara 2022 (arXiv:2208.11169); Kenworthy et al. 2022, two-rung ladder (arXiv:2204.10866); Camarena & Marra 2021; Efstathiou 2021. As far as I know, the specific use of the calibrator-flatness window plus the same-epoch non-calibrator SNe as a kill is not in these papers. Check before claiming novelty.
+
+**Set-up.**
+- Rows: Pantheon+SH0ES non-calibrator SNe with 0.003 < zHD < 0.15, plus the 77 calibrator rows.
+- Covariance: the released STAT+SYS submatrix for those rows.
+- Distances:
+  - non-calibrators use the K2 inverse-ladder geometry (kill_tests.Sub best fit, r_d = 147.09);
+  - calibrators use CEPH_DIST.
+- Model A (method offset; the null for this test): one M for all non-calibrators, plus a free offset δ for calibrators.
+- Model B(D_t) (L5t): M = M_0 + Δ·[D < D_t] for every row. D is CEPH_DIST for calibrators and the IDL distance for non-calibrators. There is no method offset, Δ is free, and D_t is scanned over 10–300 Mpc.
+
+**Kill.** L5t is killed if Model B is worse than Model A by Δχ² ≥ 9 at every D_t. The same two models have the same number of free parameters apart from the scanned D_t.
+
+**Survive.** L5t survives if some D_t gives Δχ² < 4 and a fitted Δ consistent with 0.17 at 2σ.
+
+**Also report.**
+- The step fitted to non-calibrators only, Δ_nc(D_t) ± σ, where L5t requires 0.172.
+- A version with the 250 km/s peculiar-velocity term doubled.
+
+### T1 result (2026-12-15; code/t1_transition.py; results/t1_transition_pv1.csv, _pv2.csv)
+
+**Model A** (method offset): δ = 0.171 ± 0.031, which reproduces ΔM_B.
+
+**Model B(D_t)**, minimum Δχ²(B − A):
+
+| PV errors | min Δχ² | at D_t | Fitted Δ_B |
+|---|---|---|---|
+| Nominal (250 km/s) | **6.8** | 60 Mpc | 0.113 ± 0.023 |
+| Doubled | **3.7** | 55 Mpc | 0.147 ± 0.028 |
+
+**Verdict under the pre-registered rule.**
+- Nominal PV errors: **INCONCLUSIVE** (4 ≤ 6.8 < 9). L5t is disfavoured relative to a method offset at about 2.6σ.
+- Doubled PV errors: **SURVIVES** (3.7 < 4, and Δ_B is consistent with 0.17).
+- **T1 does not kill L5t.**
+
+**Where it can sit.** The only allowed window is D_t ≈ 50–60 Mpc (z_t ≈ 0.012–0.014). Every other D_t from 10 to 300 Mpc gives Δχ² > 10. This window coincides with the ~50 Mpc transition reported by Perivolaropoulos & Skara (2022), which is credited.
+
+**Secondary statistic (reported as pre-registered, not used for the verdict).**
+- Non-calibrator SNe nearer than D_t show no step: Δ_nc = 0.04 ± 0.03 at D_t = 55–60 Mpc (nominal), against the 0.172 that L5t needs, a 3.7σ deficit.
+- With doubled PV errors the deficit is 2.3σ.
+- Nearby Hubble-diagram SNe are therefore not fainter than distant ones. The joint fit survives only because 73 of 77 calibrator rows sit before the window and carry the step.
+
+**Interpretation.** Of all time-like transitions, only one at ~55 Mpc remains, and it is disfavoured at 2–2.6σ.
