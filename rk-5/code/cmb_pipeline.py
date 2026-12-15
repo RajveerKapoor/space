@@ -105,6 +105,8 @@ def build_cmb_model():
     }
     if os.environ.get("CMB_NO_SPT") == "1":  # variant without SPT-3G D1 (comparison with Poulin et al. 2025)
         info["likelihood"].pop("spt")
+        for k in ("Tcal", "Ecal"):  # SPT-only calibration nuisances
+            info["params"].pop(k)
     return get_model(info)
 
 
@@ -152,7 +154,7 @@ def chi2_sn(res, ladder):
 def run(model_name, ladder, ages, x0=None, maxiter=60, tag=""):
     cmb = build_cmb_model()
     pnames = COSMO + (EDEP if model_name == "ede" else [])
-    allp = pnames + NUIS
+    allp = pnames + [k for k in NUIS if not (os.environ.get("CMB_NO_SPT") == "1" and k in ("Tcal", "Ecal"))]
     base = dict(ombh2=0.02240, omch2=0.1195, theta100=1.04110, logA=3.050, ns=0.968, tau=0.058,
                 fede=0.08, log10zc=3.55, thetai=2.7, A_act=1.0, P_act=1.0, Tcal=1.0, Ecal=1.0)
     fix = []

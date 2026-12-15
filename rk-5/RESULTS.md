@@ -26,7 +26,7 @@ Equivalently, the ladder needs r_d = 135.9 ± 2.0 Mpc.
 | SN population difference via host mass | K3: Hubble flow matched to the calibrator mass range; mass split | 0.154 ± 0.034 (4.6σ); split 0.033 mag. Matching the full mass distribution (REVIEW_1) gives 0.178 ± 0.034. Killed. *Caveat:* m_b_corr already contains the mass step and the BS21 corrections, so the flat Hubble-flow M across mass bins is partly built in. |
 | Photometric zero-point offset between legacy and modern surveys (Nájera+ 2026) | G6: calibrators against Hubble flow **within** each photometric system | **Corrected (code/g6_gls.py, joint GLS with the full covariance):** combined within-system Δ = 0.199 ± 0.050 (4.0σ), per-system 0.15–0.30, homogeneity χ² = 3.9/6. Killed. The first version weighted calibrators by peculiar-velocity-dominated errors and had no power (REVIEW_1). SOUSA Hubble-flow M is about −19.61, a ≈ 2σ outlier, so "legacy and modern agree to 0.03" is withdrawn. |
 | Residual standardisation error (colour/dust, stretch, mass step) | G7: covariate shift | **Weakened (REVIEW_1).** The regression is nearly circular, because α, β, γ and the bias corrections were fitted on these same SNe. The defensible statement is a lever-arm bound: calibrator and Hubble-flow mean c and x1 differ by ≤ 0.11, so 0.17 mag would need δβ ≈ 10. The binned arm was underpowered (a design flaw, recorded). |
-| Progenitor-age / local-sSFR mismatch | G7b (**post hoc**, two-mode stretch model) | **Withdrawn (REVIEW_1 refuted it).** The parameters were wrong and there was no script. A proper mixture likelihood gives young fractions of about 0.75 (calibrators) and 0.4 (Hubble flow). With the largest published step that is ≈ 0.06 ± 0.03 mag, in the helpful direction: about a third of ΔM_B. Corrected script: code/g7b_agemix.py (pending). |
+| Progenitor-age / local-sSFR mismatch | G7b (**post hoc**, two-mode stretch model) | **Original withdrawn (REVIEW_1). Corrected in code/g7b_agemix.py:** mixture likelihood with the Nicolas+21 Table 2 fiducial parameters, 2000 Monte Carlo draws. Young fraction: calibrators 0.68 (0.51–0.82); Hubble flow at z > 0.295, which is where BAO fixes M_IDL, 0.77. **The term relevant to ΔM_B is −0.013 ± 0.031 mag (0.163 step), i.e. no help.** It is +0.051 ± 0.032 only against Pantheon+ Hubble-flow SNe at z < 0.15, which set neither M_IDL nor the SH0ES intercept; against the SH0ES Hubble-flow sample it is +0.004 ± 0.030. REVIEW_1's "≈ 0.06 mag" therefore does not carry over to the inverse-ladder comparison. |
 
 **Not ours (cited).** The following routes are already excluded in the literature, as listed in SOLUTION_SPACE.md §2:
 - **ΔN_eff, SIDR, WZDR, varying m_e, modified recombination, ΛsCDM, iDM-DE, free reionization:** each ≥ 4σ in H0
@@ -55,7 +55,7 @@ Equivalently, the ladder needs r_d = 135.9 ± 2.0 Mpc.
 - a calibrator-specific offset: by the anchor and indicator consistency, not statistically;
 - L5: at 2–2.6σ.
 
-The SN age-mix term (≈ 0.06 ± 0.03 mag, G7b corrected) means the "second cause" in a two-cause world need not be invisible. The cheapest world is still two-cause: modest early-time physics giving H0 ≈ 70–71, plus a ≈ 0.05–0.09 mag offset on the ladder side, of the size of the CCHP−SH0ES difference or the age-mix term. This is an inference, not a demonstration.
+The SN age-mix term does not help: −0.01 ± 0.03 mag against the SNe that fix M_IDL (G7b corrected). The cheapest world is still two-cause: modest early-time physics giving H0 ≈ 70–71, plus a ≈ 0.05–0.09 mag offset on the ladder side, of the size of the CCHP−SH0ES difference. This is an inference, not a demonstration.
 
 ## 4. Next angle (directive 5: a different method, not more of the same)
 
@@ -112,6 +112,16 @@ The offset is a pure shift of the whole population, not a tail of odd objects or
 - **Ladder-free geometric H0.**
   - SN II tailored EPM: 74.9 ± 1.9 (stat), arXiv:2411.04968.
   - TDCOSMO 2025: 71.6 +3.9/−3.3, arXiv:2506.03023.
+
+**5e. REVIEW_1 fixes in numbers** (helper scripts; outputs in results/):
+- **K1 Monte Carlo** (code/k1_mc.py, 500 mocks):
+  - Laplace errors are accurate: σ_A = 0.0094 from the mocks vs 0.0095 Laplace. REVIEW_1's 16% underestimate does not reproduce; it came from 60 mocks.
+  - With Ω_k free, σ_A = 0.0107.
+  - Ages-only significance against the ladder: **1.98–3.04σ** over GC-III/GC-IV × R22/H0DN × formation-delay shift 0/−0.1 Gyr.
+  - The conservative pair, GC-III vs R22, gives 2.27–2.32σ.
+  - Class assumption restated: the K1 bound excludes dark-sector energy exchange at z > 2.4.
+- **Cosmic chronometers** (code/cc_model_cov.py): with the systematic covariance built from the model, H0_CC = 68.2 ± 3.9, or 68.5 ± 6.1 with the stellar-library term. That replaces 66.8 ± 4.0 and 64.7 ± 6.0. CC adds ≤ 0.07σ to K1.
+- **Prior art** for the age argument: Jimenez et al. 2019 (arXiv:1902.07081); Valcin et al. 2021 (arXiv:2102.04486); Bernal et al. 2021 (arXiv:2102.05066); Vagnozzi et al. 2022 (arXiv:2105.10421).
 
 ## Reproduce
 
