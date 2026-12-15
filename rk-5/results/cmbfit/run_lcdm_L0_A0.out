@@ -6,3 +6,4 @@ candl: internal priors will be applied on the following parameters:
 tau
 Tcal
 --------------------------------------------------------------------------------
+{"model": "lcdm", "ladder": false, "ages": false, "minutes": 18.2045, "tot": 1970.1955, "cmb": 567.4412, "cmb_planck_2018_lowl.TT": 21.8467, "cmb_act_dr6_cmbonly.PlanckActCut": 220.348, "cmb_act_dr6_cmbonly": 160.6194, "cmb_spt": 164.6271, "bao": 13.1287, "sn": 1389.2223, "M_B": -19.4163, "tau_prior": 0.2781, "cal_prior": 0.1252, "age_chi2": 0.5612, "H0": 68.2448, "age": 13.776, "rdrag": 147.5471, "Om": 0.3029, "ombh2": 0.0225, "omch2": 0.1179, "theta100": 1.0411, "logA": 3.0396, "ns": 0.973, "tau": 0.0535, "A_act": 1.0011, "P_act": 1.0026, "Tcal": 0.9987, "Ecal": 1.0076, "fede": 0.0, "log10zc": 3.5, "thetai": 2.7}
