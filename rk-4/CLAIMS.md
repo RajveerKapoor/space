@@ -66,7 +66,8 @@ C6  Host influence: NGC 5584 (SN 2007af). [review: confirmed with caveats; stati
     NGC 5584 distances (results/n5584_distances.csv): an independent HST Cepheid reanalysis (31.81 +- 0.05) and the brighter of two JWST TRGB
     Sobel peaks (31.80 +- 0.11) agree with the R22 Cepheid distance (31.772 +- 0.052). JWST Cepheid photometry (31.813) is a differential
     check of the HST photometry, not an independent distance. The other JWST TRGB variant (31.95 +- 0.08, Li+24) would cut the anomaly
-    to about 1.3 sigma. The SN-implied distance is 32.11. SN 2007af is the faintest of the 42 calibrator SNe (M_B = -18.97 vs median -19.28).
+    to about 1.3 sigma, but CCHP's TRGB from the same JWST images gives 31.845 +- 0.047 (see C13). The SN-implied distance is 32.11.
+    SN 2007af is the faintest of the 42 calibrator SNe (M_B = -18.97 vs median -19.28); Freedman+25 noted this first.
     (code/host_scatter.py, code/host_mismatch.py, results/host_influence.csv, results/host_mismatch.csv, results/host_scatter_mocks.csv)
 
 C7  NIR test of the dust explanation. [review: weakened; downgraded]
@@ -117,3 +118,21 @@ C10 Tension budget. [review: REFUTED as worded; rebuilt]
     correction: 3.35 sigma, the volume prior on EDR3, vs P-ACT-LB+DESI DR2). Below 3 sigma needs at least two permissive choices
     stacked, and only against P-ACT-LB+DESI DR2: the self-calibrated DR4 zp (which disagrees with the cluster test at 2.6 sigma) plus the
     toy volume prior gives 2.99, and down-weighting SN 2007af as well gives 2.89-2.74.
+
+C11 Faint-field Cepheid excess: not a reddening-law error. [follow-up; not reviewed]
+    Wesenheit coefficient error dR = +0.020 +- 0.029 (DR4, zp fixed at cluster value), +0.029 +- 0.037 (EDR3); colour-excess term +0.004 +- 0.032.
+    A brightness term (+0.028 +- 0.010 mag/mag) fits better than reddening but worse than a constant zp, and a photometric
+    non-linearity of that size is excluded by the WFC3-IR count-rate calibration. The excess remains unexplained.
+    (code/faint_excess.py, results/faint_excess_*.csv)
+
+C12 DR4 Cepheid zero point from the other geometric anchors: -1.4 +- 6.4 uas (N4258 + LMC predict the MW row). [follow-up]
+    Three estimates: field -11.5 +- 5.2 (main fit; -13.8 with R22 b, Z held fixed), cluster +4.9 +- 3.4, anchors -1.4 +- 6.4; weighted mean -0.2 +- 2.6 uas (chi2 7.0/2; -0.8 +- 2.6, chi2 9.1/2 with the -13.8 variant). The field value is the outlier, 2.5-2.9 sigma from the other two combined (+3.5 +- 3.0).
+    This favours the published DR4 tentative bias (zp ~ 0; H0 ~ 73.2 in the tension budget).
+    (code/anchor_consistency.py, results/anchor_consistency_zp.csv)
+
+C13 The NGC 5584 anomaly is in SN 2007af, not in the distance. [follow-up]
+    SN-implied mu = 32.109 +- 0.076 is excluded as the galaxy's distance by CCHP TRGB (31.845 +- 0.047, Freedman+25) at 5.6 sigma
+    and by the Cepheids at 6.5 sigma. The SN is too faint by 0.26 +- 0.09 (TRGB), 0.26 +- 0.11 (JAGB, Li+24) and 0.34 +- 0.09 (Cepheids).
+    The R22 covariance treats intrinsic SN scatter (~0.07) as shared by duplicate light curves, so 2007af's weight is consistent
+    with the error model. Prior work: Freedman+25 already identified 2007af as the faintest, highest-weight calibrator (-0.6 in H0).
+    (code/n5584_resolve.py, results/n5584_resolve.csv, results/n5584_distances.csv)

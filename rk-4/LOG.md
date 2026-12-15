@@ -313,3 +313,61 @@ One point in the review is itself wrong, noted under C9.
   - Standardized NIR magnitudes (stretch-corrected J/H) were not available in the table used.
   - A selection-function model for the prior test was not built.
   - The DR4 column semantics could not be checked against documentation.
+
+## 11. Follow-up investigations (after the review)
+
+Three open questions were left by RK-4. Each was tested once, with a stated hypothesis.
+
+- **Is the faint-field Cepheid excess a Wesenheit reddening-law error?** (`code/faint_excess.py`)
+  - *Hypothesis.* The cluster test never uses photometry, so a magnitude-space cause is allowed by it. A wrong
+    Wesenheit coefficient R would bias reddened (distant, faint) Cepheids. It would also bias the MW anchor against the
+    much less reddened extragalactic Cepheids.
+  - *Test.* Add terms to the parallax-space likelihood (R22 b, Z): ΔR·(F555W−F814W), a colour-excess term, a G-linear
+    parallax offset, an F160W-linear photometric term.
+  - *Result.* No reddening signal. With zp fixed at the cluster value, ΔR = +0.020 ± 0.029 (DR4) and +0.029 ± 0.037
+    (EDR3). The colour-excess term is +0.004 ± 0.032. **Hypothesis rejected.**
+  - What fits best with the cluster zp is a brightness term, +0.028 ± 0.010 mag per F160W mag (DR4; EDR3 +0.052 ± 0.014).
+    It is still worse than a free constant zp (χ² 104.9 vs 96.0, same number of parameters). A photometric
+    non-linearity of that size (≈0.07 mag/dex) is excluded by the WFC3-IR count-rate calibration (≈0.008 mag/dex). The
+    cluster Cepheids, whose distances come from cluster parallaxes, show at most +0.013 ± 0.013 (DR4) or +0.028 ± 0.014 (EDR3).
+  - The excess stays unexplained. It may be a fluctuation shared by EDR3 and DR4 (the same stars, overlapping epochs),
+    found after the split at G = 9 was chosen by looking at the residuals.
+- **Which DR4 zero point do the other geometric anchors require?** (`code/anchor_consistency.py`)
+  - Fit R22 without the MW rows and predict the MW zero point. N4258 + LMC predict ΔM = +0.012 ± 0.028 relative to the
+    EDR3 row, i.e. DR4 field zp = **−1.4 ± 6.4 µas** (N4258 alone −10.6 ± 10.1, LMC alone +1.6 ± 8.0).
+  - Three nearly independent estimates of the DR4 Cepheid zp therefore exist:
+    - field self-calibration −11.5 ± 5.2 (main fit, §3; scaled). With R22 b, Z held fixed it is −13.8 ± 5.2;
+    - cluster test +4.9 ± 3.4;
+    - anchors −1.4 ± 6.4.
+
+    Their weighted mean is −0.2 ± 2.6 µas (χ² = 7.0 for 2 dof), or −0.8 ± 2.6 (χ² = 9.1) with the −13.8 variant.
+    The field value is the outlier: 2.5σ (2.9σ for the variant) from the other two combined, +3.5 ± 3.0.
+  - This is close to trusting the DR4 tentative bias as published (zp = 0; ΔM = +0.018, H0 ≈ 73.2 in the budget).
+- **Is the NGC 5584 anomaly in the distance or in the supernova?** (`code/n5584_resolve.py`)
+  - Two more independent distances were found:
+    - CCHP TRGB, HST plus archival JWST F090W: 31.845 ± 0.047 (Freedman+25, 2408.06153);
+    - SH0ES JWST JAGB: the median of the method variants is 31.85, range 31.74–31.95 (Li+24, 2401.04777, read
+      from their figure; not tabulated).
+  - The SN-implied distance is 32.109 ± 0.076 (SN part of the error only). It is excluded as the galaxy's distance by
+    the CCHP TRGB at 5.6σ and by the Cepheids at 6.5σ.
+  - The SN is too faint by 0.26 ± 0.09 (2.9σ) against TRGB, 0.26 ± 0.11 (2.3σ) against JAGB, and 0.34 ± 0.09 (3.6σ)
+    against the Cepheids. Only the fainter Li+24 TRGB variant reduces this to 1.4σ, and CCHP's own TRGB from the same
+    JWST images does not support that variant.
+  - **Conclusion:** the anomaly is in SN 2007af itself (intrinsically faint, or residual dust), not in the distance to
+    NGC 5584. At most about 0.07 mag of it can be a Cepheid–TRGB offset for this host, consistent with CCHP's
+    sample-mean offset of −0.025 ± 0.021.
+- **Is SN 2007af's weight an artifact of its four light curves?**
+  - In the R22 covariance, single-light-curve calibrators have errors as small as 0.084. The common component shared by
+    duplicate light curves of the same SN is 0.065–0.08. So the intrinsic scatter (about 0.07) is treated as fully
+    shared within each SN.
+  - SN 2007af (σ_eff = 0.078) is weighted consistently with that model. The 2005df / 2005df_ANU pair is already
+    correlated (0.54). **No covariance bookkeeping error.**
+  - The REML host scatter (0.075 with 2007af, 0.030 without) is the data's own verdict that this model fits every
+    calibrator except 2007af.
+- **Attribution (missed earlier).** Freedman et al. (2025, CCHP; 2408.06153, Figs. of M_B) already noted that SN 2007af
+  is the faintest and highest-weight SH0ES calibrator and that removing it lowers H0 by 0.6. RK-4's contribution is:
+  - the exact, look-elsewhere-calibrated significance;
+  - the mean-shift, NIR and distance tests;
+  - the conclusion that the anomaly is in the SN.
+
+  The identification itself is theirs.

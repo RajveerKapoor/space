@@ -29,6 +29,9 @@ An adversarial review caught it, along with several overstatements. Everything b
 | 7 | Adversarial deletion: hosts that must be removed (most H0-lowering first) | **7/37** for < 3σ vs Planck (the review's swap search confirms: 6 hosts still leave 3.19σ), **12/37** for < 2σ, **27/37** to reach Planck |
 | 8 | Inverse ladder (flat, r_d-calibrated, free late-time H(z); DESI DR2 BAO + Pantheon+) | M_B = **−19.425 ± 0.015** (node-robust); ΔM_B = **0.169 ± 0.033 (5.1σ)**; if the ladder is right, r_d = **136.1 ± 2.0 Mpc** |
 | 9 | Tension budget: 33 combinations of anchor × volume prior × SN 2007af treatment, with the host scatter refitted for each | H0 = **71.3 – 73.6**. Minimum tension: **3.4σ** vs Planck, **3.8σ** vs SPT+ACT+Planck, **3.5σ** vs the inverse ladder, **2.7σ** vs P-ACT-LB+DESI DR2 |
+| 10 | Is the faint-field excess (row 2) a reddening-law or photometry error? Fit in magnitude space with the offset fixed at the cluster value | reddening ΔR = **+0.020 ± 0.029** (EDR3 +0.029 ± 0.037): **not reddening**; a CRNL-sized photometric term is excluded by the cluster Cepheids |
+| 11 | Zero point required by the other geometric anchors (R22 refitted without the MW rows; N4258 + LMC predict the MW anchor) | DR4 zp = **−1.4 ± 6.4 µas**. With the field and cluster values: **−0.2 ± 2.6 µas**, field value the 2.5σ outlier, so H0 ≈ 73.2 |
+| 12 | Where the SN 2007af anomaly sits: TRGB (CCHP, Freedman+25) and JAGB (Li+24) distances of NGC 5584 | SN too faint by **0.26 ± 0.09** vs TRGB, **0.26 ± 0.11** vs JAGB; the SN-implied distance is excluded at **5.6σ** (TRGB). The anomaly is in the SN, not the distance |
 
 **Bottom line.** The Hubble tension survives Gaia DR4. In the preferred specification it is H0 = 73.05 ± 1.20:
 4.3σ against Planck, 4.7σ against SPT+ACT+Planck, 3.8σ against P-ACT-LB+DESI DR2 and 4.4σ against the inverse
@@ -36,19 +39,23 @@ ladder in M_B. No single correction found here takes it below 3σ against any re
 2.7–3.0σ) in 3 of 33 combinations, only against P-ACT-LB+DESI DR2, and only when two permissive choices are stacked:
 the self-calibrated DR4 zero point, which the cluster test disfavours at 2.6σ, and a toy volume prior.
 
-The most specific new finding is SN 2007af. It is the one calibrator that the SH0ES covariance does not explain,
+The most specific finding is SN 2007af. It is the one calibrator that the SH0ES covariance does not explain,
 and it raises H0 by about 0.7 on its own. The other 36 hosts are fully consistent with the covariance
-(Σz² = 27.9, p = 0.83).
+(Σz² = 27.9, p = 0.83). **Credit:** Freedman et al. 2025 (arXiv:2408.06153) first noted that SN 2007af is the faintest,
+highest-weight SH0ES calibrator and that dropping it lowers H0 by 0.6. This project adds the exact significance and,
+below, where the anomaly sits.
 
 I first suspected a dust-correction error, then said a near-infrared test ruled it out. The review showed that "ruled out" was too
-strong: the distance-free colour test disfavours dust alone at only 1.5–1.9σ. Three explanations remain open:
+strong: the distance-free colour test disfavours dust alone at only 1.5–1.9σ.
 
-- an intrinsically under-luminous SN;
-- an NGC 5584 distance about 0.2–0.3 mag longer than the Cepheids give. An independent HST Cepheid reanalysis and one
-  JWST TRGB solution disfavour this, but the other JWST TRGB solution (31.95 ± 0.08) would cut the anomaly to about 1.3σ;
-- residual dust.
+A longer distance to NGC 5584 is now excluded. CCHP's TRGB (31.845 ± 0.047) and the JWST JAGB (≈ 31.85) agree with the
+Cepheids to within 0.07 mag, and they rule out the distance the SN would need (32.11) at 5.6σ. Two explanations remain:
+an intrinsically under-luminous SN, or residual dust. Both are properties of the supernova, and stretch-corrected NIR
+photometry of SN 2007af would separate them.
 
-Deeper JWST TRGB/JAGB imaging of NGC 5584, and stretch-corrected NIR photometry of SN 2007af, would decide between them.
+The DR4 zero point also has a third estimate now. The other geometric anchors (NGC 4258, LMC) sit with the cluster
+test and the published DR4 bias model, not with the field self-calibration. That makes H0 ≈ 73.2 the better-supported
+DR4 value, and 72.4 the outlier. The field Cepheids' faint excess is not a reddening-law error, and it remains unexplained.
 
 ## What this is not
 
@@ -81,6 +88,9 @@ rk-4/
     anchor_v2.py             MW anchor variants with R22 b, Z, scaled errors, fixed and combined zp
     inverse_ladder.py        DESI DR2 + Pantheon+ with piecewise-linear H(z)
     tension_budget.py        33 ladder variants vs early-universe and inverse-ladder references (M_B for the inverse ladder)
+    faint_excess.py          magnitude-space tests of the faint-field excess (reddening, colour, F160W, G terms; cluster Cepheids)
+    anchor_consistency.py    MW zero point predicted by N4258 / LMC (MW rows masked), converted to a DR4 zp
+    n5584_resolve.py         SN 2007af vs every NGC 5584 distance (Cepheid, TRGB, JAGB)
     make_figures.py
   data/       inputs; data/fetch_public_data.sh re-downloads the two large covariance files (SHA256SUMS)
 ```
@@ -96,7 +106,7 @@ cd code && python3 dr4_variants.py && python3 prior_test.py && python3 robustnes
 ```
 
 ```bash
-python3 host_scatter.py 400 && python3 host_mismatch.py && python3 host_robust.py && python3 nir_check.py && python3 inverse_ladder.py && python3 anchor_v2.py && python3 tension_budget.py && python3 make_figures.py
+python3 host_scatter.py 400 && python3 host_mismatch.py && python3 host_robust.py && python3 nir_check.py && python3 inverse_ladder.py && python3 anchor_v2.py && python3 tension_budget.py && python3 faint_excess.py && python3 anchor_consistency.py && python3 n5584_resolve.py && python3 make_figures.py
 ```
 
 The Gaia queries (`gaia_fetch.py`, `cluster_dr4.py`, `cluster_cepheids_dr4.py`) need the ESA Gaia archive. Their

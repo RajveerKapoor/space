@@ -6,3 +6,5 @@ HST TRGB,31.76,0.13,Jang & Lee 2015 arXiv:1506.03089,0.04 random + 0.12 systemat
 JWST TRGB F090W (s=0.05; brighter Sobel peak),31.8,0.11,Li+24 arXiv:2408.00065 Table 3,two Sobel peaks of nearly equal height; brighter adopted
 JWST TRGB F090W (s=0.10),31.95,0.08,Li+24 arXiv:2408.00065 Table 3,variant dispersion 0.07; Anand+24 also report a secondary edge ~0.1 mag fainter
 SN 2007af implied (Pantheon+ M_B with ladder mean),32.11,0.09,this work (host_mismatch.py),mu_Ceph 31.772 + 0.337 (SN-vs-Cepheid offset in the R22 fit)
+CCHP TRGB (HST F19/F21 + JWST F090W archival),31.845,0.047,Freedman+25 arXiv:2408.06153 Table (tab:cchptrgbtot),N4258-anchored; shares the JWST GO-1685 images with Li+24
+JWST JAGB F150W (median of method variants),31.85,0.08,"Li+24 arXiv:2401.04777 Fig. (JAGB_Distances_N5584), read from the figure",variants span 31.74-31.95; err = approx. variant spread + N4258 anchor (0.032); not tabulated in the paper
