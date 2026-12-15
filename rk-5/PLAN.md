@@ -353,3 +353,12 @@ Absolute rulers that do not depend on the anchors (masers, SN II EPM, time-delay
 - **Q_DMAP = 1.80σ.** This passes criterion 1. The commit message for this point says 1.86σ from an earlier log line; the final value is 1.80σ.
 
 **Verdict.** EDE n = 3 passes the B-criterion with Planck + ACT and fails it (2.71σ) once SPT-3G D1 is included. Goal (b) names "CMB" without excluding any experiment, so the verdict stays **FAIL**. The dependence on SPT is itself the finding: SPT-3G is where the EDE solution breaks.
+
+### U1 input check: A with a second SN sample (2026-12-15 ~21:00; code/age_factor_desy5.py; results/age_factor_sn/age_factor_desy5.csv)
+
+The pre-registered A comes from DESI DR2 + Pantheon+. I re-measured it with DES-SN5YR in place of Pantheon+, using the full covariance: covsys_000 plus diag(MUERR_FINAL²), as in Cobaya's DESy5 likelihood. The H(z) nodes and the tail bound are the same as before.
+- **DES-Y5, all 1829 SNe:** A = 0.934 ± 0.010 with an LCDM-like tail; A_max = 0.938 with f_x ≤ 0.10. Then t0(H0DN = 73.50) = 12.42 Gyr. χ² = 1637 for 1830 dof.
+- **DES-Y5, z > 0.1:** H(z) below z = 0.1 is then unconstrained (σ_A = 0.12), so this cut carries no information.
+- **Pantheon+ (pre-registered):** A = 0.951–0.954, giving t0 = 12.67 Gyr.
+
+DES-Y5 lowers A by about 2σ of its own error, in the direction of a younger Universe. The pre-registered Pantheon+ value is therefore the conservative choice for U1: it gives the oldest Universe that any FLRW member reproducing H0DN can have. I keep it as pre-registered. DES-Y5 is reported only as a sensitivity, and it raises every Z by about 0.6. Union3 was not obtained: its Cobaya data are not on the raw GitHub mirror.
