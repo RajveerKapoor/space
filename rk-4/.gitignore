@@ -1,0 +1,4 @@
+# large public third-party inputs: re-download with data/fetch_public_data.sh
+data/shoes/allc_shoes_ceph_topantheonwt6.0_112221.fits
+data/sn/Pantheon+SH0ES_STAT+SYS.cov
+__pycache__/
