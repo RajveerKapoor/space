@@ -346,3 +346,10 @@ Absolute rulers that do not depend on the anchors (masers, SN II EPM, time-delay
 - **(c) for C_FLRW (decisive):** the combined, mutually consistent clocks give Z ≥ 4 with systematics in quadrature, Z ≥ 3 with systematics added linearly, and zero formation delay.
 - **Disfavoured:** 2 ≤ Z < 4.
 - **Allowed:** Z < 2. In that case the scaling-type world, and with it the only known (b) candidate, survives every dataset at < 2σ. It would then be tested next against SPT-3G (not in Cooray & Melchiorri) and against small-scale dark-acoustic-oscillation limits.
+
+**No-SPT check (like-for-like with Poulin et al. 2025).** With SPT-3G removed and the same SPA-cut + DESI DR2 + Pantheon+:
+- EDE without the ladder: 1801.91 (f = 0.057).
+- EDE with the ladder at f = 0.12: 1805.17, H0 = 71.97, M_B = −19.302 (pull 1.8σ).
+- **Q_DMAP = 1.80σ.** This passes criterion 1. The commit message for this point says 1.86σ from an earlier log line; the final value is 1.80σ.
+
+**Verdict.** EDE n = 3 passes the B-criterion with Planck + ACT and fails it (2.71σ) once SPT-3G D1 is included. Goal (b) names "CMB" without excluding any experiment, so the verdict stays **FAIL**. The dependence on SPT is itself the finding: SPT-3G is where the EDE solution breaks.
