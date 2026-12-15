@@ -1,0 +1,190 @@
+{
+ "PP (pre-registered)": {
+  "t0": 12.672716451700682,
+  "et0": 0.19941580502834813,
+  "clocks": {
+   "A GC MSTO": {
+    "T": 13.61,
+    "err_stat": 0.25,
+    "err_sys": 0.23,
+    "Zq_d0": 2.37942370289581,
+    "Zlin_d0": 1.8032465692596473,
+    "Zq_d02": 2.88715131791972,
+    "source": "arXiv:2603.04872",
+    "what": "oldest metal-poor GCs, Valcin+26 GC-IV"
+   },
+   "A' GC MSTO (GC-III)": {
+    "T": 13.39,
+    "err_stat": 0.1,
+    "err_sys": 0.23,
+    "Zq_d0": 2.238598179078121,
+    "Zlin_d0": 1.8603046552337477,
+    "Zq_d02": 2.8627859732596086,
+    "source": "arXiv:2503.19481",
+    "what": "oldest GCs, GC-III 2025"
+   },
+   "B field MSTO/SGB": {
+    "T": 13.8,
+    "err_stat": 0.16,
+    "err_sys": 0.4,
+    "Zq_d0": 2.374588343287599,
+    "Zlin_d0": 1.8963582312538707,
+    "Zq_d02": 2.7958822310357214,
+    "source": "arXiv:2607.00764",
+    "what": "oldest of 146,810 LAMOST/Gaia stars"
+   },
+   "C WD cooling": {
+    "T": 12.93,
+    "err_stat": 0.21,
+    "err_sys": 0.5,
+    "Zq_d0": 0.44527210454567606,
+    "Zlin_d0": 0.34887174460267417,
+    "Zq_d02": 0.7914054717889283,
+    "source": "arXiv:1512.03114",
+    "what": "NGC 6397, Campos+16 (+0.5 model)"
+   },
+   "D eclipsing binaries": {
+    "T": 12.0,
+    "err_stat": 0.5,
+    "err_sys": 0.0,
+    "Zq_d0": -1.2497059536641113,
+    "Zlin_d0": -1.2497059536641113,
+    "Zq_d02": -0.8781657748845529,
+    "source": "arXiv:2001.01481",
+    "what": "47 Tuc, Thompson+20 (not an oldest cluster)"
+   },
+   "E asteroseismology": {
+    "T": 12.0,
+    "err_stat": 0.6,
+    "err_sys": 0.4,
+    "Zq_d0": -0.8991425152635464,
+    "Zlin_d0": -0.659726765788362,
+    "Zq_d02": -0.6318255757148143,
+    "source": "arXiv:2407.17566",
+    "what": "KIC 8144907 ([Fe/H] = -2.66)"
+   },
+   "E' asteroseismology (HD 140283, single pipeline)": {
+    "T": 14.2,
+    "err_stat": 0.4,
+    "err_sys": 0.0,
+    "Zq_d0": 3.417103755979566,
+    "Zlin_d0": 3.417103755979566,
+    "Zq_d02": 3.864578458340449,
+    "source": "arXiv:2510.11532",
+    "what": "HD 140283 TESS; a second modelling gives ~13"
+   },
+   "F U/Th": {
+    "T": 13.0,
+    "err_stat": 1.1,
+    "err_sys": 0.0,
+    "Zq_d0": 0.2927586305748023,
+    "Zlin_d0": 0.2927586305748023,
+    "Zq_d02": 0.4716607673281338,
+    "source": "arXiv:1706.02934",
+    "what": "RAVE J2038-0023"
+   },
+   "A+B combined": {
+    "T": 13.744790011350737,
+    "err_stat": 0.13476342410584183,
+    "err_sys": 0.35060158910329176,
+    "Zq_d0": 2.5209611185465186,
+    "Zlin_d0": 2.043079707416977,
+    "Zq_d02": 2.991257414142018
+   }
+  }
+ },
+ "DES-Y5 (sensitivity)": {
+  "t0": 12.421284223129252,
+  "et0": 0.18721238188317943,
+  "clocks": {
+   "A GC MSTO": {
+    "T": 13.61,
+    "err_stat": 0.25,
+    "err_sys": 0.23,
+    "Zq_d0": 3.0646729173362868,
+    "Zlin_d0": 2.3072141613934156,
+    "Zq_d02": 3.5803004503373073,
+    "source": "arXiv:2603.04872",
+    "what": "oldest metal-poor GCs, Valcin+26 GC-IV"
+   },
+   "A' GC MSTO (GC-III)": {
+    "T": 13.39,
+    "err_stat": 0.1,
+    "err_sys": 0.23,
+    "Zq_d0": 3.0952628231292962,
+    "Zlin_d0": 2.5532470413484694,
+    "Zq_d02": 3.734307400916176,
+    "source": "arXiv:2503.19481",
+    "what": "oldest GCs, GC-III 2025"
+   },
+   "B field MSTO/SGB": {
+    "T": 13.8,
+    "err_stat": 0.16,
+    "err_sys": 0.4,
+    "Zq_d0": 2.9351093054882607,
+    "Zlin_d0": 2.3349676059271793,
+    "Zq_d02": 3.360883689843247,
+    "source": "arXiv:2607.00764",
+    "what": "oldest of 146,810 LAMOST/Gaia stars"
+   },
+   "C WD cooling": {
+    "T": 12.93,
+    "err_stat": 0.21,
+    "err_sys": 0.5,
+    "Zq_d0": 0.8867052552712108,
+    "Zlin_d0": 0.69282095642592,
+    "Zq_d02": 1.2353106241573808,
+    "source": "arXiv:1512.03114",
+    "what": "NGC 6397, Campos+16 (+0.5 model)"
+   },
+   "D eclipsing binaries": {
+    "T": 12.0,
+    "err_stat": 0.5,
+    "err_sys": 0.0,
+    "Zq_d0": -0.7890705480125882,
+    "Zlin_d0": -0.7890705480125882,
+    "Zq_d02": -0.4144680802764561,
+    "source": "arXiv:2001.01481",
+    "what": "47 Tuc, Thompson+20 (not an oldest cluster)"
+   },
+   "E asteroseismology": {
+    "T": 12.0,
+    "err_stat": 0.6,
+    "err_sys": 0.4,
+    "Zq_d0": -0.5654702199571581,
+    "Zlin_d0": -0.414090102519907,
+    "Zq_d02": -0.2970195213969762,
+    "source": "arXiv:2407.17566",
+    "what": "KIC 8144907 ([Fe/H] = -2.66)"
+   },
+   "E' asteroseismology (HD 140283, single pipeline)": {
+    "T": 14.2,
+    "err_stat": 0.4,
+    "err_sys": 0.0,
+    "Zq_d0": 4.027497473061029,
+    "Zlin_d0": 4.027497473061029,
+    "Zq_d02": 4.480352001640799,
+    "source": "arXiv:2510.11532",
+    "what": "HD 140283 TESS; a second modelling gives ~13"
+   },
+   "F U/Th": {
+    "T": 13.0,
+    "err_stat": 1.1,
+    "err_sys": 0.0,
+    "Zq_d0": 0.5186473839946093,
+    "Zlin_d0": 0.5186473839946093,
+    "Zq_d02": 0.6978881805041,
+    "source": "arXiv:1706.02934",
+    "what": "RAVE J2038-0023"
+   },
+   "A+B combined": {
+    "T": 13.744790011350737,
+    "err_stat": 0.13476342410584183,
+    "err_sys": 0.35060158910329176,
+    "Zq_d0": 3.153608543098591,
+    "Zlin_d0": 2.5441326071029104,
+    "Zq_d02": 3.6301623400164527
+   }
+  }
+ }
+}

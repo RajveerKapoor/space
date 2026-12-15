@@ -1,0 +1,4 @@
+name,t_obj_gyr,err,delay_gyr
+MSTO_GC+field(corr_sys),13.74,0.372,0.2
+WD_NGC6397,12.93,0.54,0.2
+UTh_J2038,13.0,1.1,0.2

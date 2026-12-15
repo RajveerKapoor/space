@@ -160,6 +160,46 @@ The offset is a pure shift of the whole population, not a tail of odd objects or
 - U1 (PLAN.md) is pre-registered to answer it with every physically distinct clock class, and to check whether the classes agree with one another.
 - T2, the ZTF test of the 55 Mpc transition, could not be run: DR2 has no standardisable SNe below z = 0.015 (PLAN.md).
 
+### 5h. The universal clock test (U1) and the ladder-free absolute scale (U2) (2026-12-15, night)
+
+**U1, pre-registered (PLAN.md).**
+- Every FLRW model that keeps the DESI DR2 + Pantheon+ expansion shape and reproduces the distance network (H0DN 73.50 ± 0.81) has t0 = A/H0 = **12.67 ± 0.20 Gyr**, whatever its early-universe physics.
+- Clocks agent compilation: results/clocks/, 98 rows, all checked against arXiv.
+  - **Turnoff ages:** oldest GCs 13.61 ± 0.34; field stars 13.80 ± 0.43. These sit Z = 2.4σ above that age (2.9σ with a 0.2 Gyr formation delay).
+  - **Other methods:** white-dwarf cooling (12.93 ± 0.54), eclipsing binaries, asteroseismology and U/Th dating all agree with 12.67 within 1σ.
+  - **Same-cluster check:** modern white-dwarf and turnoff ages of the oldest clusters agree, so the clocks are not obviously systematics-limited.
+- **Verdict by the pre-registered rules: disfavoured (2 ≤ Z < 4), not decisive. Goal (c) is not reached.**
+- **DES-Y5 sensitivity:** with DES-Y5 SNe instead of Pantheon+, A = 0.934 ± 0.010, t0 = 12.42 Gyr, and Z rises to 2.9–3.1. The pre-registered Pantheon+ value is the conservative choice.
+- **Tail escape route:** extra time above z = 2.4 would need a negative energy density of about −0.6 ρ_m, which moves the CMB distance by 11–21%. That route is closed.
+
+**U2, post hoc (not pre-registered).**
+- **Inputs:** the clocks plus every anchor-independent ruler the rulers agent compiled (results/rulers/, 41 rows):
+  - masers, 71.6 ± 4.0;
+  - strong-lensing time delays, 70.2 ± 1.8;
+  - GW sirens;
+  - SZ + X-ray;
+  - SARM + kilonova EPM;
+  - cosmic chronometers.
+- **Combination:** a profile over a free H0, with t0 = A/H0, valid for any FLRW model.
+- **Result: H0 = 69.1 ± 1.1**, with χ² = 1.65 for 9 inputs.
+  - Tension with the distance network: **3.1σ**.
+  - Tension with the CMB-ΛCDM fit: 0.7σ.
+- **With SN II tailored EPM** (74.9 ± 2.7, systematic set equal to statistical): H0 = 70.0 ± 1.1, 2.6σ from the distance network.
+- **Leave-one-out:** the tension never falls below 2.4σ, or 1.9σ with SN II.
+
+**What this means for the goal.**
+- Every new-physics explanation inside FLRW works by making the *true* H0 equal 73.5. The ladder-independent absolute data, rulers and clocks together, place it at 69–70. They disfavour every such explanation at 2.6–3.4σ, whatever its mechanism: EDE, scaling or mirror worlds, varying constants, late dark energy.
+- The same data agree with CMB-ΛCDM and with one another.
+- **The weight of evidence therefore points to world (i): a systematic in the local distance network.** This is not decisive (< 4σ, and not pre-registered), and it does not name the systematic. So it is a checkpoint, not (a), (b) or (c).
+- The main counter-evidence is SN II tailored EPM, whose systematic budget is unquantified. In the three galaxies where it shares a host with the ladder, its distances are shorter than TRGB distances (0.85 ± 0.03) but match Cepheid distances (0.97 ± 0.06).
+
+**Prior art credited:**
+- clock bounds on H0: Jimenez+19, Bernal+21, Boylan-Kolchin & Weisz 21, Vagnozzi+22, Cimatti & Moresco 23 (arXiv:2302.07899), Tomasetti+26, Banik+26 (2607.00764);
+- the scaling-world age problem: Cooray & Melchiorri 26 (2611.38373);
+- model-independent sirens + lenses: Xiong+ (2606.03634), Qi & Zhang (2612.15168).
+
+What this project adds is two things: a single, shape-free A valid for every FLRW model, and the joint ruler + clock profile. I found no prior paper that combines them.
+
 ## Reproduce
 
 ```

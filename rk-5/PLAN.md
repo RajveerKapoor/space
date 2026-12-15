@@ -362,3 +362,76 @@ The pre-registered A comes from DESI DR2 + Pantheon+. I re-measured it with DES-
 - **Pantheon+ (pre-registered):** A = 0.951–0.954, giving t0 = 12.67 Gyr.
 
 DES-Y5 lowers A by about 2σ of its own error, in the direction of a younger Universe. The pre-registered Pantheon+ value is therefore the conservative choice for U1: it gives the oldest Universe that any FLRW member reproducing H0DN can have. I keep it as pre-registered. DES-Y5 is reported only as a sensitivity, and it raises every Z by about 0.6. Union3 was not obtained: its Cobaya data are not on the raw GitHub mirror.
+
+### U1 result (2026-12-15 ~21:40; code/u1_verdict.py → results/u1/u1_verdict.json; clocks from results/clocks/CLOCKS.md)
+
+t0 = A/H0DN = **12.67 ± 0.20 Gyr**, using the pre-registered A from DESI DR2 + Pantheon+.
+
+| Clock class (best entry for the oldest objects) | T (Gyr) | Z, quadrature, delay 0 | Z, linear, delay 0 | Z, quadrature, delay 0.2 |
+|---|---|---|---|---|
+| A: MSTO, oldest metal-poor GCs (Valcin+26) | 13.61 | 2.38 | 1.80 | 2.89 |
+| A′: MSTO, GC-III 2025 | 13.39 | 2.24 | 1.86 | 2.86 |
+| B: MSTO/SGB, field (2607.00764) | 13.80 | 2.37 | 1.90 | 2.80 |
+| A + B, systematics fully correlated | 13.74 | 2.52 | 2.04 | 2.99 |
+| C: WD cooling, NGC 6397 (Campos+16) | 12.93 | 0.45 | 0.35 | 0.79 |
+| D: eclipsing binaries, 47 Tuc (not an oldest cluster) | 12.00 | −1.25 | −1.25 | −0.88 |
+| E: asteroseismology, KIC 8144907 | 12.00 | −0.90 | −0.66 | −0.63 |
+| E′: asteroseismology, HD 140283 (single pipeline; a second modelling gives ≈13) | 14.20 | 3.42 | 3.42 | 3.86 |
+| F: U/Th, RAVE J2038 | 13.00 | 0.29 | 0.29 | 0.47 |
+
+**Clock-consistency sub-test.**
+- On the oldest objects, the modern analyses agree. MSTO and WD ages of NGC 6397 agree within 1σ. A and B agree. C agrees with A at about 1σ.
+- Two same-object disagreements of ≥ 2σ exist, but neither is about the oldest objects:
+  - NGC 6752: the GC-III MSTO age (10.94) is 2.7σ *younger* than the WD age.
+  - 47 Tuc: the superseded Hansen+13 WD age; the JWST WD age agrees.
+- I read the rule as written ("about the oldest objects"), so the sub-test does not trigger. A strict reading, under which any same-object disagreement triggers it, would leave only the lowest class (D or E) and give "allowed". Both readings are recorded here, because the reading changes the verdict.
+
+**Pre-registered verdict: DISFAVOURED, not decisive.**
+- The MSTO classes give Z = 2.2–2.5 (quadrature, no delay) and 1.8–2.0 with systematics added linearly. The (c) thresholds (Z ≥ 4 in quadrature and Z ≥ 3 linear) are not met.
+- **Goal (c) for C_FLRW is NOT achieved.** Every member of C_FLRW that reproduces the distance network is disfavoured by the oldest-star clocks at 2.4σ (2.9σ with a 0.2 Gyr formation delay), not excluded.
+- **Sensitivity checks:**
+  - DES-Y5 for A raises the MSTO Z to 2.9–3.1 (3.4–3.7 with delay), still below 4.
+  - If GC-IV's ±0.25 is a population width rather than the error on the mean, as the clocks agent flags, Z for class A rises to about 3.0.
+
+**Tail loophole closed (quantified).** Can exotic physics at z > 2.4 make t0 = 13.6 Gyr with H0 = 73.5? The tail integral would have to grow by 43%. That needs a negative energy density of −0.52 to −0.72 ρ_m over 2.4 < z < 5–30. It also raises the z > 2.4 part of D_M(z*) by 20–38%, which is about 11–21% of the total. Holding θ* fixed would then require r_s to shrink by that much more, on top of whatever raised H0. This is excluded by every CMB fit in this project. C_FLRW item 3 (tail closure) is therefore not a hidden escape route.
+
+## U2: ladder-free absolute scale for ANY FLRW model (post hoc, not pre-registered; 2026-12-15 ~21:45)
+
+**Not pre-registered.** I designed this combination after seeing the provisional audit. The inputs were fixed by the rulers and clocks agents, one best value per class, before I ran it. I set no decision threshold in advance, so the numbers below are a checkpoint, not a verdict.
+
+**Inputs** (results/u1/rulers_final*.csv, clocks_final_*.csv; agents' RULERS.md and CLOCKS.md):
+- **Rulers (anchor-independent):**
+  - masers: 71.6 ± 4.0 (Stiskalek & Desmond 2026);
+  - time delays: 70.2 ± 1.8 (TDCOSMO-2026 ⊕ lensed SNe);
+  - GW sirens: 71.7 ± 8.5;
+  - SZ + X-ray: 67.3 ± 17.3;
+  - SARM ⊕ kilonova EPM: 67.2 ± 3.4;
+  - cosmic chronometers: 68.21 ± 3.93;
+  - optionally, SN II tailored EPM: 74.9 ± 2.7, with the systematic set equal to the statistical error by us.
+- **Clocks (one-sided, t0 = A/H0, valid for any FLRW model with the DESI + Pantheon+ shape):**
+  - MSTO A + B: 13.74 ± 0.37;
+  - WD NGC 6397: 12.93 ± 0.54;
+  - U/Th: 13.0 ± 1.1.
+
+**Result** (code/abs_scale_combined.py; results/u1/abs_scale_combined*.json/.txt):
+
+| Set | H0 (ladder-free, any FLRW) | χ²/inputs | vs H0DN 73.50 ± 0.81 | vs CMB-ΛCDM 68.25 ± 0.45 |
+|---|---|---|---|---|
+| without SN II, delay 0 | **69.08 ± 1.14** | 1.65 / 9 | **3.14σ** | 0.69σ |
+| without SN II, delay 0.2 | 68.76 ± 1.14 | 2.46 / 9 | 3.38σ | 0.43σ |
+| with SN II, delay 0 | 69.97 ± 1.06 | 5.59 / 10 | 2.64σ | 1.51σ |
+| with SN II, delay 0.2 | 69.70 ± 1.06 | 6.84 / 10 | 2.87σ | 1.27σ |
+
+**Leave-one-out.** Without SN II, the lowest tension with H0DN after dropping any single input is 2.43σ (dropping the MSTO clocks). With SN II it is 1.92σ (dropping MSTO). The rulers alone give 69.66 ± 1.36 (2.42σ), or 70.73 ± 1.21 with SN II (1.90σ).
+
+**What it means.**
+- Every member of C_FLRW must explain the tension by making the true H0 equal the distance-network value: that is what "new physics" means for the five datasets. The ladder-independent absolute data, rulers and clocks together, place the true H0 at 69–70. That disfavours every such member at 2.6–3.4σ, whatever its early- or late-universe mechanism.
+- The same data agree with the CMB-ΛCDM value within 0.4–1.5σ, and are internally consistent (χ² = 1.65 for 9 inputs without SN II).
+- The data therefore favour world (i): a distance-network systematic. They do not identify that systematic, so goal (a) is not reached. The evidence is not decisive (< 4σ), so goal (c) is not reached either.
+- **Main counter-evidence:** SN II tailored EPM (74.9), whose systematic budget is unquantified.
+- **Main caveats:**
+  - lenses and dark sirens assume a flat-ΛCDM shape;
+  - TDCOSMO's λ_int/κ_ext priors;
+  - the maser peculiar-velocity treatment spans 69–74;
+  - the clocks depend on stellar physics;
+  - the CC are clock-based and model-dependent.
