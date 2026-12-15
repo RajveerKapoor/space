@@ -435,3 +435,37 @@ t0 = A/H0DN = **12.67 ± 0.20 Gyr**, using the pre-registered A from DESI DR2 + 
   - the maser peculiar-velocity treatment spans 69–74;
   - the clocks depend on stellar physics;
   - the CC are clock-based and model-dependent.
+
+### U2 addendum: the two orthogonal ladder paths against the ladder-free scale (2026-12-15 ~22:10)
+
+Source: arXiv:2510.23823, Table 4 (read by a fetch agent; appendices C, D and F were unreadable).
+
+**Robustness inside the network.** Every variant lies between 72.46 and 74.78:
+- no Cepheids: 72.51 ± 1.30;
+- no SNe Ia: 73.43 ± 1.80;
+- no NGC 4258: 73.08 ± 0.92;
+- no HST: 73.75 ± 1.33.
+
+**The two orthogonal paths share no anchor and no indicator:**
+- **O1** (MW + LMC/SMC, Cepheids, SNe Ia, FP) = 73.11 ± 0.92;
+- **O2** (NGC 4258, TRGB, SBF, Hubble-flow masers) = 73.45 ± 1.78.
+They agree (−0.17σ) and combine to 73.18 ± 0.82.
+
+**Against the ladder-free absolute scale** (code: inline in the session; numbers reproducible from the values above):
+
+| Ladder-free set | vs O1 | vs O2 | vs O1+O2 |
+|---|---|---|---|
+| rulers + clocks (69.08 ± 1.14) | 2.75σ | 2.07σ | 2.92σ |
+| + SN II EPM (69.97 ± 1.06) | 2.24σ | 1.68σ | 2.40σ |
+| rulers only (69.66 ± 1.36) | 2.10σ | 1.69σ | 2.22σ |
+
+Three-way consistency of O1, O2 and the ladder-free scale: χ² = 8.6 for 2 dof (p = 0.014, 2.5σ). With SN II it is 5.8 for 2 dof (1.9σ).
+
+**What this does to the two worlds.** Neither world closes below about 2.4σ without one family of *direct* local measurements being wrong:
+- **World (ii), new physics with H0 = 73.2:** the ladder-free ensemble must be about 3σ low. Nothing links its members' systematics: lens kinematics, maser velocities, siren physics, stellar evolution and SPS ages are all different.
+- **World (i), ladder systematic with H0 ≈ 69:** O1 must carry a calibration bias, which the inverse ladder already requires. O2, which shares nothing with O1, must also be about 2.1σ high, by chance or through a second bias. A local expansion excess cannot be the link, because the inverse-ladder M_B argument does not depend on local velocities (K2).
+
+**This is a CMB-free, early-physics-free version of the Hubble tension** at 2.2–2.9σ: direct local measurements disagree with one another.
+- No cosmological model in C_FLRW can remove it, because every member has one H0.
+- Consequence for the goal: whatever the cause, it includes a measurement-level systematic (or underestimated errors) in at least one family of direct local measurements, at the 2.2–2.9σ level. New physics alone cannot be the whole answer.
+- This is a (c)-type narrowing of the solution space, but at under 3σ it is not decisive.
