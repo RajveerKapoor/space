@@ -173,3 +173,24 @@ slope on any of these, i.e. a dust-law, progenitor-age proxy or mass-step error,
 
 Two approaches on the class-(c) candidate (K1 and its CC extension) failed to reach the decisive level. Following
 directive 5, the next angle is a different one; see RESULTS.md §4.
+
+## K4 (registered in RESULTS.md §4 before any fit finished): EDE + ages with real likelihoods
+
+Setup:
+- **Code:** `code/cmb_pipeline.py`, using CAMB EarlyQuintessence (n = 3).
+- **CMB:** Planck 2018 lite cut at the ACT multipoles, Planck low-ℓ TT, and a τ prior in place of Sroll2. ACT DR6 lite.
+  SPT-3G D1 lite (candl).
+- **Late-time data:** DESI DR2 BAO and Pantheon+, with M_B profiled.
+- **Options:** the ladder as an M_B prior; ages as GC-III t_U.
+
+Criteria:
+- **Success (c, "no single cause"):** Q_DMAP(EDE, with ages) ≥ 3σ, **or** the ages arm > 2σ at the EDE + ladder best fit.
+- **Kill:** Q_DMAP(EDE, with ages) < 2σ and no dataset above 2σ.
+
+Prior art found while the fits were running (credited; it changes nothing above):
+- Poulin, Smith, Calderón & Simon (arXiv:2505.08051, PRD 2026). EDE with Planck + ACT DR6 + lensing + Pantheon+ +
+  DESI DR2 leaves ≈ 2σ residual tension with SH0ES. No SPT-3G, no ages.
+- H0 World Cup II (arXiv:2607.13283). EDE Q_DMAP = 2.51σ with SPT-3G D1. No ages.
+- arXiv:2610.27209. DESI w0wa against stellar-age lower bounds. Not EDE.
+
+To our knowledge, no published EDE fit includes the stellar-age constraint.
