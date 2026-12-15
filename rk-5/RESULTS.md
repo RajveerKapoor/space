@@ -123,6 +123,25 @@ The offset is a pure shift of the whole population, not a tail of odd objects or
 - **Cosmic chronometers** (code/cc_model_cov.py): with the systematic covariance built from the model, H0_CC = 68.2 ± 3.9, or 68.5 ± 6.1 with the stellar-library term. That replaces 66.8 ± 4.0 and 64.7 ± 6.0. CC adds ≤ 0.07σ to K1.
 - **Prior art** for the age argument: Jimenez et al. 2019 (arXiv:1902.07081); Valcin et al. 2021 (arXiv:2102.04486); Bernal et al. 2021 (arXiv:2102.05066); Vagnozzi et al. 2022 (arXiv:2105.10421).
 
+**5f. Independent challenger (PATHWAYS_CHALLENGE.md) and the tail closure.**
+- **Localisation verdict.** No public-data test runnable in a few hours localises the 0.17 mag.
+  - Rulers calibrated in ladder units only return r_d in ladder units.
+  - Equality-scale and CMB-lensing H0 are invariant under the Cyr-Racine–Ge–Knox scaling, so they cannot break the early-time scaling branch.
+  - Only stellar clocks and c×t rulers (masers, SN II EPM, time delays) can break it, and they disagree. Clocks give 68.5 ± 1.5; rulers give 71.5–73.2. The split is 1.3–2.4σ, driven by SN II EPM.
+- **Most valuable missing measurement.** Tailored-EPM distances to ≥ 6 Cepheid or TRGB hosts at ≤ 4% each. An anchor-free EPM/ladder ratio of 1.00 ± 0.025 would exclude a "local scale 8% short" at ≥ 3σ. It needs the TARDIS SN II emulator, whose public availability is unverified, and days of modelling.
+- **Tail closure** (code/tail_closure.py; results/tail_closure_*.txt). Θ = [D_M(z*) − D_M(2.33)]/r_d, from θ* + DESI at z = 2.33: Θ_obs = 55.30–55.36 ± ~0.6.
+  - **Non-diluting fraction at z = 2.33:** f_x < 0.140–0.152 at 3σ, and f_x < 0.114–0.123 at 2σ. This holds whether r_*/r_d is taken from Planck ΛCDM, our ΛCDM fit or our EDE + ladder fit (0.9816–0.9823). It holds with a 0.3–0.5% systematic on r_*/r_d.
+  - **Energy exchange:** ε = 0.1 is excluded at about 4σ (Θ = 58.4).
+  - **Consequence for K1:** the "f_x = 0.3 → 1.2–2.0σ" escape is closed. K1 stands at ≈ 2.0–2.3σ (GC-III vs R22) to 3.0σ (GC-IV vs H0DN). It is robust, not decisive.
+  - **Against the challenger's own success rule** ("3σ bound below 0.15 in every variant"): marginal. One variant gives 0.152.
+- **The target depends on the late-time model.** ΔM_B = 0.172 (free-form H(z)) splits into:
+  - 0.133, calibrators vs Hubble flow, in ΛCDM geometry;
+  - +0.013, low-z vs high-z SNe;
+  - +0.026, the free form following individual DESI points.
+
+  In ΛCDM geometry the ladder needs r_d = 137.5–138.2 Mpc, not 135.9. Exclusions are quoted at both ends.
+- **Perivolaropoulos & Stamou 2026 (arXiv:2604.12587)** find a ≈ 0.19 mag step at 20 Mpc *within* the ladder fit. It **raises** H0 by about 2%, from 73.4 to 74.8, so it is not a tension-resolving L5 step. T1's rejection of a tension-resolving step at 20 Mpc (Δχ² ≈ 31) does not conflict with it.
+
 ## Reproduce
 
 ```

@@ -1,0 +1,16 @@
+== rs*/rd = 0.98226
+CMB: DM(z*)/rd = 94.35 (rs*/rd=0.9823, Planck LCDM); tail_obs/rd = 55.36
+rs*/rd sys 0.3%: f=0.06:-0.1s f=0.10:1.4s f=0.15:3.3s f=0.20:5.3s f=0.30:9.6s
+   f_x upper bound at 2 sigma: 0.116
+   f_x upper bound at 3 sigma: 0.142
+rs*/rd sys 0.5%: f=0.06:-0.0s f=0.10:1.2s f=0.15:2.9s f=0.20:4.7s f=0.30:8.6s
+   f_x upper bound at 2 sigma: 0.123
+   f_x upper bound at 3 sigma: 0.152
+== rs*/rd = 0.98222
+CMB: DM(z*)/rd = 94.34 (rs*/rd=0.9822, Planck LCDM); tail_obs/rd = 55.36
+rs*/rd sys 0.3%: f=0.06:-0.1s f=0.10:1.4s f=0.15:3.3s f=0.20:5.3s f=0.30:9.6s
+   f_x upper bound at 2 sigma: 0.116
+   f_x upper bound at 3 sigma: 0.142
+rs*/rd sys 0.5%: f=0.06:-0.0s f=0.10:1.2s f=0.15:2.9s f=0.20:4.7s f=0.30:8.6s
+   f_x upper bound at 2 sigma: 0.123
+   f_x upper bound at 3 sigma: 0.152

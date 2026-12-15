@@ -12,7 +12,7 @@ Neither closure localises the 0.17 mag. They turn (c) from "two arms at ≈2–2
 ≈2–2.5σ, with no known escapes". Localisation is hard for a structural reason (§1): only absolute clocks and c×t rulers
 break the ladder–r_d degeneracy, and their public versions disagree at 1.2–2.4σ.
 
-## 1. Three structural facts that prune most ideas
+## 1. Three structural facts
 
 1. **Rulers in ladder units are degenerate with r_d.** BAO in Cosmicflows-4 distance space, TF/FP inverse ladders
    (DESI PV) and Ho'oleilana-type shells all return r_d in ladder-Mpc: the 135.9 Mpc already known. None can localise.
@@ -36,7 +36,7 @@ break the ladder–r_d degeneracy, and their public versions disagree at 1.2–2
      | EPM with an *assumed* 1.5 systematic | 72.8 ± 1.5 | 2.05σ |
      | Without EPM | 71.5 ± 1.9 | 1.26σ |
 
-   - Whichever family you trust decides the side. One measurement, tailored EPM, carries most of the leverage.
+   - Whichever family you trust decides the side; tailored EPM carries most of the leverage.
 
 ## 2. Ranked candidates
 
@@ -56,11 +56,11 @@ distances left the oldest ages unchanged. DR4 cannot move t_U by the ≥ 0.3 Gyr
 
 Note on 3: the one published Cepheid-host comparison found is SN 2023ixf in M101, using *classical* EPM:
 6.35 (+0.31/−0.39) Mpc against 6.85 ± 0.15 Mpc (A&A 2025, aa55030-25).
-- That is shorter, the wrong direction for "ladder distances too short".
-- Tailored-EPM distances exist for SNe 1999em, 2005cs and 2017eaw (Vogl+20; Csörnyei+23, arXiv:2302.03112).
+- That is shorter: the wrong direction for "ladder too short". Tailored EPM exists for SNe 1999em, 2005cs, 2017eaw
+  (Vogl+20; arXiv:2302.03112).
 - More needs the TARDIS emulator (public availability unverified): days, not hours.
-- Value: an EPM/ladder ratio of 1.00 ± 0.025 would exclude "local scale 8% short" at ≥ 3σ, independently of every
-  anchor. **This is the single highest-value missing measurement.**
+- An EPM/ladder ratio of 1.00 ± 0.025 would exclude "local scale 8% short" at ≥ 3σ, anchor-free. **This is the
+  highest-value missing measurement.**
 
 ## 3. Top 2: pre-registration
 
@@ -115,8 +115,8 @@ K1 is then re-quoted with f_x set by the data, and the "1.2–2.0σ" escape is d
 
 - ε = 0.10 gives Θ = 58.39, excluded at ≈ 4σ.
 
-**Consequence.** K1 falls back to its f_x ≤ 0.10 value: 2.27σ for GC-III against R22, ≈ 2.0–2.3σ after the referee's
-σ_A correction. **The arm is robust but still not decisive.**
+**Consequence.** K1 falls back to its f_x ≤ 0.10 value (2.27σ, GC-III vs R22; ≈ 2.0–2.3σ with the referee's σ_A).
+**Robust, still not decisive.**
 
 ### #2 L5t-Z: the last time-like transition window
 
