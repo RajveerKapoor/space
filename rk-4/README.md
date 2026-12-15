@@ -20,7 +20,7 @@ H0 is in km/s/Mpc throughout.
 | 2 | Cluster test with our own DR4 membership: no significant bright-star bias left in DR4 | Cepheid − cluster = **−4.9 ± 3.4 µas** (17 clusters) |
 | 3 | DR4 MW anchor over 18 variants: tension neither removed nor increased | three-anchor H0 = **72.3 – 73.2** |
 | 4 | The volume-prior shift (Högås & Mörtsell 2026) is mostly a degeneracy between the prior and a free zp; DR4 plus a cluster-pinned zp shrinks it 2.8× | **−0.019 mag = −0.28 in H0** |
-| 5 | Exact leave-one-host-out influence, calibrated on 400 mocks: one anomalous host, NGC 5584 / SN 2007af. Its Cepheid distance has four independent confirmations; its SN is 0.34 ± 0.09 mag too faint | ΔH0 = **−0.68 ± 0.17**, z = −3.9, look-elsewhere **p = 0.003** |
+| 5 | Exact leave-one-host-out influence, calibrated on 400 mocks: one anomalous host, NGC 5584 / SN 2007af. Its SN is 0.34 ± 0.09 mag too faint for its Cepheid distance, almost equally in B, J and H, so it is not a dust error | ΔH0 = **−0.68 ± 0.17**, z = −3.9, look-elsewhere **p = 0.003** |
 | 6 | Adversarial deletion: hosts that must be removed (most H0-lowering first) | **7/37** for < 3σ, **12/37** for < 2σ, **27/37** to reach Planck |
 | 7 | Inverse ladder with a free-form H(z) (DESI DR2 BAO + Pantheon+, r_d = 147.09) | H0 = **67.56 ± 0.67**; if the ladder is right, r_d must be **136.3 ± 2.1 Mpc** |
 | 8 | Tension budget with every correction above applied | H0 = **72.41 ± 1.08**: **3.6 – 4.6σ** vs CMB, **3.8σ** vs inverse ladder; no combination falls below 3σ |
@@ -29,11 +29,16 @@ H0 is in km/s/Mpc throughout.
 5.0σ to roughly 4σ but not to 3σ.
 
 The most specific new finding is SN 2007af. It is the one calibrator that the SH0ES covariance does not explain,
-and it raises H0 by about 0.7 on its own. Its host's Cepheid distance has been checked independently four times
-(JWST Cepheids, JWST TRGB, HST TRGB, and an independent HST reanalysis), so the problem lies on the supernova side.
+and it raises H0 by about 0.7 on its own.
 
-A testable hypothesis is that SALT2 under-corrects the dust towards 2007af: NGC 5584 has a measured, Milky-Way-like
-R_V ≈ 3.6. If so, 2007af should not stand out in near-infrared SN calibrations.
+I first suspected a dust-correction error: its host has a measured, Milky-Way-like R_V ≈ 3.6. A near-infrared test
+rules that out, because the SN is about 0.3 mag faint in B and J alike. Two explanations are left:
+
+- an intrinsically under-luminous SN;
+- an NGC 5584 distance about 0.2–0.3 mag longer than the Cepheids give. JWST Cepheids disfavour this, but one of two
+  JWST TRGB solutions (31.95 ± 0.08) leaves room for it.
+
+Deeper JWST TRGB/JAGB imaging of NGC 5584 would decide between them.
 
 ## What this is not
 

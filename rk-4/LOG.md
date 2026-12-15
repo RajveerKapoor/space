@@ -155,24 +155,44 @@ null results. All work was done on 2026-12-15 (UTC). H0 is in km/s/Mpc throughou
 - **Mean-shift test.** Add one free offset to the SN rows of a host: for NGC 5584, μ_SN − μ_Ceph =
   +0.337 ± 0.093 mag (3.6σ). SN 2007af is the faintest of the 43 calibrator SNe after standardization
   (M_B = −18.97; median −19.28).
-- **Is it the Cepheids or the SN?** NGC 5584's Cepheid distance has been checked independently four times:
+- **Is it the Cepheids or the SN?** NGC 5584's Cepheid distance has been checked independently several times:
   - JWST Cepheids, JWST − HST = 0.02 ± 0.03 (2307.15806);
   - JWST TRGB (2401.04776, 2408.00065);
   - an independent HST reanalysis, 31.810 ± 0.047 vs SH0ES 31.786 (2102.12489);
   - HST TRGB, 31.76 ± 0.04 ± 0.12 (1506.03089).
 
-  So the anomaly sits in the supernova.
-- **A hypothesis, not established.**
-  - SN 2007af has A_V = 0.39 ± 0.06 (Simon+07, quoted in 1410.8190) and a light echo from foreground dust.
-  - The one SH0ES host with a directly measured extinction law is NGC 5584, with R_V = 3.6 (+1.0/−0.6)
-    (2503.09702). That is MW-like, not the R_V ≈ 2 typical of SN Ia hosts.
-  - Yet the SALT2 colour of 2007af is c ≈ 0.00, close to the calibrator median.
-  - If SALT2 under-corrects its dust and over-corrects an intrinsically blue colour, the expected
-    mis-standardization is roughly 0.2–0.35 mag.
-  - Test: NIR light curves of 2007af (CSP), where the dust correction is small.
+  At first this looked as if the anomaly must sit in the supernova. The next two items refine that.
+- **A hypothesis, tested and withdrawn (dust).**
+  - SN 2007af has A_V = 0.39 ± 0.06 (Simon+07) and a light echo.
+  - NGC 5584 is the one SH0ES host with a measured extinction law: R_V = 3.6 (+1.0/−0.6) (2503.09702).
+  - Its SALT2 colour is near the calibrator median.
+
+  So I first proposed that SALT2 mis-standardizes its dust. **Test:** the near-infrared peak magnitudes of the 19
+  Cepheid-calibrated SNe of Galbany+23 (2209.02546, Table 2; `code/nir_check.py`). Relative to the other
+  calibrators, 2007af is fainter by:
+  - +0.32 mag in B (Pantheon+);
+  - +0.31 mag in J;
+  - +0.23 mag in H.
+
+  Host dust can account for only about 0.1 mag in J and H. The anomaly is almost achromatic, so a dust-law error
+  (which is strongly chromatic) is ruled out as the main cause. The hypothesis is withdrawn.
+- **Distance revisited.** The JWST TRGB analysis of NGC 5584 (Li+24, 2408.00065, Table 3) has two Sobel peaks of
+  nearly equal height:
+  - the brighter gives μ = 31.80 ± 0.11;
+  - with smoothing 0.10 the result is 31.95 ± 0.08 (Anand+24 also report the secondary edge).
+
+  The SN asks for μ ≈ 32.09 ± 0.09. Against this, JWST Cepheids give 31.813 ± 0.020 and an independent HST
+  reanalysis gives 31.81 ± 0.05. Two explanations remain: a distance error of about 0.2–0.3 mag (disfavoured by the
+  Cepheids, not excluded by the TRGB) or an intrinsically under-luminous SN. All values are in
+  `results/n5584_distances.csv`.
 - **Host variance component.** Add a common N(0, s²) offset to each host's SN rows and fit by REML using
   Woodbury: s = 0.075 mag, ΔlnL = 1.76 relative to s = 0, mock p = 0.055. The effect on H0 is small (−0.06),
   but its error grows from 1.01 to 1.11.
+
+- **Robust ladder.** Student-t host offsets for the SN rows (EM as a Gaussian scale mixture; `code/host_robust.py`,
+  `results/host_robust_t.csv`). For s = 0.05–0.10 mag and ν = 1–8, NGC 5584 always gets the lowest weight
+  (w = 0.06–0.71; the next-lowest host has w ≥ 0.31). H0 = 72.67–72.97, a change of −0.07 to −0.37. Hard removal
+  (−0.61) is the extreme end of the range.
 
 ## 7. Inverse ladder without a dark-energy model
 

@@ -1,5 +1,14 @@
 # Space
 
+- **[RK-4 · The Hubble tension after Gaia DR4](rk-4/README.md)** — the first Gaia DR4 recalibration of the SH0ES Milky Way Cepheid anchor, plus an exact, mock-calibrated robustness audit of the SH0ES distance ladder. Findings:
+  - DR4 confirms the EDR3 Cepheid parallax offset (DR4 − EDR3 = −11.9 ± 2.7 µas) and leaves no bright-star bias in a cluster test (−4.9 ± 3.4 µas).
+  - With DR4 the three-anchor H0 is 72.3–73.2.
+  - The 2026 "volume prior" shift reduces to −0.28 km/s/Mpc once the parallax offset is fixed externally.
+  - One SN host is a significant outlier (look-elsewhere p = 0.003): NGC 5584, whose SN 2007af is 0.34 mag too faint for its Cepheid distance and alone raises H0 by 0.68. The anomaly is achromatic (optical ≈ near-infrared), so it is not a dust-correction error.
+  - A model-independent inverse ladder (DESI DR2 + Pantheon+) needs r_d ≈ 136–139 Mpc for the ladder to be right.
+  - With every correction found here applied together, H0 = 72.41 ± 1.08: still 3.6–4.6σ from the CMB. The tension survives DR4.
+
+  [Paper](rk-4/paper/paper.pdf) · [research log](rk-4/LOG.md) · [adversarial review](rk-4/review/ADVERSARIAL_REVIEW.md)
 - **[RK-3 · Habitable-zone search of TESS cool dwarfs](rk-3/README.md)** — a complete blind search of 73,546 cool dwarfs in TESS Sectors 1–81 with every known signal removed. Best results: **GJ 3426 (TIC 252947361)**, a 0.64-Earth-radius planet candidate at Earth-like insolation around an M dwarf 10.6 pc away (FPP 0.046; 0.014 with Gaia companion limits), and **LP 409-42 (TIC 306404119)**, a 1.6-Earth-radius "likely planet" in the conservative habitable zone 35 pc away, plus eight more habitable-zone likely planets; none confirmed. Includes Gaia DR3 and DR4 black-hole searches. No new black hole survives. A candidate isolated black hole proposed on 2026-12-03 (the dark microlensing lens of OGLE-2015-BLG-0142 / KMT-2016-BLG-1369) was withdrawn on 2026-12-09: KMTNet's microlensing team showed, and the analysis here confirms, that its Gaia DR4 Einstein radius rests on one contaminated Gaia scan. Without it the lens mass is not determined. Papers: [OGLE-2015-BLG-0142, version 2 (correction)](rk-3/paper/paper_v2.pdf) · [habitable-zone planet candidates](rk-3/paper_planets/hz_candidates.pdf) · [Gaia DR4 black-hole candidates re-tested](rk-3/paper_dr4/dr4_bh_note.pdf) · [observing proposals](rk-3/proposals/proposals.pdf). [Research log](rk-3/LOG.md)
 - **[RK-2 · Teegarden’s Star c](rk-2/README.md)** — a blind recovery and follow-up verification of a confirmed, potentially habitable exoplanet, with a separate investigation of the dimmings toward TIC 230091879. [Interactive 3D atlas](rk-2/field-atlas/index.html)
 - **[RK-1 · TIC 178994149.01](rk-1/README.md)** — a single-transit giant-planet candidate found in TESS data.

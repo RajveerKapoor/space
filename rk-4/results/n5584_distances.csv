@@ -1,0 +1,8 @@
+method,mu,err,source,note
+HST Cepheids (R22 fit),31.772,0.052,R22 via Galbany+23 Table 2 / Pantheon+ CEPH_DIST,Cepheid-only host distance in the R22 system (our refit: 31.772)
+HST Cepheids (independent reanalysis),31.810,0.047,Javanmardi+21 arXiv:2102.12489,MW-calibrated PL; SH0ES value quoted there 31.786+-0.046
+JWST Cepheids,31.813,0.020,Riess+23 arXiv:2307.15806 (as quoted in Anand+24),JWST-HST intercept difference 0.02+-0.03
+HST TRGB,31.76,0.13,Jang & Lee 2015 arXiv:1506.03089,0.04 random + 0.12 systematic; later reanalyses could not measure the tip in these data (Anand+22; Scolnic+23)
+JWST TRGB F090W (s=0.05; brighter Sobel peak),31.80,0.11,Li+24 arXiv:2408.00065 Table 3,two Sobel peaks of nearly equal height; brighter adopted
+JWST TRGB F090W (s=0.10),31.95,0.08,Li+24 arXiv:2408.00065 Table 3,variant dispersion 0.07; Anand+24 also report a secondary edge ~0.1 mag fainter
+SN 2007af implied (Pantheon+ M_B with ladder mean),32.09,0.09,this work (host_mismatch.py),mu_Ceph + 0.337 (SN-vs-Cepheid offset in the R22 fit)

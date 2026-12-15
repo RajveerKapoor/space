@@ -27,13 +27,19 @@ C5  Distance-prior debate (Hogas & Mortsell 2026 vs Stiskalek, Riess+ 2026): the
 C6  Host influence. Deleting NGC 5584 (SN 2007af) lowers H0 by 0.678 +- 0.174 (z = -3.89); mean-shift test:
     mu_SN - mu_Ceph = +0.337 +- 0.093 mag (3.6 sigma). In 400 mocks drawn from the R22 covariance, min z <= -3.89 in
     p = 0.003 (look-elsewhere over 37 hosts included). The other 36 hosts are consistent with C (sum z^2 = 43.0, mock p = 0.21).
-    NGC 5584's Cepheid distance is independently confirmed (JWST Cepheids 2307.15806, JWST TRGB 2401.04776/2408.00065,
-    independent HST reanalysis 2102.12489), so the anomaly sits in SN 2007af (faintest calibrator, M_B = -18.97 vs median -19.28).
+    NGC 5584's Cepheid distance is supported by JWST Cepheids (31.813 +- 0.020), an independent HST reanalysis (31.81 +- 0.05)
+    and the brighter of two JWST TRGB Sobel peaks (31.80 +- 0.11), but the other JWST TRGB variant gives 31.95 +- 0.08 (Li+24),
+    so a distance ~0.15-0.2 mag larger is not excluded (results/n5584_distances.csv). SN 2007af is the faintest calibrator
+    (M_B = -18.97 vs median -19.28).
     (code/host_scatter.py, code/host_mismatch.py, results/host_influence.csv, results/host_mismatch.csv, results/host_scatter_mocks.csv)
 
-C7  Hypothesis (not established): SN 2007af has A_V = 0.39 +- 0.06 (Simon+2007) and NGC 5584 has a measured R_V = 3.6 (+1.0/-0.6)
-    (2503.09702), yet its SALT2 colour c ~ 0.00 is near the calibrator median; SALT2 under-correction of its dust could produce
-    ~0.2-0.35 mag. Testable with NIR light curves.
+C7  The anomaly is achromatic, so it is NOT a dust-standardization error (an earlier dust hypothesis is withdrawn).
+    Relative to the other Cepheid-calibrated SNe of Galbany+23 (NIR peak magnitudes), 2007af is fainter by +0.32 (B, Pantheon+),
+    +0.31 (J) and +0.23 (H) mag; host dust (A_V = 0.39) can account for only ~0.1 mag in J/H. Remaining explanations:
+    a ~0.2-0.3 mag error in the NGC 5584 distance, or an intrinsically under-luminous SN. (code/nir_check.py, results/nir_2007af_check.csv)
+
+C7b Robust (Student-t host offsets, EM; s = 0.05-0.10, nu = 1-8): NGC 5584 always gets the lowest weight (0.06-0.71; next
+    lowest >= 0.31); H0 = 72.67-72.97 (-0.07 to -0.37). Hard removal (-0.61) is the extreme end. (code/host_robust.py)
 
 C8  Finite-sample robustness. Greedy adversarial deletion: 7/37 hosts to bring tension with Planck (67.4 +- 0.5) below 3 sigma,
     12/37 below 2 sigma, 27/37 to reach 67.4. Calibrator light curves: 60/77. Hubble-flow SNe: >150/277 still leaves >1.5 sigma.

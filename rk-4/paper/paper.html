@@ -38,7 +38,7 @@ We use the Gaia DR4 astrometry released on 2 December 2026 to recalibrate the Mi
 (ii) An open-cluster test with our own DR4 membership finds a Cepheid&minus;cluster difference of &minus;4.9&nbsp;&plusmn;&nbsp;3.4&nbsp;&micro;as, so DR4 leaves no significant bright-star bias for Cepheids. The field sample's self-calibrated offset is in 3&sigma; tension with this test, and the difference is driven by fainter field Cepheids.
 (iii) Across 18 DR4 analysis variants, the MW zero-point moves by &minus;0.05 to +0.01&nbsp;mag relative to the EDR3 calibration, so the three-anchor H<sub>0</sub> lies between 72.3 and 73.2&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;Mpc<sup>&minus;1</sup>.
 (iv) The H<sub>0</sub> shift attributed to a volume-weighted distance prior (Högås &amp; Mörtsell 2026) is mostly a degeneracy between that prior and a free parallax offset. With DR4 precision and the offset fixed by clusters, it falls to &minus;0.019&nbsp;mag (&minus;0.28&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;Mpc<sup>&minus;1</sup>).
-(v) Exact leave-one-host-out influence diagnostics, calibrated with 400 mock ladders drawn from the SH0ES covariance, show that the ladder is consistent with its stated errors with one exception. NGC&nbsp;5584 / SN&nbsp;2007af is a 3.9&sigma; influence outlier (look-elsewhere-corrected p&nbsp;=&nbsp;0.003); its supernova is 0.34&nbsp;&plusmn;&nbsp;0.09&nbsp;mag fainter than its independently confirmed Cepheid distance predicts, and it alone raises H<sub>0</sub> by 0.68&nbsp;&plusmn;&nbsp;0.17.
+(v) Exact leave-one-host-out influence diagnostics, calibrated with 400 mock ladders drawn from the SH0ES covariance, show that the ladder is consistent with its stated errors with one exception. NGC&nbsp;5584 / SN&nbsp;2007af is a 3.9&sigma; influence outlier (look-elsewhere-corrected p&nbsp;=&nbsp;0.003); its supernova is 0.34&nbsp;&plusmn;&nbsp;0.09&nbsp;mag fainter than its Cepheid distance predicts, and it alone raises H<sub>0</sub> by 0.68&nbsp;&plusmn;&nbsp;0.17. The anomaly is almost achromatic (B, J and H offsets of +0.32, +0.31 and +0.23&nbsp;mag), so it is not a dust-standardization error.
 (vi) An inverse distance ladder with a free-form expansion history (DESI DR2 BAO + Pantheon+) gives H<sub>0</sub>&nbsp;=&nbsp;67.56&nbsp;&plusmn;&nbsp;0.67 for the Planck sound horizon. If the SH0ES calibration is right, the sound horizon would have to be r<sub>d</sub>&nbsp;=&nbsp;136.3&nbsp;&plusmn;&nbsp;2.1&nbsp;Mpc.
 With all data-driven corrections found here applied together, H<sub>0</sub>&nbsp;=&nbsp;72.41&nbsp;&plusmn;&nbsp;1.08. The tension is then 3.6&ndash;4.6&sigma; against the early-universe determinations and 3.8&sigma; against the model-independent inverse ladder, and no combination of the corrections brings it below 3&sigma;. A 2&sigma; tension requires removing a third of the SN host galaxies adversarially.
 </div>
@@ -105,23 +105,23 @@ With all data-driven corrections found here applied together, H<sub>0</sub>&nbsp
 
 <p><b>One host stands out.</b> Deleting NGC&nbsp;5584 (host of SN&nbsp;2007af; 165 Cepheids, four SN light curves) lowers H<sub>0</sub> by 0.678&nbsp;&plusmn;&nbsp;0.174 (z&nbsp;=&nbsp;&minus;3.89). In 400 mocks drawn from the R22 model, the most negative of the 37 host influences reaches &minus;3.89 or below with p&nbsp;=&nbsp;0.003. The other 36 hosts are consistent with the covariance (&Sigma;z<sup>2</sup>&nbsp;=&nbsp;43.0, mock p&nbsp;=&nbsp;0.21).</p>
 <p>A mean-shift test that frees one offset for the SN rows of NGC&nbsp;5584 gives &mu;<sub>SN</sub>&nbsp;&minus;&nbsp;&mu;<sub>Ceph</sub>&nbsp;=&nbsp;+0.337&nbsp;&plusmn;&nbsp;0.093&nbsp;mag (3.6&sigma;). SN&nbsp;2007af is the faintest of the 43 calibrator SNe after standardization (M<sub>B</sub>&nbsp;=&nbsp;&minus;18.97; median &minus;19.28).</p>
-<p>The Cepheid distance of NGC&nbsp;5584 is among the best checked in the ladder:</p>
+<p><b>Where does the anomaly sit?</b> The Cepheid distance of NGC&nbsp;5584 has been checked often (<code>results/n5584_distances.csv</code>):</p>
 <ul>
-  <li>JWST versus HST Cepheids: 0.02&nbsp;&plusmn;&nbsp;0.03&nbsp;mag (Riess et al. 2023);</li>
-  <li>JWST TRGB: Anand et al. 2024; Li et al. 2024;</li>
-  <li>an independent HST Cepheid reanalysis: 31.810&nbsp;&plusmn;&nbsp;0.047 against SH0ES 31.786&nbsp;&plusmn;&nbsp;0.046 (Javanmardi et al. 2021);</li>
-  <li>HST TRGB: 31.76&nbsp;&plusmn;&nbsp;0.04&nbsp;&plusmn;&nbsp;0.12 (Jang &amp; Lee 2015).</li>
+  <li>JWST Cepheids: &mu;&nbsp;=&nbsp;31.813&nbsp;&plusmn;&nbsp;0.020 (Riess et al. 2023);</li>
+  <li>an independent HST Cepheid reanalysis: 31.810&nbsp;&plusmn;&nbsp;0.047 (Javanmardi et al. 2021);</li>
+  <li>HST TRGB: 31.76&nbsp;&plusmn;&nbsp;0.13 (Jang &amp; Lee 2015), although later reanalyses could not measure the tip in those data;</li>
+  <li>JWST TRGB: 31.80&nbsp;&plusmn;&nbsp;0.11 for the brighter of two nearly equal Sobel peaks, but 31.95&nbsp;&plusmn;&nbsp;0.08 with heavier smoothing (Li et al. 2024; Anand et al. 2024 note the same secondary edge).</li>
 </ul>
-<p>The anomaly is therefore in the supernova, not the Cepheids.</p>
+<p>The SN would be consistent with &mu;&nbsp;&asymp;&nbsp;32.09&nbsp;&plusmn;&nbsp;0.09. The Cepheid evidence therefore favours the shorter distance, but a distance 0.15&ndash;0.2&nbsp;mag larger is not excluded by the TRGB.</p>
+<p>A test on independent photometry discriminates between explanations. Galbany et al. (2023) give Cepheid-calibrated near-infrared peak magnitudes for 19 SNe. Relative to the other calibrators, 2007af is fainter by:</p>
+<ul>
+  <li>+0.32&nbsp;mag in B (Pantheon+);</li>
+  <li>+0.31&nbsp;mag in J;</li>
+  <li>+0.23&nbsp;mag in H.</li>
+</ul>
+<p>Its host extinction (A<sub>V</sub>&nbsp;=&nbsp;0.39&nbsp;&plusmn;&nbsp;0.06; Simon et al. 2007) can account for only about 0.1&nbsp;mag in J and H (<code>code/nir_check.py</code>). The anomaly is close to achromatic.</p>
 
-<div class="box"><b>Hypothesis (not established).</b>
-<ul>
-  <li>SN&nbsp;2007af is reddened (A<sub>V</sub>&nbsp;=&nbsp;0.39&nbsp;&plusmn;&nbsp;0.06; Simon et al. 2007) and lies behind dust that produced a light echo (Drozdov et al. 2015).</li>
-  <li>NGC&nbsp;5584 is the only SH0ES host with a directly measured extinction law, R<sub>V</sub>&nbsp;=&nbsp;3.6<sup>+1.0</sup><sub>&minus;0.6</sub> (Murakami et al. 2025). That is Milky-Way-like, not the R<sub>V</sub>&nbsp;&asymp;&nbsp;2 typical of SN Ia hosts.</li>
-  <li>Yet the SALT2 colour of 2007af (c&nbsp;&asymp;&nbsp;0.00) is close to the calibrator median.</li>
-</ul>
-<p>Suppose that colour is the sum of an intrinsically blue SN and E(B&minus;V)&nbsp;&asymp;&nbsp;0.13 of R<sub>V</sub>&nbsp;&asymp;&nbsp;3.6 dust. A single SALT2 &beta; would then under-correct the dust and over-correct the intrinsic colour. The combined mis-standardization is of order 0.2&ndash;0.35&nbsp;mag, the size of the anomaly.</p>
-<p>This predicts that 2007af is not an outlier in near-infrared SN calibrations, where dust matters little. That is a direct test with existing CSP light curves.</p></div>
+<div class="box"><b>A dust hypothesis, tested and withdrawn.</b> NGC&nbsp;5584 is the only SH0ES host with a directly measured extinction law: R<sub>V</sub>&nbsp;=&nbsp;3.6<sup>+1.0</sup><sub>&minus;0.6</sub>, Milky-Way-like rather than the R<sub>V</sub>&nbsp;&asymp;&nbsp;2 typical of SN Ia hosts (Murakami et al. 2025). SN&nbsp;2007af is also reddened and has a light echo (Drozdov et al. 2015). A mis-standardization of its dust by SALT2 was therefore a natural first guess. However, a dust error would be strongly chromatic, several times smaller in the near-infrared than in B, and the near-infrared data show nearly the same offset. What remains is either an achromatic, intrinsically under-luminous SN or a NGC&nbsp;5584 distance about 0.2&ndash;0.3&nbsp;mag longer than the Cepheids give. Better JWST TRGB/JAGB depth in NGC&nbsp;5584 would separate the two.</div>
 
 <p><b>Adversarial deletion and its null distribution.</b> Removing hosts greedily, at each step the one that lowers H<sub>0</sub> most:</p>
 <ul>
@@ -140,6 +140,8 @@ With all data-driven corrections found here applied together, H<sub>0</sub>&nbsp
 <figcaption><b>Figure 3.</b> H<sub>0</sub> after removing k SN hosts, each chosen to lower H<sub>0</sub> most (blue), compared with the same adversarial search on 60 mock ladders drawn from the R22 model (band: central 95%).</figcaption></figure>
 
 <p><b>Host variance component.</b> We added a common N(0,&nbsp;s<sup>2</sup>) offset to the SN rows of each host (a Cepheid&ndash;SN mismatch of whatever origin) and fitted s by REML, using the Woodbury identity. The result is s&nbsp;=&nbsp;0.075&nbsp;mag with &Delta;lnL&nbsp;=&nbsp;1.76 relative to s&nbsp;=&nbsp;0 (mock p&nbsp;=&nbsp;0.055). Including it changes H<sub>0</sub> by only &minus;0.06 but raises its error from 1.01 to 1.11.</p>
+
+<p><b>A robust ladder.</b> Instead of removing any host by hand, we let each host's SN offset follow a Student-t distribution of scale s and degrees of freedom &nu;, fitted by EM as a Gaussian scale mixture (<code>code/host_robust.py</code>). For every setting tried (s&nbsp;=&nbsp;0.05&ndash;0.10&nbsp;mag, &nu;&nbsp;=&nbsp;1&ndash;8), NGC&nbsp;5584 receives the lowest weight (w&nbsp;=&nbsp;0.06&ndash;0.71; the next-lowest host has w&nbsp;&ge;&nbsp;0.31). H<sub>0</sub> falls to 72.67&ndash;72.97, a change of &minus;0.07 to &minus;0.37. Hard removal of the 2007af offset (&minus;0.61) is therefore the extreme end of the plausible robust corrections, and the tension budget below treats it as such.</p>
 
 <h2>5. An inverse ladder with no dark-energy model</h2>
 <p>We fitted DESI DR2 BAO (D<sub>M</sub>/r<sub>d</sub>, D<sub>H</sub>/r<sub>d</sub>, D<sub>V</sub>/r<sub>d</sub>) and Pantheon+ (z&nbsp;&gt;&nbsp;0.023, calibrators excluded, full STAT+SYS covariance) jointly. H(z) is piecewise linear on 11 nodes between z&nbsp;=&nbsp;0 and 2.4, with flat geometry and distance duality assumed. The data constrain only the combination M<sub>B</sub>&nbsp;+&nbsp;5&nbsp;log<sub>10</sub>(r<sub>d</sub>/147.09&nbsp;Mpc).</p>
@@ -166,7 +168,7 @@ With all data-driven corrections found here applied together, H<sub>0</sub>&nbsp
   <li>3.6&sigma; with P-ACT-LB&nbsp;+&nbsp;DESI DR2;</li>
   <li>3.8&sigma; with the free-H(z) inverse ladder.</li>
 </ul>
-<p>The most permissive combination gives 71.79&nbsp;&plusmn;&nbsp;1.10, which is 3.0&ndash;3.6&sigma; from the early-universe references.</p>
+<p>The most permissive combination gives 71.79&nbsp;&plusmn;&nbsp;1.10, which is 3.0&ndash;3.6&sigma; from the early-universe references. Replacing the hard 2007af offset with the Student-t treatment would add 0.2&ndash;0.5 to each corrected H<sub>0</sub> and raise these tensions by roughly 0.2&ndash;0.5&sigma;.</p>
 
 <table>
 <caption><b>Table 2.</b> Tension budget. T is the tension in &sigma; with Planck 2018 (67.36&nbsp;&plusmn;&nbsp;0.54), SPT+ACT+Planck (67.19&nbsp;&plusmn;&nbsp;0.38), P-ACT-LB+DESI&nbsp;DR2 (68.43&nbsp;&plusmn;&nbsp;0.27) and our inverse ladder (67.56&nbsp;&plusmn;&nbsp;0.67). r<sub>d</sub> is the sound horizon the ladder requires.</caption>
@@ -192,7 +194,7 @@ With all data-driven corrections found here applied together, H<sub>0</sub>&nbsp
   <li>the volume-prior shift in H<sub>0</sub> is small once the offset is fixed externally.</li>
 </ul>
 <p>It opens a new, smaller question: why the faint field Cepheids prefer a negative offset that the clusters do not. Its full range of effect on H<sub>0</sub> is &minus;0.6 to +0.2.</p>
-<p><b>The one anomalous calibrator.</b> The influence audit shows that the SH0ES covariance describes the host-to-host scatter well, with one exception, SN&nbsp;2007af. Its removal is the single largest data-driven reduction of H<sub>0</sub> we found (&minus;0.6 to &minus;0.7). Because its Cepheid distance is confirmed four times, the natural explanation is supernova standardization, possibly dust. That points to the SN rung as the place where a host-by-host, dust-law-aware treatment matters most.</p>
+<p><b>The one anomalous calibrator.</b> The influence audit shows that the SH0ES covariance describes the host-to-host scatter well, with one exception, SN&nbsp;2007af. Its removal is the single largest data-driven reduction of H<sub>0</sub> we found (&minus;0.6 to &minus;0.7). The near-infrared test rules out the most natural explanation, dust. The remaining options are an intrinsically faint SN or a distance error, and both are testable with deeper JWST imaging of NGC&nbsp;5584. In either case a heavy-tailed treatment of host-level offsets would protect the ladder from one such object.</p>
 <p><b>Limits.</b> The analysis rests on several assumptions:</p>
 <ul>
   <li>the R22 linear system and covariance, which we could only partly vary;</li>
@@ -206,7 +208,7 @@ With all data-driven corrections found here applied together, H<sub>0</sub>&nbsp
   <li>Gaia DR4 confirms the EDR3 Cepheid parallax offset (DR4&nbsp;&minus;&nbsp;EDR3&nbsp;=&nbsp;&minus;11.9&nbsp;&plusmn;&nbsp;2.7&nbsp;&micro;as) and shows no residual bright-star bias in the cluster test (&minus;4.9&nbsp;&plusmn;&nbsp;3.4&nbsp;&micro;as).</li>
   <li>The DR4 MW anchor gives a three-anchor H<sub>0</sub> of 72.3&ndash;73.2 across 18 variants.</li>
   <li>The volume-prior effect falls to &minus;0.28&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;Mpc<sup>&minus;1</sup> with DR4 and a cluster-pinned offset. It does not resolve the tension.</li>
-  <li>The SH0ES ladder passes an exact, mock-calibrated influence audit except for NGC&nbsp;5584 / SN&nbsp;2007af (p&nbsp;=&nbsp;0.003 after look-elsewhere). This supernova is 0.34&nbsp;mag too faint for its four-times-confirmed Cepheid distance and raises H<sub>0</sub> by 0.68.</li>
+  <li>The SH0ES ladder passes an exact, mock-calibrated influence audit except for NGC&nbsp;5584 / SN&nbsp;2007af (p&nbsp;=&nbsp;0.003 after look-elsewhere). This supernova is 0.34&nbsp;mag too faint for its Cepheid distance, nearly equally in the optical and near-infrared, and raises H<sub>0</sub> by 0.68.</li>
   <li>A model-independent inverse ladder requires r<sub>d</sub>&nbsp;&asymp;&nbsp;136&ndash;139&nbsp;Mpc if the ladder is right.</li>
   <li>With every correction found here applied together, the tension stays at 3.6&ndash;4.6&sigma; with the CMB and 3.8&sigma; with the inverse ladder. The Hubble tension survives Gaia DR4.</li>
 </ol>
@@ -222,6 +224,7 @@ With all data-driven corrections found here applied together, H<sub>0</sub>&nbsp
 <p>DESI Collaboration 2025, arXiv:2503.14738 (DESI DR2 BAO).</p>
 <p>Drozdov, D., et al. 2015, arXiv:1410.8190 (light echo of SN 2007af).</p>
 <p>Freedman, W. L., et al. 2025, arXiv:2408.06153 (CCHP).</p>
+<p>Galbany, L., et al. 2023, arXiv:2209.02546 (near-infrared SN Ia H0).</p>
 <p>Hernández, J., Lindegren, L., Klioner, S., et al. 2026, arXiv:2612.03167 (Gaia DR4 astrometric solution).</p>
 <p>Högås, M., &amp; Mörtsell, E. 2026, arXiv:2601.22215.</p>
 <p>Jang, I. S., &amp; Lee, M. G. 2015, arXiv:1506.03089.</p>
