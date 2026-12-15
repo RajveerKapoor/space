@@ -469,3 +469,21 @@ Three-way consistency of O1, O2 and the ladder-free scale: χ² = 8.6 for 2 dof 
 - No cosmological model in C_FLRW can remove it, because every member has one H0.
 - Consequence for the goal: whatever the cause, it includes a measurement-level systematic (or underestimated errors) in at least one family of direct local measurements, at the 2.2–2.9σ level. New physics alone cannot be the whole answer.
 - This is a (c)-type narrowing of the solution space, but at under 3σ it is not decisive.
+
+### U2 corollary: a CMB-free sound horizon and SN Ia luminosity (2026-12-15 ~22:20)
+
+The inverse ladder fixes the product H0·r_d and fixes M_B − 5 log10 H0 (rk-4 free H(z): H0 = 67.56 ± 0.66 at r_d = 147.09, M_B = −19.425, ρ = 0.77). So the ladder-free absolute scale converts, with no CMB and no assumption about early-universe physics, into:
+
+| Absolute scale | r_d (Mpc) | Hubble-flow M_B | vs Cepheid M_cal (−19.253 ± 0.029) |
+|---|---|---|---|
+| ladder-free, rulers + clocks (69.08 ± 1.14) | **143.9 ± 2.8** | **−19.377 ± 0.038** | 2.6σ |
+| ladder-free + SN II (69.97 ± 1.06) | 142.0 ± 2.6 | −19.349 ± 0.036 | 2.1σ |
+| distance network O1+O2 (73.18 ± 0.82) | 135.8 ± 2.0 | −19.252 ± 0.028 | 0.0σ |
+
+**How the measured r_d compares:**
+- **ΛCDM** (rk-5 fit, 147.55): 1.3σ.
+- **EDE no-ladder best fit** (best_ede_L0_A1_r2.json: f = 0.057, H0 = 69.71, r_d = 144.40, t0 = 13.49 Gyr): 0.2σ in r_d and 0.6σ in H0.
+
+**Coincidence check.** Fitting CMB + BAO + SNe without the ladder, mild EDE lands where the ladder-free absolute data independently put H0 and r_d. ΛCDM lands within 1.3σ.
+
+**Two-cause world.** On this evidence the cheapest world is still two-cause: no or mild early physics (H0 ≈ 68–70), plus a distance-network offset of 0.10–0.13 mag. This is an inference from about 3σ evidence, not an identification.
