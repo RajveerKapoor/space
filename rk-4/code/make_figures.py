@@ -38,7 +38,7 @@ def fig_influence():
     for i, r in h.iterrows():
         c = ORANGE if r.host == "N5584" else BLUE
         ax.plot(i, r.z, "o", ms=6, color=c, mec="white", mew=1)
-    ax.annotate("NGC 5584 (SN 2007af)\n" r"$\Delta H_0=-0.68\pm0.17$, p=0.003", (0, h.z[0]), (2.0, -4.25), fontsize=8, color=INK,
+    ax.annotate("NGC 5584 (SN 2007af)\n" r"$\Delta H_0=-0.68\pm0.17$, p=0.0019 (one-sided, 37 hosts)", (0, h.z[0]), (2.0, -4.25), fontsize=8, color=INK,
                 arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
     ax.set_xticks(range(37)); ax.set_xticklabels(h.host, rotation=90, fontsize=6.5)
     ax.set_ylabel("influence z of deleting host"); ax.set_ylim(-4.6, 3.2)
@@ -67,29 +67,45 @@ def fig_greedy():
 
 
 def fig_budget():
+    """Tension budget: 11 anchor/prior rows x 3 treatments of SN 2007af (results/tension_budget.csv)."""
     t = pd.read_csv(R + "tension_budget.csv")
-    lab = {"EDR3 (R22)": "EDR3 anchor (R22)", "DR4 field, zp pinned by cluster test": "DR4 anchor, zp from cluster test",
-           "DR4 field, zp free (self-calibrated)": "DR4 anchor, zp self-calibrated", "DR4 cluster Cepheids, zp 0": "DR4 cluster Cepheids"}
-    rows = []
-    for _, r in t.iterrows():
-        s = lab[r.anchor] + ("" if not r.N5584_SN_offset_free else " + 2007af offset free") + (" + host scatter" if r.s_host > 0 else "")
-        rows.append((s, r.H0, r.eH0, "ladder"))
-    ext = [("SH0ES R22 (published)", 73.04, 1.04, "ext"), ("Local Distance Network 2025", 73.50, 0.81, "ext"),
-           ("CCHP TRGB 2024/25", 70.39, np.sqrt(1.22**2 + 1.33**2 + 0.70**2), "ext"), ("TDCOSMO 2026", 71.1, 2.35, "ext"),
-           ("Inverse ladder, free H(z) (this work)", 67.56, 0.67, "inv"), ("Planck 2018", 67.36, 0.54, "cmb"),
-           ("SPT+ACT+Planck 2025", 67.19, 0.38, "cmb"), ("P-ACT-LB + DESI DR2 2025", 68.43, 0.27, "cmb")]
-    allr = rows + ext
-    fig, ax = plt.subplots(figsize=(7.2, 5.6))
-    y = np.arange(len(allr))[::-1]
-    for yi, (s, h, e, kind) in zip(y, allr):
-        col = {"ladder": BLUE, "ext": GRAY, "inv": AQUA, "cmb": ORANGE}[kind]
-        ax.errorbar(h, yi, xerr=e, fmt="o", ms=5, color=col, ecolor=col, elinewidth=1.5)
-    ax.axvspan(67.36 - 0.54, 67.36 + 0.54, color="#fdeee6", zorder=0)
-    ax.set_yticks(y); ax.set_yticklabels([r[0] for r in allr], fontsize=7.5); ax.grid(axis="y", visible=False)
-    ax.axhline(y[len(rows) - 1] - 0.5, color="#dddddd", lw=1)
-    ax.set_xlabel("H0 (km/s/Mpc)")
-    fig.suptitle("Tension budget, December 2026 (blue: SH0ES-ladder variants refit here)", x=0.01, ha="left", fontsize=9.5, color=INK)
-    fig.tight_layout(); fig.savefig(F + "fig4_tension_budget.png"); plt.close(fig)
+    short = {"EDR3 (R22)": "EDR3 (R22 anchor)", "DR4 field, zp free": "DR4 field, zp self-calibrated",
+             "DR4 field + cluster-test zp prior (combined)": "DR4 field + cluster zp prior",
+             "DR4 field, zp fixed at cluster value": "DR4 field, zp fixed = cluster",
+             "DR4 field, zp fixed 0": "DR4 field, zp fixed = 0", "DR4 cluster Cepheids": "DR4 cluster Cepheids"}
+    groups = list(dict.fromkeys(zip(t.anchor, t.volume_prior)))[::-1]
+    treat = [("as is", BLUE, "SN 2007af as is (REML host scatter)"), ("Student-t", ORANGE, "Student-t host offsets"),
+             ("freed", AQUA, "SN 2007af offset freed")]
+    off = {"as is": 0.22, "Student-t": 0.0, "freed": -0.22}
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.4, 5.2), sharey=True, gridspec_kw=dict(width_ratios=[1.25, 1]))
+    for lo, hi, name in [(67.36 - 0.54, 67.36 + 0.54, "Planck"), (68.43 - 0.27, 68.43 + 0.27, "P-ACT-LB+DESI")]:
+        a.axvspan(lo, hi, color="#f0f0f0", zorder=0)
+        a.text((lo + hi) / 2, (len(groups) - 1) / 2, name, ha="center", va="center", rotation=90, fontsize=7, color=INK2)
+    b.axvspan(0, 3, color="#f6f6f6", zorder=0); b.axvline(3, color=INK2, lw=1, ls=(0, (3, 3)))
+    b.text(2.95, len(groups) - 0.35, "3σ", ha="right", va="bottom", fontsize=7, color=INK2)
+    for gi, (anc, vol) in enumerate(groups):
+        for key, col, _ in treat:
+            r = t[(t.anchor == anc) & (t.volume_prior == vol) & (t.SN2007af == key)]
+            if r.empty:
+                continue
+            r = r.iloc[0]; y = gi + off[key]
+            a.errorbar(r.H0, y, xerr=r.eH0, fmt="o", ms=4.5, color=col, ecolor=col, elinewidth=1.2, mec="white", mew=0.8)
+            b.plot(r["T_P-ACT-LB+DESI DR2"], y, "o", ms=5, color=col, mec="white", mew=0.8)
+            b.plot(r.T_inverse_MB, y, "o", ms=5, mfc="white", mec=col, mew=1.3)
+        if gi:
+            a.axhline(gi - 0.5, color="#eeeeee", lw=0.8); b.axhline(gi - 0.5, color="#eeeeee", lw=0.8)
+    a.set_yticks(range(len(groups)))
+    a.set_yticklabels([short[g] + ("\n+ volume prior (toy)" if v else "") for g, v in groups], fontsize=7)
+    a.grid(axis="y", visible=False); b.grid(axis="y", visible=False)
+    a.set_xlabel("H0 (km/s/Mpc)"); a.set_xlim(66.5, 75.2)
+    b.set_xlabel("tension (σ)"); b.set_xlim(2.0, 5.8)
+    h = [plt.Line2D([], [], marker="o", ls="", color=c, label=l) for _, c, l in treat]
+    h += [plt.Line2D([], [], marker="o", ls="", color=INK2, label="vs P-ACT-LB+DESI DR2 (H0)"),
+          plt.Line2D([], [], marker="o", ls="", mfc="white", mec=INK2, label="vs inverse ladder (M_B)")]
+    fig.legend(handles=h, loc="lower center", ncol=3, frameon=False, fontsize=7, bbox_to_anchor=(0.55, 0.0))
+    fig.suptitle("Tension budget after review: 33 analysis choices; lowest is 2.7σ, against P-ACT-LB+DESI DR2 only",
+                 x=0.01, ha="left", fontsize=9.5, color=INK)
+    fig.tight_layout(rect=(0, 0.07, 1, 1)); fig.savefig(F + "fig4_tension_budget.png"); plt.close(fig)
 
 
 def fig_clusters():
@@ -99,4 +115,4 @@ def fig_clusters():
 
 
 if __name__ == "__main__":
-    fig_anchor(); fig_influence(); fig_greedy(); fig_budget(); fig_clusters()
+    fig_anchor(); fig_influence(); fig_greedy(); fig_budget()

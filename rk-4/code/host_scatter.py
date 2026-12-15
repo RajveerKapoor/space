@@ -96,7 +96,7 @@ if __name__ == "__main__":
     for s in [0, 0.03, 0.05, 0.07, 0.1, s_hat]:
         q, Hi, ll, chi2 = gls_V(y, s ** 2)
         H = 10 ** (q[I46] / 5); e = H * np.log(10) / 5 * np.sqrt(Hi[I46, I46])
-        rows.append(dict(s=s, H0=H, eH0=e, MB=q[41], chi2=chi2, tension_planck=(H - 67.4) / np.hypot(e, 0.5)))
+        rows.append(dict(s=s, H0=H, eH0=e, bW_offset=q[41], chi2=chi2, tension_planck=(H - 67.4) / np.hypot(e, 0.5)))
         print("s=%.3f  H0=%.3f +- %.3f  chi2=%.1f  tension=%.2f" % (s, H, e, chi2, rows[-1]["tension_planck"]))
     pd.DataFrame(rows).to_csv("/home/user/space/rk-4/results/host_scatter_fits.csv", index=False)
     prof.to_csv("/home/user/space/rk-4/results/host_scatter_profile.csv", index=False)

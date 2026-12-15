@@ -3,7 +3,7 @@
 Model:  M_i = M1 + b (logP_i - 1) + Z [Fe/H]_i
         pi_phot,i = 10^(-0.2 (mHW_i - M_i - 10))   [mas]
         chi2 = sum (pi_obs,i - pi_phot,i + zp)^2 / s_i^2  (+ (zp/zp_prior)^2)
-        s_i^2 = (k sigma_pi,i)^2 + (0.4 ln10 pi_phot,i)^2 (sigma_mHW,i^2 + sig_int^2)
+        s_i^2 = (k sigma_pi,i)^2 + (0.2 ln10 pi_phot,i)^2 (sigma_mHW,i^2 + sig_int^2)
 zp is a residual parallax offset (mas) after the catalogue's own offset correction; zp<0 means the
 corrected parallaxes are too large.  Errors from the inverse Hessian at the minimum (s_i iterated).
 """

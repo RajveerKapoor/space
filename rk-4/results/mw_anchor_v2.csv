@@ -1,0 +1,6 @@
+anchor,dM,sigma,mode
+"DR4 field, zp free",-0.041215761383528005,0.026450357729405804,zp free
+DR4 field + cluster-test zp prior (combined),0.007164185473160778,0.05945204573962502,zp prior
+"DR4 field, zp fixed at cluster value",0.03859245611675721,0.020096188730109196,zp fixed +4.9
+"DR4 field, zp fixed 0",0.017836040387778418,0.013620558634745582,zp fixed 0
+DR4 cluster Cepheids,0.019950301096511858,0.021710250689320268,cluster

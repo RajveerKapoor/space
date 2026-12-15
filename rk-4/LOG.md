@@ -69,6 +69,7 @@ null results. All work was done on 2026-12-15 (UTC). H0 is in km/s/Mpc throughou
 
 - **DR4 (debiased) − EDR3 (L21-corrected): −11.9 ± 2.7 µas** (61 stars). This independently confirms the
   offset R21 fitted to EDR3 (−14 ± 6). A linear term in parallax is 1.7σ.
+  **[Revised, §10]** Not independent: it is the difference of two bias models on overlapping data, and the scaled error is ±3.1.
 - DR4 field fits (61 stars) span M1 from −5.967 to −5.907, depending on how the offset is handled:
 
   | Offset treatment | M1 | zp (µas) | χ²/dof |
@@ -80,7 +81,8 @@ null results. All work was done on 2026-12-15 (UTC). H0 is in km/s/Mpc throughou
   χ²/dof = 1.6 means the DR4 errors for bright Cepheids are underestimated even after scaling by 1.1.
   Scaling by 1.3 or raising σ_int to 0.08 changes M1 by less than 0.002.
 - Residuals at zp = 0: the 16 faint stars (G 9–12) sit +10.7 ± 2.9 µas above the PL prediction. EDR3 shows
-  the same pattern (+6.0 ± 4.6), so it is a property of this sample, not of DR4. These faint stars are
+  the same pattern (+6.0 ± 4.6), so it is a property of this sample, not of DR4. **[Revised, §10]** The EDR3 value is
+  +13.6 ± 4.6; +6.0 was not reproducible. These faint stars are
   what pull the self-calibrated zp negative.
 - **Cluster test (R22b method, own DR4 membership).** 17 clusters. Membership: cone of radius
   min(size, 30′), G 10–18, RUWE < 1.4, 5- or 6-parameter solutions, a proper-motion cut and a 3σ parallax
@@ -93,7 +95,7 @@ null results. All work was done on 2026-12-15 (UTC). H0 is in km/s/Mpc throughou
 
   So the DR4 bias model leaves no significant bright-star offset for Cepheids. The field self-calibrated zp
   (−11.5 ± 4.2) disagrees with the cluster test at about 3σ. The pull comes from the PL model and the
-  sample, not from Gaia.
+  sample, not from Gaia. **[Revised, §10]** 2.6σ once the field error is scaled by its χ²/dof.
 - **Cluster-Cepheid calibration.**
 
   | Data | Offset | M1 | χ²/dof |
@@ -105,7 +107,7 @@ null results. All work was done on 2026-12-15 (UTC). H0 is in km/s/Mpc throughou
 - Every DR4 variant is in `results/mw_anchor_dr4_variants.csv` and figure 1. The anchor shift relative to
   the EDR3 calibration is −0.052 to +0.012 mag, apart from deliberately extreme subsets (G ≥ 9 only, at
   +0.106). The three-anchor H0 therefore lies between 72.28 and 73.23. **DR4 neither removes nor
-  strengthens the tension.**
+  strengthens the tension.** **[Revised, §10]** With a truly fixed cluster zp and the R22 b, Z the range is 72.4–73.6.
 
 ## 5. The distance-prior dispute
 
@@ -117,11 +119,13 @@ null results. All work was done on 2026-12-15 (UTC). H0 is in km/s/Mpc throughou
   |---|---|---|
   | zp = 0 | −0.012 | −0.004 |
   | zp free | −0.071 (zp runs to −31 µas) | −0.040 |
-  | zp pinned by the cluster test | −0.052 | **−0.019 (−0.28 in H0)** |
+  | zp prior from the cluster test (zp still floats) | −0.052 | **−0.019 (−0.28 in H0)** |
+  | zp fixed at the cluster value | — | −0.004 |
 
 - **Conclusion.** Most of the Högås & Mörtsell shift is a degeneracy between the prior and a free zp, and
   it grows with the noise volume. With DR4 precision and the offset fixed externally, it is 2.8 times
-  smaller and cannot move H0 by more than about 0.3. This supports the direction of Stiskalek, Riess et al.
+  smaller and cannot move H0 by more than about 0.3. **[Revised, §10]** The 2.8× comparison was not like-for-like and is
+  dropped. With zp truly fixed the shift is −0.004. This is a toy model with no selection function. This supports the direction of Stiskalek, Riess et al.
   (who model selection explicitly) using a different argument: data precision plus an external zp.
 
 ## 6. Robustness of the ladder: exact deletion, influence, mocks
@@ -136,7 +140,7 @@ null results. All work was done on 2026-12-15 (UTC). H0 is in km/s/Mpc throughou
   | Unit removed | Tension < 3σ after | < 2σ after | H0 reaches 67.4 after |
   |---|---|---|---|
   | Hosts (Cepheids + SNe of a galaxy) | 7 of 37 | 12 | 27 |
-  | Calibrator SN light curves | — | — | 60 of 77 |
+  | Calibrator SN light curves | — | — | 61 of 77 (corrected from 60) |
   | Hubble-flow SNe | — | — | not reached: 150 of 277 still leave 1.5σ |
 
 - **Host names.** The R22 parameter order is not published with the matrices. Indices were mapped to
@@ -152,11 +156,12 @@ null results. All work was done on 2026-12-15 (UTC). H0 is in km/s/Mpc throughou
   Var(d) = Var(no host) − Var(all). **NGC 5584 (SN 2007af): ΔH0 = −0.678 ± 0.174, z = −3.89.** No other
   host has |z| > 2.5. In 400 mocks, the most negative z among 37 hosts is ≤ −3.89 in p = 0.003, so the
   look-elsewhere effect is included. The other 36 hosts are consistent with C: Σz² = 43.0, mock p = 0.21.
+  **[Revised, §10]** 43.0 is the sum over all 37 hosts. The other 36 give 27.9 (p = 0.83). The exact p is 0.0019, one-sided.
 - **Mean-shift test.** Add one free offset to the SN rows of a host: for NGC 5584, μ_SN − μ_Ceph =
-  +0.337 ± 0.093 mag (3.6σ). SN 2007af is the faintest of the 43 calibrator SNe after standardization
+  +0.337 ± 0.093 mag (3.6σ). SN 2007af is the faintest of the 42 calibrator SNe after standardization
   (M_B = −18.97; median −19.28).
 - **Is it the Cepheids or the SN?** NGC 5584's Cepheid distance has been checked independently several times:
-  - JWST Cepheids, JWST − HST = 0.02 ± 0.03 (2307.15806);
+  - JWST Cepheids, JWST − HST = 0.02 ± 0.03 (2307.15806). This checks the photometry and is not an independent distance;
   - JWST TRGB (2401.04776, 2408.00065);
   - an independent HST reanalysis, 31.810 ± 0.047 vs SH0ES 31.786 (2102.12489);
   - HST TRGB, 31.76 ± 0.04 ± 0.12 (1506.03089).
@@ -176,12 +181,14 @@ null results. All work was done on 2026-12-15 (UTC). H0 is in km/s/Mpc throughou
 
   Host dust can account for only about 0.1 mag in J and H. The anomaly is almost achromatic, so a dust-law error
   (which is strongly chromatic) is ruled out as the main cause. The hypothesis is withdrawn.
+  **[Revised, §10]** "Ruled out" was too strong. The distance-free colour test disfavours dust alone at only 1.5–1.9σ.
+  Dust is not established and not excluded.
 - **Distance revisited.** The JWST TRGB analysis of NGC 5584 (Li+24, 2408.00065, Table 3) has two Sobel peaks of
   nearly equal height:
   - the brighter gives μ = 31.80 ± 0.11;
   - with smoothing 0.10 the result is 31.95 ± 0.08 (Anand+24 also report the secondary edge).
 
-  The SN asks for μ ≈ 32.09 ± 0.09. Against this, JWST Cepheids give 31.813 ± 0.020 and an independent HST
+  The SN asks for μ ≈ 32.11 ± 0.09 (32.09 in the first version was an arithmetic slip). Against this, JWST Cepheids give 31.813 ± 0.020 and an independent HST
   reanalysis gives 31.81 ± 0.05. Two explanations remain: a distance error of about 0.2–0.3 mag (disfavoured by the
   Cepheids, not excluded by the TRGB) or an intrinsically under-luminous SN. All values are in
   `results/n5584_distances.csv`.
@@ -203,6 +210,8 @@ null results. All work was done on 2026-12-15 (UTC). H0 is in km/s/Mpc throughou
   68.73 ± 0.46. Raising zmin to 0.05 gives 67.25 ± 1.09.
 - SH0ES M_B on the Pantheon+ system: y_SH0ES − m_b_corr = +0.007 (median over 77 light curves), so
   M_B = −19.260 ± 0.029. **ΔM_B = 0.165 ± 0.033 (5.0σ). If SH0ES is right, r_d must be 136.3 ± 2.1 Mpc.**
+  **[Revised, §10]** With the GLS-weighted offset (0.0036): ΔM_B = 0.169 ± 0.033 (5.1σ; 5.0σ with the SN cross-covariance),
+  r_d = 136.1 ± 2.0. H0 depends on node placement (67.8–70.4), but M_B does not (−19.4236 to −19.4263).
 
 ## 8. Tension budget
 
@@ -219,6 +228,8 @@ null results. All work was done on 2026-12-15 (UTC). H0 is in km/s/Mpc throughou
   The required r_d is 137.5 ± 2.2 Mpc.
 - Most permissive combination: 71.80 ± 1.10, between 3.0σ and 3.6σ. **None of the data-driven corrections
   found here, alone or together, takes the tension below 3σ.**
+- **[Revised, §10]** **This section is superseded.** The last sentence was refuted by the review: the table above already had
+  2.98σ. The rebuilt budget is in §10.
 
 ## 9. Adversarial review
 
@@ -226,4 +237,79 @@ See `review/ADVERSARIAL_REVIEW.md`. Fixes made in response are listed in §10.
 
 ## 10. Changes after review
 
-(filled in below once the review is done)
+An independent adversarial review re-ran the code (`review/ADVERSARIAL_REVIEW.md`). Verdicts: C1, C4, C5, C6, C8 and
+C9 confirmed with caveats; C2, C3 and C7 weakened; **C10 refuted as worded**. Every requested fix was made, as follows.
+One point in the review is itself wrong, noted under C9.
+
+- **C10, the tension budget (refuted).** "No combination below 3σ" is withdrawn. `code/tension_budget.py` was rewritten:
+  - 6 MW anchors (below) × volume prior off/on (shift from `prior_test.py`) × SN 2007af {as is, Student-t host
+    offsets (s = 0.075, ν = 4), offset freed} = 33 combinations;
+  - the host scatter s is re-estimated by REML for every combination: 0.075 with 2007af as is, 0.030 with it freed.
+    This removes the double counting the review found;
+  - the inverse ladder is compared in M_B (node-independent), with an extra 0.0015 mag node systematic.
+
+  Results (`results/tension_budget.csv`, figure 4):
+  - H0 = 71.33–73.61;
+  - minimum tension: Planck 2018 3.43σ, SPT+ACT+Planck 3.79σ, inverse ladder (M_B) 3.45σ, P-ACT-LB+DESI DR2 **2.74σ**;
+  - 3 of 33 combinations fall below 3σ. All are against P-ACT-LB+DESI DR2 and all stack the self-calibrated DR4 zp with
+    the toy volume prior (2.99 as is, 2.89 Student-t, 2.74 freed);
+  - no single correction goes below 3σ (lowest: 3.35σ, the volume prior on EDR3);
+  - preferred specification (DR4 field + cluster zp prior with the disagreement inflated, Student-t, no volume
+    prior): **H0 = 73.05 ± 1.20; 4.3σ (Planck), 4.7σ (SPT+ACT+Planck), 3.8σ (P-ACT-LB+DESI DR2), 4.4σ (inverse ladder, M_B).**
+- **C4, the anchor (relabelled, extended).** `code/anchor_v2.py` uses the R22 b and Z (which define the R22 MW row) and
+  scales the DR4 errors by √(χ²/dof). The "zp pinned by cluster test" variant was a prior that lets zp float. It is
+  renamed "combined" and gets a PDG scale factor for the 2.6σ field-versus-cluster disagreement. A truly fixed-zp
+  variant was added. ΔM:
+
+  | Variant | ΔM |
+  |---|---|
+  | zp free | −0.041 ± 0.026 |
+  | combined | +0.007 ± 0.059 |
+  | zp fixed at cluster value | +0.039 ± 0.020 |
+  | zp fixed 0 | +0.018 ± 0.014 |
+  | cluster Cepheids | +0.020 ± 0.022 |
+
+  H0 with each anchor (2007af as is) ranges from 72.42 to 73.61.
+- **C7, NIR (downgraded).** `code/nir_check.py` was rewritten:
+  - the docstring was false (no MW or K corrections were applied); they now are;
+  - 2013dy is excluded (its table row is inconsistent by −0.89 mag in J and −1.37 mag in H);
+  - the CCM ratios are A_J/A_V = 0.282/0.299 and A_H/A_V = 0.190/0.194 for R_V = 3.1/3.6;
+  - the test is now the distance-free colour deviation, which removes the shared μ_Ceph error.
+
+  Result: B−J = +0.00 ± 0.13 and B−H = +0.08 ± 0.12, against dust predictions of +0.24 and +0.27. Dust alone is
+  disfavoured at 1.5–1.9σ, not excluded. Caveat: B is standardized, NIR is not.
+- **C6, host influence (statistics corrected).**
+  - Exact p = 0.0019 (one-sided, chosen post hoc) or 0.0038 (two-sided); global significance about 2.9σ or less.
+  - Σz² = 43.0 is over all 37 hosts; the other 36 give 27.9 (p = 0.83).
+  - z = −3.0 to −3.9 under SN error-model variations.
+  - JWST Cepheids relabelled as a photometry check.
+  - The TRGB variant 31.95 would reduce the anomaly to about 1.3σ.
+  - The SN-implied μ is 32.11, not 32.09 (`results/n5584_distances.csv`).
+- **C2.** "Independent confirmation" removed; the result depends on the −59 µas DR4 tentative bias; the error is ±3.1;
+  61 of 74 stars.
+- **C3.**
+  - 2.6σ, not 3σ.
+  - Cluster-subset range −3.2 to −7.8 µas; V340 Nor is a 3.7σ outlier, without which −3.5 ± 2.8.
+  - Cluster Cepheids at G > 9 show no faint excess (−4.1 ± 3.9), so the faint-field residual may not be a Gaia effect.
+  - The EDR3 faint residual is +13.6 ± 4.6 (recomputed; the first version's +6.0 was not reproducible).
+- **C5.**
+  - `python code/prior_test.py` now writes every row: the pinned-zp test, plus a new truly fixed-zp test, −0.004.
+  - "Pinned" rows are relabelled "zp prior".
+  - The 2.8× shrinkage claim is dropped.
+  - The reviewer's 0.011–0.016 mag method dependence and the absence of a selection function are stated.
+- **C9.**
+  - "Model-independent" becomes "flat, r_d-calibrated, agnostic about late-time H(z)".
+  - The GLS-weighted SH0ES−Pantheon+ offset is 0.0036 (I recomputed it: Σw = 1.000 over the 77 light curves).
+  - **The review applied this offset with the wrong sign.** M_B(R22) − 0.0036 = −19.2565 lies further from −19.425
+    than −19.260 does, so ΔM_B = 0.169 ± 0.033 (5.1σ; 5.0σ with the cross-covariance), not 0.1615.
+  - H0 node dependence (67.8–70.4) is reported; M_B is node-robust.
+- **C1, C8, minor.**
+  - C1 states the 10 µas zp prior and the 61-star reference.
+  - C8: 61 of 77 light curves to reach 67.4, not 60.
+  - `host_scatter.py` column relabelled bW_offset (it is q[41], not M_B).
+  - `mwcal.py` docstring corrected (0.2 ln10).
+  - `make_figures.py` figure 4 rebuilt for the new budget.
+- **Not done.**
+  - Standardized NIR magnitudes (stretch-corrected J/H) were not available in the table used.
+  - A selection-function model for the prior test was not built.
+  - The DR4 column semantics could not be checked against documentation.

@@ -30,18 +30,27 @@
 <body>
 
 <h1>The Hubble tension after Gaia DR4: a recalibrated Milky Way anchor, one anomalous calibrator, and a robustness audit of the SH0ES distance ladder</h1>
-<div class="auth">RK-4 (Project AION). Independent analysis of public data, 15 December 2026. Code and data: <code>rk-4/</code> in this repository.</div>
+<div class="auth">RK-4 (Project AION). Independent analysis of public data, 15 December 2026; revised the same day after an independent adversarial review. Code and data: <code>rk-4/</code> in this repository.</div>
 
 <div class="abstract"><b>Abstract.</b>
-We use the Gaia DR4 astrometry released on 2 December 2026 to recalibrate the Milky Way (MW) Cepheid anchor of the SH0ES distance ladder. We then audit the SH0ES ladder's robustness to data deletion and build a December 2026 tension budget.
-(i) For 61 MW Cepheids, the debiased DR4 parallaxes are smaller than the Lindegren-corrected EDR3 parallaxes by 11.9&nbsp;&plusmn;&nbsp;2.7&nbsp;&micro;as. This independently confirms the &minus;14&nbsp;&plusmn;&nbsp;6&nbsp;&micro;as offset that Riess et al. (2021) fitted to EDR3.
-(ii) An open-cluster test with our own DR4 membership finds a Cepheid&minus;cluster difference of &minus;4.9&nbsp;&plusmn;&nbsp;3.4&nbsp;&micro;as, so DR4 leaves no significant bright-star bias for Cepheids. The field sample's self-calibrated offset is in 3&sigma; tension with this test, and the difference is driven by fainter field Cepheids.
-(iii) Across 18 DR4 analysis variants, the MW zero-point moves by &minus;0.05 to +0.01&nbsp;mag relative to the EDR3 calibration, so the three-anchor H<sub>0</sub> lies between 72.3 and 73.2&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;Mpc<sup>&minus;1</sup>.
-(iv) The H<sub>0</sub> shift attributed to a volume-weighted distance prior (Högås &amp; Mörtsell 2026) is mostly a degeneracy between that prior and a free parallax offset. With DR4 precision and the offset fixed by clusters, it falls to &minus;0.019&nbsp;mag (&minus;0.28&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;Mpc<sup>&minus;1</sup>).
-(v) Exact leave-one-host-out influence diagnostics, calibrated with 400 mock ladders drawn from the SH0ES covariance, show that the ladder is consistent with its stated errors with one exception. NGC&nbsp;5584 / SN&nbsp;2007af is a 3.9&sigma; influence outlier (look-elsewhere-corrected p&nbsp;=&nbsp;0.003); its supernova is 0.34&nbsp;&plusmn;&nbsp;0.09&nbsp;mag fainter than its Cepheid distance predicts, and it alone raises H<sub>0</sub> by 0.68&nbsp;&plusmn;&nbsp;0.17. The anomaly is almost achromatic (B, J and H offsets of +0.32, +0.31 and +0.23&nbsp;mag), so it is not a dust-standardization error.
-(vi) An inverse distance ladder with a free-form expansion history (DESI DR2 BAO + Pantheon+) gives H<sub>0</sub>&nbsp;=&nbsp;67.56&nbsp;&plusmn;&nbsp;0.67 for the Planck sound horizon. If the SH0ES calibration is right, the sound horizon would have to be r<sub>d</sub>&nbsp;=&nbsp;136.3&nbsp;&plusmn;&nbsp;2.1&nbsp;Mpc.
-With all data-driven corrections found here applied together, H<sub>0</sub>&nbsp;=&nbsp;72.41&nbsp;&plusmn;&nbsp;1.08. The tension is then 3.6&ndash;4.6&sigma; against the early-universe determinations and 3.8&sigma; against the model-independent inverse ladder, and no combination of the corrections brings it below 3&sigma;. A 2&sigma; tension requires removing a third of the SN host galaxies adversarially.
+We use the Gaia DR4 astrometry released on 2 December 2026 to recalibrate the Milky Way (MW) Cepheid anchor of the SH0ES distance ladder. We then audit the ladder's robustness to data deletion and build a December 2026 tension budget.
+(i) For 61 of the 74 MW Cepheids, debiased DR4 parallaxes are smaller than the Lindegren-corrected EDR3 parallaxes by 11.9&nbsp;&plusmn;&nbsp;3.1&nbsp;&micro;as. This is consistent with the &minus;14&nbsp;&plusmn;&nbsp;6&nbsp;&micro;as EDR3 offset that Riess et al. (2021) fitted, but it is a difference between two bias models applied to overlapping data, not an independent confirmation.
+(ii) An open-cluster test with our own DR4 membership finds a Cepheid&minus;cluster difference of &minus;4.9&nbsp;&plusmn;&nbsp;3.4&nbsp;&micro;as. The field sample's self-calibrated offset disagrees with it at 2.6&sigma;, driven by faint field Cepheids. Cluster Cepheids of the same brightness show no such excess.
+(iii) Depending on how the DR4 offset is set, the MW zero-point moves by &minus;0.041 to +0.039&nbsp;mag relative to EDR3, and H<sub>0</sub> lies between 72.4 and 73.6&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;Mpc<sup>&minus;1</sup>. Only the self-calibrated offset lowers H<sub>0</sub>.
+(iv) In a toy model without a selection function, the shift attributed to a volume-weighted distance prior (Högås &amp; Mörtsell 2026) is mostly a degeneracy between the prior and a free parallax offset. It is &minus;0.071&nbsp;mag for EDR3 with the offset free, and &minus;0.004&nbsp;mag for DR4 with the offset fixed.
+(v) Exact leave-one-host-out influence diagnostics show that the ladder is consistent with its covariance except for one host. Deleting NGC&nbsp;5584 / SN&nbsp;2007af lowers H<sub>0</sub> by 0.68&nbsp;&plusmn;&nbsp;0.17 (z&nbsp;=&nbsp;&minus;3.9; exact look-elsewhere p&nbsp;=&nbsp;0.0019, one-sided). Its supernova is 0.34&nbsp;&plusmn;&nbsp;0.09&nbsp;mag fainter than its Cepheid distance predicts. A near-infrared colour test disfavours dust as the cause, but only at 1.5&ndash;1.9&sigma;.
+(vi) An inverse distance ladder (flat, calibrated by r<sub>d</sub>, free late-time H(z); DESI DR2 BAO + Pantheon+) gives M<sub>B</sub>&nbsp;=&nbsp;&minus;19.425&nbsp;&plusmn;&nbsp;0.015, 0.169&nbsp;&plusmn;&nbsp;0.033&nbsp;mag (5.1&sigma;) brighter than SH0ES. A SH0ES-calibrated universe would need r<sub>d</sub>&nbsp;=&nbsp;136.1&nbsp;&plusmn;&nbsp;2.0&nbsp;Mpc.
+(vii) Across 33 combinations of anchor, distance prior and treatment of SN&nbsp;2007af, H<sub>0</sub>&nbsp;=&nbsp;71.3&ndash;73.6. The preferred specification gives 73.05&nbsp;&plusmn;&nbsp;1.20: 3.8&ndash;4.7&sigma; from the CMB references and 4.4&sigma; from the inverse ladder in M<sub>B</sub>. The tension falls below 3&sigma; (to 2.7&ndash;3.0&sigma;) in 3 of 33 combinations, all against P-ACT-LB&nbsp;+&nbsp;DESI&nbsp;DR2 and all combining the disfavoured self-calibrated DR4 offset with the toy volume prior.
 </div>
+
+<div class="box"><b>Revision note.</b> The first version of this paper stated that no combination of corrections brings the tension below 3&sigma;. Its own table already contained a 2.98&sigma; entry, and an independent adversarial review (<code>review/ADVERSARIAL_REVIEW.md</code>) refuted the statement. The review also showed four further problems:
+<ul>
+  <li>the dust explanation for SN&nbsp;2007af had been called &ldquo;ruled out&rdquo; when it is only disfavoured at about 2&sigma;;</li>
+  <li>the DR4&ndash;EDR3 comparison had been called independent;</li>
+  <li>one anchor variant had been labelled &ldquo;pinned&rdquo; although its offset floated;</li>
+  <li>the host-scatter term double-counted SN&nbsp;2007af.</li>
+</ul>
+This version corrects all of these. The review's own value for the inverse-ladder offset has a sign error; Section&nbsp;5 gives the correction. <code>LOG.md</code> &sect;10 lists every change.</div>
 
 <h2>1. Introduction</h2>
 <p>The local distance ladder (SH0ES; Riess et al. 2022, R22) gives H<sub>0</sub>&nbsp;=&nbsp;73.04&nbsp;&plusmn;&nbsp;1.01, while the CMB in &Lambda;CDM gives 67.2&ndash;68.4 (Planck 2020; Louis et al. 2025; Camphuis et al. 2025). The difference has outlived many proposed systematics, and in 2026 the debate concentrated on three points:</p>
@@ -62,37 +71,41 @@ With all data-driven corrections found here applied together, H<sub>0</sub>&nbsp
   <li>Pantheon+ (Brout et al. 2022) with its STAT+SYS covariance.</li>
   <li>DESI DR2 BAO (DESI Collaboration 2025).</li>
 </ul>
-<p><b>Reproductions.</b> GLS on the R22 system gives H<sub>0</sub>&nbsp;=&nbsp;73.043&nbsp;&plusmn;&nbsp;1.007 (R22: 73.04&nbsp;&plusmn;&nbsp;1.01). Our implementation of the R21 parallax-space likelihood on EDR3 gives M<sub>1</sub>&nbsp;=&nbsp;&minus;5.919&nbsp;&plusmn;&nbsp;0.022 and zp&nbsp;=&nbsp;&minus;14.4&nbsp;&plusmn;&nbsp;5.0&nbsp;&micro;as (R21: &minus;5.915&nbsp;&plusmn;&nbsp;0.022 and &minus;14&nbsp;&plusmn;&nbsp;6). The fit uses b&nbsp;=&nbsp;&minus;3.26, Z&nbsp;=&nbsp;&minus;0.17, &sigma;<sub>int</sub>&nbsp;=&nbsp;0.06&nbsp;mag, errors inflated by 1.1 and a 10&nbsp;&micro;as prior on the offset.</p>
+<p><b>Reproductions.</b> GLS on the R22 system gives H<sub>0</sub>&nbsp;=&nbsp;73.043&nbsp;&plusmn;&nbsp;1.007 (R22: 73.04&nbsp;&plusmn;&nbsp;1.01). Our implementation of the R21 parallax-space likelihood on EDR3 gives M<sub>1</sub>&nbsp;=&nbsp;&minus;5.919&nbsp;&plusmn;&nbsp;0.022 and zp&nbsp;=&nbsp;&minus;14.4&nbsp;&plusmn;&nbsp;5.0&nbsp;&micro;as (R21: &minus;5.915&nbsp;&plusmn;&nbsp;0.022 and &minus;14&nbsp;&plusmn;&nbsp;6). The fit uses b&nbsp;=&nbsp;&minus;3.26, Z&nbsp;=&nbsp;&minus;0.17, &sigma;<sub>int</sub>&nbsp;=&nbsp;0.06&nbsp;mag, errors inflated by 1.1 and R21's 10&nbsp;&micro;as Gaussian prior on the offset. Without that prior the result is &minus;5.936&nbsp;&plusmn;&nbsp;0.024. The DR4 comparisons use the 61 stars with a DR4 five-parameter parallax: M<sub>1</sub>&nbsp;=&nbsp;&minus;5.916&nbsp;&plusmn;&nbsp;0.024 with the R21 slope and metallicity terms. With the R22 values that define the R22 MW row (b&nbsp;=&nbsp;&minus;3.299, Z&nbsp;=&nbsp;&minus;0.217) it is &minus;5.921.</p>
 <p><b>Cross-match and a lesson.</b> All 74 R21 Cepheids are matched in DR4 through the DR3 neighbourhood table, each match checked by separation (&lt;0.03&Prime;) and magnitude. One early run lost 19-digit source identifiers to floating-point rounding and queried neighbouring stars. This was caught, fixed and is documented; no result uses it.</p>
 
 <h2>3. The Milky Way anchor with Gaia DR4</h2>
-<p><b>DR4 versus EDR3.</b> For 61 Cepheids with reliable astrometry, the DR4 parallaxes (corrected with the DR4 <code>tentative_parallax_bias</code>) are smaller than the L21-corrected EDR3 values by 11.9&nbsp;&plusmn;&nbsp;2.7&nbsp;&micro;as. R21 had fitted an EDR3 offset of &minus;14&nbsp;&plusmn;&nbsp;6&nbsp;&micro;as for these stars. DR4 confirms it independently and at twice the precision.</p>
-<p><b>Cluster test.</b> We measured DR4 mean parallaxes of the 17 R22b host clusters from faint members (G&nbsp;=&nbsp;10&ndash;18, where the Gaia bias is calibrated). We then compared each with the DR4 parallax of its Cepheid. The weighted mean Cepheid&nbsp;&minus;&nbsp;cluster difference is &minus;4.9&nbsp;&plusmn;&nbsp;3.4&nbsp;&micro;as (&chi;<sup>2</sup>&nbsp;=&nbsp;30.5 for 16 dof). The same procedure on EDR3 gives +4.7&nbsp;&plusmn;&nbsp;8.7 (R22b: +8&nbsp;&plusmn;&nbsp;5). So the DR4 bias model leaves no significant bright-star offset for Cepheids.</p>
-<p>When the field sample calibrates its own offset, it prefers zp&nbsp;=&nbsp;&minus;11.5&nbsp;&plusmn;&nbsp;4.2&nbsp;&micro;as, which differs from the cluster result at about 3&sigma;. With zp fixed at 0, the residuals show that the pull comes from the 16 fainter field Cepheids (G&nbsp;=&nbsp;9&ndash;12), which sit +10.7&nbsp;&plusmn;&nbsp;2.9&nbsp;&micro;as above the PL prediction. EDR3 shows the same excess (+6.0&nbsp;&plusmn;&nbsp;4.6), so it belongs to the sample or the PL model, not to the DR4 astrometry. DR4 &chi;<sup>2</sup>/dof is 1.6 for the field fits, so the formal DR4 errors of bright variable stars are too small even after the conventional 10% inflation.</p>
+<p><b>DR4 versus EDR3.</b> For 61 of the 74 Cepheids, the DR4 parallaxes (corrected with the DR4 <code>tentative_parallax_bias</code>) are smaller than the L21-corrected EDR3 values by 11.9&nbsp;&plusmn;&nbsp;3.1&nbsp;&micro;as. The error is scaled by &radic;(&chi;<sup>2</sup>/dof)&nbsp;=&nbsp;&radic;(73.6/60). The other 13 stars are dropped. Nine are flagged. Four have only DR4 non-single-star solutions, so the cut selects on binarity.</p>
+<p>R21 fitted an EDR3 offset of &minus;14&nbsp;&plusmn;&nbsp;6&nbsp;&micro;as, and the two agree. But the agreement is not an independent confirmation. The DR4 tentative bias for these stars is about &minus;59&nbsp;&micro;as and the L21 correction about &minus;21&nbsp;&micro;as, so the comparison is between two bias models applied to overlapping data. If the DR4 field self-calibration (below) is right, the L21-corrected EDR3 parallaxes are too large by about 23&nbsp;&micro;as. If the cluster test is right, they are too large by about 7&nbsp;&micro;as.</p>
+<p><b>Cluster test.</b> We measured DR4 mean parallaxes of the 17 R22b host clusters from faint members (G&nbsp;=&nbsp;10&ndash;18, where the Gaia bias is calibrated). We then compared each with the DR4 parallax of its Cepheid. The weighted mean Cepheid&nbsp;&minus;&nbsp;cluster difference is &minus;4.9&nbsp;&plusmn;&nbsp;3.4&nbsp;&micro;as (&chi;<sup>2</sup>&nbsp;=&nbsp;30.5 for 16 dof; error scaled). It depends on the subset, from &minus;3.2 to &minus;7.8&nbsp;&micro;as. One outlier, V340&nbsp;Nor, sits at 3.7&sigma;, and without it the difference is &minus;3.5&nbsp;&plusmn;&nbsp;2.8. The same procedure on EDR3 gives +4.7&nbsp;&plusmn;&nbsp;8.7 (R22b: +8&nbsp;&plusmn;&nbsp;5).</p>
+<p>The cluster members carry almost the same DR4 tentative bias as the Cepheids. The test therefore checks only that the bias model treats bright and faint stars consistently. It does not check the global DR4 offset.</p>
+<p><b>Field self-calibration.</b> When the field sample calibrates its own offset, it prefers zp&nbsp;=&nbsp;&minus;11.5&nbsp;&micro;as. The field fit has &chi;<sup>2</sup>/dof&nbsp;=&nbsp;1.58 even after the conventional 10% error inflation, so the offset's error is &plusmn;5.2 once scaled, and it disagrees with the cluster result at 2.6&sigma;.</p>
+<p>The pull comes from 16 fainter field Cepheids (G&nbsp;=&nbsp;9&ndash;12). With zp fixed at 0 they sit +10.7&nbsp;&plusmn;&nbsp;2.9&nbsp;&micro;as above the PL prediction. EDR3 shows the same excess, larger: +13.6&nbsp;&plusmn;&nbsp;4.6. The first version quoted +6.0, which no script reproduced.</p>
+<p>Cluster Cepheids of the same brightness (G&nbsp;&gt;&nbsp;9) show no excess (&minus;4.1&nbsp;&plusmn;&nbsp;3.9, N&nbsp;=&nbsp;6). The faint-field residual is therefore not established as a Gaia magnitude term. A period&ndash;luminosity, photometry or metallicity-gradient effect in distant field Cepheids would produce it too.</p>
 
 <figure><img src="../figures/fig1_mw_anchor_dr4.png" alt="Forest plot of MW Cepheid zero-point variants">
-<figcaption><b>Figure 1.</b> MW Cepheid PL zero-point M<sub>1</sub> relative to the EDR3 R21/R22 calibration, for EDR3 (grey) and DR4 (blue) analysis variants. Each variant's three-anchor H<sub>0</sub> is printed on the right; it is obtained by shifting the R22 MW row by the same amount at fixed R22 uncertainty.</figcaption></figure>
+<figcaption><b>Figure 1.</b> MW Cepheid PL zero-point M<sub>1</sub> relative to the EDR3 R21/R22 calibration, for EDR3 (grey) and DR4 (blue) analysis variants. Each variant's three-anchor H<sub>0</sub> is printed on the right; it is obtained by shifting the R22 MW row by the same amount at fixed R22 uncertainty. This figure uses the R21 slope and metallicity terms and unscaled DR4 errors. The anchor values carried into the tension budget (Table&nbsp;1) use the R22 terms and scaled errors, which moves them by up to 0.01&nbsp;mag. The variant labelled &ldquo;zp prior from clusters&rdquo; lets the offset float.</figcaption></figure>
 
 <table>
-<caption><b>Table 1.</b> The MW anchor with Gaia DR4 (selected variants; the full list is in <code>results/mw_anchor_dr4_variants.csv</code>).</caption>
-<thead><tr><th class="l">Variant</th><th>M<sub>1</sub></th><th>zp (&micro;as)</th><th>&Delta;M vs EDR3</th><th>H<sub>0</sub></th></tr></thead>
+<caption><b>Table 1.</b> MW anchors carried into the tension budget (<code>code/anchor_v2.py</code>). &Delta;M is the shift of the R22 MW zero-point relative to EDR3, using the R22 slope and metallicity terms, with DR4 errors scaled by &radic;(&chi;<sup>2</sup>/dof). H<sub>0</sub> is the full refit with SN&nbsp;2007af as is and the REML host-scatter term.</caption>
+<thead><tr><th class="l">Anchor</th><th>&Delta;M (mag)</th><th>H<sub>0</sub></th></tr></thead>
 <tbody>
-<tr><td class="l">EDR3, R21 method (reproduced)</td><td>&minus;5.916&nbsp;&plusmn;&nbsp;0.024</td><td>&minus;14.0&nbsp;&plusmn;&nbsp;5.2</td><td>0</td><td>73.04</td></tr>
-<tr><td class="l">DR4 field, zp free</td><td>&minus;5.957&nbsp;&plusmn;&nbsp;0.021</td><td>&minus;11.5&nbsp;&plusmn;&nbsp;4.2</td><td>&minus;0.041</td><td>72.44</td></tr>
-<tr><td class="l">DR4 field, zp fixed 0 (trust DR4 bias model)</td><td>&minus;5.907&nbsp;&plusmn;&nbsp;0.010</td><td>0</td><td>+0.008</td><td>73.17</td></tr>
-<tr><td class="l">DR4 field, zp prior from cluster test</td><td>&minus;5.914&nbsp;&plusmn;&nbsp;0.015</td><td>&minus;1.6&nbsp;&plusmn;&nbsp;2.6</td><td>+0.002</td><td>73.07</td></tr>
-<tr><td class="l">DR4 field, b and Z free, zp free</td><td>&minus;5.967&nbsp;&plusmn;&nbsp;0.026</td><td>&minus;12.1&nbsp;&plusmn;&nbsp;4.9</td><td>&minus;0.052</td><td>72.28</td></tr>
-<tr><td class="l">DR4 cluster Cepheids, zp 0</td><td>&minus;5.903&nbsp;&plusmn;&nbsp;0.017</td><td>0</td><td>+0.012</td><td>73.23</td></tr>
-<tr><td class="l">DR4 cluster Cepheids, zp free</td><td>&minus;5.931&nbsp;&plusmn;&nbsp;0.043</td><td>&minus;6.2&nbsp;&plusmn;&nbsp;9.0</td><td>&minus;0.015</td><td>72.82</td></tr>
+<tr><td class="l">EDR3 (R22 row as published)</td><td>0 &plusmn; 0.025</td><td>72.98&nbsp;&plusmn;&nbsp;1.11</td></tr>
+<tr><td class="l">DR4 field, zp free (self-calibrated)</td><td>&minus;0.041&nbsp;&plusmn;&nbsp;0.026</td><td>72.42&nbsp;&plusmn;&nbsp;1.11</td></tr>
+<tr><td class="l">DR4 field + cluster zp prior (combined; scale factor for the 2.6&sigma; disagreement)</td><td>+0.007&nbsp;&plusmn;&nbsp;0.059</td><td>73.21&nbsp;&plusmn;&nbsp;1.20</td></tr>
+<tr><td class="l">DR4 field, zp fixed at the cluster value (+4.9&nbsp;&micro;as)</td><td>+0.039&nbsp;&plusmn;&nbsp;0.020</td><td>73.61&nbsp;&plusmn;&nbsp;1.09</td></tr>
+<tr><td class="l">DR4 field, zp fixed at 0 (trust the DR4 bias model)</td><td>+0.018&nbsp;&plusmn;&nbsp;0.014</td><td>73.23&nbsp;&plusmn;&nbsp;1.05</td></tr>
+<tr><td class="l">DR4 cluster Cepheids (a different sample; +0.018 in EDR3 already)</td><td>+0.020&nbsp;&plusmn;&nbsp;0.022</td><td>73.28&nbsp;&plusmn;&nbsp;1.10</td></tr>
 </tbody></table>
 
-<p><b>The distance-prior dispute.</b> We marginalize over each star's true parallax under three priors: flat in parallax (the R21 likelihood), flat in distance modulus, and uniform in volume (&prop;&nbsp;&pi;<sup>&minus;4</sup>). The volume-minus-flat shift in M<sub>1</sub> depends mainly on how the offset is treated:</p>
+<p><b>The distance-prior dispute.</b> We marginalize over each star's true parallax under three priors: flat in parallax (the R21 likelihood), flat in distance modulus, and uniform in volume (&prop;&nbsp;&pi;<sup>&minus;4</sup>). This is a toy decomposition: it has no selection function, so the &ldquo;volume prior&rdquo; here is not the full physical model under debate. The volume-minus-flat shift in M<sub>1</sub> depends mainly on how the offset is treated:</p>
 <ul>
   <li><b>zp free:</b> &minus;0.071&nbsp;mag with EDR3, where zp runs away to &minus;31&nbsp;&micro;as, and &minus;0.040 with DR4;</li>
-  <li><b>zp fixed at 0:</b> &minus;0.012 with EDR3 and &minus;0.004 with DR4;</li>
-  <li><b>zp pinned by the cluster test:</b> &minus;0.052 with EDR3 and &minus;0.019 with DR4.</li>
+  <li><b>zp with a Gaussian prior</b> (EDR3: &minus;4.7&nbsp;&plusmn;&nbsp;8.7; DR4 cluster: +4.9&nbsp;&plusmn;&nbsp;3.4&nbsp;&micro;as): &minus;0.052 and &minus;0.019;</li>
+  <li><b>zp fixed</b> (at 0, or at the DR4 cluster value): &minus;0.012 with EDR3 and &minus;0.004 with DR4.</li>
 </ul>
-<p>The last of these corresponds to &minus;0.28&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;Mpc<sup>&minus;1</sup> in H<sub>0</sub>. The large shift reported by Högås &amp; Mörtsell is therefore mostly a degeneracy between the prior and a free zp, whose size grows with the parallax noise. DR4 precision plus an external offset cuts it by a factor of 2.8. This reaches the same conclusion as Stiskalek, Riess et al. (2026), who model the selection explicitly, but by an independent route.</p>
+<p>The large shift reported by Högås &amp; Mörtsell therefore comes mostly from a degeneracy between the prior and a free zp, which grows with the parallax noise. With the offset fixed, the shift is at most 0.012&nbsp;mag. This points the same way as Stiskalek, Riess et al. (2026), who model the selection explicitly, by a different route.</p>
+<p>Two caveats limit the result. The hierarchical flat-prior M<sub>1</sub> differs from the linearised R21-style fit by 0.011&ndash;0.016&nbsp;mag, as large as the residual shifts above. An earlier &ldquo;2.8&times;&rdquo; shrinkage factor compared different zp priors and is withdrawn. The robust conclusion is the zp degeneracy, not the size of the residual.</p>
 
 <h2>4. How robust is the ladder? Exact deletion and influence</h2>
 <p><b>Method.</b> Write P&nbsp;=&nbsp;C<sup>&minus;1</sup>, H&nbsp;=&nbsp;L<sup>T</sup>PL and b&nbsp;=&nbsp;L<sup>T</sup>Py. Deleting the set of rows S from the GLS fit is equivalent to giving each deleted row its own free parameter, which gives</p>
@@ -103,114 +116,130 @@ With all data-driven corrections found here applied together, H<sub>0</sub>&nbsp
 <figure><img src="../figures/fig2_host_influence.png" alt="Influence z for each SN host">
 <figcaption><b>Figure 2.</b> Standardized influence of deleting each SN host on H<sub>0</sub> (negative: H<sub>0</sub> drops). The dashed line is the 5th percentile of the most negative host in 400 null mocks drawn from the R22 covariance, so it includes the 37-host look-elsewhere effect.</figcaption></figure>
 
-<p><b>One host stands out.</b> Deleting NGC&nbsp;5584 (host of SN&nbsp;2007af; 165 Cepheids, four SN light curves) lowers H<sub>0</sub> by 0.678&nbsp;&plusmn;&nbsp;0.174 (z&nbsp;=&nbsp;&minus;3.89). In 400 mocks drawn from the R22 model, the most negative of the 37 host influences reaches &minus;3.89 or below with p&nbsp;=&nbsp;0.003. The other 36 hosts are consistent with the covariance (&Sigma;z<sup>2</sup>&nbsp;=&nbsp;43.0, mock p&nbsp;=&nbsp;0.21).</p>
-<p>A mean-shift test that frees one offset for the SN rows of NGC&nbsp;5584 gives &mu;<sub>SN</sub>&nbsp;&minus;&nbsp;&mu;<sub>Ceph</sub>&nbsp;=&nbsp;+0.337&nbsp;&plusmn;&nbsp;0.093&nbsp;mag (3.6&sigma;). SN&nbsp;2007af is the faintest of the 43 calibrator SNe after standardization (M<sub>B</sub>&nbsp;=&nbsp;&minus;18.97; median &minus;19.28).</p>
+<p><b>One host stands out.</b> Deleting NGC&nbsp;5584 (host of SN&nbsp;2007af; 165 Cepheids, four SN light curves) lowers H<sub>0</sub> by 0.678&nbsp;&plusmn;&nbsp;0.174 (z&nbsp;=&nbsp;&minus;3.89). The influences are nearly independent (pairwise correlations &minus;0.14 to +0.01). Under the R22 covariance, the probability that the most negative of the 37 reaches &minus;3.89 is 0.0019 (exact; 400 mocks gave 0.003), or 0.0038 for the largest |z|. The test is one-sided only because the direction was seen first. We also examined other statistics (REML scatter, &Sigma;z<sup>2</sup>, greedy deletion) and other units (light curves, Hubble-flow SNe). A fair global significance is therefore about 2.9&sigma; or less.</p>
+<p>The other 36 hosts are consistent with the covariance: &Sigma;z<sup>2</sup>&nbsp;=&nbsp;27.9 (p&nbsp;=&nbsp;0.83), compared with 43.0 for all 37. The result does not depend on what is removed: deleting only the SN rows gives z&nbsp;=&nbsp;&minus;3.55, and deleting only the Cepheid rows gives &minus;3.98. It is moderately sensitive to the SN error model. If 2007af's effective error is raised from 0.078 to 0.10&nbsp;mag, the Pantheon+ level, the deletion z becomes &minus;3.32 and the mean-shift z 3.02.</p>
+<p>A mean-shift test that frees one offset for the SN rows of NGC&nbsp;5584 gives &mu;<sub>SN</sub>&nbsp;&minus;&nbsp;&mu;<sub>Ceph</sub>&nbsp;=&nbsp;+0.337&nbsp;&plusmn;&nbsp;0.093&nbsp;mag (3.6&sigma;). SN&nbsp;2007af is the faintest of the 42 calibrator SNe after standardization (M<sub>B</sub>&nbsp;=&nbsp;&minus;18.97; median &minus;19.28).</p>
 <p><b>Where does the anomaly sit?</b> The Cepheid distance of NGC&nbsp;5584 has been checked often (<code>results/n5584_distances.csv</code>):</p>
 <ul>
-  <li>JWST Cepheids: &mu;&nbsp;=&nbsp;31.813&nbsp;&plusmn;&nbsp;0.020 (Riess et al. 2023);</li>
+  <li>JWST Cepheids: JWST&nbsp;&minus;&nbsp;HST intercept difference 0.02&nbsp;&plusmn;&nbsp;0.03 for the same Cepheids (Riess et al. 2023). This checks the HST photometry; it is not an independent distance;</li>
   <li>an independent HST Cepheid reanalysis: 31.810&nbsp;&plusmn;&nbsp;0.047 (Javanmardi et al. 2021);</li>
   <li>HST TRGB: 31.76&nbsp;&plusmn;&nbsp;0.13 (Jang &amp; Lee 2015), although later reanalyses could not measure the tip in those data;</li>
   <li>JWST TRGB: 31.80&nbsp;&plusmn;&nbsp;0.11 for the brighter of two nearly equal Sobel peaks, but 31.95&nbsp;&plusmn;&nbsp;0.08 with heavier smoothing (Li et al. 2024; Anand et al. 2024 note the same secondary edge).</li>
 </ul>
-<p>The SN would be consistent with &mu;&nbsp;&asymp;&nbsp;32.09&nbsp;&plusmn;&nbsp;0.09. The Cepheid evidence therefore favours the shorter distance, but a distance 0.15&ndash;0.2&nbsp;mag larger is not excluded by the TRGB.</p>
-<p>A test on independent photometry discriminates between explanations. Galbany et al. (2023) give Cepheid-calibrated near-infrared peak magnitudes for 19 SNe. Relative to the other calibrators, 2007af is fainter by:</p>
+<p>The SN would be consistent with &mu;&nbsp;&asymp;&nbsp;32.11&nbsp;&plusmn;&nbsp;0.09. The independent Cepheid reanalysis and the brighter TRGB peak favour the shorter distance. The fainter TRGB solution is 1.9&sigma; from the Cepheid distance and 1.2&sigma; from the SN-implied one; if it were adopted, the anomaly would fall to about 1.3&sigma;. A single-host TRGB&minus;Cepheid comparison should also be read against Li et al.'s sample-mean difference (0.01&nbsp;&plusmn;&nbsp;0.04&nbsp;&plusmn;&nbsp;0.04).</p>
+<p><b>A near-infrared test.</b> Galbany et al. (2023) give near-infrared peak magnitudes for 19 Cepheid-calibrated SNe. We exclude 2013dy, whose tabulated absolute magnitudes are inconsistent with its apparent magnitudes and distance by &minus;0.89 (J) and &minus;1.37&nbsp;mag (H). We apply the tabulated Milky Way extinction and K-corrections. Relative to the other calibrators, 2007af is fainter by:</p>
 <ul>
-  <li>+0.32&nbsp;mag in B (Pantheon+);</li>
-  <li>+0.31&nbsp;mag in J;</li>
-  <li>+0.23&nbsp;mag in H.</li>
+  <li>+0.31&nbsp;mag in B (Pantheon+; scatter of the others 0.14);</li>
+  <li>+0.31&nbsp;mag in J (0.14);</li>
+  <li>+0.22&nbsp;mag in H (0.15).</li>
 </ul>
-<p>Its host extinction (A<sub>V</sub>&nbsp;=&nbsp;0.39&nbsp;&plusmn;&nbsp;0.06; Simon et al. 2007) can account for only about 0.1&nbsp;mag in J and H (<code>code/nir_check.py</code>). The anomaly is close to achromatic.</p>
+<p>These three numbers share the Cepheid-distance error, so they are not three pieces of evidence. The colour deviations do not depend on the distance:</p>
+<ul>
+  <li>B&minus;J&nbsp;=&nbsp;+0.00&nbsp;&plusmn;&nbsp;0.13;</li>
+  <li>B&minus;H&nbsp;=&nbsp;+0.08&nbsp;&plusmn;&nbsp;0.12.</li>
+</ul>
+<p>Extra dust large enough to explain the B excess would give, for R<sub>V</sub>&nbsp;=&nbsp;3.1&ndash;3.6 (CCM), +0.24&ndash;0.25 in B&minus;J and +0.27 in B&minus;H. The data disfavour dust alone at 1.8&ndash;1.9&sigma; (B&minus;J) and 1.5&sigma; (B&minus;H) (<code>code/nir_check.py</code>). One caveat cuts against the test: B is SALT2-standardized for stretch and colour, but the near-infrared peaks are not.</p>
 
-<div class="box"><b>A dust hypothesis, tested and withdrawn.</b> NGC&nbsp;5584 is the only SH0ES host with a directly measured extinction law: R<sub>V</sub>&nbsp;=&nbsp;3.6<sup>+1.0</sup><sub>&minus;0.6</sub>, Milky-Way-like rather than the R<sub>V</sub>&nbsp;&asymp;&nbsp;2 typical of SN Ia hosts (Murakami et al. 2025). SN&nbsp;2007af is also reddened and has a light echo (Drozdov et al. 2015). A mis-standardization of its dust by SALT2 was therefore a natural first guess. However, a dust error would be strongly chromatic, several times smaller in the near-infrared than in B, and the near-infrared data show nearly the same offset. What remains is either an achromatic, intrinsically under-luminous SN or a NGC&nbsp;5584 distance about 0.2&ndash;0.3&nbsp;mag longer than the Cepheids give. Better JWST TRGB/JAGB depth in NGC&nbsp;5584 would separate the two.</div>
+<div class="box"><b>A dust hypothesis, weakened but not excluded.</b> NGC&nbsp;5584 is the only SH0ES host with a directly measured extinction law: R<sub>V</sub>&nbsp;=&nbsp;3.6<sup>+1.0</sup><sub>&minus;0.6</sub>, Milky-Way-like rather than the R<sub>V</sub>&nbsp;&asymp;&nbsp;2 typical of SN Ia hosts (Murakami et al. 2025). SN&nbsp;2007af is also reddened and has a light echo (Drozdov et al. 2015), so a mis-standardization of its dust by SALT2 was a natural first guess.<br>
+The first version of this paper said the near-infrared data rule it out. That was too strong: the distance-free colour test disfavours dust alone at only about 2&sigma;. Three explanations remain open:
+<ul>
+  <li>an intrinsically under-luminous SN;</li>
+  <li>a NGC&nbsp;5584 distance 0.2&ndash;0.3&nbsp;mag longer than the Cepheids give;</li>
+  <li>residual dust.</li>
+</ul>
+Deeper JWST TRGB/JAGB imaging of NGC&nbsp;5584 and stretch-corrected near-infrared photometry of 2007af would separate them.</div>
 
 <p><b>Adversarial deletion and its null distribution.</b> Removing hosts greedily, at each step the one that lowers H<sub>0</sub> most:</p>
 <ul>
-  <li>7 of 37 hosts bring the tension with Planck below 3&sigma;;</li>
+  <li>7 of 37 hosts bring the tension with Planck (here 67.4&nbsp;&plusmn;&nbsp;0.5) below 3&sigma;. Greedy deletion gives only an upper bound. The review's swap search confirms 7: with 6 hosts the minimum is 3.19&sigma;;</li>
   <li>12 bring it below 2&sigma;;</li>
   <li>27 bring H<sub>0</sub> down to 67.4 (Fig.&nbsp;3).</li>
 </ul>
-<p>The same greedy search on 60 mock ladders shows that this is close to what a homogeneous Gaussian ladder allows, except for the first step. The real curve sits below the mock 95% band from k&nbsp;=&nbsp;1 on because NGC&nbsp;5584 is removed first. After that its slope matches the mocks.</p>
+<p>The same greedy search on 60 mock ladders shows that this is close to what a homogeneous Gaussian ladder allows, except for the first step. The real curve sits below the mock 95% band from k&nbsp;=&nbsp;1 on because NGC&nbsp;5584 is removed first. After that its slope matches the mocks: the excess beyond the first deletion has p&nbsp;=&nbsp;0.15. With 60 mocks the p-value resolution is 0.017.</p>
 <p>For other units:</p>
 <ul>
-  <li><b>Calibrator SN light curves:</b> 60 of 77 must go to reach Planck.</li>
+  <li><b>Calibrator SN light curves:</b> 61 of 77 must go to reach Planck.</li>
   <li><b>Hubble-flow SNe:</b> removing 150 of 277 still leaves a 1.5&sigma; tension.</li>
 </ul>
 
 <figure><img src="../figures/fig3_greedy_deletion.png" alt="Greedy host deletion curve versus mock null">
 <figcaption><b>Figure 3.</b> H<sub>0</sub> after removing k SN hosts, each chosen to lower H<sub>0</sub> most (blue), compared with the same adversarial search on 60 mock ladders drawn from the R22 model (band: central 95%).</figcaption></figure>
 
-<p><b>Host variance component.</b> We added a common N(0,&nbsp;s<sup>2</sup>) offset to the SN rows of each host (a Cepheid&ndash;SN mismatch of whatever origin) and fitted s by REML, using the Woodbury identity. The result is s&nbsp;=&nbsp;0.075&nbsp;mag with &Delta;lnL&nbsp;=&nbsp;1.76 relative to s&nbsp;=&nbsp;0 (mock p&nbsp;=&nbsp;0.055). Including it changes H<sub>0</sub> by only &minus;0.06 but raises its error from 1.01 to 1.11.</p>
+<p><b>Host variance component.</b> We added a common N(0,&nbsp;s<sup>2</sup>) offset to the SN rows of each host (a Cepheid&ndash;SN mismatch of whatever origin) and fitted s by REML, using the Woodbury identity. The result is s&nbsp;=&nbsp;0.075&nbsp;mag with &Delta;lnL&nbsp;=&nbsp;1.76 relative to s&nbsp;=&nbsp;0 (mock p&nbsp;=&nbsp;0.055). Including it changes H<sub>0</sub> by only &minus;0.06 but raises its error from 1.01 to 1.11. Most of this scatter is SN&nbsp;2007af. With its offset freed, REML gives s&nbsp;=&nbsp;0.030. The tension budget therefore re-estimates s for each combination instead of counting 2007af twice.</p>
 
-<p><b>A robust ladder.</b> Instead of removing any host by hand, we let each host's SN offset follow a Student-t distribution of scale s and degrees of freedom &nu;, fitted by EM as a Gaussian scale mixture (<code>code/host_robust.py</code>). For every setting tried (s&nbsp;=&nbsp;0.05&ndash;0.10&nbsp;mag, &nu;&nbsp;=&nbsp;1&ndash;8), NGC&nbsp;5584 receives the lowest weight (w&nbsp;=&nbsp;0.06&ndash;0.71; the next-lowest host has w&nbsp;&ge;&nbsp;0.31). H<sub>0</sub> falls to 72.67&ndash;72.97, a change of &minus;0.07 to &minus;0.37. Hard removal of the 2007af offset (&minus;0.61) is therefore the extreme end of the plausible robust corrections, and the tension budget below treats it as such.</p>
+<p><b>A robust ladder.</b> Instead of removing any host by hand, we let each host's SN offset follow a Student-t distribution of scale s and degrees of freedom &nu;, fitted by EM as a Gaussian scale mixture (<code>code/host_robust.py</code>). For every setting tried (s&nbsp;=&nbsp;0.05&ndash;0.10&nbsp;mag, &nu;&nbsp;=&nbsp;1&ndash;8), NGC&nbsp;5584 receives the lowest weight (w&nbsp;=&nbsp;0.06&ndash;0.71; the next-lowest host has w&nbsp;&ge;&nbsp;0.31). H<sub>0</sub> falls to 72.67&ndash;72.97, a change of &minus;0.07 to &minus;0.37. Hard removal of the 2007af offset (&minus;0.61) is therefore the extreme end of the plausible robust corrections. The tension budget below carries all three treatments: as is, Student-t (s&nbsp;=&nbsp;0.075, &nu;&nbsp;=&nbsp;4) and freed.</p>
 
-<h2>5. An inverse ladder with no dark-energy model</h2>
+<h2>5. An inverse ladder with a free late-time expansion history</h2>
 <p>We fitted DESI DR2 BAO (D<sub>M</sub>/r<sub>d</sub>, D<sub>H</sub>/r<sub>d</sub>, D<sub>V</sub>/r<sub>d</sub>) and Pantheon+ (z&nbsp;&gt;&nbsp;0.023, calibrators excluded, full STAT+SYS covariance) jointly. H(z) is piecewise linear on 11 nodes between z&nbsp;=&nbsp;0 and 2.4, with flat geometry and distance duality assumed. The data constrain only the combination M<sub>B</sub>&nbsp;+&nbsp;5&nbsp;log<sub>10</sub>(r<sub>d</sub>/147.09&nbsp;Mpc).</p>
 <p>With the Planck &Lambda;CDM sound horizon r<sub>d</sub>&nbsp;=&nbsp;147.09&nbsp;&plusmn;&nbsp;0.26&nbsp;Mpc:</p>
 <ul>
-  <li><b>free H(z):</b> H<sub>0</sub>&nbsp;=&nbsp;67.56&nbsp;&plusmn;&nbsp;0.67 and M<sub>B</sub>&nbsp;=&nbsp;&minus;19.425&nbsp;&plusmn;&nbsp;0.016;</li>
-  <li><b>&Lambda;CDM:</b> 68.73&nbsp;&plusmn;&nbsp;0.46;</li>
-  <li><b>free H(z), z&nbsp;&gt;&nbsp;0.05:</b> 67.25&nbsp;&plusmn;&nbsp;1.09.</li>
+  <li><b>free H(z):</b> M<sub>B</sub>&nbsp;=&nbsp;&minus;19.425&nbsp;&plusmn;&nbsp;0.015 and H<sub>0</sub>&nbsp;=&nbsp;67.56&nbsp;&plusmn;&nbsp;0.66;</li>
+  <li><b>&Lambda;CDM:</b> H<sub>0</sub>&nbsp;=&nbsp;68.73&nbsp;&plusmn;&nbsp;0.46;</li>
+  <li><b>free H(z), z&nbsp;&gt;&nbsp;0.05:</b> H<sub>0</sub>&nbsp;=&nbsp;67.25&nbsp;&plusmn;&nbsp;1.09.</li>
 </ul>
-<p>On the same magnitude system (SH0ES y&nbsp;&minus;&nbsp;Pantheon+ m<sub>b,corr</sub>&nbsp;=&nbsp;+0.007&nbsp;mag), the SH0ES calibration is M<sub>B</sub>&nbsp;=&nbsp;&minus;19.260&nbsp;&plusmn;&nbsp;0.029. The difference is &Delta;M<sub>B</sub>&nbsp;=&nbsp;0.165&nbsp;&plusmn;&nbsp;0.033 (5.0&sigma;). Equivalently, a ladder-calibrated universe needs r<sub>d</sub>&nbsp;=&nbsp;136.3&nbsp;&plusmn;&nbsp;2.1&nbsp;Mpc, 7% below the standard value, whatever happens at late times. This agrees with the &ldquo;shape wall&rdquo; result that late-time changes to E(z) cannot supply more than about 2%.</p>
-<p>Caveat: Pantheon+ is dominated by legacy low-redshift samples. Nájera et al. (2026) find that DES-only SNe prefer a higher inverse-ladder H<sub>0</sub> and estimate a legacy offset of &Delta;M&nbsp;=&nbsp;0.065&nbsp;&plusmn;&nbsp;0.039. This is the largest systematic not addressed here.</p>
+<p>M<sub>B</sub> is robust to where the nodes are placed (&minus;19.4236 to &minus;19.4263 across node sets), but H<sub>0</sub> is not. Dense low-redshift nodes give 67.86&nbsp;&plusmn;&nbsp;1.02, and a 16-node set gives 70.4&nbsp;&plusmn;&nbsp;2.0. We therefore compare with the ladder in M<sub>B</sub>. The method assumes flat geometry, distance duality and the Planck &Lambda;CDM r<sub>d</sub>, so &ldquo;model-independent&rdquo; would overstate it: it is agnostic only about the late-time expansion history.</p>
+<p><b>Comparison with the ladder.</b> To put SH0ES on the Pantheon+ magnitude system we use the GLS-weighted difference between SH0ES y and Pantheon+ m<sub>b,corr</sub> over the 77 calibrator light curves. It is +0.0036&nbsp;mag (the per-light-curve median, +0.007, was used in the first version). The SH0ES calibration is then M<sub>B</sub>&nbsp;=&nbsp;&minus;19.2565&nbsp;&plusmn;&nbsp;0.029, and the difference is &Delta;M<sub>B</sub>&nbsp;=&nbsp;0.169&nbsp;&plusmn;&nbsp;0.033 (5.1&sigma;). The SN systematics in the Pantheon+ cross-covariance between calibrators and Hubble flow correlate the two M<sub>B</sub> values by &minus;0.07; including this gives 5.0&sigma;. (The review quoted 0.1615 by applying the offset with the opposite sign; subtracting 0.0036 from the R22 M<sub>B</sub> moves it away from the inverse ladder, not towards it.)</p>
+<p>Equivalently, a ladder-calibrated universe needs r<sub>d</sub>&nbsp;=&nbsp;136.1&nbsp;&plusmn;&nbsp;2.0&nbsp;Mpc, 7% below the standard value, whatever happens at late times. This agrees with the &ldquo;shape wall&rdquo; result that late-time changes to E(z) cannot supply more than about 2%.</p>
+<p>Caveat: Pantheon+ is dominated by legacy low-redshift samples. Nájera et al. (2026) find that DES-only SNe prefer a higher inverse-ladder H<sub>0</sub> and estimate a legacy offset of &Delta;M&nbsp;=&nbsp;0.065&nbsp;&plusmn;&nbsp;0.039. This is the largest systematic not addressed here. We have not cross-checked the high-redshift M<sub>B</sub> with DES-5YR or Union3.</p>
 
 <h2>6. Tension budget, December 2026</h2>
-<p>We refit the R22 system for every combination of three choices:</p>
+<p>We refit the R22 system for every combination of three choices, 33 in all:</p>
 <ul>
-  <li><b>MW anchor:</b> EDR3; DR4 with the cluster-pinned offset; DR4 self-calibrated; or DR4 cluster Cepheids;</li>
-  <li><b>SN&nbsp;2007af offset:</b> free or not;</li>
-  <li><b>Host variance component:</b> included or not.</li>
+  <li><b>MW anchor:</b> the six anchors of Table&nbsp;1;</li>
+  <li><b>distance prior:</b> the flat-parallax likelihood, or the toy volume-prior shift of Section&nbsp;3 for that anchor's zp treatment;</li>
+  <li><b>SN&nbsp;2007af:</b> as is, Student-t host offsets, or its offset freed.</li>
 </ul>
-<p>Our preferred combination uses the DR4 anchor with the cluster-pinned offset, frees the 2007af offset and includes the host scatter. It gives H<sub>0</sub>&nbsp;=&nbsp;72.41&nbsp;&plusmn;&nbsp;1.08, with these tensions:</p>
+<p>For each combination the host-scatter term s is re-estimated by REML. It is s&nbsp;=&nbsp;0.075 with 2007af as is and 0.030 with it freed, which removes the double counting of the first version. The inverse ladder is compared in M<sub>B</sub>, adding a 0.0015&nbsp;mag node systematic to its error. All rows are in <code>results/tension_budget.csv</code>.</p>
+<p><b>Preferred specification.</b> We use all the DR4 information (field plus cluster prior, with the error inflated for their disagreement), Student-t host offsets and no volume prior. This gives H<sub>0</sub>&nbsp;=&nbsp;73.05&nbsp;&plusmn;&nbsp;1.20, with tensions of:</p>
 <ul>
-  <li>4.2&sigma; with Planck 2018;</li>
-  <li>4.6&sigma; with SPT+ACT+Planck;</li>
-  <li>3.6&sigma; with P-ACT-LB&nbsp;+&nbsp;DESI DR2;</li>
-  <li>3.8&sigma; with the free-H(z) inverse ladder.</li>
+  <li>4.3&sigma; with Planck 2018;</li>
+  <li>4.7&sigma; with SPT+ACT+Planck;</li>
+  <li>3.8&sigma; with P-ACT-LB&nbsp;+&nbsp;DESI DR2;</li>
+  <li>4.4&sigma; with the inverse ladder (in M<sub>B</sub>).</li>
 </ul>
-<p>The most permissive combination gives 71.79&nbsp;&plusmn;&nbsp;1.10, which is 3.0&ndash;3.6&sigma; from the early-universe references. Replacing the hard 2007af offset with the Student-t treatment would add 0.2&ndash;0.5 to each corrected H<sub>0</sub> and raise these tensions by roughly 0.2&ndash;0.5&sigma;.</p>
+<p><b>Range.</b> Over all 33 combinations, H<sub>0</sub>&nbsp;=&nbsp;71.33&ndash;73.61. The minimum tensions are 3.43&sigma; with Planck 2018, 3.79&sigma; with SPT+ACT+Planck, 3.45&sigma; with the inverse ladder and 2.74&sigma; with P-ACT-LB&nbsp;+&nbsp;DESI DR2.</p>
+<p>No single correction takes the tension below 3&sigma; against any reference; the lowest single correction gives 3.35&sigma;. Three combinations fall below 3&sigma;, all against P-ACT-LB&nbsp;+&nbsp;DESI DR2 and all stacking the self-calibrated DR4 offset with the toy volume prior: 2.99&sigma; with 2007af as is, 2.89 Student-t, 2.74 freed. The self-calibrated offset is the one the cluster test disfavours at 2.6&sigma;, and the volume prior is the toy version without selection.</p>
 
 <table>
-<caption><b>Table 2.</b> Tension budget. T is the tension in &sigma; with Planck 2018 (67.36&nbsp;&plusmn;&nbsp;0.54), SPT+ACT+Planck (67.19&nbsp;&plusmn;&nbsp;0.38), P-ACT-LB+DESI&nbsp;DR2 (68.43&nbsp;&plusmn;&nbsp;0.27) and our inverse ladder (67.56&nbsp;&plusmn;&nbsp;0.67). r<sub>d</sub> is the sound horizon the ladder requires.</caption>
-<thead><tr><th class="l">Ladder variant</th><th>H<sub>0</sub></th><th>T<sub>Pl</sub></th><th>T<sub>SPA</sub></th><th>T<sub>P-ACT+DESI</sub></th><th>T<sub>inv</sub></th><th>r<sub>d</sub> (Mpc)</th></tr></thead>
+<caption><b>Table 2.</b> Tension budget, selected rows. T is the tension in &sigma; with Planck 2018 (67.36&nbsp;&plusmn;&nbsp;0.54), SPT+ACT+Planck (67.19&nbsp;&plusmn;&nbsp;0.38), P-ACT-LB+DESI&nbsp;DR2 (68.43&nbsp;&plusmn;&nbsp;0.27), and with the inverse ladder in M<sub>B</sub> (&minus;19.425&nbsp;&plusmn;&nbsp;0.015). r<sub>d</sub> is the sound horizon the ladder requires. The first row is the published R22 fit without host scatter.</caption>
+<thead><tr><th class="l">Anchor / prior / SN&nbsp;2007af</th><th>H<sub>0</sub></th><th>T<sub>Pl</sub></th><th>T<sub>SPA</sub></th><th>T<sub>P-ACT+DESI</sub></th><th>T<sub>inv</sub>(M<sub>B</sub>)</th><th>r<sub>d</sub> (Mpc)</th></tr></thead>
 <tbody>
-<tr><td class="l">R22 (EDR3 anchor)</td><td>73.04&nbsp;&plusmn;&nbsp;1.01</td><td>5.0</td><td>5.4</td><td>4.4</td><td>4.5</td><td>136.3&nbsp;&plusmn;&nbsp;2.1</td></tr>
-<tr><td class="l">DR4 anchor, zp from cluster test</td><td>72.99&nbsp;&plusmn;&nbsp;0.96</td><td>5.1</td><td>5.6</td><td>4.5</td><td>4.6</td><td>136.4&nbsp;&plusmn;&nbsp;2.0</td></tr>
-<tr><td class="l">&nbsp;&nbsp;+ SN 2007af offset free</td><td>72.38&nbsp;&plusmn;&nbsp;0.97</td><td>4.5</td><td>5.0</td><td>3.9</td><td>4.1</td><td>137.6&nbsp;&plusmn;&nbsp;2.0</td></tr>
-<tr><td class="l">&nbsp;&nbsp;+ host scatter (preferred)</td><td>72.41&nbsp;&plusmn;&nbsp;1.08</td><td>4.2</td><td>4.6</td><td>3.6</td><td>3.8</td><td>137.5&nbsp;&plusmn;&nbsp;2.2</td></tr>
-<tr><td class="l">DR4 anchor, zp self-calibrated</td><td>72.37&nbsp;&plusmn;&nbsp;0.99</td><td>4.5</td><td>4.9</td><td>3.9</td><td>4.0</td><td>137.6&nbsp;&plusmn;&nbsp;2.1</td></tr>
-<tr><td class="l">&nbsp;&nbsp;+ 2007af free + host scatter</td><td>71.79&nbsp;&plusmn;&nbsp;1.10</td><td>3.6</td><td>4.0</td><td>3.0</td><td>3.3</td><td>138.7&nbsp;&plusmn;&nbsp;2.3</td></tr>
-<tr><td class="l">DR4 cluster Cepheids</td><td>73.20&nbsp;&plusmn;&nbsp;0.98</td><td>5.2</td><td>5.7</td><td>4.7</td><td>4.8</td><td>136.0&nbsp;&plusmn;&nbsp;2.0</td></tr>
-<tr><td class="l">&nbsp;&nbsp;+ 2007af free + host scatter</td><td>72.62&nbsp;&plusmn;&nbsp;1.09</td><td>4.3</td><td>4.7</td><td>3.7</td><td>4.0</td><td>137.1&nbsp;&plusmn;&nbsp;2.2</td></tr>
+<tr><td class="l">R22 as published</td><td>73.04&nbsp;&plusmn;&nbsp;1.01</td><td>5.0</td><td>5.4</td><td>4.4</td><td>5.1</td><td>136.1&nbsp;&plusmn;&nbsp;2.0</td></tr>
+<tr><td class="l">EDR3 / flat / as is</td><td>72.98&nbsp;&plusmn;&nbsp;1.11</td><td>4.6</td><td>4.9</td><td>4.0</td><td>4.7</td><td>136.2&nbsp;&plusmn;&nbsp;2.2</td></tr>
+<tr><td class="l">DR4 combined / flat / Student-t (preferred)</td><td>73.05&nbsp;&plusmn;&nbsp;1.20</td><td>4.3</td><td>4.7</td><td>3.8</td><td>4.4</td><td>136.1&nbsp;&plusmn;&nbsp;2.4</td></tr>
+<tr><td class="l">DR4 combined / flat / freed</td><td>72.67&nbsp;&plusmn;&nbsp;1.13</td><td>4.3</td><td>4.6</td><td>3.7</td><td>4.3</td><td>136.8&nbsp;&plusmn;&nbsp;2.3</td></tr>
+<tr><td class="l">DR4 zp fixed at cluster value / flat / as is</td><td>73.61&nbsp;&plusmn;&nbsp;1.09</td><td>5.1</td><td>5.6</td><td>4.6</td><td>5.3</td><td>135.0&nbsp;&plusmn;&nbsp;2.2</td></tr>
+<tr><td class="l">DR4 cluster Cepheids / flat / as is</td><td>73.28&nbsp;&plusmn;&nbsp;1.10</td><td>4.8</td><td>5.2</td><td>4.3</td><td>5.0</td><td>135.7&nbsp;&plusmn;&nbsp;2.2</td></tr>
+<tr><td class="l">DR4 zp free / flat / as is</td><td>72.42&nbsp;&plusmn;&nbsp;1.11</td><td>4.1</td><td>4.5</td><td>3.5</td><td>4.2</td><td>137.3&nbsp;&plusmn;&nbsp;2.3</td></tr>
+<tr><td class="l">DR4 zp free / flat / freed</td><td>71.88&nbsp;&plusmn;&nbsp;1.03</td><td>3.9</td><td>4.3</td><td>3.2</td><td>3.9</td><td>138.3&nbsp;&plusmn;&nbsp;2.2</td></tr>
+<tr><td class="l">DR4 zp free / volume / as is</td><td>71.86&nbsp;&plusmn;&nbsp;1.11</td><td>3.6</td><td>4.0</td><td>2.99</td><td>3.7</td><td>138.3&nbsp;&plusmn;&nbsp;2.3</td></tr>
+<tr><td class="l">DR4 zp free / volume / freed (most permissive)</td><td>71.33&nbsp;&plusmn;&nbsp;1.02</td><td>3.4</td><td>3.8</td><td>2.74</td><td>3.45</td><td>139.4&nbsp;&plusmn;&nbsp;2.2</td></tr>
 </tbody></table>
 
-<figure><img src="../figures/fig4_tension_budget.png" alt="Tension budget forest plot">
-<figcaption><b>Figure 4.</b> SH0ES-ladder variants refit here (blue) compared with other local determinations (grey: R22; LDN, H0DN Collaboration 2025; CCHP, Freedman et al. 2025; TDCOSMO 2026), our inverse ladder (green) and CMB &Lambda;CDM (orange). The shaded band is Planck 2018.</figcaption></figure>
+<figure><img src="../figures/fig4_tension_budget.png" alt="Tension budget: H0 and tension for 33 analysis combinations">
+<figcaption><b>Figure 4.</b> Tension budget. Left: H<sub>0</sub> for each anchor and prior choice (rows) and each treatment of SN&nbsp;2007af (colours); grey bands are Planck 2018 and P-ACT-LB+DESI DR2. Right: tension with P-ACT-LB+DESI DR2 in H<sub>0</sub> (filled) and with the inverse ladder in M<sub>B</sub> (open). Only the self-calibrated DR4 offset combined with the toy volume prior crosses 3&sigma;.</figcaption></figure>
 
 <h2>7. Discussion</h2>
-<p><b>What changed in 2026.</b> Gaia DR4 settles two of the three MW-anchor questions:</p>
-<ul>
-  <li>the EDR3 offset R21 fitted was real;</li>
-  <li>the volume-prior shift in H<sub>0</sub> is small once the offset is fixed externally.</li>
-</ul>
-<p>It opens a new, smaller question: why the faint field Cepheids prefer a negative offset that the clusters do not. Its full range of effect on H<sub>0</sub> is &minus;0.6 to +0.2.</p>
-<p><b>The one anomalous calibrator.</b> The influence audit shows that the SH0ES covariance describes the host-to-host scatter well, with one exception, SN&nbsp;2007af. Its removal is the single largest data-driven reduction of H<sub>0</sub> we found (&minus;0.6 to &minus;0.7). The near-infrared test rules out the most natural explanation, dust. The remaining options are an intrinsically faint SN or a distance error, and both are testable with deeper JWST imaging of NGC&nbsp;5584. In either case a heavy-tailed treatment of host-level offsets would protect the ladder from one such object.</p>
+<p><b>What DR4 changes.</b> DR4 is consistent with the EDR3 Cepheid offset that R21 fitted, but because it rests on its own bias model it cannot confirm it independently. In a toy model, it shows that the volume-prior shift is mostly a degeneracy with a free offset and becomes small once the offset is fixed. It also opens a new question: why faint field Cepheids prefer a negative offset that the clusters, including cluster Cepheids of the same brightness, do not show. That question decides whether H<sub>0</sub> sits near 72.4 or near 73.6.</p>
+<p><b>The one anomalous calibrator.</b> The influence audit shows that the SH0ES covariance describes the host-to-host scatter well (the other 36 hosts give p&nbsp;=&nbsp;0.83), with one exception, SN&nbsp;2007af. Its removal is the single largest data-driven reduction of H<sub>0</sub> we found (&minus;0.6 to &minus;0.7). Its local significance is 3.9&sigma;, and a fair global significance is about 2.9&sigma; or less. Dust, a distance error and an intrinsically faint SN all remain possible, and each is testable. A heavy-tailed treatment of host-level offsets, as in Section&nbsp;4, protects the ladder from one such object at a cost of only 0.1&ndash;0.4 in H<sub>0</sub>.</p>
 <p><b>Limits.</b> The analysis rests on several assumptions:</p>
 <ul>
   <li>the R22 linear system and covariance, which we could only partly vary;</li>
   <li>our DR4 cluster membership, which recovers fewer members than R22b for four clusters;</li>
-  <li>Pantheon+ for the inverse ladder.</li>
+  <li>DR4 column semantics, which we could check for internal consistency only;</li>
+  <li>a prior test without a selection function;</li>
+  <li>Pantheon+ alone for the inverse ladder.</li>
 </ul>
 <p>The tension budget is a set of variants, not a posterior over them. The legacy-versus-DES supernova question (Nájera et al. 2026) could move the inverse ladder by several km&nbsp;s<sup>&minus;1</sup>&nbsp;Mpc<sup>&minus;1</sup> and is the most important open systematic. A homogeneous low-redshift sample (e.g., DEBASS) would settle it.</p>
 
 <h2>8. Conclusions</h2>
 <ol>
-  <li>Gaia DR4 confirms the EDR3 Cepheid parallax offset (DR4&nbsp;&minus;&nbsp;EDR3&nbsp;=&nbsp;&minus;11.9&nbsp;&plusmn;&nbsp;2.7&nbsp;&micro;as) and shows no residual bright-star bias in the cluster test (&minus;4.9&nbsp;&plusmn;&nbsp;3.4&nbsp;&micro;as).</li>
-  <li>The DR4 MW anchor gives a three-anchor H<sub>0</sub> of 72.3&ndash;73.2 across 18 variants.</li>
-  <li>The volume-prior effect falls to &minus;0.28&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;Mpc<sup>&minus;1</sup> with DR4 and a cluster-pinned offset. It does not resolve the tension.</li>
-  <li>The SH0ES ladder passes an exact, mock-calibrated influence audit except for NGC&nbsp;5584 / SN&nbsp;2007af (p&nbsp;=&nbsp;0.003 after look-elsewhere). This supernova is 0.34&nbsp;mag too faint for its Cepheid distance, nearly equally in the optical and near-infrared, and raises H<sub>0</sub> by 0.68.</li>
-  <li>A model-independent inverse ladder requires r<sub>d</sub>&nbsp;&asymp;&nbsp;136&ndash;139&nbsp;Mpc if the ladder is right.</li>
-  <li>With every correction found here applied together, the tension stays at 3.6&ndash;4.6&sigma; with the CMB and 3.8&sigma; with the inverse ladder. The Hubble tension survives Gaia DR4.</li>
+  <li>Gaia DR4 is consistent with the EDR3 Cepheid parallax offset (DR4&nbsp;&minus;&nbsp;EDR3&nbsp;=&nbsp;&minus;11.9&nbsp;&plusmn;&nbsp;3.1&nbsp;&micro;as), but this is not an independent confirmation. A cluster test finds &minus;4.9&nbsp;&plusmn;&nbsp;3.4&nbsp;&micro;as. The field self-calibrated offset disagrees with it at 2.6&sigma;.</li>
+  <li>Depending on the DR4 offset treatment, H<sub>0</sub> is 72.4&ndash;73.6. Only the self-calibrated offset lowers H<sub>0</sub>.</li>
+  <li>In a toy model without selection, the volume-prior shift is mostly a prior &times; free-offset degeneracy: &minus;0.071&nbsp;mag (EDR3, offset free) against &minus;0.004 (DR4, offset fixed).</li>
+  <li>The SH0ES ladder passes an exact influence audit except for NGC&nbsp;5584 / SN&nbsp;2007af. Its local p is 0.0019 (one-sided, look-elsewhere over hosts), and its global significance about 2.9&sigma; or less. This supernova is 0.34&nbsp;mag too faint for its Cepheid distance and raises H<sub>0</sub> by 0.68. Dust is disfavoured as the cause only at 1.5&ndash;1.9&sigma;.</li>
+  <li>An inverse ladder that is flat, calibrated by r<sub>d</sub> and free in its late-time H(z) differs from SH0ES by &Delta;M<sub>B</sub>&nbsp;=&nbsp;0.169&nbsp;&plusmn;&nbsp;0.033 (5.1&sigma;). If the ladder is right, r<sub>d</sub>&nbsp;&asymp;&nbsp;136&nbsp;Mpc.</li>
+  <li>Across 33 combinations of the corrections studied here, H<sub>0</sub>&nbsp;=&nbsp;71.3&ndash;73.6. The preferred value, 73.05&nbsp;&plusmn;&nbsp;1.20, is 3.8&ndash;4.7&sigma; from the CMB references and 4.4&sigma; from the inverse ladder. The tension drops below 3&sigma; (to 2.7&ndash;3.0&sigma;) only against P-ACT-LB&nbsp;+&nbsp;DESI DR2, and only when the disfavoured self-calibrated DR4 offset and the toy volume prior are combined. The Hubble tension survives Gaia DR4, but our first version's claim that it never falls below 3&sigma; was wrong.</li>
 </ol>
 
 <h2>Reproducibility</h2>

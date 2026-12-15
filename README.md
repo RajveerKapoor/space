@@ -1,12 +1,14 @@
 # Space
 
-- **[RK-4 · The Hubble tension after Gaia DR4](rk-4/README.md)** — the first Gaia DR4 recalibration of the SH0ES Milky Way Cepheid anchor, plus an exact, mock-calibrated robustness audit of the SH0ES distance ladder. Findings:
-  - DR4 confirms the EDR3 Cepheid parallax offset (DR4 − EDR3 = −11.9 ± 2.7 µas) and leaves no bright-star bias in a cluster test (−4.9 ± 3.4 µas).
-  - With DR4 the three-anchor H0 is 72.3–73.2.
-  - The 2026 "volume prior" shift reduces to −0.28 km/s/Mpc once the parallax offset is fixed externally.
-  - One SN host is a significant outlier (look-elsewhere p = 0.003): NGC 5584, whose SN 2007af is 0.34 mag too faint for its Cepheid distance and alone raises H0 by 0.68. The anomaly is achromatic (optical ≈ near-infrared), so it is not a dust-correction error.
-  - A model-independent inverse ladder (DESI DR2 + Pantheon+) needs r_d ≈ 136–139 Mpc for the ladder to be right.
-  - With every correction found here applied together, H0 = 72.41 ± 1.08: still 3.6–4.6σ from the CMB. The tension survives DR4.
+- **[RK-4 · The Hubble tension after Gaia DR4](rk-4/README.md)** — the first Gaia DR4 recalibration of the SH0ES Milky Way Cepheid anchor, plus an exact, mock-calibrated robustness audit of the SH0ES distance ladder. Revised after an independent adversarial review, which refuted one claim and weakened three. Findings:
+  - DR4 is consistent with the EDR3 Cepheid parallax offset (DR4 − EDR3 = −11.9 ± 3.1 µas; a difference of two bias models, so not independent). A cluster test finds −4.9 ± 3.4 µas.
+  - With DR4, depending on how its zero point is set, the three-anchor H0 is 72.4–73.6. Only the self-calibrated zero point lowers H0, and the cluster test disfavours it at 2.6σ.
+  - In a toy model, the 2026 "volume prior" shift is mostly a prior × free-zero-point degeneracy. It falls to −0.004 mag with the DR4 zero point fixed.
+  - One SN host is a significant outlier (exact look-elsewhere p = 0.0019, one-sided): NGC 5584. Its SN 2007af is 0.34 mag too faint for its Cepheid distance and alone raises H0 by 0.68. A near-infrared colour test disfavours dust as the cause at only 1.5–1.9σ, so the cause (distance, faint SN or dust) is open.
+  - An inverse ladder (flat, r_d-calibrated, free late-time H(z); DESI DR2 + Pantheon+) differs from SH0ES by ΔM_B = 0.169 ± 0.033 (5.1σ). It would need r_d ≈ 136 Mpc for the ladder to be right.
+  - Tension budget over 33 analysis combinations: H0 = 71.3–73.6. Preferred: 73.05 ± 1.20, 3.8–4.7σ from the CMB references.
+    - The tension falls below 3σ (2.7–3.0σ) only against P-ACT-LB+DESI DR2, and only when the disfavoured DR4 zero point and the toy volume prior are stacked.
+    - The first version's "never below 3σ" was wrong and is withdrawn.
 
   [Paper](rk-4/paper/paper.pdf) · [research log](rk-4/LOG.md) · [adversarial review](rk-4/review/ADVERSARIAL_REVIEW.md)
 - **[RK-3 · Habitable-zone search of TESS cool dwarfs](rk-3/README.md)** — a complete blind search of 73,546 cool dwarfs in TESS Sectors 1–81 with every known signal removed. Best results: **GJ 3426 (TIC 252947361)**, a 0.64-Earth-radius planet candidate at Earth-like insolation around an M dwarf 10.6 pc away (FPP 0.046; 0.014 with Gaia companion limits), and **LP 409-42 (TIC 306404119)**, a 1.6-Earth-radius "likely planet" in the conservative habitable zone 35 pc away, plus eight more habitable-zone likely planets; none confirmed. Includes Gaia DR3 and DR4 black-hole searches. No new black hole survives. A candidate isolated black hole proposed on 2026-12-03 (the dark microlensing lens of OGLE-2015-BLG-0142 / KMT-2016-BLG-1369) was withdrawn on 2026-12-09: KMTNet's microlensing team showed, and the analysis here confirms, that its Gaia DR4 Einstein radius rests on one contaminated Gaia scan. Without it the lens mass is not determined. Papers: [OGLE-2015-BLG-0142, version 2 (correction)](rk-3/paper/paper_v2.pdf) · [habitable-zone planet candidates](rk-3/paper_planets/hz_candidates.pdf) · [Gaia DR4 black-hole candidates re-tested](rk-3/paper_dr4/dr4_bh_note.pdf) · [observing proposals](rk-3/proposals/proposals.pdf). [Research log](rk-3/LOG.md)
