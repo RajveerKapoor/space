@@ -14,7 +14,11 @@ Usage: python abs_scale_audit.py rulers.csv clocks_selected.csv
 """
 import sys, json, numpy as np, pandas as pd
 H0_LCDM, sH0_LCDM = 68.245, 0.45     # rk-5 SPA+DESI DR2+PP LCDM fit (lcdm L0)
-A, sA = 0.95258, 0.01065             # free-form H0 t0 (curved), k1_mc.json
+import os
+# Default since REVIEW_U2: ladder-equivalent A_eff = H0_cosmographic(0.023<z<0.15) * t0 = 0.959 +- 0.009
+# (node-independent: 0.9584-0.9593 across node sets; results/review_u2/a_nodes.csv). The pre-registered
+# value 0.95258 +- 0.01065 normalised A to the extrapolated H(z=0) node and is kept via ABS_A/ABS_SA.
+A = float(os.environ.get("ABS_A", 0.959)); sA = float(os.environ.get("ABS_SA", 0.009))
 K = 977.792                          # Gyr km/s/Mpc
 def t0_of_H0(h): return A * K / h
 

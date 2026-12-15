@@ -487,3 +487,61 @@ The inverse ladder fixes the product H0·r_d and fixes M_B − 5 log10 H0 (rk-4 
 **Coincidence check.** Fitting CMB + BAO + SNe without the ladder, mild EDE lands where the ladder-free absolute data independently put H0 and r_d. ΛCDM lands within 1.3σ.
 
 **Two-cause world.** On this evidence the cheapest world is still two-cause: no or mild early physics (H0 ≈ 68–70), plus a distance-network offset of 0.10–0.13 mag. This is an inference from about 3σ evidence, not an identification.
+
+## REVIEW_U2 (adversarial referee, 2026-12-15 ~23:00; results/review_u2/REVIEW.md): corrections applied
+
+The referee reimplemented U2 and reproduced every number exactly. Verdicts:
+- U1: WEAKENED;
+- U2 numbers: WEAKENED;
+- U2 interpretation: WEAKENED (overstated);
+- novelty: CONFIRMED, narrowly.
+
+**1. H0 definition in t0 (a real error, now fixed).**
+- **What was wrong:** the pre-registered A normalised H0 to the H(z = 0) node of the free-form fit. That node is extrapolated below the lowest SN redshift and ranges 0.949–0.991 across node sets. The ladder's H0 is instead the cosmographic intercept over 0.023 < z < 0.15.
+- **The fix:** the ladder-equivalent A_eff = **0.959 ± 0.009**. It is stable at 0.9584–0.9593 across node sets (results/review_u2/a_nodes.csv) and is now the default in code/abs_scale_audit.py and code/u1_verdict.py.
+- **Effect:** t0(H0DN) = **12.76 ± 0.19 Gyr**, and every Z drops by about 0.15.
+- **Disclosure:** the pre-registered A is kept for comparison. The pre-registration used the wrong quantity, and that is now stated here.
+
+**2. U1 corrected verdict** (u1_verdict.py, A_eff): **not decisive under every reading; "disfavoured" only with systematics in quadrature.**
+- A + B (MSTO, correlated systematics): Z = 2.36 in quadrature, **1.90 added linearly**, 2.84 with a 0.2 Gyr delay.
+- Single MSTO classes added linearly: 1.66–1.77, which the rules call "allowed".
+- Two choices were made after seeing the data: quadrature as the default convention, and the narrow reading of the clock-consistency sub-test (NGC 6752).
+- The Valcin 0.23 Gyr systematic looks optimistic. GC-III vs VandenBerg+13 for five shared clusters gives χ² = 12.65 for 4 dof, an error scale of about 1.8. The same group's earlier 0.5 Gyr systematic would give Z ≈ 1.3–1.6.
+
+**3. Tail closure is an assumption, now stated as one.** f_x ≤ 0.10 at H0 = 73.5 requires ω_m(z = 2.4) ≥ 0.161. EDE-like members with ω_m ≈ 0.15 have f_x ≈ 0.15, which adds 0.08 Gyr to t0 (ΔZ ≈ −0.2). A member with ω_m = 0.143 has f_x ≈ 0.20, which adds 0.16 Gyr (ΔZ ≈ −0.4).
+
+**4. U2 is a range, not a headline.** Recomputed with A_eff and the stellar-library CC covariance (68.5 ± 6.1); results/u1/abs_scale_combined_v2.txt:
+
+| Selection | H0 | vs H0DN | vs CMB-ΛCDM |
+|---|---|---|---|
+| baseline v2 (no SN II; kilonova without added systematic) | 69.28 ± 1.17 | 2.96σ (3.21 with delay) | 0.8σ |
+| both single-object EPMs out (SN II, kilonova) | 69.54 ± 1.23 | 2.66σ | 1.0σ |
+| symmetric rule, both in with systematic = statistical | 70.31 ± 1.11 | 2.32σ | 1.7σ |
+| referee's neutral range | 69.6–70.6 | 2.2–2.9σ | — |
+| referee's ladder-friendly, defensible (TDCOSMO-2025 v4 74.3, SN II stat only, …) | 70.3–72.6 | 0.7–2.0σ | — |
+| referee's CMB-friendly | 68.4 | 3.8σ | — |
+
+- The time-delay class carries 57% of the ruler weight. The result swings with that one input.
+- "Clocks only" is an upper limit, H0 ≤ 71.2 at 95%. The line "62.79 +7.04" printed earlier was an artefact of the scan edge.
+
+**5. O1/O2 double counting fixed.** O2 contains the same MCP maser galaxies as the ruler set. With the masers removed from the rulers, the ladder-free value is 69.06 ± 1.22:
+- vs O1 (73.11 ± 0.92): 2.65σ;
+- vs O2: 2.03σ;
+- vs O1+O2: 2.80σ.
+
+**6. Corrected interpretation, replacing every earlier "favours a distance-network systematic".**
+- What the data show: a **2–3σ disagreement between two families of direct local measurements** (distance network vs ladder-free rulers + clocks) that no FLRW model can remove.
+- So **at least one family of direct local measurements is biased, or non-FLRW local physics acts.**
+- What the data do not show: *which* side is biased.
+  - **Ladder-camp case:** H0DN survives dropping any anchor or indicator; U2's precision rests on one lens analysis that moved by about 3 between releases, plus a thin MSTO systematic; SN II (74.9) agrees with the ladder.
+  - **CMB-camp case:** any H0 = 73.5 FLRW universe with the measured shape is ≤ 12.76 Gyr old, below the oldest stars on three techniques; every ladder-free class except SN II sits at 67–72.
+- The CMB-free r_d = 143.9 ± 2.8 and the "two-cause world" remark above are inferences that depend on the U2 selection.
+
+**7. Prior art now credited:**
+- Krishnan+21 (arXiv:2105.09790): the same ladder-vs-ages logic, read as an FLRW breakdown.
+- Sousa-Neto+26 (arXiv:2610.27209): age floors applied to DESI fits.
+- arXiv:2510.26355: an age-improved inverse distance ladder with lensing.
+- Pantos & Perivolaropoulos 2026 (arXiv:2601.00650): a sound-horizon-free, ladder-independent average of 69.37 ± 0.34 already exists. The project's U2 central value agrees with it.
+- Banik+26, the source of clock class B, read their own ages as favouring a local void. That is a non-FLRW member of "world (i)".
+
+**Net score after review.** U1 and U2 are **checkpoints that narrow the solution space; they do not decide it.** Goals (a), (b) and (c) are all unmet.

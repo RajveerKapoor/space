@@ -1,5 +1,99 @@
 {
- "PP (pre-registered)": {
+ "A_eff ladder-equivalent (REVIEW_U2 correction)": {
+  "t0": 12.757857523809525,
+  "et0": 0.18466901288105386,
+  "clocks": {
+   "A GC MSTO": {
+    "T": 13.61,
+    "err_stat": 0.25,
+    "err_sys": 0.23,
+    "Zq_d0": 2.2038791523311487,
+    "Zlin_d0": 1.6569034596179844,
+    "Zq_d02": 2.7211351779158943,
+    "source": "arXiv:2603.04872",
+    "what": "oldest metal-poor GCs, Valcin+26 GC-IV"
+   },
+   "A' GC MSTO (GC-III)": {
+    "T": 13.39,
+    "err_stat": 0.1,
+    "err_sys": 0.23,
+    "Zq_d0": 2.029659503431864,
+    "Zlin_d0": 1.671640710231054,
+    "Zq_d02": 2.671812049694325,
+    "source": "arXiv:2503.19481",
+    "what": "oldest GCs, GC-III 2025"
+   },
+   "B field MSTO/SGB": {
+    "T": 13.8,
+    "err_stat": 0.16,
+    "err_sys": 0.4,
+    "Zq_d0": 2.2233582968904795,
+    "Zlin_d0": 1.7673521830792616,
+    "Zq_d02": 2.6500481877042383,
+    "source": "arXiv:2607.00764",
+    "what": "oldest of 146,810 LAMOST/Gaia stars"
+   },
+   "C WD cooling": {
+    "T": 12.93,
+    "err_stat": 0.21,
+    "err_sys": 0.5,
+    "Zq_d0": 0.30048099444265486,
+    "Zlin_d0": 0.23464706814730502,
+    "Zq_d02": 0.6495883165775745,
+    "source": "arXiv:1512.03114",
+    "what": "NGC 6397, Campos+16 (+0.5 model)"
+   },
+   "D eclipsing binaries": {
+    "T": 12.0,
+    "err_stat": 0.5,
+    "err_sys": 0.0,
+    "Zq_d0": -1.4218373830240332,
+    "Zlin_d0": -1.4218373830240332,
+    "Zq_d02": -1.0466118720660174,
+    "source": "arXiv:2001.01481",
+    "what": "47 Tuc, Thompson+20 (not an oldest cluster)"
+   },
+   "E asteroseismology": {
+    "T": 12.0,
+    "err_stat": 0.6,
+    "err_sys": 0.4,
+    "Zq_d0": -1.01810473007482,
+    "Zlin_d0": -0.7452564478875314,
+    "Zq_d02": -0.7494250117665275,
+    "source": "arXiv:2407.17566",
+    "what": "KIC 8144907 ([Fe/H] = -2.66)"
+   },
+   "E' asteroseismology (HD 140283, single pipeline)": {
+    "T": 14.2,
+    "err_stat": 0.4,
+    "err_sys": 0.0,
+    "Zq_d0": 3.2733499866601288,
+    "Zlin_d0": 3.2733499866601288,
+    "Zq_d02": 3.7273065187923646,
+    "source": "arXiv:2510.11532",
+    "what": "HD 140283 TESS; a second modelling gives ~13"
+   },
+   "F U/Th": {
+    "T": 13.0,
+    "err_stat": 1.1,
+    "err_sys": 0.0,
+    "Zq_d0": 0.21709152662373374,
+    "Zlin_d0": 0.21709152662373374,
+    "Zq_d02": 0.39640044428175236,
+    "source": "arXiv:1706.02934",
+    "what": "RAVE J2038-0023"
+   },
+   "A+B combined": {
+    "T": 13.744790011350737,
+    "err_stat": 0.13476342410584183,
+    "err_sys": 0.35060158910329176,
+    "Zq_d0": 2.357971848018604,
+    "Zlin_d0": 1.90047251686814,
+    "Zq_d02": 2.83581037857364
+   }
+  }
+ },
+ "PP node-based (pre-registered)": {
   "t0": 12.672716451700682,
   "et0": 0.19941580502834813,
   "clocks": {
@@ -93,7 +187,7 @@
    }
   }
  },
- "DES-Y5 (sensitivity)": {
+ "DES-Y5 node-based (sensitivity)": {
   "t0": 12.421284223129252,
   "et0": 0.18721238188317943,
   "clocks": {

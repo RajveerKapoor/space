@@ -1,0 +1,8 @@
+[v2_d0] all: H0 = 69.28 (+1.17/-1.16), chi2 = 1.35 for 9 inputs; tension with H0DN = 2.96 sigma; with CMB-LCDM = 0.83 sigma
+[v2_d02] all: H0 = 68.93 (+1.17/-1.15), chi2 = 2.05 for 9 inputs; tension with H0DN = 3.21 sigma; with CMB-LCDM = 0.55 sigma
+[v2_sym_both_d0] all: H0 = 70.31 (+1.11/-1.10), chi2 = 4.61 for 10 inputs; tension with H0DN = 2.32 sigma; with CMB-LCDM = 1.74 sigma
+[v2_sym_both_d02] all: H0 = 70.01 (+1.11/-1.10), chi2 = 5.84 for 10 inputs; tension with H0DN = 2.56 sigma; with CMB-LCDM = 1.49 sigma
+[v2_sym_none_d0] all: H0 = 69.54 (+1.24/-1.22), chi2 = 0.94 for 9 inputs; tension with H0DN = 2.66 sigma; with CMB-LCDM = 0.99 sigma
+[v2_sym_none_d02] all: H0 = 69.16 (+1.24/-1.22), chi2 = 1.76 for 9 inputs; tension with H0DN = 2.94 sigma; with CMB-LCDM = 0.70 sigma
+[v2_nomasers_d0] all: H0 = 69.06 (+1.21/-1.23), chi2 = 0.98 for 8 inputs; tension with H0DN = 3.02 sigma; with CMB-LCDM = 0.64 sigma
+[v2_nomasers_d02] all: H0 = 68.69 (+1.21/-1.20), chi2 = 1.57 for 8 inputs; tension with H0DN = 3.28 sigma; with CMB-LCDM = 0.34 sigma

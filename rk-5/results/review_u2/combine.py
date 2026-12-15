@@ -229,3 +229,37 @@ if __name__ == "__main__":
     print("\nP(chi2_5 <= 1.24) =", chi2d.cdf(1.24, 5), "; P(chi2_5 <= 1.65)=", chi2d.cdf(1.65, 5), " P(chi2_6<=1.65)=", chi2d.cdf(1.65, 6))
     print("MSTO A+B BLUE (rk5 sys 0.23/0.40):", msto_combo(13.61, 0.25, 0.23, 13.80, 0.16, 0.40))
     print("MSTO A+B BLUE (sys 0.5/0.8):", (T_ab, s_ab, w_ab))
+
+
+def extra():
+    """Second batch (after the A-definition check in a_nodes.py): A relative to the ladder-equivalent H0 and
+    symmetric treatment of single-object / unquantified-systematics inputs."""
+    base_R = ["maser_SD26", "TD_rk5", "GW_rk5", "SZ_rk5", "SARMkn_rk5", "CC_rk5"]
+    base_C = ["MSTO_rk5", "WD", "UTh"]
+    AE, sAE = 0.9590, 0.0085           # a_nodes.py: A_eff (cosmographic q0=-0.55 H0 over 0.023<z<0.15), all node sets
+    AE15 = AE + 0.0057                 # f_x <= 0.15 (EDE-like omega_m at H0 = 73.5)
+    rows = []
+    add = lambda *a, **k: rows.append(run(*a, **k))
+    add("baseline, A_eff (ladder-equivalent H0 definition)", base_R, base_C, A=AE, sA=sAE)
+    add("baseline, A_eff + f_x<=0.15", base_R, base_C, A=AE15, sA=sAE)
+    add("baseline, A_eff, + SN II sys=stat", base_R + ["SNII_rk5"], base_C, A=AE, sA=sAE)
+    add("no SN II, no kilonova (symmetric exclusion)", [("SARM" if k == "SARMkn_rk5" else k) for k in base_R], base_C)
+    add("SN II sys=stat, no kilonova", [("SARM" if k == "SARMkn_rk5" else k) for k in base_R] + ["SNII_rk5"], base_C)
+    T_ab, s_ab, _ = msto_combo(13.61, 0.25, 0.5, 13.80, 0.16, 0.8)
+    NEU_R = ["maser_H0DN", "TD_rk5", "GW_rk5", "SZ_rk5", "SARM", "kn_pv", "CC_stlib", "SNII_rk5"]
+    add("NEUTRAL: H0DN masers, TD rk5, kn with pv 250 km/s, CC stlib, SN II sys=stat, rk5 MSTO, A_eff", NEU_R, base_C, A=AE, sA=sAE)
+    add("NEUTRAL without SN II", [k for k in NEU_R if k != "SNII_rk5"], base_C, A=AE, sA=sAE)
+    add("NEUTRAL, MSTO sys 0.5/0.8", NEU_R, ["WD", "UTh"], A=AE, sA=sAE, extra_clocks=[("MSTO_A+B_bigsys", T_ab, s_ab, 0.0)])
+    # rk-5 style A+B (stat weights, linear sys) with sys 0.5 / 0.8
+    w = np.array([1 / 0.25 ** 2, 1 / 0.16 ** 2]); w /= w.sum()
+    T2, s2 = float(w @ [13.61, 13.80]), float(np.hypot(np.sqrt((w ** 2 * [0.25 ** 2, 0.16 ** 2]).sum()), w @ [0.5, 0.8]))
+    add(f"NEUTRAL, MSTO rk5-style combo with sys 0.5/0.8 -> {T2:.2f}+-{s2:.2f}", NEU_R, ["WD", "UTh"], A=AE, sA=sAE,
+        extra_clocks=[("MSTO_A+B_bigsys_rk5style", T2, s2, 0.0)])
+    D = pd.DataFrame(rows)
+    print(D[["label", "H0", "lo", "hi", "chi2min", "n", "T_DN", "T_CMB"]].round(2).to_string(index=False))
+    D.to_csv("/home/user/space/rk-5/results/review_u2/scenarios_extra.csv", index=False)
+
+
+if __name__ == "__main__":
+    print("\n===== extra scenarios =====")
+    extra()

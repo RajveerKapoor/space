@@ -10,7 +10,8 @@ import numpy as np, json
 
 GYR = 977.792
 H0, eH0 = 73.50, 0.81
-A_SETS = {"PP (pre-registered)": (0.9526, 0.0107), "DES-Y5 (sensitivity)": (0.9337, 0.0096)}
+A_SETS = {"A_eff ladder-equivalent (REVIEW_U2 correction)": (0.959, 0.009),
+          "PP node-based (pre-registered)": (0.9526, 0.0107), "DES-Y5 node-based (sensitivity)": (0.9337, 0.0096)}
 
 # class: (label, age, err_stat_low, err_sys, source)
 CLOCKS = {

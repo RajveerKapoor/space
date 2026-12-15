@@ -9,17 +9,11 @@
   - Every other class in SOLUTION_SPACE.md is killed or limited.
   - The only model that fits the five named datasets in principle is the CGK scaling world (prior art). It predicts t0 = 12.67 Gyr and a true H0 of 73.5, and both are disfavoured at about 2.4–3σ (§5h).
 - **(c), not decisive.**
-  - The pre-registered universal clock test (U1) disfavours every FLRW explanation that raises the true H0 to the ladder value, at Z = 2.4 (2.9σ with a formation delay). The (c) threshold was Z ≥ 4.
-  - **U2** (post hoc) combines that clock with every anchor-independent ruler. The result is H0 = 69.1 ± 1.1 for *any* FLRW model, 2.9σ from the two orthogonal distance-network paths (73.18 ± 0.82).
-  - This is a CMB-free version of the tension. No cosmological model can remove it, so a measurement-level systematic must exist somewhere among the direct local measurements. Its significance is 2.2–2.9σ, depending on the inputs.
-- **(a), not identified.** The weight of evidence points to a distance-network offset of 0.10–0.13 mag:
-  - the ladder-free scale agrees with CMB-ΛCDM within 0.7σ and with mild-EDE fits within 0.6σ;
-  - it gives a CMB-free r_d = 143.9 ± 2.8 Mpc.
+  - U1, the universal clock test (corrected per REVIEW_U2): t0(H0DN) = 12.76 ± 0.19 Gyr. The oldest-star MSTO clocks sit Z = 2.4 above it with systematics in quadrature and 1.9 with systematics added linearly. That is not decisive under any reading.
+  - U2 (post hoc) combines the clocks with every anchor-independent ruler. It gives H0 ≈ 69.3–70.3 for *any* FLRW model, 2.3–3.0σ from the distance network for neutral input choices. The full defensible range is 0.7–3.8σ, and the time-delay input is the main lever.
+- **(a), not identified.** The data say that at least one family of direct local measurements is biased, or that non-FLRW local physics acts. They do not say which side, so (a) is unmet. Directive 1 closed further audit of the SH0ES ladder.
 
-  However:
-  - two orthogonal distance-network paths agree with each other;
-  - no physical mechanism has been found;
-  - the user's directive 1 closed further audit of the SH0ES ladder.
+**Adversarial review:** results/review_u2/REVIEW.md. It reproduced all numbers; its corrections are applied (PLAN.md, "REVIEW_U2").
 
 **Headline figure:** figures/absolute_scale_triangle.png.
 
@@ -208,7 +202,7 @@ The offset is a pure shift of the whole population, not a tail of odd objects or
 **What this means for the goal.**
 - Every new-physics explanation inside FLRW works by making the *true* H0 equal 73.5. The ladder-independent absolute data, rulers and clocks together, place it at 69–70. They disfavour every such explanation at 2.6–3.4σ, whatever its mechanism: EDE, scaling or mirror worlds, varying constants, late dark energy.
 - The same data agree with CMB-ΛCDM and with one another.
-- **The weight of evidence therefore points to world (i): a systematic in the local distance network.** This is not decisive (< 4σ, and not pre-registered), and it does not name the systematic. So it is a checkpoint, not (a), (b) or (c).
+- **Corrected after REVIEW_U2:** the data show a 2–3σ disagreement between two families of direct local measurements that no FLRW model can remove. They do **not** show which side is biased. U1 becomes t0 = 12.76 ± 0.19 Gyr (ladder-equivalent A_eff = 0.959 ± 0.009), with Z = 2.4 in quadrature and 1.9 added linearly. U2 is 2.3–3.0σ for neutral input choices and 0.7–3.8σ across all defensible ones. Prior art: Krishnan+21, Sousa-Neto+26, arXiv:2510.26355, and Pantos & Perivolaropoulos 2026 (ladder-independent average 69.37 ± 0.34).
 - The main counter-evidence is SN II tailored EPM, whose systematic budget is unquantified. In the three galaxies where it shares a host with the ladder, its distances are shorter than TRGB distances (0.85 ± 0.03) but match Cepheid distances (0.97 ± 0.06).
 
 **Prior art credited:**
