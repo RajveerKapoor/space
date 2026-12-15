@@ -65,6 +65,49 @@ Pre-registration:
   best fit with the ladder.
 - **Kill** (EDE survives as a (b) candidate): Q_DMAP < 2σ including ages, and no dataset above 2σ.
 
+## 5. New diagnostics after checkpoint 1 (2026-12-15, afternoon)
+
+**5a. The scale triangle.** The paper on prior art is Bernal, Verde, Jimenez et al. 2021, "cosmic triangles", arXiv:2102.05066. This is an update, not a new idea.
+
+Late-time data fix two dimensionless ratios:
+- r_d·h = X ≈ 100.8 Mpc (BAO);
+- H0·t0 = A ≈ 0.951 ± 0.010 (BAO + SN shape, ρ ≥ 0 beyond z = 2.4).
+
+So r_d/t0 = X/(9.778 A) ≈ 10.84 Mpc/Gyr, whatever H0 or r_d is. There are three absolute scales and two closure relations, so each pair of scales can be tested:
+
+| Pair | What it tests | Result |
+|---|---|---|
+| CMB r_d (147.1) and GC-III ages (t_U = 13.57 ± 0.27) | r_d(ages) = 147.1 ± 3.4 Mpc | **agree to 0.0σ** |
+| Ladder H0 and CMB r_d | ΔM_B | 5.2σ |
+| Ladder H0 and ages | A = 1.013 vs 0.951 | 2.3–3.2σ |
+
+The two scales built on physics other than the ladder agree with each other, and the local distance scale is the odd one out. An early-time solution has to accept that the stellar clock is biased by the same ~7% as the sound horizon. That costs 2.3–3.2σ (K1; REVIEW_1 says about 2.0–3.0σ once Monte Carlo errors and free curvature are included).
+
+**5b. Uniform shift** (code/shift_shape.py). Calibrator M (per SN, N = 43) and Hubble-flow M (0.023 < z < 0.15, N = 496) have the same shape:
+- scatter: MAD 0.120 vs 0.125;
+- KS test after subtracting medians: p = 0.88;
+- median shift: 0.130 mag;
+- no trend of calibrator M with host distance from 7 to 80 Mpc: +0.022 ± 0.021 mag/mag.
+
+The offset is a pure shift of the whole population, not a tail of odd objects or a selection cut. It behaves like a scale or zero-point effect (the distance scale, r_d, or a uniform calibrator–Hubble-flow luminosity difference).
+
+**5c. T1: time-like luminosity transition** (pre-registered in PLAN.md; code/t1_transition.py). **Inconclusive, not killed.**
+- Allowed window: D_t ≈ 50–60 Mpc only.
+- Δχ² relative to a method offset: 6.8 with nominal peculiar-velocity errors, 3.7 with doubled errors.
+- Non-calibrator SNe nearer than D_t show no step: 0.04 ± 0.03, against the 0.172 needed.
+- Credit: the location matches the ~50 Mpc transition of Perivolaropoulos & Skara (arXiv:2208.11169).
+
+**5d. Literature found since checkpoint 1** (checked on arXiv):
+- **Pantos & Perivolaropoulos, arXiv:2601.00650.** A meta-analysis of 88 sound-horizon-free measurements gives H0 = 69.37 ± 0.34. They frame the tension as the ladder against all other methods; this is prior art for any "break-point localisation".
+- **Poulin, Smith, Calderón & Simon, PRD 113, 063519 (arXiv:2505.08051).**
+  - Without SH0ES, the EDE profile likelihood gives f_EDE = 0.09 ± 0.03 and H0 = 71.0 ± 1.1, with about 2σ residual tension with SH0ES.
+  - Data: Planck ℓ < 1000 + ACT DR6 + lensing + Pantheon+ + DESI DR2. No SPT, no ages.
+- **Wang & Piao, arXiv:2511.16606.** EDE + w0wa with Planck+ACT+SPT+DESI+Pantheon+SH0ES.
+- **Toda & Seto, arXiv:2508.09025.** Bayesian f_EDE < 0.014 with ACT DR6 + DESI DR2; the prior-volume effects matter.
+- **Ladder-free geometric H0.**
+  - SN II tailored EPM: 74.9 ± 1.9 (stat), arXiv:2411.04968.
+  - TDCOSMO 2025: 71.6 +3.9/−3.3, arXiv:2506.03023.
+
 ## Reproduce
 
 ```
