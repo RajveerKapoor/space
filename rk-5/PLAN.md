@@ -258,3 +258,91 @@ A model passes (b) only if all of the following hold, with SPA-cut + DESI DR2 + 
 **Stellar ages** (GC-III) are reported as an extra check, not as a requirement. The user named five datasets.
 
 **Kill for EDE (n = 3).** Q_DMAP ≥ 2σ at the lowest χ² found across the free fit and the profile points f = 0.12 and 0.15.
+
+### B-criterion result for EDE n = 3 (2026-12-15 ~16:30)
+
+Lowest χ² found (SPA-cut + DESI DR2 + Pantheon+ + τ prior; files in results/cmbfit/):
+
+| Fit | f_EDE | χ² | H0 | M_B | Note |
+|---|---|---|---|---|---|
+| no ladder, free | 0.057 | 1966.69 | 69.72 | −19.370 | best without ladder |
+| no ladder, f fixed | 0.12 | 1970.25 | 71.72 | −19.309 | profile cost 3.6 |
+| ladder, free | 0.092 | 1976.19 | 71.05 | −19.329 | optimizer stuck |
+| **ladder, f fixed** | **0.12** | **1974.03** | **71.90** | **−19.303** | **lowest with ladder** |
+| ladder, f fixed | 0.15 | 1975.02 | 72.78 | −19.277 | |
+
+1. **Q_DMAP = sqrt(1974.03 − 1966.69) = 2.71σ. FAIL** (needs < 2σ, i.e. χ²_ladder < 1970.69).
+   - This cannot be rescued by better minimisation. At f = 0.12 the no-ladder fit already costs 1970.25, and the ladder adds at least (pull 1.85σ)² ≈ 3.4. The bound is Q ≥ 2.64σ at f = 0.12. A parabola through f = 0.092, 0.12, 0.15 puts the minimum near f ≈ 0.125, Δχ² ≲ 0.2 lower.
+2. Other datasets at the joint best fit: **PASS.**
+   - BAO χ² 11.21 (better than the no-ladder 13.44).
+   - SN shape χ² rises +0.9 (1393.60 − 3.43 ladder term − 1389.25).
+   - ω_b = 0.02261, 0.8σ from BBN.
+3. Prediction: n_s = 0.988, r_d = 140.7 Mpc, t0 = 13.13 Gyr. The stellar-age arm is 1.6σ (reported, not required). With ages added, χ² ≈ 1976.6 → Q_DMAP ≈ 3.1σ.
+
+**Verdict: EDE (n = 3) is killed for goal (b) by the pre-registered rule.** The residual sits in the ladder pull (1.85σ) plus a CMB cost (ΔCMB = +4.3 vs the no-ladder EDE fit, mostly SPT +2.6 and lowℓ). This agrees with SPT-3G D1 (arXiv:2507.23355) and is slightly stronger than Poulin et al. 2025 (arXiv:2505.08051; ~2σ without SPT). A no-SPT profile point at f = 0.12 is running to make the comparison like for like.
+
+## T2: ZTF DR2 test of the ~55 Mpc transition (L5t-Z). Pre-registered 2026-12-15 ~16:40. Result: NOT RUN, power gate failed.
+
+**Plan.** The challenger's #2 candidate. Use ZTF SN Ia DR2 (Rigault et al. 2025; tables pulled by HTTP range from ztfcosmo.in2p3.fr). Test whether non-calibrator SNe Ia nearer than D_t = 50–60 Mpc are 0.172 mag brighter, relative to redshift distances, than those at z_t < z < 0.06.
+
+**Power gate**, from the challenger, checked before any residual was computed:
+- At least 15 standardisable SNe at D < 55 Mpc.
+- σ_Δ ≤ 0.057, so that 0.172 sits at least 3σ from zero.
+
+**Outcome.** The DR2 release gives SALT2 parameters only above z = 0.015.
+- Below z = 0.0145 there are 46 SNe, 34 of them not peculiar. **None has released x1 or c.**
+- Refitting the ~15–20 normal ones from the raw light curves would give σ_Δ ≈ 0.06–0.07, at best marginal.
+- These SNe are also the ones most exposed to the DR2 "pocket effect" non-linearity at bright magnitudes, which the release itself flags.
+
+**Gate failed; T2 is not run. No residuals were looked at.**
+
+L5t stays at the T1 verdict: disfavoured at 2–2.6σ, and equivalent to a calibrator-only offset, because Hubble-flow SNe nearer than 55 Mpc show no step (Δ_nc = 0.04 ± 0.03).
+
+**Related result (prior art).** ECH0EZ (arXiv:2610.36051) puts the 42 SH0ES calibrators on the ZTF volume-limited Hubble flow and finds H0 = 71.6 ± 1.5. A homogeneous, untargeted Hubble-flow sample therefore does not move the ladder value.
+
+## New literature that changes the map (checked 2026-12-15)
+
+- **Cooray & Melchiorri, arXiv:2611.38373 (27 Nov 2026).** The CGK scaling symmetry, realised with a mirror dark sector (dark atoms) and shifts in α and m_e.
+  - Fits Planck + ACT DR6 + lensing + DESI DR2 + Pantheon+ at H0 = 72–75 with ΔS ≈ −1.7 / −3.3 vs ΛCDM.
+  - With SH0ES: ΔS ≈ −31.4 / −33.0, so the ladder is fitted.
+  - BBN needs α lowered by 2.4% if the mirror sector is present at BBN.
+  - Their own age test: t0 = 12.75 Gyr at λ = 1.077, which is 2.5σ (3.1σ with a 0.2 Gyr formation delay) below the oldest globular clusters (13.61 ± 0.34) and 2.4σ below the oldest field stars.
+  - SPT-3G is not included. The authors call the model a set of conditional benchmarks: no single parameter set was carried through BBN, thermalisation and the CMB.
+  - **This is the closest existing candidate for goal (b), and it is prior art.**
+- **arXiv:2607.00764 (Jul 2026).** Oldest of 146,810 Gaia/LAMOST halo stars: 13.80 (+0.20/−0.16) (stat) ± 0.4 (sys) Gyr. It argues that any pre-recombination-only solution (t0 ≈ 12.9 ± 0.2) is disfavoured.
+- **Local Distance Network, arXiv:2510.23823.** Community consensus H0 = 73.50 ± 0.81. It is robust to dropping Cepheids or TRGB, or to replacing SNe Ia with galaxy-based indicators. It sits 5.0σ from BBN + DESI DR2 BAO.
+- **ECH0EZ, arXiv:2610.36051.** H0 = 71.6 ± 1.5 on the ZTF volume-limited Hubble flow.
+
+**Consequence.** Every dimensionless observable (CMB, BAO, SN shape) is blind to the scaling direction. Only absolute-scale data can separate the two remaining worlds:
+- **(i)** the distance network is biased by about 8%;
+- **(ii)** a scaling-type early universe, in which the clocks must then be wrong by about 7%.
+
+Absolute rulers that do not depend on the anchors (masers, SN II EPM, time-delay lenses) lean towards (ii). Absolute clocks (MSTO ages) lean towards (i). The deciding question is whether the clocks are right.
+
+## U1: universal clock test (pre-registered 2026-12-15 ~16:50, before the clock compilation exists)
+
+**Disclosure.** Numbers I have already seen: Cooray & Melchiorri's 2.4–3.1σ for λ = 1.077; the two MSTO ages above; H0DN 73.50 ± 0.81. I have not compiled white-dwarf cooling, eclipsing-binary, asteroseismic or nucleocosmochronometric ages, and I have no current numbers for them.
+
+**Class C_FLRW** contains every model that satisfies all of the following:
+1. photons on null geodesics of an FLRW metric;
+2. any physics at any epoch, provided the z < 2.33 expansion shape is the one DESI DR2 + Pantheon+ measure (free-form A = H0 t0 = 0.951 ± 0.010, rk-5 K1/MC);
+3. exotic energy between z = 2.33 and z* within the tail-closure bound;
+4. standard stellar physics in the Milky Way after the first 0.5 Gyr.
+
+**Prediction.** Every member that reproduces the distance-network H0 has t0 = A/H0 = 12.65 ± 0.19 Gyr.
+
+**Statistic.** Z_k = (T_k − t0)/σ for each clock class k, where T_k is the class's lower bound on the age of the Universe. The formation delay is 0 in the conservative case and 0.2 Gyr in the nominal case. Clock classes:
+- MSTO in globular clusters;
+- MSTO / subgiants in field stars;
+- white-dwarf cooling;
+- eclipsing binaries in globular clusters;
+- asteroseismology;
+- nucleocosmochronometry;
+- cosmic chronometers.
+
+**Clock-consistency sub-test.** If any two physically distinct clock classes disagree about the oldest objects at ≥ 2σ, the clocks are declared systematics-limited, and only the lowest class counts for the verdict.
+
+**Verdict rules.**
+- **(c) for C_FLRW (decisive):** the combined, mutually consistent clocks give Z ≥ 4 with systematics in quadrature, Z ≥ 3 with systematics added linearly, and zero formation delay.
+- **Disfavoured:** 2 ≤ Z < 4.
+- **Allowed:** Z < 2. In that case the scaling-type world, and with it the only known (b) candidate, survives every dataset at < 2σ. It would then be tested next against SPT-3G (not in Cooray & Melchiorri) and against small-scale dark-acoustic-oscillation limits.
