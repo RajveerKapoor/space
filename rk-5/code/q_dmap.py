@@ -10,7 +10,7 @@ AGE = (13.57, 0.275)
 
 
 def load(m, L, A):
-    fs = sorted(glob.glob(R + f"best_{m}_L{L}_A{A}*.json"))
+    fs = [f for f in sorted(glob.glob(R + f"best_{m}_L{L}_A{A}*.json")) if "nospt" not in f]  # same data set only
     if not fs:
         return None
     best = min((json.load(open(f)) for f in fs), key=lambda d: d["tot"])
