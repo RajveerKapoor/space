@@ -242,3 +242,19 @@ To our knowledge, no published EDE fit includes the stellar-age constraint.
 - Nearby Hubble-diagram SNe are therefore not fainter than distant ones. The joint fit survives only because 73 of 77 calibrator rows sit before the window and carry the step.
 
 **Interpretation.** Of all time-like transitions, only one at ~55 Mpc remains, and it is disfavoured at 2–2.6σ.
+
+## B-criterion for goal (b) (written 2026-12-15 ~16:00, after the user said "whatever gets you closer to the goal")
+
+**Disclosure.** I wrote this after seeing partial numbers from the f_EDE = 0.12 profile point (ladder pull 1.74σ at an unconverged point). The metric below was chosen not to depend on that: it is the standard Q_DMAP, the same one used in K4.
+
+A model passes (b) only if all of the following hold, with SPA-cut + DESI DR2 + Pantheon+ + SH0ES (M_B prior) + BBN:
+1. **Q_DMAP(ladder vs the rest) < 2σ**, where Q_DMAP = sqrt(χ²_min(with ladder) − χ²_min(without)) and both minima come from the free fit or the profile, whichever is lower.
+2. **No other dataset is pushed by more than 2σ** at the joint best fit:
+   - ΔBAO χ² vs ΛCDM-free fit < 4;
+   - SN shape χ² rise < 4;
+   - ω_b within 2σ of BBN D/H (0.02218 ± 0.00055, PRIMAT; Pitrou+21).
+3. **A falsifiable prediction** that differs from ΛCDM.
+
+**Stellar ages** (GC-III) are reported as an extra check, not as a requirement. The user named five datasets.
+
+**Kill for EDE (n = 3).** Q_DMAP ≥ 2σ at the lowest χ² found across the free fit and the profile points f = 0.12 and 0.15.
