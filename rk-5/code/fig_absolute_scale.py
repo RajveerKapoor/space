@@ -47,8 +47,8 @@ for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
 ax.spines["bottom"].set_color(GRID)
 ax.axhline(y[1] - 0.5, color=GRID, lw=1)
 ax.legend(loc="upper left", fontsize=7.5, frameon=False, labelcolor=INK)
-ax.set_title("The Hubble tension without the CMB: two families of direct measurements disagree at 2–3σ\n"
-             "(no FLRW cosmology can remove this; the data do not say which family is biased)", fontsize=9.5, color=INK, loc="left")
+ax.set_title("Without the CMB, two families of direct H0 measurements disagree at 2–3σ\n"
+             "(no FLRW cosmology can remove this; the data do not say which side is biased)", fontsize=9.5, color=INK, loc="left")
 fig.tight_layout()
 fig.savefig("/home/user/space/rk-5/figures/absolute_scale_triangle.png")
 print("saved")
