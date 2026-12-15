@@ -142,6 +142,24 @@ The offset is a pure shift of the whole population, not a tail of odd objects or
   In ΛCDM geometry the ladder needs r_d = 137.5–138.2 Mpc, not 135.9. Exclusions are quoted at both ends.
 - **Perivolaropoulos & Stamou 2026 (arXiv:2604.12587)** find a ≈ 0.19 mag step at 20 Mpc *within* the ladder fit. It **raises** H0 by about 2%, from 73.4 to 74.8, so it is not a tension-resolving L5 step. T1's rejection of a tension-resolving step at 20 Mpc (Δχ² ≈ 31) does not conflict with it.
 
+
+### 5g. EDE (n = 3) against the pre-registered B-criterion, and where goal (b) now stands (2026-12-15, evening)
+
+**EDE (real likelihoods; reproduces World Cup II's 2.5σ class).** SPA-cut + SPT-3G D1 + DESI DR2 + Pantheon+, with M_B profiled.
+- Best fit without the ladder: χ² = 1966.69 (f = 0.057).
+- Lowest χ² with the ladder: 1974.03, at f = 0.12 (profile), H0 = 71.90, M_B = −19.303 (ladder pull 1.85σ).
+- **Q_DMAP = 2.71σ: fails (b).** BAO, SN shape and BBN ω_b pass. With ages added, Q ≈ 3.1σ.
+- Without SPT-3G, the same profile point gives Q ≈ 2.05σ (fit still converging). This matches Poulin et al. 2025 (~2σ; arXiv:2505.08051).
+- SPT-3G is what moves EDE from ~2σ to 2.7σ, consistent with arXiv:2507.23355.
+
+**The only known candidate that meets (b) on the five named datasets is prior art: the CGK scaling symmetry** as realised by Cooray & Melchiorri (arXiv:2611.38373, Nov 2026), with a mirror dark sector and shifts in α and m_e.
+- Dimensionless observables are invariant, so in the exact limit Q_DMAP ≈ 0 by construction, SPT included.
+- BBN needs α about 2.4% lower if the mirror sector is present then.
+- Its falsifiable prediction is a younger Universe. Any FLRW model that reaches the distance-network H0 has t0 = A/H0 = **12.67 ± 0.20 Gyr** (A from rk-5 K1, H0DN 73.50 ± 0.81). That is 2.4σ below the oldest globular clusters (13.61 ± 0.34) and the oldest field stars (13.80 ± 0.45; arXiv:2607.00764), and 2.8–2.9σ with a 0.2 Gyr formation delay.
+- **Whether the Hubble tension is solved therefore reduces to one question: are the absolute stellar clocks right to about 7%?**
+- U1 (PLAN.md) is pre-registered to answer it with every physically distinct clock class, and to check whether the classes agree with one another.
+- T2, the ZTF test of the 55 Mpc transition, could not be run: DR2 has no standardisable SNe below z = 0.015 (PLAN.md).
+
 ## Reproduce
 
 ```
