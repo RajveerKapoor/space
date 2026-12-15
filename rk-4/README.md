@@ -26,7 +26,7 @@ An adversarial review caught it, along with several overstatements. Everything b
 | 4 | The volume-prior shift (Högås & Mörtsell 2026) in a toy model without a selection function: mostly a degeneracy between the prior and a free zp | −0.071 (EDR3, zp free) → **−0.004 mag** with the DR4 zp fixed |
 | 5 | Exact leave-one-host-out influence: one anomalous host, NGC 5584 / SN 2007af. Its SN is 0.34 ± 0.09 mag too faint for its Cepheid distance | ΔH0 = **−0.68 ± 0.17**, z = −3.9 (−3.0 to −3.9 under SN error-model variants); exact look-elsewhere **p = 0.0019** one-sided |
 | 6 | Near-infrared test of a dust explanation: the faintness is about equal in B and J | colour deviation B−J = **+0.00 ± 0.13** vs dust prediction +0.24: dust alone disfavoured at only **1.5–1.9σ** |
-| 7 | Adversarial deletion: hosts that must be removed (most H0-lowering first) | **7/37** for < 3σ vs Planck (the review's swap search confirms: 6 hosts still leave 3.19σ), **12/37** for < 2σ, **27/37** to reach Planck |
+| 7 | Adversarial deletion, **certified** by exact refits of all 55.4 M subsets of ≤ 8 hosts | **exactly 7/37** for < 3σ vs Planck (8 vs SPT+ACT+Planck, 4 vs P-ACT-LB+DESI DR2); **9–12** for < 2σ; every crossing subset of ≤ 8 hosts contains NGC 5584 |
 | 8 | Inverse ladder (flat, r_d-calibrated, free late-time H(z); DESI DR2 BAO + Pantheon+) | M_B = **−19.425 ± 0.015** (node-robust); ΔM_B = **0.169 ± 0.033 (5.1σ)**; if the ladder is right, r_d = **136.1 ± 2.0 Mpc** |
 | 9 | Tension budget: 33 combinations of anchor × volume prior × SN 2007af treatment, with the host scatter refitted for each | H0 = **71.3 – 73.6**. Minimum tension: **3.4σ** vs Planck, **3.8σ** vs SPT+ACT+Planck, **3.5σ** vs the inverse ladder, **2.7σ** vs P-ACT-LB+DESI DR2 |
 | 10 | Is the faint-field excess (row 2) a reddening-law or photometry error? Fit in magnitude space with the offset fixed at the cluster value | reddening ΔR = **+0.020 ± 0.029** (EDR3 +0.029 ± 0.037): **not reddening**; a CRNL-sized photometric term is excluded by the cluster Cepheids |
@@ -82,6 +82,7 @@ rk-4/
     cluster_dr4.py cluster_cepheids_dr4.py cluster_offset.py   R22b-style cluster test with DR4
     prior_test.py            hierarchical distance-prior test (flat-π / flat-µ / volume)
     robustness.py robustness_mocks.py         exact fast deletion, greedy adversarial deletion, mock null
+    certified_deletion.py deletion_sets.py deletion_local_search.py   exhaustive exact deletion (C = B + uuᵀ), crossing sets, k = 9–12 bounds
     host_scatter.py host_mismatch.py          leave-one-host-out influence, mean-shift test, REML host scatter
     host_robust.py           Student-t host offsets (EM)
     nir_check.py             NIR (Galbany+23) colour test of the dust explanation for SN 2007af

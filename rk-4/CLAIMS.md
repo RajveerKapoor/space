@@ -85,8 +85,10 @@ C7b Robust (Student-t host offsets, EM; s = 0.05-0.10, nu = 1-8). [not in the re
     Hard removal (-0.61) is the extreme end. (code/host_robust.py, results/host_robust_t.csv)
 
 C8  Finite-sample robustness. [review: confirmed with caveats]
-    Greedy adversarial deletion (an upper bound; the review's swap search reaches 3.19 sigma with 6 hosts and 2.95 sigma with 7):
-    7/37 hosts to bring the tension with Planck 2018 (67.4 +- 0.5, as used in robustness.py) below 3 sigma, 12/37 below 2 sigma, 27/37 to reach 67.4.
+    CERTIFIED by exhaustive exact refits of all 55.4 M subsets of <= 8 hosts (code/certified_deletion.py; LOG section 12):
+    exactly 7/37 hosts to bring the tension with Planck 2018 (67.4 +- 0.5) below 3 sigma; exactly 8 vs SPT+ACT+Planck; exactly 4 vs
+    P-ACT-LB+DESI DR2 (exactly 8 for < 2 sigma). Below 2 sigma vs Planck needs 9-12 (exhaustive lower bound, swap-search upper bound).
+    Every crossing subset of <= 8 hosts contains NGC 5584; greedy is the exact optimum for every k <= 8. 27/37 (greedy) to reach 67.4.
     Calibrator light curves: 61/77 to reach 67.4. Hubble-flow SNe: >150/277 still leaves >1.5 sigma.
     Against 60 mocks the real curve exceeds the null at every k (p <= 0.05, resolution 0.017), and the excess comes from the first deletion
     (NGC 5584): beyond it, p = 0.15.

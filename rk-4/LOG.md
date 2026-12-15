@@ -371,3 +371,49 @@ Three open questions were left by RK-4. Each was tested once, with a stated hypo
   - the conclusion that the anomaly is in the SN.
 
   The identification itself is theirs.
+
+## 12. Certified (exhaustive) host-deletion robustness
+
+**Why.** C8's "7 of 37 hosts" came from greedy deletion, and the review's swap search confirmed it, but both are
+heuristics. A certificate needs every subset evaluated exactly. There are 55.4 M subsets of ≤ 8 hosts, each an
+exact GLS refit of a 3492-row system with a dense covariance.
+
+**Structure that makes it feasible** (`code/certified_deletion.py`):
+- The R22 covariance couples Cepheids of *different* SN hosts (and NGC 4258) through a single global rank-1 mode,
+  C_cross = u uᵀ. The fit leaves residuals of 1e-10 against entries of up to 2.6e-3. The mode is mostly linear in
+  the Cepheid metallicity (u ≈ 0.079 [O/H] + 0.012; rms residual 0.0027 vs rms u 0.014), so it looks like a
+  metallicity-scale systematic.
+- The only other cross-group term is a constant 1e-4 between the LMC ground and LMC HST samples, inside the anchor
+  block.
+- The SN block (calibrators + Hubble flow) is uncorrelated with every other row, and the MW rows and priors are
+  diagonal.
+- Writing C = B + u uᵀ and moving u into the model as a nuisance η ~ N(0, 1) makes B block-diagonal by host.
+  Deleting host j then:
+  - subtracts its Cepheid information exactly;
+  - removes its SN light curves from the SN block by an exact downdate, H −= (PA)_Sᵀ P_SS⁻¹ (PA)_S;
+  - drops μ_j.
+- **Validation:** agrees with the direct refit (`robustness.solve_without`) to 6.5e-10 in H0 and σ(H0) on 40 random
+  subsets of 1–8 hosts.
+- **Throughput:** about 27,000 exact refits per second on 4 cores.
+
+**Results** (`results/certified_deletion.csv`, `results/deletion_crossing_sets.csv`, `results/deletion_local_search.csv`)
+
+The minima below are exact over every subset of ≤ 8 hosts (55.4 M exact refits).
+
+| Reference | < 3σ needs | < 2σ needs |
+|---|---|---|
+| Planck (67.4 ± 0.5) | **exactly 7** (best 6-set 3.187; 6 of 10.3 M 7-sets cross, best 2.947) | **9–12** (no 8-set: best 2.710; swap search 2.109 at 11, 1.948 at 12) |
+| SPT+ACT+Planck | **exactly 8** (best 7-set 3.244; 1 of 38.6 M 8-sets crosses, 2.995) | > 8 |
+| P-ACT-LB+DESI DR2 | **exactly 4** (best 3-set 3.228; 1 of 66 k 4-sets crosses, 2.961) | **exactly 8** (2 of 38.6 M 8-sets) |
+
+- The greedy H0-minimising path (NGC 5584, 3254, 5468, 3370, 1015, 3972, 1448, 3447) is the exact optimum for every
+  k ≤ 8.
+- **Every crossing subset of ≤ 8 hosts contains NGC 5584.** A scan restricted to subsets containing it reproduces the
+  full-scan counts exactly (1, 6, 8, 357, 1, 2). Keep NGC 5584, and no deletion of up to 8 hosts brings the tension
+  below 3σ against any reference.
+- All six Planck-crossing 7-sets are NGC 5584 + 3254 + 3370 + 5468 + three of {1015, 1448, 2442, 3447, 3972}.
+- The mock calibration (C8) is unchanged: beyond NGC 5584, the adversarial curve is what a homogeneous Gaussian
+  ladder gives (p = 0.15).
+
+**This closes the SH0ES audit** (decision of 15 Dec 2026). Further ladder-robustness work cannot identify the cause of
+the tension, so the work moves to the solution space as a whole (rk-5).

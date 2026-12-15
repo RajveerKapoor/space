@@ -173,8 +173,8 @@ Stretch-corrected near-infrared photometry of SN&nbsp;2007af would separate them
 
 <p><b>Adversarial deletion and its null distribution.</b> Removing hosts greedily, at each step the one that lowers H<sub>0</sub> most:</p>
 <ul>
-  <li>7 of 37 hosts bring the tension with Planck (here 67.4&nbsp;&plusmn;&nbsp;0.5) below 3&sigma;. Greedy deletion gives only an upper bound. The review's swap search confirms 7: with 6 hosts the minimum is 3.19&sigma;;</li>
-  <li>12 bring it below 2&sigma;;</li>
+  <li>7 of 37 hosts bring the tension with Planck (here 67.4&nbsp;&plusmn;&nbsp;0.5) below 3&sigma;. This is <b>certified</b>: we evaluated every subset of up to 8 hosts (55.4&nbsp;M exact refits; <code>code/certified_deletion.py</code>). This is possible because the R22 covariance couples different hosts only through one global rank-1 mode, which can be moved into the model as a nuisance parameter. No 6-set gets below 3&sigma; the best gives 3.187. Against SPT+ACT+Planck the exact minimum is 8, and against P-ACT-LB+DESI DR2 it is 4. The greedy path is the exact optimum for every k&nbsp;&le;&nbsp;8, and every crossing subset contains NGC&nbsp;5584;</li>
+  <li>9&ndash;12 bring it below 2&sigma; (exhaustive lower bound, swap-search upper bound);</li>
   <li>27 bring H<sub>0</sub> down to 67.4 (Fig.&nbsp;3).</li>
 </ul>
 <p>The same greedy search on 60 mock ladders shows that this is close to what a homogeneous Gaussian ladder allows, except for the first step. The real curve sits below the mock 95% band from k&nbsp;=&nbsp;1 on because NGC&nbsp;5584 is removed first. After that its slope matches the mocks: the excess beyond the first deletion has p&nbsp;=&nbsp;0.15. With 60 mocks the p-value resolution is 0.017.</p>

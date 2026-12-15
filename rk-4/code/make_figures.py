@@ -56,6 +56,12 @@ def fig_greedy():
     ax.fill_between(k, h0 - np.quantile(drops, 0.025, axis=0), h0 - np.quantile(drops, 0.975, axis=0), color="#dfe9f7", lw=0, label="mock null, 95% band (60 mocks)")
     ax.plot(k, h0 - np.median(drops, axis=0), color=GRAY, lw=1.5, label="mock null, median")
     ax.plot(g.step, g.H0, "-o", color=BLUE, ms=4, label="real data (greedy, adversarial)")
+    try:
+        ex = pd.read_csv(R + "certified_deletion.csv"); ex = ex[ex.objective == "min H0"]
+        ax.plot(ex.k, ex.H0, "o", mfc="none", mec=ORANGE, mew=1.4, ms=8,
+                label=f"exhaustive minimum over all subsets (k ≤ {ex.k.max()})")
+    except FileNotFoundError:
+        pass
     ax.axhspan(67.4 - 0.5, 67.4 + 0.5, color="#f2f2f2", zorder=0); ax.text(0.5, 67.4, "Planck 2018 (67.4 ± 0.5)", va="center", ha="left", fontsize=8, color=INK2)
     for s, lab in [(7, "<3σ"), (12, "<2σ"), (27, "= Planck")]:
         r = g[g.step == s].iloc[0]; ax.annotate(lab + f" after {s}", (s, r.H0), (s + 0.8, r.H0 + 0.9), fontsize=8, color=INK,
