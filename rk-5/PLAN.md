@@ -887,3 +887,9 @@ The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only 
 - The local half (em_1, cs_e1) starts when the em_1 2× retry finishes.
 - The S1′ outputs are not evaluated unless the S1 retry rule ends INFEASIBLE. If both retries converge, S1 continues as pre-registered, and the S1′ models are only reported as a convergence diagnostic.
 - Separately, worker model cs_e3_8400 (S1, 12 iterations) crashed with a thermal-balance closure error (relative_level_residual 9.6e-5 > 2e-8). cs_e3 therefore has a single valid model (10500), and any refinement will need a T_inner between 8400 and 10500.
+
+**Literature checks (2026-12-16 10:02 UTC); ideas dropped as prior art or infeasible.**
+- **SN 2014bc in NGC 4258, the maser anchor.** It would give a geometric-anchor EPM test in a normal SN IIP, but there are only two spectra (+52 d and +102 d), and the SN lies 3.7″ from the nucleus. Polshaw+15 (arXiv:1509.00507) used it to calibrate the standardised-candle method, obtaining 7.08 ± 0.86 Mpc against the maser's 7.6. This is too late and too sparse for tailored EPM, so it is dropped. SN 1987A stays the S4 target.
+- **Tailored EPM in 2026.** I found no follow-up to Vogl+25 (arXiv:2411.04968, A&A Oct 2025). The Local Distance Network report (arXiv:2510.23823) counts 19 published SNe II with modelling distances.
+- **G-step paleoclimate or solar-luminosity kill.** This is prior art: Banik, Desmond & Samaras (arXiv:2411.15301) take L⊙ ∝ G^5.6, which implies a glaciation about 130 Myr ago, plus a stellar-age argument. The orbital-radius term (a ∝ 1/G) only strengthens it. Not pursued.
+- **S5 data access.** WISeREP refuses automated access (HTTP 403). Optical photospheric spectra of SN 2023ixf are not in an open archive I can reach; there are NIR spectra on VizieR (arXiv:2507.11877) and raw data in the LT archive (PQ23A01). S5 is parked unless S1′ passes and a data route is found.
