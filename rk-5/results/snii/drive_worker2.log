@@ -1,2 +1,4 @@
 cs_e3: N=1 T_ph=[6434.] B-V=[0.492] target T=5998.0 B-V=0.537 needT=True needC=True
 cs_e3: next T_inner = 8400
+cs_e3: N=1 T_ph=[6434.] B-V=[0.492] target T=5998.0 B-V=0.537 needT=True needC=True
+cs_e3: next T_inner = 8400
