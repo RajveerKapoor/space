@@ -723,7 +723,7 @@ An independent challenger was asked to attack the assessment, as the AION brief 
 | cs_e1 | 6595–8831 K, 34% | 1.124 | 1.233 | 0.940 | 0.988 | no, refine |
 | em_1 | 7204–8062 K, 12% | 1.003 | 1.021 | 1.029 | 1.048 | no, refine |
 
-### S1 convergence disclosure and pre-registered retry (written 2026-12-16 09:05 UTC, before any retry has run)
+### S1 convergence disclosure and pre-registered retry (2026-12-16 09:01 UTC, commit ca2cb1b; the retries were launched right after this commit)
 
 **What I found.**
 - Every finished S1 model reports TARDIS's own flag `converged = False`. That covers 11 models, including all of the first six: em_1_10771, cs_e1_9880, cs_e1_11293, em_1_13105, em_1_14531 and cs_e1_17490.
@@ -744,7 +744,7 @@ An independent challenger was asked to attack the assessment, as the AION brief 
   - If both pass, em_1_13105, cs_e1_11293, em_1_14531 and cs_e1_17490 are retried in turn, until either two failures (INFEASIBLE) or five successes.
 - **Diagnostic only, not part of any verdict:** how much T_ph, the BVI colours and Θ/v change between the 5e5 model and its 2× retry. This tells whether the baseline numbers can be used at all.
 
-### S2 decision (written 2026-12-16 09:05 UTC, before any S2 computation): not run
+### S2 decision (2026-12-16 09:01 UTC, commit ca2cb1b; before any S2 computation): not run
 
 The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only as an exploratory extension. On checking the ladder distances of the two new hosts, it is not worth its cost:
 
@@ -754,3 +754,104 @@ The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only 
 - **M74 (SN 2013ej).** The TRGB values span 29.81 (JWST, 2503.10438) to 30.04 (Jang & Lee 14). Bose+15 also reports weak CSM interaction, which conflicts with the "normal SN II" pre-selection.
 - **Expected gain.** Assume tailored-EPM errors of ~8% and these ladder spreads, giving per-host R errors of ~10% (M74) and ~15% (M95). Adding both hosts changes σ(⟨R_SNII⟩) from 0.042 to about 0.037. That cannot move any reading of the TSCT. It would cost about 24 model-hours.
 - **Directive applied:** do not pursue demonstrably unproductive methods. S2 is dropped. The SN II line ends with S1, the cross-code reproduction of tailored-EPM Θ/v, and its verdict.
+
+## S4: geometric-anchor test of tailored EPM on SN 1987A (pre-registered 2026-12-16 09:11 UTC, commit 243036d; before any SN 1987A model or velocity measurement)
+
+**Why this test.**
+- Every world-(i) scenario, including the G-step model, requires the ladder-free SN II tailored-EPM H0 (74.9 ± 1.9 stat, Vogl+25) to be biased high by about 8%. The TSCT host ratio R = 0.917 ± 0.042 points the same way, but its weight rests on ladder distances of non-calibrator galaxies that disagree with each other at the 10% level.
+- An absolute test needs an SN II whose distance is geometric. The only one with photospheric-phase data is SN 1987A in the LMC:
+  - its distance is set by detached eclipsing binaries, 49.59 ± 0.55 kpc (Pietrzyński+19);
+  - its explosion time is exact (neutrino burst, MJD 46849.816), so each epoch gives a distance with no t0 lever.
+- **Literature check (arXiv 2024–26).** No spectral-modelling ("tailored") EPM distance to SN 1987A was found. The older model-atmosphere EPM values (Eastman & Kirshner 1989, 49 ± 6 kpc; Schmidt+92) predate the modern method. SN 1987A is a blue-supergiant explosion, so a mismatch could be blamed on its peculiarity, but a match would be a real validation. The test is asymmetric in that sense, and that is stated here in advance.
+
+**Condition.** S4 is run only if S1 is FEASIBLE and PASSES. A PASS means my pipeline reproduces the published Θ/v, so a result on SN 1987A transfers to the method behind 74.9.
+
+**Inputs (fixed now).**
+- t0 = MJD 46849.816.
+- Photometry: Menzies+87 (SAAO; 1987MNRAS.227P..39M, Open Supernova Catalog source 47), BVI at the three epochs t = 2.05, 3.04 and 4.11 d. Observed B−V there is 0.23, 0.36 and 0.52.
+  - These are the primary epochs; the verdict uses only them.
+  - t = 5.04 d (B−V = 0.65, dereddened about 0.48, at the edge of the S1-validated colour range) is reported as secondary.
+- Extinction: E(B−V)_tot = 0.17, R_V = 3.1, CCM89. Sensitivities: E = 0.15 and 0.19, and R_V = 3.4 for the LMC part.
+- Velocity:
+  - The Pun+95 CTIO/IUE spectra at t = 2.18, 3.18, 4.18 and 7.18 d (dates known to the day; I adopt +0.2 d for mid-night CTIO and ±0.2 d as the error) give the observed Hβ absorption-minimum velocity. Hα is a check.
+  - A power law v(t) = a·t^(−b) fitted to these is evaluated at each photometric epoch.
+  - The model v* is iterated until the model's Hβ absorption-minimum velocity matches within 3%, at most 3 models per epoch.
+- Model:
+  - set-up as S1 (power-law density, Vogl+19 ρ*, τ_in ≈ 20, CNO-equilibrium H/He envelope, 19 elements);
+  - Z = 0.5 (LMC), with Z = 0.3 and 1.0 as sensitivities;
+  - n = 10, with 8 and 12 as sensitivities at t = 3.04 d only;
+  - T_inner colour-matched to the observed B−V (as in S1b), refined under the S1 interpolation rule.
+- Per-epoch distance: D_e = t_e · v_ph,model / Θ_e, with Θ_e from the BVI least-squares fit. This is the consistent statistic. The pre-registered S1 pairing does not apply here, because v comes from my own fit.
+- D_87A is the mean of the three primary epochs. σ is the larger of (scatter/√3) and (0.10/√3)·D. The 0.10 is the per-epoch Θ/v error Vogl+25 adopt.
+- Reference distance: D_ref = 49.59 ± 0.55 (DEB) ⊕ 0.7 kpc (position of SN 1987A relative to the LMC barycentre, inclined disc), giving ±0.9 kpc. Cross-checks:
+  - the light-echo distance to SN 1987A itself, 49.1 ± 2.2 kpc (2305.03456);
+  - the ring geometry, 51.4 ± 1.2 kpc (Panagia).
+
+**Readings (fixed now).** The statistic is Q = D_87A / D_ref.
+- CONSISTENT: |Q − 1| ≤ 2σ_Q. It is labelled "validated at ≤ 5%" only if, in addition, |Q − 1| ≤ 0.05.
+- EPM SHORT: Q < 1 − 2σ_Q. That supports the TSCT reading that EPM is biased short. In that case I report H0_EPM × Q, and the U2 SN II input is replaced.
+- EPM LONG: Q > 1 + 2σ_Q.
+- INFEASIBLE:
+  - the velocity iteration does not match within 3 models at some primary epoch;
+  - Hβ cannot be measured;
+  - the S1 convergence rule fails.
+- Whatever the outcome, Q is combined with the TSCT hosts, ⟨R⟩ is reported with and without SN 1987A, and the peculiarity caveat is stated.
+
+**Timestamp correction (2026-12-16 09:15 UTC).**
+- Three headers above were first written with estimated times: S1 convergence "09:05", S2 decision "09:05" and S4 "09:35". The S4 estimate was in the future.
+- They are now corrected to the commit times: ca2cb1b at 09:01:10 and 243036d at 09:11:11.
+- **Disclosure for S4.** Before writing S4, I had inspected SN 1987A's early BVI colours and the metadata and wavelength coverage of its spectra, in order to choose epochs. No model had been run and no velocity measured. The Hβ/Hα velocities were first measured at about 09:14, after commit 243036d (code/snii/linevel.py).
+
+## T3: SBF-distance kill test of the SN-only time-like transition L5t (pre-registered 2026-12-16 09:20 UTC, before any SN − SBF residual was computed)
+
+**Question.** T1 found L5t (all SNe Ia nearer than D_t ≈ 50–60 Mpc brighter by about 0.17 mag) disfavoured but not killed: min Δχ²(B−A) = 6.8 with nominal PV, 3.7 with doubled PV. The limiting factor was the peculiar-velocity noise of redshift distances inside 60 Mpc. T3 adds SN Ia hosts with IR SBF distances, which carry no PV error, on both sides of D_t. Only the step *within* SBF hosts is used: the SBF zero point is a free nuisance, so the test does not depend on the Cepheid-based SBF calibration.
+
+**Scope (stated in advance).** T3 tests an SN-only luminosity transition. A universal G-step would also change SBF luminosities, so T3 does not test the GSM of 2408.03875, 2508.04395 and others. Credit: the SBF host sample and SN list are those of Garnavich+23 (arXiv 2204.12060), who used them to measure H0. I found no prior use of them to test a distance or lookback transition at about 50 Mpc.
+
+**Data (fixed now).**
+- SBF distances, Jensen+21 (arXiv 2105.08299) WFC3/IR table, total (m−M) errors. These errors are per-galaxy statistical plus population scatter, with no zero-point term. The hosts: IC 2597, NGC 383, 495, 524, 809, 890, 910, 1200, 1201, 1259, 1272, 1278, 2258, 2765, 2962, 3392, 4036, 4386, 5353, 5490, 5839, 6702, 6964, and ESO125-G006.
+- Fornax hosts, Garnavich+23 Table 1 WFC3/IR column: NGC 1380 31.465 ± 0.075, NGC 1404 31.453 ± 0.084, NGC 1316 31.200 ± 0.093.
+- SNe: every Pantheon+SH0ES row whose CID matches a Garnavich+23 SN, including PSNJ0107203 = SN 2015ar. All survey duplicates are kept, and the y-value is m_b_corr. In Pantheon+ there are 26 SNe across 24 hosts. Not in Pantheon+: 2000cx, 2003hv, 2006mr, 2015bo, 2016ajf, 2016arc, 2017hle.
+- Covariance: the released STAT+SYS submatrix for these rows, as in T1, plus σ_μ,host² added to every pair of rows in the same host. This includes duplicates and different SNe in the same host. The released diagonal includes a PV-like term for some z < 0.01 rows. That inflates those rows' errors, which is conservative, and it is kept as released.
+
+**Statistics.**
+- **T3 alone (SBF rows only).**
+  - Model A3: y = M + ε.
+  - Model B3(D_t): y = M + Δ_SBF·[D_SBF < D_t] + ε.
+  - I report Δ_SBF(D_t) ± σ and Δχ²_T3 = χ²_B3 − χ²_A3. D_t runs over the T1 grid where at least 3 SBF rows lie on each side.
+  - The L5t prediction is the step Δ_B(D_t) from T1 model B. I report pull = (Δ_B,T1 − Δ_SBF)/√(σ_B² + σ_SBF²) at D_t = 50, 52.5, 55, 57.5 and 60.
+- **Joint (decisive).** The rows are the T1 calibrators (Cepheid μ), the T1 non-calibrators with 0.003 < z < 0.15 (with SNe in SBF hosts removed), and the SBF rows (SBF μ). The covariance is the joint released submatrix plus the SBF host blocks.
+  - Model A: y = M + δ·[cal] + s·[SBF].
+  - Model B(D_t): y = M + Δ·[D < D_t] + s·[SBF], where D is the Cepheid, inverse-ladder (K2 geometry) or SBF distance as appropriate.
+  - The two models have the same number of parameters. Δχ²(D_t) = χ²_B − χ²_A on the T1 grid, run for PV scale 1 and 2. The PV scale applies only to the z-based rows.
+
+**Verdict on L5t (fixed now).** m is the minimum over D_t of the joint Δχ²(B−A).
+- KILLED: m ≥ 9 at both PV scales.
+- KILLED (nominal PV only): m ≥ 9 at PV×1 but < 9 at PV×2.
+- SURVIVES: m < 4 at PV×1.
+- INCONCLUSIVE: otherwise.
+- REVIVED: T3 alone shows a step with Δχ²_T3 ≤ −9 at some D_t in [40, 70] Mpc, with pull < 2 against the T1 step. This overrides the above, and the joint result is reported beside it.
+
+**Sensitivities (reported, not used for the verdict).**
+- Fornax with the ACS values (31.609, 31.503, 31.583) in place of IR.
+- NGC 1316 excluded: it is dusty, and its ACS and IR values differ at 3.4σ.
+- A diagonal-plus-blocks covariance: RAW² + 0.10² on the diagonal, 0.10² between duplicate rows of the same SN, and σ_μ,host² between rows in the same host.
+- SBF rows with D_SBF > 80 Mpc excluded (ESO125-G006).
+
+**T3 result (2026-12-16 09:23 UTC; the header first read "09:33", a typo corrected in the next commit): INCONCLUSIVE.**
+- Joint min Δχ²(B−A): 5.53 at D_t = 55 with PV×1; 1.27 with PV×2.
+- SBF-only step at 55 Mpc: 0.082 ± 0.090. Pull against the T1 step: 0.39.
+- REVIVED: no.
+- Sensitivities: see RESULTS.md §5i. None meets the kill rule at both PV scales.
+- L5t is parked after three attempts (directive 5).
+
+**S4 literature correction (2026-12-16 09:27 UTC).** The S4 pre-registration said there was no tailored or spectral-modelling distance to SN 1987A. That holds only for 2024–26. Mitchell, Baron, Branch et al. 2002 (astro-ph/0204012, ApJ 574, 293) applied SEAM, with PHOENIX full-spectrum fits, to SN 1987A. They found μ_LMC = 18.5 ± 0.2 in the abstract, and 18.46 ± 0.12 as the value quoted in the LMC-distance review astro-ph/0310673. That is D ≈ 49.2 ± 2.7 kpc, or Q ≈ 0.99 ± 0.055 against D_ref. It is credited as prior art.
+- **What it already says:** a full-spectrum-fitting EPM recovers the geometric distance of a SN II within about 6%. The 8% short bias that world (i) needs (Q ≈ 0.92) is disfavoured at only about 1.3σ.
+- **What S4 adds, unchanged:** a test of the specific Vogl-type tailored-EPM pipeline that underlies the H0 = 74.9 result, at a target precision of about 4%. The S4 readings and conditions stand as written.
+
+**SN II literature note (2026-12-16 09:37 UTC; first written as "09:52", corrected): SN 2023ixf (M101) and SN 2024ggi (NGC 3621).**
+- **Li+25 (arXiv:2504.03856)** give an EPM distance to M101 of 6.35 (+0.31/−0.39) Mpc. Their EPM is *classical*: Eastman+96/Hamuy+01 dilution factors, Fe II 5169 velocities, BVI. Against the Cepheid distance of 6.85 ± 0.15 that gives R ≈ 0.93. Classical EPM with Eastman+96 dilution factors is known to run short, so this point is not evidence about *tailored* EPM. It is not added to the TSCT tailored-EPM set.
+- **Dessart+26 (arXiv:2604.05145)** model SN 2023ixf with CMFGEN through the photospheric phase, but adopt the 6.85 Mpc distance rather than deriving one.
+- **Zheng+25 (ApJ 988, 61; arXiv:2503.13974)** add SN 2023ixf to a light-curve-fitting sample and get H0 = 73.1 (+3.7/−3.5). That is a standard-candle route, not a geometric distance.
+- **SN 2024ggi:** no EPM or tailored distance found.
+- **Gap:** a tailored-EPM distance to M101, the best-calibrated SH0ES host and also the host of the SN Ia calibrator 2011fe, does not exist. It is the natural next SN II test (candidate S5), but only if S1 passes. It has not been pre-registered yet. The early CSM interaction restricts it to plateau epochs, about 20 d or later.

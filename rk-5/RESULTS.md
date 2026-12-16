@@ -219,6 +219,30 @@ The offset is a pure shift of the whole population, not a tail of odd objects or
 
 What this project adds is two things: a single, shape-free A valid for every FLRW model, and the joint ruler + clock profile. I found no prior paper that combines them.
 
+### 5i. T3: SBF-distance kill test of the SN-only transition L5t (2026-12-16; pre-registered in PLAN.md, commit 7d6bc7d)
+
+**Verdict, as pre-registered: INCONCLUSIVE. L5t is neither killed nor revived.**
+
+- **Data:**
+  - 26 Pantheon+ SNe Ia (35 survey rows) in 23 early-type hosts that have IR SBF distances. Jensen+21 supplies the SBF distances; Garnavich+23 supplies the SN list and the Fornax values.
+  - D_SBF spans 18–95 Mpc, with 16 hosts nearer than 55 Mpc and 7 farther.
+  - The SBF zero point is a free nuisance, so only the step within SBF hosts counts.
+- **Joint fit (T1 calibrators + z-based non-calibrators + SBF rows):** min Δχ²(B−A) = **5.53** at D_t = 55 Mpc with nominal PV, and **1.27** with doubled PV. T1 alone gave 6.8 and 3.7, so adding the SBF hosts does not sharpen the test.
+- **SBF hosts alone:** the step at 55 Mpc is **0.082 ± 0.090**. It lies 0.9σ from zero and 0.4σ from the T1 model-B step (0.118 ± 0.024), so it cannot tell them apart.
+  - The pre-registered covariance is conservative: the SBF-only χ² is 16.4 for 34 dof, because the released Pantheon+ covariance carries a PV-like term on some z < 0.01 rows.
+- **Sensitivities (not used for the verdict):**
+  - Diagonal-plus-blocks covariance: 9.6 (nominal PV) and 6.0 (doubled PV); SBF step 0.02 ± 0.06.
+  - Fornax ACS values: 6.9 and 3.0.
+  - NGC 1316 removed: 5.2 and 0.8.
+  - D ≤ 80 Mpc: 5.6 and 1.4.
+  - None of these meets the kill rule at both PV scales.
+- **By-product (not pre-registered):** the SBF-calibrated SNe give M_B = −19.19 ± 0.05, while the Cepheid calibrators give −19.25. The difference is s − δ = 0.058 ± 0.05, so the IR-SBF zero point and the Cepheid scale agree to within about 1σ. This is consistent with Garnavich+23.
+- **What it means:**
+  - L5t has now had three tests: T1 inconclusive, T2 not run because it failed its power gate, and T3 inconclusive.
+  - Per directive 5 I am parking it. The decisive data would be roughly 3× more SN-host SBF distances inside 100 Mpc (JWST/NIRCam SBF), or ZTF DR2.5+ volume-limited samples.
+  - Even if L5t were confirmed, it would make the ladder side biased (world i). That is still only an (a)-type candidate, and it would need a physical mechanism.
+- Code: code/t3_sbf.py. Outputs: results/t3_sbf*.csv and results/t3_sbf.json.
+
 ## Reproduce
 
 ```
