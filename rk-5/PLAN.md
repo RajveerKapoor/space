@@ -698,3 +698,27 @@ An independent challenger was asked to attack the assessment, as the AION brief 
   - SN 2023ixf and SN 2024ggi;
   - the M61 pair.
 - S1/S1b continue as a stand-alone cross-code test of tailored EPM. Any S2 distances are exploratory and are labelled post-kill.
+
+### S1/S1b interpolation-accuracy rule (2026-12-16 ~08:35 UTC; applies uniformly to all six epochs)
+
+**Why.**
+- T_ph turned out to be a strongly nonlinear, jump-like function of T_inner near the H-ionization transition. For cs_e1, T_ph = 6595 K at T_inner 11293 and 8831 K at 17490.
+- A two-model bracket can therefore span a large T_ph interval. Linear interpolation across that interval is not accurate.
+
+**Rule.**
+- An epoch's interpolation counts as final only if the bracketing interval satisfies both:
+  - for S1, its T_ph span is ≤ 8%;
+  - for S1b, its observed-colour bracket span in B−V is ≤ 0.15 mag.
+- Otherwise a model is added at the secant point in ln T_inner. When the S1 and S1b points are within 3% of each other, their mean is used.
+- The budget is up to 6 models per epoch.
+
+**Reporting and verdict.**
+- Values from coarse brackets are reported as superseded.
+- The verdict uses the refined values. This holds whichever direction the refinement moves r.
+
+**Values seen at the time of writing (coarse brackets):**
+
+| Epoch | T_ph bracket | S1 r_prereg | S1 r_cons | S1b r_prereg | S1b r_cons | Final? |
+|---|---|---|---|---|---|---|
+| cs_e1 | 6595–8831 K, 34% | 1.124 | 1.233 | 0.940 | 0.988 | no, refine |
+| em_1 | 7204–8062 K, 12% | 1.003 | 1.021 | 1.029 | 1.048 | no, refine |
