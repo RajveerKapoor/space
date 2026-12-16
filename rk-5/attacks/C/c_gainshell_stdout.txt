@@ -1,0 +1,3 @@
+nominalPV: T1 alone 2.61 sigma; EPM-host pull 1.95; T1+EPM (Fisher) 2.88 sigma
+doubledPV: T1 alone 1.92 sigma; EPM-host pull 1.95; T1+EPM (Fisher) 2.34 sigma
+required grey gain: 0.17165567391130265
