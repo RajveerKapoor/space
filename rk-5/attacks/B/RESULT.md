@@ -23,3 +23,41 @@ The two ways of combining these effects bracket the answer:
 The screening therefore **cannot decide** whether C1 is killed. The 2σ line sits inside the bracket, so the real-likelihood kill test is necessary.
 
 One caveat makes the optimistic end less likely. Bella's gain comes mostly from Planck high-ℓ, which our stack cuts at ℓ < 1000 (TT) and replaces with ACT and SPT. Bella's own text also reports a 2.8σ ω_b–BBN tension for two fields, which would fail the leave-one-out BBN criterion on its own even if the ladder passed.
+
+## (i) Independent BBN check on two-field EDE, from published numbers only (no new fits)
+
+Bella+26 posterior means, 100ω_b (Tables S2/S3):
+- 2 fields: 2.248 ± 0.017 (PD), 2.267 ± 0.017 (PDH0).
+- ΛCDM: 2.228 ± 0.012 (PD), 2.242 ± 0.011 (PDH0).
+
+BBN ω_b values are taken from Schöneberg 2024 (arXiv:2401.15054), Eq. 4 and Table 2. Tension = Δ / sqrt(σ_CMB² + σ_BBN²):
+
+| BBN determination (100 Ω_b h²) | 2-field PD | 2-field PDH0 | ΛCDM PDH0 |
+|---|---|---|---|
+| **PREREG arm:** Schöneberg recommended, PDG abundances, 2.218 ± 0.055 | 0.5σ | 0.9σ | 0.4σ |
+| PArthENoPE v3.0 (LUNA-era rates), PDG, 2.225 ± 0.033 | 0.6σ | 1.1σ | 0.5σ |
+| PRyMordial with PRIMAT rates, PDG, 2.166 ± 0.039 | 1.9σ | 2.4σ | 1.9σ |
+| Yeh+2022 D/H, PRyMordial (PRIMAT), 2.173 ± 0.036 | 1.9σ | 2.4σ | 1.8σ |
+
+Bella+ quote 2.0σ for ΛCDM and 2.8σ for two fields against "PRIMAT" (Pitrou+21, arXiv:2011.11320). The PRIMAT ω_b value they use is not printed in the text I could read, so I cannot reproduce their 2.8σ exactly. It is consistent with the PRIMAT-rate rows above.
+
+**Verdict for (i): not an independent kill under the pre-registration.** The BBN tension depends on the d(p,γ) rate:
+- With the theory-based PRIMAT rate it is 2.4–2.8σ, which would fail the criterion. ΛCDM itself already sits at about 2σ on that rate.
+- With the PDG / PArthENoPE (LUNA-calibrated) determination it is ≤ 1.1σ.
+
+The pre-registered arm (0.02218 ± 0.00055) passes. The "tighter second arm" 0.02236 ± 0.00036 in PREREG §1 could not be verified as a BBN-only number: the closest printed value, 2.236 ± 0.034, is a BAO+BBN combination. As PREREG requires, **it is dropped**.
+
+The PRIMAT-rate tension is reported as a disclosed systematic. It is not a criterion. The fits will recompute ω_b at our own MAP points with ACT and SPT included; higher-ℓ data may move ω_b.
+
+## (ii)/(iii) Ready-to-run machinery (written; not executed)
+
+- `mfede_fit.py`: the options `u2`, `ages` and `h0_pin` (midpoint profile, H0 fixed at 70.8 by a σ = 0.05 Gaussian) implement PREREG §4 and §5.
+- `configs/`: three kill-test starts are prepared for each of no-ladder and ladder:
+  - the published 2-field region;
+  - low f;
+  - high f.
+- Further configs:
+  - a ΛCDM reference;
+  - the midpoint profile `C1_mid708`;
+  - the global fit (+U2 + ages), with and without the ladder.
+- `run_killtest.sh` runs the kill test two fits at a time. `summarize.py` computes the ladder Q_DMAP from the lowest χ² pair found.
