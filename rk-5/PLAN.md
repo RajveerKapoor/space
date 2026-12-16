@@ -642,3 +642,31 @@ An independent challenger was asked to attack the assessment, as the AION brief 
   - inconclusive otherwise.
 - KILL of the programme: S1 fails, or fewer than 6 hosts are reachable.
 - Expected outcome (honest): S1 has maybe even odds, because the TARDIS-main IIP port is new and only validated at early iterations. Even on success, σ ≈ 0.03 may not separate (i) from (ii) (Δ = 0.068 ≈ 2.3σ).
+
+### S1b: colour-matched variant (pre-registered 2026-12-16 ~07:05 UTC, before any bracketing model has finished)
+
+**Why it is added, and what is already known.**
+- Two models exist, both below target T_ph: cs_e1 (T_ph 6403) and em_1 (T_ph 6565).
+- No model brackets any target yet, and no S1 r value has been computed at a target T_ph.
+- Diagnostic (code/compare_v20.py, code/zeta_diag.py) on Vogl+20's published best-fit spectra, extracted from the vector figures of the arXiv source:
+  - At the same T_ph, my models look 0.1–0.2 mag redder in intrinsic B−V than Vogl's emulator. For example, mine is 0.63 at 6403 K, against Vogl's 0.39–0.45 at 6350–6460 K.
+  - Both codes define T_ph as T_e at τ_e = 2/3. So the T_ph label may not map to the same radiation field in the two codes.
+- If so, matching T_ph (S1) tests label equivalence, not the distance method.
+- S2 cannot use a published T_ph for new SNe at all. It must match the model to the observed spectrum.
+- S1b therefore tests the method S2 will actually use.
+
+**S1b method.**
+- Same models, epochs, photometry, E(B−V) and statistic as S1.
+- Only the choice of model differs. At each epoch, T_inner is chosen so that the model's synthetic B−V, reddened by the adopted E(B−V) and redshifted, equals the observed B−V.
+- The choice interpolates linearly in log T_inner between the models that bracket the colour, extrapolating only if no bracket exists and flagging it.
+- Θ is then fitted over BVI exactly as in S1.
+- v* is held at the S1 value.
+
+**S1b criteria.**
+- Same as S1: PASS if |⟨r⟩ − 1| ≤ 0.05 and every |r_e − 1| ≤ 0.10; otherwise KILL.
+- A colour extrapolated more than 0.10 mag beyond the hottest or coolest model makes that epoch INCOMPLETE. It needs another model, not a verdict.
+
+**How S1 and S1b are read together.**
+- S1 PASS and S1b PASS: pipeline credible; go to S2.
+- S1 KILL and S1b PASS: the T_ph labels differ between codes, but the distance method reproduces. S2 may proceed with colour or spectrum matching. The S1 failure is reported prominently.
+- S1b KILL: no new distances from this pipeline, whatever S1 gives. The programme switches angle.

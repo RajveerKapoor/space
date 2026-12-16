@@ -6,3 +6,9 @@ Defaulting to default panel comms.
 Defaulting to default panel comms.
 Unknown environment, skipping logger widget
 Unknown environment detected
+Iterations:          1/? [01:38<00:00, 98.73s/it]
+Packets:             0/? [01:38<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 8, initial cost 3.9959e-01, final cost 2.9429e-18, first-order optimality 2.06e-08.
+Iterations:          2/? [05:41<00:00, 183.46s/it]
+Packets:             0/? [05:41<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 1.4031e-01, final cost 2.8175e-18, first-order optimality 1.90e-07.
