@@ -1,0 +1,89 @@
+Failed to import `candl_data` (see instructions here for installation: https://github.com/Lbalkenhol/candl_data).
+You can still use likelihoods from other data libraries.
+Warning: The FITS format without the 'sacc_ordering' column is deprecated
+Assuming data rows are in the correct order as it was before version 1.0.
+candl: internal priors will be applied on the following parameters:
+tau
+Tcal
+--------------------------------------------------------------------------------
+LCDM {"point": {"omega_b": 0.02251246992764814, "omega_cdm": 0.11793262249179146, "H0": 68.24480364652881, "logA": 3.039642699949468, "n_s": 0.9729514225212416, "tau": 0.053541481138815045}, "nuis": {"A_act": 1.0010613866644016, "P_act": 1.0026291025849121, "Tcal": 0.9986561082125304, "Ecal": 1.0075808104130086}, "camb": {"planck_2018_lowl.TT": 21.857685314049434, "act_dr6_cmbonly.PlanckActCut": 221.23186239331685, "act_dr6_cmbonly": 161.04807550889646, "spt": 164.7915496826172}, "class_fast": {"planck_2018_lowl.TT": 21.89941411481152, "act_dr6_cmbonly.PlanckActCut": 221.19679245949177, "act_dr6_cmbonly": 161.9013598343901, "spt": 165.02349853515625}, "class_slow": {"planck_2018_lowl.TT": 21.89953617857168, "act_dr6_cmbonly.PlanckActCut": 221.19609638559868, "act_dr6_cmbonly": 162.28652653909742, "spt": 164.99110412597656}, "sec": {"camb": 1.728799819946289, "fast": 6.390554428100586, "slow": 10.60464882850647}}
+N_mscf != 0
+entering input_get_guess... 
+index_guess_long at start of switch = 0
+index_guess_long at start of switch = 1
+1344 reached background.c, freeing memory
+pre bad line 
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 2, unknown_names_size = 2, N_mscf = 1
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 2, unknown_names_size = 2, N_mscf = 1
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 2, unknown_names_size = 2, N_mscf = 1
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 2, unknown_names_size = 2, N_mscf = 1
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+post bad line 
+entering freeing section
+entering mscf territory in background_init
+1344 reached background.c, freeing memory
+N_mscf != 0
+entering input_get_guess... 
+index_guess_long at start of switch = 0
+index_guess_long at start of switch = 1
+1344 reached background.c, freeing memory
+pre bad line 
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 2, unknown_names_size = 2, N_mscf = 1
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 2, unknown_names_size = 2, N_mscf = 1
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 2, unknown_names_size = 2, N_mscf = 1
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 2, unknown_names_size = 2, N_mscf = 1
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+post bad line 
+entering freeing section
+entering mscf territory in background_init
+N_mscf != 0
+entering input_get_guess... 
+index_guess_long at start of switch = 0
+index_guess_long at start of switch = 1
+1344 reached background.c, freeing memory
+pre bad line 
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 2, unknown_names_size = 2, N_mscf = 1
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 2, unknown_names_size = 2, N_mscf = 1
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 2, unknown_names_size = 2, N_mscf = 1
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 2, unknown_names_size = 2, N_mscf = 1
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+post bad line 
+entering freeing section
+entering mscf territory in background_init
+EDE1 {"point": {"omega_b": 0.022558166028375615, "omega_cdm": 0.1274129143913661, "H0": 71.04679186619762, "logA": 3.0490533415814927, "n_s": 0.9830003668816607, "tau": 0.050914186033783046, "f1": 0.07, "lzc1": 3.45}, "peak": {"z": 2772.6677093050766, "f": 0.07183332940000856, "bg_keys": ["(.)rho_mscf[0]"]}, "H0_class": 71.04679186619762, "camb": {"planck_2018_lowl.TT": 21.345840912452957, "act_dr6_cmbonly.PlanckActCut": 301.2032105907407, "act_dr6_cmbonly": 376.86744091260346, "spt": 220.87408447265625}, "class_fast": {"planck_2018_lowl.TT": 21.37264402218898, "act_dr6_cmbonly.PlanckActCut": 297.9405127615491, "act_dr6_cmbonly": 368.5228607131934, "spt": 218.96380615234375}, "class_slow": {"planck_2018_lowl.TT": 21.372583228450935, "act_dr6_cmbonly.PlanckActCut": 298.0206428315598, "act_dr6_cmbonly": 368.91563266753144, "spt": 218.89462280273438}, "rdrag": {"camb": 143.01761656801642, "cls": 143.01032771830828}}
+SUMMARY {"lcdm": 1.091892044969768, "ede1": -13.490753239178275} {"lcdm": -0.35219828539470655, "ede1": -0.4036578810014362} {'lcdm': False, 'ede1': False}
+1344 reached background.c, freeing memory
+1344 reached background.c, freeing memory

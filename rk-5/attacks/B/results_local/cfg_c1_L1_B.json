@@ -1,0 +1,36 @@
+{
+ "model": "mfede",
+ "nfield": 2,
+ "theta_i": 2.8,
+ "bbn": true,
+ "bbn_arm": "primat",
+ "lmaxc": 6500,
+ "delta_l_max": 1000,
+ "output": "tCl,pCl,lCl",
+ "rhobeg": 1.0,
+ "rhoend": 0.03,
+ "maxfun": 260,
+ "polish": true,
+ "maxfev_polish": 60,
+ "ladder": true,
+ "x0": {
+  "omega_b": 0.0225,
+  "omega_cdm": 0.1195,
+  "H0": 68.6,
+  "logA": 3.041,
+  "n_s": 0.973,
+  "tau": 0.053,
+  "f1": 0.02,
+  "lzc1": 3.5,
+  "f2": 0.01,
+  "lzc2": 4.0,
+  "A_act": 1.0005,
+  "P_act": 1.0026,
+  "Tcal": 0.9986,
+  "Ecal": 1.0075
+ },
+ "tag": "c1_L1_B",
+ "class_extra": {
+  "accurate_lensing": 0
+ }
+}

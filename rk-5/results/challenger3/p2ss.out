@@ -1,0 +1,4 @@
+BAO+BBN SS False: P2 true -> reject best W_E 3.87 (P>=4sig 0.45); own chi2 0.01
+BAO+BBN SS True: P2 true -> reject best W_E 5.22 (P>=4sig 0.86); own chi2 0.01
+CMB-SPA SS False: P2 true -> reject best W_E 3.29 (P>=4sig 0.22); own chi2 1.35
+CMB-SPA SS True: P2 true -> reject best W_E 4.75 (P>=4sig 0.75); own chi2 1.89

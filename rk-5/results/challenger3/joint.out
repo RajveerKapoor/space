@@ -1,0 +1,211 @@
+==============================================================================================================
+0. Inputs
+==============================================================================================================
+  O1      73.110 +- 0.920
+  SBF     73.800 +- 2.404
+  TF      76.300 +- 2.581
+  SCM     73.319 +- 3.040
+  N42     -0.028 +- 0.043
+  TSCT     1.098 +- 0.087
+  EPMR     0.918 +- 0.042
+  EPMH    74.900 +- 1.900
+  TF alternative (Boubel+24) 73.3 +- 4.08;  common anchor fraction 0.008
+  U2 selection CMB-friendly            : H0 = 68.37 +- 1.07 (SN II removed)
+  U2 selection baseline v2             : H0 = 69.21 +- 1.13 (SN II removed)
+  U2 selection neutral                 : H0 = 69.75 +- 1.15 (SN II removed)
+  U2 selection LF1                     : H0 = 70.47 +- 1.34 (SN II removed)
+  U2 selection LF6                     : H0 = 70.38 +- 1.16 (SN II removed)
+  U2 selection LF2 (MSTO sys 0.5/0.8)  : H0 = 71.36 +- 1.50 (SN II removed)
+
+==============================================================================================================
+A. Realized joint likelihood: chi2_min per member (h, f, s, b profiled); LR between worlds
+   sigma-eq = sign * sqrt(|chi2_L - chi2_E|), positive favours W_E
+==============================================================================================================
+U2 selection             early     b prior       f prior             E-CGK   E-EDE    L-P2   L-P1g   L-P1x  B-time  LR E:L E:Lphys  E:both
+CMB-friendly             BAO+BBN   b free        f~N(0.019,0.014)    15.30     nan    9.11    9.25    3.63   15.91   -3.42   -2.49   +0.78
+CMB-friendly             BAO+BBN   b free        f~N(0,0.014)        16.33     nan   12.70   10.76    3.58   19.50   -3.57   -2.36   +1.78
+CMB-friendly             BAO+BBN   b~N(1,0.025)  f~N(0.019,0.014)    16.90     nan   12.09   14.25   10.49   18.89   -2.53   -2.19   +1.41
+CMB-friendly             BAO+BBN   b~N(1,0.025)  f~N(0,0.014)        18.58     nan   16.62   16.98   11.97   23.42   -2.57   -1.40   +2.20
+CMB-friendly             BAO+BBN   b~N(1,0.05)   f~N(0.019,0.014)    15.91     nan   10.24   11.15    6.26   17.04   -3.11   -2.38   +1.07
+CMB-friendly             BAO+BBN   b~N(1,0.05)   f~N(0,0.014)        17.19     nan   14.18   13.10    6.76   20.98   -3.23   -2.02   +1.95
+CMB-friendly             CMB-LCDM  b free        f~N(0.019,0.014)    15.30   12.95    9.70   10.07    3.62   16.50   -3.06   -1.80   +1.88
+CMB-friendly             CMB-LCDM  b free        f~N(0,0.014)        16.33   14.22   13.49   11.65    3.55   20.29   -3.27   -1.60   +2.46
+CMB-friendly             CMB-LCDM  b~N(1,0.025)  f~N(0.019,0.014)    16.90   14.81   12.86   15.42   10.93   19.66   -1.97   -1.40   +2.20
+CMB-friendly             CMB-LCDM  b~N(1,0.025)  f~N(0,0.014)        18.58   16.79   17.62   18.28   12.51   24.42   -2.07   +0.92   +2.76
+CMB-friendly             CMB-LCDM  b~N(1,0.05)   f~N(0.019,0.014)    15.91   13.67   10.89   12.06    6.38   17.69   -2.70   -1.67   +2.01
+CMB-friendly             CMB-LCDM  b~N(1,0.05)   f~N(0,0.014)        17.19   15.20   15.06   14.16    6.94   21.86   -2.87   -1.02   +2.58
+CMB-friendly             CMB-SPA   b free        f~N(0.019,0.014)    15.30   12.95   13.63   14.97    4.60   20.43   -2.89   +0.82   +2.73
+CMB-friendly             CMB-SPA   b free        f~N(0,0.014)        16.33   14.22   18.23   16.91    4.53   25.03   -3.11   +1.64   +3.29
+CMB-friendly             CMB-SPA   b~N(1,0.025)  f~N(0.019,0.014)    16.90   14.81   17.59   21.94   14.15   24.39   -0.81   +1.67   +3.10
+CMB-friendly             CMB-SPA   b~N(1,0.025)  f~N(0,0.014)        18.58   16.79   23.29   25.34   15.96   30.09   -0.91   +2.55   +3.65
+CMB-friendly             CMB-SPA   b~N(1,0.05)   f~N(0.019,0.014)    15.91   13.67   15.13   17.55    8.18   21.93   -2.34   +1.21   +2.87
+CMB-friendly             CMB-SPA   b~N(1,0.05)   f~N(0,0.014)        17.19   15.20   20.15   20.08    8.84   26.95   -2.52   +2.21   +3.43
+baseline v2              BAO+BBN   b free        f~N(0.019,0.014)    11.27     nan    9.09    9.14    3.99   15.89   -2.70   -1.48   +2.15
+baseline v2              BAO+BBN   b free        f~N(0,0.014)        12.05     nan   12.56   10.58    3.91   19.36   -2.85   -1.21   +2.70
+baseline v2              BAO+BBN   b~N(1,0.025)  f~N(0.019,0.014)    12.64     nan   11.98   13.93   10.51   18.78   -1.46   -0.82   +2.48
+baseline v2              BAO+BBN   b~N(1,0.025)  f~N(0,0.014)        14.01     nan   16.36   16.58   12.01   23.16   -1.41   +1.53   +3.03
+baseline v2              BAO+BBN   b~N(1,0.05)   f~N(0.019,0.014)    11.81     nan   10.18   10.98    6.46   16.98   -2.31   -1.27   +2.28
+baseline v2              BAO+BBN   b~N(1,0.05)   f~N(0,0.014)        12.80     nan   14.00   12.88    7.00   20.80   -2.41   +0.28   +2.83
+baseline v2              CMB-LCDM  b free        f~N(0.019,0.014)    11.27    9.73   10.02   10.27    4.25   16.82   -2.34   +0.54   +2.66
+baseline v2              CMB-LCDM  b free        f~N(0,0.014)        12.05   10.82   13.72   11.86    4.17   20.52   -2.58   +1.02   +3.11
+baseline v2              CMB-LCDM  b~N(1,0.025)  f~N(0.019,0.014)    12.64   11.40   13.09   15.51   11.31   19.89   -0.29   +1.30   +2.92
+baseline v2              CMB-LCDM  b~N(1,0.025)  f~N(0,0.014)        14.01   13.16   17.76   18.30   12.86   24.56   -0.56   +2.14   +3.38
+baseline v2              CMB-LCDM  b~N(1,0.05)   f~N(0.019,0.014)    11.81   10.36   11.19   12.23    6.94   17.99   -1.85   +0.91   +2.76
+baseline v2              CMB-LCDM  b~N(1,0.05)   f~N(0,0.014)        12.80   11.71   15.26   14.26    7.48   22.06   -2.06   +1.60   +3.22
+baseline v2              CMB-SPA   b free        f~N(0.019,0.014)    11.27    9.73   15.10   16.35    6.24   21.90   -1.87   +2.32   +3.49
+baseline v2              CMB-SPA   b free        f~N(0,0.014)        12.05   10.82   19.65   18.31    6.16   26.45   -2.16   +2.74   +3.95
+baseline v2              CMB-SPA   b~N(1,0.025)  f~N(0.019,0.014)    12.64   11.40   19.01   23.25   15.67   25.81   +2.07   +2.76   +3.80
+baseline v2              CMB-SPA   b~N(1,0.025)  f~N(0,0.014)        14.01   13.16   24.65   26.62   17.45   31.45   +2.07   +3.39   +4.28
+baseline v2              CMB-SPA   b~N(1,0.05)   f~N(0.019,0.014)    11.81   10.36   16.58   18.91    9.78   23.38   -0.76   +2.49   +3.61
+baseline v2              CMB-SPA   b~N(1,0.05)   f~N(0,0.014)        12.80   11.71   21.55   21.41   10.43   28.35   -1.13   +3.11   +4.08
+neutral                  BAO+BBN   b free        f~N(0.019,0.014)     9.36     nan    9.58    9.58    4.67   16.38   -2.17   +0.46   +2.65
+neutral                  BAO+BBN   b free        f~N(0,0.014)        10.01     nan   12.98   10.99    4.58   19.78   -2.33   +0.99   +3.12
+neutral                  BAO+BBN   b~N(1,0.025)  f~N(0.019,0.014)    10.61     nan   12.40   14.25   11.03   19.20   +0.65   +1.34   +2.93
+neutral                  BAO+BBN   b~N(1,0.025)  f~N(0,0.014)        11.82     nan   16.70   16.85   12.49   23.50   +0.82   +2.21   +3.42
+neutral                  BAO+BBN   b~N(1,0.05)   f~N(0.019,0.014)     9.84     nan   10.64   11.34    7.09   17.44   -1.66   +0.89   +2.76
+neutral                  BAO+BBN   b~N(1,0.05)   f~N(0,0.014)        10.70     nan   14.39   13.23    7.61   21.19   -1.76   +1.59   +3.24
+neutral                  CMB-LCDM  b free        f~N(0.019,0.014)     9.36    8.32   10.72   10.91    5.13   17.52   -1.79   +1.55   +3.03
+neutral                  CMB-LCDM  b free        f~N(0,0.014)        10.01    9.31   14.37   12.46    5.07   21.17   -2.06   +1.77   +3.44
+neutral                  CMB-LCDM  b~N(1,0.025)  f~N(0.019,0.014)    10.61    9.89   13.75   16.06   12.06   20.55   +1.47   +1.96   +3.26
+neutral                  CMB-LCDM  b~N(1,0.025)  f~N(0,0.014)        11.82   11.55   18.34   18.84   13.57   25.14   +1.42   +2.61   +3.69
+neutral                  CMB-LCDM  b~N(1,0.05)   f~N(0.019,0.014)     9.84    8.91   11.87   12.84    7.78   18.67   -1.06   +1.72   +3.12
+neutral                  CMB-LCDM  b~N(1,0.05)   f~N(0,0.014)        10.70   10.17   15.88   14.84    8.29   22.68   -1.37   +2.16   +3.54
+neutral                  CMB-SPA   b free        f~N(0.019,0.014)     9.36    8.32   16.60   17.79    7.90   23.40   -0.65   +2.88   +3.88
+neutral                  CMB-SPA   b free        f~N(0,0.014)        10.01    9.31   21.11   19.73    7.83   27.91   -1.22   +3.23   +4.31
+neutral                  CMB-SPA   b~N(1,0.025)  f~N(0.019,0.014)    10.61    9.89   20.47   24.62   17.23   27.27   +2.71   +3.25   +4.17
+neutral                  CMB-SPA   b~N(1,0.025)  f~N(0,0.014)        11.82   11.55   26.06   27.97   18.98   32.86   +2.72   +3.81   +4.62
+neutral                  CMB-SPA   b~N(1,0.05)   f~N(0.019,0.014)     9.84    8.91   18.07   20.33   11.42   24.87   +1.58   +3.03   +3.99
+neutral                  CMB-SPA   b~N(1,0.05)   f~N(0,0.014)        10.70   10.17   22.99   22.79   12.04   29.79   +1.37   +3.55   +4.43
+LF1                      BAO+BBN   b free        f~N(0.019,0.014)     6.95     nan   10.42   10.39    5.64   17.22   -1.14   +1.86   +3.20
+LF1                      BAO+BBN   b free        f~N(0,0.014)         7.33     nan   13.76   11.78    5.56   20.56   -1.33   +2.11   +3.64
+LF1                      BAO+BBN   b~N(1,0.025)  f~N(0.019,0.014)     7.99     nan   13.19   14.98   11.90   19.99   +1.98   +2.28   +3.46
+LF1                      BAO+BBN   b~N(1,0.025)  f~N(0,0.014)         8.89     nan   17.44   17.55   13.33   24.24   +2.11   +2.92   +3.92
+LF1                      BAO+BBN   b~N(1,0.05)   f~N(0.019,0.014)     7.35     nan   11.46   12.10    8.04   18.26   +0.83   +2.03   +3.30
+LF1                      BAO+BBN   b~N(1,0.05)   f~N(0,0.014)         7.94     nan   15.16   13.96    8.53   21.96   +0.77   +2.45   +3.75
+LF1                      CMB-LCDM  b free        f~N(0.019,0.014)     6.95    6.91   11.71   11.86    6.22   18.51   -0.83   +2.19   +3.41
+LF1                      CMB-LCDM  b free        f~N(0,0.014)         7.33    7.75   15.33   13.39    6.16   22.13   -1.08   +2.46   +3.85
+LF1                      CMB-LCDM  b~N(1,0.025)  f~N(0.019,0.014)     7.99    8.34   14.70   16.93   13.08   21.50   +2.26   +2.59   +3.68
+LF1                      CMB-LCDM  b~N(1,0.025)  f~N(0,0.014)         8.89    9.83   19.26   19.70   14.57   26.06   +2.38   +3.22   +4.14
+LF1                      CMB-LCDM  b~N(1,0.05)   f~N(0.019,0.014)     7.35    7.46   12.85   13.78    8.83   19.65   +1.22   +2.34   +3.51
+LF1                      CMB-LCDM  b~N(1,0.05)   f~N(0,0.014)         7.94    8.55   16.81   15.75    9.34   23.61   +1.18   +2.80   +3.96
+LF1                      CMB-SPA   b free        f~N(0.019,0.014)     6.95    6.91   17.94   19.11    9.28   24.74   +1.54   +3.32   +4.22
+LF1                      CMB-SPA   b free        f~N(0,0.014)         7.33    7.75   22.44   21.05    9.22   29.24   +1.37   +3.70   +4.68
+LF1                      CMB-SPA   b~N(1,0.025)  f~N(0.019,0.014)     7.99    8.34   21.80   25.91   18.59   28.60   +3.26   +3.72   +4.54
+LF1                      CMB-SPA   b~N(1,0.025)  f~N(0,0.014)         8.89    9.83   27.38   29.27   20.33   34.18   +3.38   +4.30   +5.03
+LF1                      CMB-SPA   b~N(1,0.05)   f~N(0.019,0.014)     7.35    7.46   19.41   21.64   12.79   26.21   +2.33   +3.47   +4.34
+LF1                      CMB-SPA   b~N(1,0.05)   f~N(0,0.014)         7.94    8.55   24.31   24.10   13.40   31.11   +2.34   +4.02   +4.81
+LF6                      BAO+BBN   b free        f~N(0.019,0.014)     7.62     nan   10.63   10.57    5.97   17.43   -1.29   +1.71   +3.13
+LF6                      BAO+BBN   b free        f~N(0,0.014)         8.11     nan   13.94   11.96    5.91   20.74   -1.48   +1.96   +3.55
+LF6                      BAO+BBN   b~N(1,0.025)  f~N(0.019,0.014)     8.75     nan   13.37   15.13   12.15   20.17   +1.84   +2.15   +3.38
+LF6                      BAO+BBN   b~N(1,0.025)  f~N(0,0.014)         9.78     nan   17.59   17.67   13.55   24.39   +1.94   +2.79   +3.82
+LF6                      BAO+BBN   b~N(1,0.05)   f~N(0.019,0.014)     8.04     nan   11.66   12.26    8.34   18.46   +0.54   +1.90   +3.23
+LF6                      BAO+BBN   b~N(1,0.05)   f~N(0,0.014)         8.75     nan   15.33   14.10    8.81   22.13   +0.25   +2.31   +3.66
+LF6                      CMB-LCDM  b free        f~N(0.019,0.014)     7.62    7.18   12.06   12.18    6.71   18.86   -0.68   +2.21   +3.42
+LF6                      CMB-LCDM  b free        f~N(0,0.014)         8.11    8.08   15.64   13.69    6.66   22.44   -1.19   +2.37   +3.79
+LF6                      CMB-LCDM  b~N(1,0.025)  f~N(0.019,0.014)     8.75    8.67   15.03   17.19   13.45   21.83   +2.19   +2.52   +3.63
+LF6                      CMB-LCDM  b~N(1,0.025)  f~N(0,0.014)         9.78   10.22   19.55   19.92   14.94   26.35   +2.27   +3.13   +4.07
+LF6                      CMB-LCDM  b~N(1,0.05)   f~N(0.019,0.014)     8.04    7.75   13.19   14.08    9.27   19.99   +1.23   +2.33   +3.50
+LF6                      CMB-LCDM  b~N(1,0.05)   f~N(0,0.014)         8.75    8.90   17.11   16.03    9.79   23.91   +1.02   +2.70   +3.89
+LF6                      CMB-SPA   b free        f~N(0.019,0.014)     7.62    7.18   19.13   20.21   10.70   25.93   +1.88   +3.46   +4.33
+LF6                      CMB-SPA   b free        f~N(0,0.014)         8.11    8.08   23.58   22.13   10.67   30.38   +1.61   +3.75   +4.72
+LF6                      CMB-SPA   b~N(1,0.025)  f~N(0.019,0.014)     8.75    8.67   22.94   26.90   19.83   29.74   +3.34   +3.78   +4.59
+LF6                      CMB-SPA   b~N(1,0.025)  f~N(0,0.014)         9.78   10.22   28.46   30.23   21.56   35.26   +3.43   +4.32   +5.05
+LF6                      CMB-SPA   b~N(1,0.05)   f~N(0.019,0.014)     8.04    7.75   20.58   22.72   14.15   27.38   +2.53   +3.58   +4.43
+LF6                      CMB-SPA   b~N(1,0.05)   f~N(0,0.014)         8.75    8.90   25.42   25.14   14.76   32.22   +2.45   +4.05   +4.84
+LF2 (MSTO sys 0.5/0.8)   BAO+BBN   b free        f~N(0.019,0.014)     5.48     nan   11.69   11.63    7.00   18.49   +1.23   +2.48   +3.61
+LF2 (MSTO sys 0.5/0.8)   BAO+BBN   b free        f~N(0,0.014)         5.69     nan   15.01   13.03    6.93   21.81   +1.12   +2.71   +4.02
+LF2 (MSTO sys 0.5/0.8)   BAO+BBN   b~N(1,0.025)  f~N(0.019,0.014)     6.38     nan   14.43   16.18   13.21   21.23   +2.61   +2.84   +3.85
+LF2 (MSTO sys 0.5/0.8)   BAO+BBN   b~N(1,0.025)  f~N(0,0.014)         7.07     nan   18.65   18.72   14.61   25.45   +2.75   +3.40   +4.29
+LF2 (MSTO sys 0.5/0.8)   BAO+BBN   b~N(1,0.05)   f~N(0.019,0.014)     5.82     nan   12.73   13.32    9.39   19.53   +1.89   +2.63   +3.70
+LF2 (MSTO sys 0.5/0.8)   BAO+BBN   b~N(1,0.05)   f~N(0,0.014)         6.21     nan   16.39   15.16    9.87   23.19   +1.91   +2.99   +4.12
+LF2 (MSTO sys 0.5/0.8)   CMB-LCDM  b free        f~N(0.019,0.014)     5.48    6.32   13.08   13.22    7.63   19.88   +1.47   +2.76   +3.80
+LF2 (MSTO sys 0.5/0.8)   CMB-LCDM  b free        f~N(0,0.014)         5.69    7.06   16.68   14.74    7.58   23.48   +1.38   +3.01   +4.22
+LF2 (MSTO sys 0.5/0.8)   CMB-LCDM  b~N(1,0.025)  f~N(0.019,0.014)     6.38    7.65   16.07   18.25   14.46   22.87   +2.84   +3.11   +4.06
+LF2 (MSTO sys 0.5/0.8)   CMB-LCDM  b~N(1,0.025)  f~N(0,0.014)         7.07    8.99   20.60   20.99   15.94   27.40   +2.98   +3.68   +4.51
+LF2 (MSTO sys 0.5/0.8)   CMB-LCDM  b~N(1,0.05)   f~N(0.019,0.014)     5.82    6.83   14.21   15.13   10.24   21.01   +2.10   +2.90   +3.90
+LF2 (MSTO sys 0.5/0.8)   CMB-LCDM  b~N(1,0.05)   f~N(0,0.014)         6.21    7.79   18.16   17.09   10.75   24.96   +2.13   +3.30   +4.33
+LF2 (MSTO sys 0.5/0.8)   CMB-SPA   b free        f~N(0.019,0.014)     5.48    6.32   19.37   20.54   10.71   26.17   +2.29   +3.73   +4.55
+LF2 (MSTO sys 0.5/0.8)   CMB-SPA   b free        f~N(0,0.014)         5.69    7.06   23.87   22.49   10.65   30.67   +2.23   +4.10   +5.00
+LF2 (MSTO sys 0.5/0.8)   CMB-SPA   b~N(1,0.025)  f~N(0.019,0.014)     6.38    7.65   23.24   27.34   20.02   30.04   +3.69   +4.11   +4.86
+LF2 (MSTO sys 0.5/0.8)   CMB-SPA   b~N(1,0.025)  f~N(0,0.014)         7.07    8.99   28.81   30.70   21.76   35.61   +3.83   +4.66   +5.34
+LF2 (MSTO sys 0.5/0.8)   CMB-SPA   b~N(1,0.05)   f~N(0.019,0.014)     5.82    6.83   20.84   23.08   14.23   27.64   +2.90   +3.88   +4.67
+LF2 (MSTO sys 0.5/0.8)   CMB-SPA   b~N(1,0.05)   f~N(0,0.014)         6.21    7.79   25.74   25.53   14.84   32.54   +2.94   +4.40   +5.13
+
+  W_E vs W_L (all members):          LR range -3.57 .. +3.83 sigma-eq; median +0.59
+  W_E vs W_L (physical: P2, P1g):    LR range -2.49 .. +4.66; median +2.36
+  W_E vs W_both (time step):         LR range +0.78 .. +5.34; median +3.62
+  best W_L member counts: {'L-P1x': 108} ; best W_E member counts: {'E-CGK': 62, 'E-EDE': 46}
+
+  Reference configuration: neutral U2, CMB-LCDM early chain, b~N(1,0.05), f~N(0.019,0.014)
+  two-cause reference (h free, O1 free, early chain free): chi2 = 6.69 at h = 70.65
+    E-CGK   chi2 =   9.84 at h = 71.80; excess over two-cause =  +3.15 -> +1.77 sigma-eq
+    E-EDE   chi2 =   8.91 at h = 71.20; excess over two-cause =  +2.22 -> +1.49 sigma-eq
+    L-P2    chi2 =  11.87 at h = 68.70; excess over two-cause =  +5.17 -> +2.27 sigma-eq
+    L-P1g   chi2 =  12.84 at h = 68.75; excess over two-cause =  +6.15 -> +2.48 sigma-eq
+    L-P1x   chi2 =   7.78 at h = 68.50; excess over two-cause =  +1.08 -> +1.04 sigma-eq
+    B-time  chi2 =  18.67 at h = 68.70; excess over two-cause = +11.97 -> +3.46 sigma-eq
+
+==============================================================================================================
+B. Asimov power: data set equal to one member's predictions (real errors); best other-world fit
+==============================================================================================================
+truth   U2 sel        early      E-CGK   E-EDE    L-P2   L-P1g   L-P1x  B-time  best-other  sigma(other)  sigma(L phys)
+E-CGK   CMB-friendly  BAO+BBN     0.00     nan   17.41   19.84   13.47   24.21  L-P1x       +3.67        +4.17
+E-CGK   CMB-friendly  CMB-SPA     0.00    3.49   31.29   36.17   23.65   38.09  L-P1x       +4.86        +5.59
+E-CGK   neutral       BAO+BBN     0.00     nan   15.72   18.26   11.59   22.52  L-P1x       +3.40        +3.96
+E-CGK   neutral       CMB-SPA     0.00    3.36   28.02   33.04   20.15   34.82  L-P1x       +4.49        +5.29
+E-CGK   LF6           BAO+BBN     0.00     nan   16.35   18.82   12.34   23.15  L-P1x       +3.51        +4.04
+E-CGK   LF6           CMB-SPA     0.00    3.36   29.91   34.80   22.27   36.71  L-P1x       +4.72        +5.47
+L-P2    CMB-friendly  BAO+BBN    15.45     nan    0.00   11.12    7.32    6.80  E-CGK       +3.93        
+L-P2    CMB-friendly  CMB-SPA    13.95   11.04    0.00   15.37    7.60    6.80  E-EDE       +3.32        
+L-P2    neutral       BAO+BBN    14.98     nan    0.00   11.12    7.32    6.80  E-CGK       +3.87        
+L-P2    neutral       CMB-SPA    13.64   10.84    0.00   15.43    7.58    6.80  E-EDE       +3.29        
+L-P2    LF6           BAO+BBN    14.79     nan    0.00   11.11    7.32    6.80  E-CGK       +3.85        
+L-P2    LF6           CMB-SPA    13.43   10.69    0.00   15.43    7.58    6.80  E-EDE       +3.27        
+L-P1x   CMB-friendly  BAO+BBN    14.11     nan    8.05    9.85    0.00   14.85  E-CGK       +3.76        
+L-P1x   CMB-friendly  CMB-SPA    12.98   10.68   12.15   15.75    0.00   18.95  E-EDE       +3.27        
+L-P1x   neutral       BAO+BBN    13.44     nan    8.05    9.84    0.00   14.85  E-CGK       +3.67        
+L-P1x   neutral       CMB-SPA    12.47   10.36   12.21   15.83    0.00   19.01  E-EDE       +3.22        
+L-P1x   LF6           BAO+BBN    13.12     nan    8.04    9.84    0.00   14.84  E-CGK       +3.62        
+L-P1x   LF6           CMB-SPA    12.14   10.14   12.21   15.83    0.00   19.01  E-EDE       +3.19        
+L-P1g   CMB-friendly  BAO+BBN    27.36     nan   17.90    0.00   14.64   24.70  E-CGK       +5.23        
+L-P1g   CMB-friendly  CMB-SPA    25.61   23.11   20.04    0.00   14.08   26.84  E-EDE       +4.81        
+L-P1g   neutral       BAO+BBN    26.75     nan   17.89    0.00   14.64   24.69  E-CGK       +5.17        
+L-P1g   neutral       CMB-SPA    25.15   22.80   20.06    0.00   14.05   26.86  E-EDE       +4.77        
+L-P1g   LF6           BAO+BBN    26.48     nan   17.89    0.00   14.64   24.69  E-CGK       +5.15        
+L-P1g   LF6           CMB-SPA    24.87   22.61   20.06    0.00   14.05   26.86  E-EDE       +4.76        
+
+==============================================================================================================
+C. Why the W_L -> W_E direction is power-capped: W_E's H0 is the ladder's own (O1 +- 0.92)
+==============================================================================================================
+  4-sigma rejection of W_E-CGK when everything non-ladder sits at 68.5 needs sqrt(sig_O1^2 + sig_rest^2) <= 1.152
+  -> sig_rest <= 0.69 km/s/Mpc (sig_O1 = 0.92); with H0DN all-routes (0.81) as W_E's anchor: 0.95
+
+==============================================================================================================
+D. Single tests. Predictions: W_E h = 73.18 +- 0.82 (O1+O2); W_L, W_both h = 68.5 +- 0.5 (BAO+BBN); ladder bias
+   s = 1.068; local flow 1.019 +- 0.014 on z < 0.04 routes. best(E) = lands on W_E, rejects the W_L member;
+   best(L) = lands on the W_L member, rejects W_E; Fisher = |dmu| / sqrt(sig_m^2 + both prediction errors);
+   now = sign*sqrt(chi2_L - chi2_E) at the measured value (positive favours W_E)
+==============================================================================================================
+  U2 ladder-free, neutral (no SN II)                   [all W_L / W_both  ] meas   69.754+- 1.150  E  73.180  L  68.500  best(E) 3.73 best(L) 3.31  Fisher 3.12  now -2.21
+  U2 ladder-free, CMB-friendly                         [all W_L / W_both  ] meas   68.366+- 1.072  E  73.180  L  68.500  best(E) 3.95 best(L) 3.47  Fisher 3.25  now -3.56
+  U2 ladder-free, LF6 (no SN II)                       [all W_L / W_both  ] meas   70.381+- 1.158  E  73.180  L  68.500  best(E) 3.71 best(L) 3.30  Fisher 3.11  now -1.29
+  SBF, N4258-anchored JWST TRGB (Jensen+25)            [P2, P1g, both     ] meas   73.800+- 2.404  E  74.570  L  69.801  best(E) 1.80 best(L) 1.73  Fisher 1.61  now +1.49
+  SBF, N4258-anchored JWST TRGB (Jensen+25)            [P1x               ] meas   73.800+- 2.404  E  74.570  L  74.570  best(E) 0.00 best(L) 0.00  Fisher 0.00  now +0.00
+  TF, Cepheid+TRGB (Scolnic+24)                        [P2, both          ] meas   76.300+- 2.581  E  74.570  L  69.801  best(E) 1.70 best(L) 1.64  Fisher 1.53  now +2.24
+  TF, Cepheid+TRGB (Scolnic+24)                        [P1g, P1x          ] meas   76.300+- 2.581  E  74.570  L  74.570  best(E) 0.00 best(L) 0.00  Fisher 0.00  now +0.00
+  TF, Cepheid+TRGB (Boubel+24, conservative)           [P2, both          ] meas   73.300+- 4.082  E  74.570  L  69.801  best(E) 1.13 best(L) 1.11  Fisher 1.08  now +0.77
+  SN II SCM (de Jaeger+22 (+) Holas+26)                [P2, both          ] meas   73.319+- 3.040  E  74.570  L  69.801  best(E) 1.47 best(L) 1.44  Fisher 1.36  now +1.02
+  H0DN O2 (N4258+TRGB+SBF+masers)                      [any single-cause W_L] meas   73.451+- 1.777  E  74.570  L  69.801  best(E) 2.28 best(L) 2.14  Fisher 1.92  now +1.67
+  H0DN V13 no SNe Ia (= SBF + masers)                  [P2, both          ] meas   73.434+- 1.795  E  74.570  L  69.801  best(E) 2.26 best(L) 2.13  Fisher 1.91  now +1.65
+  N4258 Cepheid transfer (mag)                         [P1g               ] meas   -0.028+- 0.043  E   0.000  L  -0.144  best(E) 2.75 best(L) 3.34  Fisher 2.75  now +2.12
+  TSCT non-EPM ratio (M81, NGC 4151)                   [P1g, P1x          ] meas    1.098+- 0.087  E   1.000  L   1.068  best(E) 0.77 best(L) 0.78  Fisher 0.77  now -1.08
+  SN II EPM, R_host x H_flow (b cancels)               [P2, both          ] meas   68.758+- 3.597  E  74.570  L  69.801  best(E) 1.27 best(L) 1.24  Fisher 1.19  now -1.49
+  SN II EPM, R_host x H_flow (b cancels)               [P1g, P1x          ] meas   68.758+- 3.597  E  74.570  L  74.570  best(E) 0.00 best(L) 0.00  Fisher 0.00  now +0.00
+  SN II EPM flow, b = 1 +- 0.025                       [all W_L / W_both  ] meas   74.900+- 2.668  E  74.570  L  69.801  best(E) 1.65 best(L) 1.60  Fisher 1.50  now +1.76
+  SN II EPM host ratio, b = 1 +- 0.025                 [P2, both          ] meas    0.918+- 0.049  E   1.000  L   1.000  best(E) 0.00 best(L) 0.00  Fisher 0.00  now +0.00
+  SN II EPM host ratio, b = 1 +- 0.025                 [P1g, P1x          ] meas    0.918+- 0.049  E   1.000  L   1.068  best(E) 1.34 best(L) 1.40  Fisher 1.34  now +2.42
+  MSTO clocks t0 (Gyr; two-sided approx.)              [all W_L / W_both  ] meas   13.740+- 0.370  E  12.814  L  13.689  best(E) 2.18 best(L) 2.12  Fisher 1.98  now -2.24
+  TDCOSMO-2026                                         [all W_L / W_both  ] meas   71.100+- 2.350  E  73.180  L  68.500  best(E) 1.95 best(L) 1.88  Fisher 1.84  now +0.69
+  lensed SNe (Refsdal 8-model, H0pe, Encore, 2025wny)  [all W_L / W_both  ] meas   68.385+- 3.089  E  73.180  L  68.500  best(E) 1.50 best(L) 1.46  Fisher 1.45  now -1.50
+  megamasers (Stiskalek & Desmond 26)                  [all W_L / W_both  ] meas   71.600+- 4.000  E  74.570  L  69.801  best(E) 1.15 best(L) 1.13  Fisher 1.09  now -0.56
+  GWTC-5 sirens                                        [all W_L / W_both  ] meas   71.700+- 8.500  E  73.180  L  68.500  best(E) 0.55 best(L) 0.55  Fisher 0.55  now +0.33
