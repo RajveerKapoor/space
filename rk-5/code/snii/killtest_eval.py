@@ -63,7 +63,36 @@ def evaluate(tag, mdir):
     bracket = len(rows) > 1 and lT.min() <= np.log10(e["T"]) <= lT.max()
     col_model = (m_at["B"] - m_at["V"], m_at["V"] - m_at["I"])
     col_obs = (mo["B"] - mo["V"], mo["V"] - mo["I"])
-    return dict(tag=tag, n_models=len(rows), bracketed=bracket, T_ph_models=[round(r[0]) for r in rows],
+    # ---- S1b (pre-registered 06:53 UTC): choose log T_inner so that model (reddened) B-V = observed B-V ----
+    rows_i = sorted(rows, key=lambda r: r[2])
+    lTi = np.log10([r[2] for r in rows_i])
+    bv = np.array([r[3]["B"] - r[3]["V"] for r in rows_i])
+    s1b = None
+    if len(rows_i) >= 2:
+        # colour decreases with T_inner; solve bv(x) = obs on the piecewise-linear curve, else extrapolate the end segment
+        tgt = col_obs[0]
+        x = None
+        for k in range(len(rows_i) - 1):
+            a, b_ = bv[k], bv[k + 1]
+            if (a - tgt) * (b_ - tgt) <= 0 and a != b_:
+                x = lTi[k] + (tgt - a) / (b_ - a) * (lTi[k + 1] - lTi[k]); seg = k; break
+        extrap = 0.0
+        if x is None:
+            seg = 0 if abs(bv[0] - tgt) < abs(bv[-1] - tgt) else len(rows_i) - 2
+            a, b_ = bv[seg], bv[seg + 1]
+            x = lTi[seg] + (tgt - a) / (b_ - a) * (lTi[seg + 1] - lTi[seg])
+            extrap = float(min(abs(tgt - bv.min()), abs(tgt - bv.max())))
+        w = (x - lTi[seg]) / (lTi[seg + 1] - lTi[seg])
+        m_b = {b: (1 - w) * rows_i[seg][3][b] + w * rows_i[seg + 1][3][b] for b in "BVI"}
+        Tph_b = 10 ** ((1 - w) * np.log10(rows_i[seg][0]) + w * np.log10(rows_i[seg + 1][0]))
+        vph_b = (1 - w) * rows_i[seg][1] + w * rows_i[seg + 1][1]
+        th_b, thb_b = tf.theta_from_mags(m_b, mo)
+        tov_b = tf.theta_units(th_b, e["v"])[1]
+        s1b = dict(T_inner=10 ** x, T_ph=Tph_b, v_ph_model=vph_b, tov=tov_b, r=tov_b / e["tov"],
+                   r_band={b: tf.theta_units(thb_b[b], e["v"])[1] / e["tov"] for b in "BVI"},
+                   colour_extrapolation_mag=extrap, incomplete=extrap > 0.10,
+                   VI_model=m_b["V"] - m_b["I"], VI_obs=col_obs[1])
+    return dict(s1b=s1b, tag=tag, n_models=len(rows), bracketed=bracket, T_ph_models=[round(r[0]) for r in rows],
                 v_ph_models=[round(r[1]) for r in rows], T_target=e["T"], v_target=e["v"],
                 theta_1e8=th8, tov_mine=tov, tov_pub=e["tov"], r=tov / e["tov"],
                 r_band={b: tf.theta_units(thb[b], e["v"])[1] / e["tov"] for b in "BVI"},
@@ -82,7 +111,17 @@ if __name__ == "__main__":
                   f"vph={r['v_ph_models']} (tgt {r['v_target']}) Theta/v mine={r['tov_mine']:.3f} pub={r['tov_pub']:.3f} "
                   f"r={r['r']:.3f} bands={ {k: round(v, 3) for k, v in r['r_band'].items()} } "
                   f"B-V,V-I model={tuple(round(x, 3) for x in r['BV_VI_model_reddened'])} obs={tuple(round(x, 3) for x in r['BV_VI_obs'])}")
+    for tag, r in out.items():
+        b = r["s1b"]
+        if b:
+            print(f"  S1b {tag}: T_inner={b['T_inner']:.0f} T_ph={b['T_ph']:.0f} (V20/C23 {r['T_target']}) v_ph_model={b['v_ph_model']:.0f} "
+                  f"r={b['r']:.3f} bands={ {k: round(v, 3) for k, v in b['r_band'].items()} } extrap={b['colour_extrapolation_mag']:.3f} "
+                  f"V-I model={b['VI_model']:.3f} obs={b['VI_obs']:.3f}")
     json.dump(out, open(f"{RES}/killtest_s1.json", "w"), indent=1, default=float)
+    for name, keys in (("PRIMARY S1b", ("cs_e1", "cs_e2", "cs_e3")), ("SECOND S1b", ("em_1", "em_2", "em_3"))):
+        rb = [out[k]["s1b"]["r"] for k in keys if k in out and out[k]["s1b"]]
+        if rb:
+            print(name, "<r> =", round(float(np.mean(rb)), 3), "max|r-1| =", round(float(np.max(np.abs(np.array(rb) - 1))), 3), "N =", len(rb))
     prim = [out[k]["r"] for k in ("cs_e1", "cs_e2", "cs_e3") if k in out]
     if prim:
         print("PRIMARY (2005cs, C23): <r> =", round(float(np.mean(prim)), 3), "max|r-1| =", round(float(np.max(np.abs(np.array(prim) - 1))), 3), "N =", len(prim))
