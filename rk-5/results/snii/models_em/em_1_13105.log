@@ -33,3 +33,11 @@ Function evaluations 4, initial cost 1.5118e-03, final cost 1.5510e-18, first-or
 Iterations:          9/? [22:09<00:00, 153.51s/it]
 Packets:             0/? [22:09<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
 Function evaluations 4, initial cost 1.0420e-03, final cost 2.5924e-17, first-order optimality 4.92e-07.
+Iterations:          10/? [24:34<00:00, 151.00s/it]
+Packets:             0/? [24:34<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 4, initial cost 9.8346e-04, final cost 1.3337e-17, first-order optimality 2.63e-06.
+Iterations:          11/? [26:53<00:00, 147.24s/it]
+Packets:             0/? [26:53<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 4, initial cost 8.7086e-04, final cost 3.3613e-17, first-order optimality 1.20e-06.
+Iterations:          12/? [31:24<00:00, 184.87s/it]
+Packets:             0/? [31:24<?, ?it/s][ADONE t=9.67 v*=7609.0 n=10.8 Z=1.0 Tin=13105.0 -> v_ph=7469 T_ph=7204 tau_in=17.7 L=-4.246e+41 wall=1914s conv=False
