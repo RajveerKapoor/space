@@ -98,9 +98,14 @@ def main():
                 break
             cands = []
             if len(rows) == 1:
-                # one model: step 25% in T_inner toward the target(s)
-                up = (lT[0] < np.log(Tt)) if needT else (bv[0] > bv_obs)
-                cands.append(rows[0]["x"] + (np.log(1.25) if up else -np.log(1.25)))
+                # one model: slope-informed step (measured: dlnT_ph/dlnT_in ~ 0.4, d(B-V)/dlnT_in ~ -1.2), 30% overshoot,
+                # clamped to 4-25% in T_inner; the T_ph target first if both are missing
+                if needT:
+                    dx = (np.log(Tt) - lT[0]) / 0.4 * 1.3
+                else:
+                    dx = (bv[0] - bv_obs) / 1.2 * 1.3
+                dx = float(np.sign(dx) * np.clip(abs(dx), np.log(1.04), np.log(1.25)))
+                cands.append(rows[0]["x"] + dx)
             else:
                 if needT:
                     tt = np.log(Tt) + (np.log(1 + MARGIN_T) if lT.max() < np.log(Tt) else -np.log(1 + MARGIN_T))
