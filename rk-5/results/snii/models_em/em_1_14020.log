@@ -1,0 +1,43 @@
+/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/__init__.py:17: UserWarning: Astropy is already imported externally. Astropy should be imported after TARDIS.
+  warnings.warn(
+Iterations:          0/? [00:00<?, ?it/s]
+Packets:             0/? [00:00<?, ?it/s][AInitializing tabulator and plotly panel extensions for widgets to work
+Defaulting to default panel comms.
+Defaulting to default panel comms.
+Unknown environment, skipping logger widget
+Unknown environment detected
+Iterations:          1/? [01:36<00:00, 96.02s/it]
+Packets:             0/? [01:36<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 4, initial cost 2.5102e-01, final cost 2.2887e-13, first-order optimality 1.77e-04.
+Iterations:          2/? [03:54<00:00, 120.83s/it]
+Packets:             0/? [03:54<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 4, initial cost 5.2442e-02, final cost 6.1418e-18, first-order optimality 3.14e-05.
+Iterations:          3/? [06:20<00:00, 132.24s/it]
+Packets:             0/? [06:20<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 4, initial cost 3.9940e-02, final cost 6.4364e-16, first-order optimality 1.06e-04.
+Iterations:          4/? [09:05<00:00, 145.21s/it]
+Packets:             0/? [09:05<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 4, initial cost 3.0846e-02, final cost 1.3656e-14, first-order optimality 1.79e-04.
+Iterations:          5/? [11:27<00:00, 144.14s/it]
+Packets:             0/? [11:27<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 5, initial cost 2.9821e-02, final cost 5.2524e-22, first-order optimality 5.31e-07.
+Iterations:          6/? [14:00<00:00, 147.06s/it]
+Packets:             0/? [14:00<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 4, initial cost 1.1867e-02, final cost 5.4889e-17, first-order optimality 4.24e-05.
+Iterations:          7/? [16:20<00:00, 144.77s/it]
+Packets:             0/? [16:20<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 4, initial cost 3.4053e-03, final cost 8.7758e-21, first-order optimality 1.72e-06.
+Iterations:          8/? [19:04<00:00, 150.98s/it]
+Packets:             0/? [19:04<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 4, initial cost 3.7430e-03, final cost 5.3968e-18, first-order optimality 2.79e-05.
+Iterations:          9/? [21:47<00:00, 154.74s/it]
+Packets:             0/? [21:47<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 4, initial cost 1.4622e-03, final cost 5.5900e-20, first-order optimality 8.10e-07.
+Iterations:          10/? [24:04<00:00, 149.38s/it]
+Packets:             0/? [24:04<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 4, initial cost 1.0825e-03, final cost 7.9504e-20, first-order optimality 4.46e-07.
+Iterations:          11/? [26:11<00:00, 142.55s/it]
+Packets:             0/? [26:11<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 4, initial cost 2.4950e-03, final cost 8.8685e-21, first-order optimality 3.59e-07.
+Iterations:          12/? [31:47<00:00, 201.26s/it]
+Packets:             0/? [31:47<?, ?it/s][ADONE t=9.67 v*=7609.0 n=10.8 Z=1.0 Tin=14020.0 -> v_ph=7480 T_ph=7677 tau_in=18.4 L=-5.534e+41 wall=1933s conv=False
