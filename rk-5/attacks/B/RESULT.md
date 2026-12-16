@@ -22,7 +22,7 @@ The two ways of combining these effects bracket the answer:
 
 The screening therefore **cannot decide** whether C1 is killed. The 2σ line sits inside the bracket, so the real-likelihood kill test is necessary.
 
-One caveat makes the optimistic end less likely. Bella's gain comes mostly from Planck high-ℓ, which our stack cuts at ℓ < 1000 (TT) and replaces with ACT and SPT. Bella's own text also reports a 2.8σ ω_b–BBN tension for two fields, which would fail the leave-one-out BBN criterion on its own even if the ladder passed.
+One caveat makes the optimistic end less likely. Bella's gain comes mostly from Planck high-ℓ, which our stack cuts at ℓ < 1000 (TT) and replaces with ACT and SPT. Bella's own text also reports a 2.8σ ω_b–BBN tension for two fields. Section (i) below shows that figure holds only with PRIMAT nuclear rates; under the pre-registered BBN arm the tension is ≤ 0.9σ.
 
 ## (i) Independent BBN check on two-field EDE, from published numbers only (no new fits)
 
