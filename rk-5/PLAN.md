@@ -722,3 +722,35 @@ An independent challenger was asked to attack the assessment, as the AION brief 
 |---|---|---|---|---|---|---|
 | cs_e1 | 6595–8831 K, 34% | 1.124 | 1.233 | 0.940 | 0.988 | no, refine |
 | em_1 | 7204–8062 K, 12% | 1.003 | 1.021 | 1.029 | 1.048 | no, refine |
+
+### S1 convergence disclosure and pre-registered retry (written 2026-12-16 09:05 UTC, before any retry has run)
+
+**What I found.**
+- Every finished S1 model reports TARDIS's own flag `converged = False`. That covers 11 models, including all of the first six: em_1_10771, cs_e1_9880, cs_e1_11293, em_1_13105, em_1_14531 and cs_e1_17490.
+- TARDIS's criterion (config, from the ct19 test model): more than 80% of shells must have |Δt_rad|/t_rad and |ΔW|/W below 5%. This must hold for 4 consecutive iterations (hold_iterations = 3), checked on t_rad and W only.
+- The models run a fixed 12 iterations (`stop_if_converged = False`). TARDIS logging was not captured, so I cannot tell from the existing logs whether the flag fails because of Monte Carlo noise in W at 5e5 packets or because the plasma state is still moving.
+- I did not act on this when the first models finished. That is a protocol lapse, recorded here.
+
+**What the pre-registration says.** "INFEASIBLE if ≥ 2 of the first 6 models fail to converge after one retry with 2× packets." I read "converge" as TARDIS's own flag, the strictest available reading.
+
+**Retry (now).**
+- code/snii/conv_diag.py reruns a model with identical set-up but 2× packets (1e6 per iteration, 4e6 final) and the same 12 iterations.
+- It logs per iteration:
+  - the fraction of shells inside the 5% threshold for t_rad and W;
+  - the median and maximum relative changes;
+  - the photospheric T_ph and v_ph.
+- The first two of the first six models are retried first: em_1_10771 and cs_e1_9880.
+  - If both fail the flag, S1 is **INFEASIBLE** as pre-registered, and no S1 PASS/KILL verdict will be given.
+  - If both pass, em_1_13105, cs_e1_11293, em_1_14531 and cs_e1_17490 are retried in turn, until either two failures (INFEASIBLE) or five successes.
+- **Diagnostic only, not part of any verdict:** how much T_ph, the BVI colours and Θ/v change between the 5e5 model and its 2× retry. This tells whether the baseline numbers can be used at all.
+
+### S2 decision (written 2026-12-16 09:05 UTC, before any S2 computation): not run
+
+The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only as an exploratory extension. On checking the ladder distances of the two new hosts, it is not worth its cost:
+
+- **M95 (SN 2012aw).** The ladder distance is ambiguous at the 0.5 mag level:
+  - Cepheid μ = 29.85 ± 0.09 (Graham+97 / Freedman+01);
+  - TRGB μ = 30.39 ± 0.13 (Sakai+04), or 29.92 (Rizzi+07).
+- **M74 (SN 2013ej).** The TRGB values span 29.81 (JWST, 2503.10438) to 30.04 (Jang & Lee 14). Bose+15 also reports weak CSM interaction, which conflicts with the "normal SN II" pre-selection.
+- **Expected gain.** Assume tailored-EPM errors of ~8% and these ladder spreads, giving per-host R errors of ~10% (M74) and ~15% (M95). Adding both hosts changes σ(⟨R_SNII⟩) from 0.042 to about 0.037. That cannot move any reading of the TSCT. It would cost about 24 model-hours.
+- **Directive applied:** do not pursue demonstrably unproductive methods. S2 is dropped. The SN II line ends with S1, the cross-code reproduction of tailored-EPM Θ/v, and its verdict.
