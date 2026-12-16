@@ -1,0 +1,48 @@
+/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/__init__.py:17: UserWarning: Astropy is already imported externally. Astropy should be imported after TARDIS.
+  warnings.warn(
+Iterations:          0/? [00:00<?, ?it/s]
+Packets:             0/? [00:00<?, ?it/s][AInitializing tabulator and plotly panel extensions for widgets to work
+Defaulting to default panel comms.
+Defaulting to default panel comms.
+Unknown environment, skipping logger widget
+Unknown environment detected
+Iterations:          1/? [01:13<00:00, 73.24s/it]
+Packets:             0/? [01:13<?, ?it/s][AIT  1 t=58s T_ph=8961 v_ph=7481 med(te/tr)=0.8929 med(we/w)=0.4338 med(Je/J)=0.2345 | [0] tr=10173 te=10187 w=1 we=0.98 [7] tr=8961 te=8807 w=0.423 we=0.085 [15] tr=8961 te=7942 w=0.0746 we=0.032 [22] tr=8961 te=7629 w=0.0493 we=0.0213 [29] tr=8961 te=7475 w=0.0351 we=0.0154
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 8, initial cost 4.3211e-01, final cost 8.9322e-19, first-order optimality 2.17e-08.
+Iterations:          2/? [04:04<00:00, 130.84s/it]
+Packets:             0/? [04:04<?, ?it/s][AIT  2 t=228s T_ph=6132 v_ph=7476 med(te/tr)=0.8961 med(we/w)=0.8452 med(Je/J)=0.4591 | [0] tr=10180 te=10183 w=0.99 we=0.993 [7] tr=8884 te=8613 w=0.254 we=0.106 [15] tr=8451 te=7514 w=0.0533 we=0.0432 [22] tr=8295 te=6827 w=0.0353 we=0.034 [29] tr=8218 te=6485 w=0.0252 we=0.0271
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 8, initial cost 2.6626e-01, final cost 1.3961e-18, first-order optimality 9.08e-08.
+Iterations:          3/? [07:12<00:00, 156.96s/it]
+Packets:             0/? [07:12<?, ?it/s][AIT  3 t=417s T_ph=6567 v_ph=7413 med(te/tr)=0.8855 med(we/w)=1.1519 med(Je/J)=0.6597 | [0] tr=10182 te=10208 w=0.991 we=0.978 [7] tr=8749 te=8110 w=0.18 we=0.134 [15] tr=7983 te=7081 w=0.0483 we=0.0556 [22] tr=7561 te=6445 w=0.0347 we=0.043 [29] tr=7351 te=6121 w=0.0262 we=0.0343
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 5.0687e-01, final cost 2.8741e-17, first-order optimality 3.39e-06.
+Iterations:          4/? [09:57<00:00, 160.13s/it]
+Packets:             0/? [09:57<?, ?it/s][AIT  4 t=581s T_ph=6584 v_ph=7226 med(te/tr)=0.8969 med(we/w)=1.2251 med(Je/J)=0.7800 | [0] tr=10195 te=10198 w=0.985 we=0.994 [7] tr=8429 te=7848 w=0.157 we=0.141 [15] tr=7532 te=6725 w=0.0519 we=0.066 [22] tr=7003 te=6229 w=0.0388 we=0.0485 [29] tr=6736 te=5986 w=0.0302 we=0.0373
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 5.8863e-01, final cost 3.6755e-17, first-order optimality 3.76e-06.
+Iterations:          5/? [12:40<00:00, 161.10s/it]
+Packets:             0/? [12:40<?, ?it/s][AIT  5 t=744s T_ph=6542 v_ph=7083 med(te/tr)=0.9165 med(we/w)=1.2117 med(Je/J)=0.8612 | [0] tr=10196 te=10198 w=0.99 we=0.982 [7] tr=8138 te=7622 w=0.149 we=0.141 [15] tr=7128 te=6601 w=0.0589 we=0.069 [22] tr=6616 te=6028 w=0.0436 we=0.0546 [29] tr=6361 te=5843 w=0.0338 we=0.0412
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 3.1435e-01, final cost 1.1461e-17, first-order optimality 6.07e-07.
+Iterations:          6/? [15:21<00:00, 161.01s/it]
+Packets:             0/? [15:21<?, ?it/s][AIT  6 t=905s T_ph=6579 v_ph=6938 med(te/tr)=0.9560 med(we/w)=1.0640 med(Je/J)=0.8976 | [0] tr=10197 te=10212 w=0.986 we=0.969 [7] tr=7880 te=7637 w=0.145 we=0.127 [15] tr=6865 te=6552 w=0.064 we=0.0697 [22] tr=6322 te=6021 w=0.0491 we=0.0542 [29] tr=6102 te=5814 w=0.0375 we=0.0416
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 7.2567e-02, final cost 3.9446e-19, first-order optimality 1.56e-07.
+Iterations:          7/? [17:51<00:00, 157.44s/it]
+Packets:             0/? [17:51<?, ?it/s][AIT  7 t=1055s T_ph=6541 v_ph=6877 med(te/tr)=0.9725 med(we/w)=1.0557 med(Je/J)=0.9532 | [0] tr=10205 te=10214 w=0.977 we=0.974 [7] tr=7759 te=7513 w=0.136 we=0.135 [15] tr=6708 te=6410 w=0.0669 we=0.075 [22] tr=6171 te=6025 w=0.0517 we=0.0549 [29] tr=5958 te=5789 w=0.0395 we=0.0428
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 2.1266e-02, final cost 5.2588e-19, first-order optimality 7.94e-08.
+Iterations:          8/? [20:17<00:00, 153.89s/it]
+Packets:             0/? [20:17<?, ?it/s][AIT  8 t=1201s T_ph=6530 v_ph=6827 med(te/tr)=0.9792 med(we/w)=1.0435 med(Je/J)=0.9718 | [0] tr=10210 te=10189 w=0.976 we=0.983 [7] tr=7636 te=7401 w=0.135 we=0.134 [15] tr=6559 te=6423 w=0.0709 we=0.0751 [22] tr=6098 te=5976 w=0.0533 we=0.0566 [29] tr=5873 te=5791 w=0.0412 we=0.0431
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 1.5106e-02, final cost 3.2250e-19, first-order optimality 1.84e-08.
+Iterations:          9/? [22:48<00:00, 153.10s/it]
+Packets:             0/? [22:48<?, ?it/s][AIT  9 t=1353s T_ph=6520 v_ph=6759 med(te/tr)=0.9840 med(we/w)=1.0222 med(Je/J)=0.9561 | [0] tr=10199 te=10214 w=0.979 we=0.962 [7] tr=7518 te=7352 w=0.135 we=0.131 [15] tr=6491 te=6340 w=0.073 we=0.0761 [22] tr=6037 te=5944 w=0.055 we=0.0567 [29] tr=5832 te=5770 w=0.0421 we=0.043
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 6.2970e-03, final cost 8.0618e-18, first-order optimality 3.79e-08.
+Iterations:          10/? [25:05<00:00, 147.99s/it]
+Packets:             0/? [25:05<?, ?it/s][AIT 10 t=1490s T_ph=6533 v_ph=6726 med(te/tr)=0.9824 med(we/w)=1.0671 med(Je/J)=0.9878 | [0] tr=10207 te=10193 w=0.971 we=0.972 [7] tr=7435 te=7256 w=0.133 we=0.139 [15] tr=6416 te=6282 w=0.0745 we=0.0799 [22] tr=5991 te=5881 w=0.0559 we=0.0601 [29] tr=5801 te=5716 w=0.0426 we=0.0453
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 1.5810e-02, final cost 5.6821e-18, first-order optimality 4.07e-08.

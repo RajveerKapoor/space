@@ -5,7 +5,7 @@ Same set-up as iip_model.py, but records, at every iteration, the TARDIS converg
 T_ph, v_ph of the current plasma state. Writes <out>.npz (final state, same keys as iip_model)
 and <out>.conv.txt (per-iteration table).
 
-Usage: conv_diag.py t_exp v_star n Z T_inner out.npz [packets] [iters] [last]
+Usage: conv_diag.py t_exp v_star n Z T_inner out.npz [packets] [iters] [last] [stop_if_converged 0/1] [nthreads]
 """
 import sys, time
 import numpy as np
@@ -22,14 +22,17 @@ def main():
     packets = float(a[6]) if len(a) > 6 else 1e6
     iters = int(a[7]) if len(a) > 7 else 12
     last = float(a[8]) if len(a) > 8 else 4e6
+    stop = bool(int(a[9])) if len(a) > 9 else False
+    nth = int(a[10]) if len(a) > 10 else 4
     from tardis.io.configuration.config_reader import Configuration
     from tardis.workflows.type_iip_workflow import TypeIIPWorkflow
     cfgd, meta = make_config(t_exp, v_star, n, Z, T_inner, packets, iters, last, 30)
+    cfgd["montecarlo"]["convergence_strategy"]["stop_if_converged"] = stop
     cfgfile = out.replace(".npz", ".yml")
     yaml.safe_dump(cfgd, open(cfgfile, "w"), sort_keys=False)
     t0 = time.time()
     conf = Configuration.from_yaml(cfgfile)
-    conf.montecarlo.nthreads = 4
+    conf.montecarlo.nthreads = nth
     wf = TypeIIPWorkflow(conf); wf.show_progress_bars = False
     t_s = t_exp * 86400.0
     rows = []
