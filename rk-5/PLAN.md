@@ -590,3 +590,55 @@ An independent challenger was asked to attack the assessment, as the AION brief 
 - **Cheapest step now:** tailored EPM for SNe II in ≥ 6 SH0ES/CCHP hosts (SN 2023ixf in M101, SN 2024ggi in NGC 3621, SN 2012aw in M95, …), plus homogeneous JWST TRGB for M51 and NGC 6946. This settles the SN II question that both U2 and TSCT turn on. No published spectral-modelling distance exists yet for those hosts.
 
 **Open item:** the TDCOSMO-2026 letter (2610.14881) quotes a no-SN combination 3.7σ from Planck and a ladder-free one 2.7σ from Planck. Their contents are unverified.
+
+## S: SN II spectral-modelling distances in ladder hosts (pre-registered 2026-12-16 ~06:30 UTC, before any model of a real SN is run)
+
+**Why.** U2 and the TSCT prototype both turn on one input: SN II tailored-EPM distances. In the three common hosts they give R = D_EPM/D_ladder = 0.917 ± 0.042. That is below both worlds (i: 1.068, ii: 1.000). The other c×t methods give 1.096 ± 0.065. Either tailored EPM is biased, or the ladder distances of these hosts are, or N = 3 is a fluctuation.
+
+**Literature check (2024–26).**
+- Tailored-EPM distances exist for:
+  - SN 1999em, 11.4 (+1.0/−0.9) Mpc (Vogl+20, 1911.04444; t0 prior taken from Dessart & Hillier 06);
+  - SN 2005cs, 7.34 ± 0.39 Mpc (Csörnyei+23, 2305.13943);
+  - SN 2004et / SN 2017eaw, 5.99 ± 0.36 / 6.44 ± 0.29 Mpc (Csörnyei+23, 2302.03112);
+  - SN 2023zcu, 27.8 ± 2.0 Mpc (2601.14830; that number was earlier mis-attributed in this project to SN 2023ixf);
+  - ten Hubble-flow SNe, giving H0 = 74.9 ± 1.9 (Vogl+25, 2411.04968).
+- None found for SN 2012aw (M95), SN 2013ej (M74), SN 2008bk (NGC 7793), SN 1999gi (NGC 3184), SN 2004dj (NGC 2403), SN 2023ixf (M101) or SN 2024ggi (NGC 3621). New distances for these would be new.
+- The Vogl emulator is not public. Vogl+25 quote ~1e5 s per model in C-TARDIS.
+- TARDIS main (commit 416ddb3, 2026-12-15) now contains a Type IIP workflow (non-LTE H, bound-free/free-free, thermal balance). It is validated against C-TARDIS ("ct19") for the plasma state after the first update and the second transport pass, but not for converged spectra. Vogl's atomic data are public (christians_atomdata_converted_04Dec25.h5, sha256 9311…d831).
+- Measured cost here: one iteration of the 19-element, 30-shell ct19 test model takes 90–155 s at 1e6 packets on 4 cores. A converged model is estimated at ~20–50 min.
+
+**Method (fixed now).**
+- Model set-up as Vogl+19/20, reproduced exactly from the ct19 test model:
+  - power-law density with ρ_0 from Vogl+19 eq. 35 (μ_e = 1.52);
+  - inner boundary at τ_e ≈ 20;
+  - CNO-equilibrium composition (H/He = 5, N/He = 6.8e-3, C/He = 1.7e-4, O/He = 1e-4 by number) plus Z × solar metals, 19 elements;
+  - T_inner fixed per model.
+- T_ph is the electron temperature at τ_e = 2/3, as in Vogl+20.
+- Θ is computed from my model's surface brightness: Θ = sqrt(4π f_obs / S_model), where S = L/(4π R_ph²). It is a least-squares fit over B, V and I to photometry corrected for MW extinction, with Θ/v = Θ/v_ph.
+- In the kill test, T_ph is matched to the target by interpolating in log T_inner between models that bracket the target.
+
+**S1 kill test, run first (forward reproduction, SN 2005cs).**
+- Epochs 11.61, 14.21 and 19.12 d after MJD 53548.73. These are the three Csörnyei+23 Table 5 epochs that also have C20 values.
+- Inputs at each epoch: the published t, n, v_ph and T_ph; Z = 1 baseline (Z = 0.5 and 2 as sensitivity); E(B−V) = 0.03, R_V = 3.1.
+- Observed BVI: Pastorello+09 photometry from the Open Supernova Catalog, interpolated to each epoch.
+- Primary statistic: r_e = (Θ/v)_mine / (Θ/v)_C23.
+  - PASS if |⟨r⟩ − 1| ≤ 0.05 and every |r_e − 1| ≤ 0.10. The 0.10 is the per-epoch Θ/v error the authors themselves adopt, and their C20 → C23 emulator update moved Θ/v by 0–10%.
+  - KILL (pipeline not credible; no new distances will be reported from it) if |⟨r⟩ − 1| > 0.05 or any |r_e − 1| > 0.10.
+  - INFEASIBLE if ≥ 2 of the first 6 models fail to converge after one retry with 2× packets, or a converged model takes > 2 h wall time.
+- Diagnostic only, not part of the criterion: the model BVI colours at the target T_ph against the observed colours, and the spectral shape against the observed spectrum.
+- Second check, also before any new host: the same test on SN 1999em, Vogl+20's three epochs.
+
+**S2 (only after S1 passes). New hosts.**
+- Targets: SN 2012aw, 2013ej, 2008bk, 1999gi and 2004dj, plus any other ladder-host SN II with ≥ 2 spectra in the first ~30 d, BVI(or gri) photometry, and t0 known to ≤ 2 d.
+- Fit per epoch: (T_ph, n) by matching colours and the Hα/Hβ profile on a small model grid; v_ph from the model fit to the Fe II λ5169 / Hβ absorption; Z fixed at 1, varied 0.5–2 as a systematic.
+- Distance from the θ/v–t regression with the light-curve t0 prior. A distance counts only with ≥ 2 epochs and σ_D ≤ 10%.
+
+**S3 success and kill for the programme.**
+- R_SNII is computed on one homogeneous ladder scale: primary TRGB (EDD/CCHP); Cepheid (SH0ES / H0DN) secondary.
+- SUCCESS: N ≥ 6 SN II hosts in total (published plus new), with σ(⟨R_SNII⟩) ≤ 0.03. The test is read as follows:
+  - (i) if ⟨R⟩ is within 2σ of 1.068 and > 2σ from 1.000;
+  - (ii) if the reverse holds;
+  - (iii) "EPM biased low" if ⟨R⟩ < 1.000 by > 2σ. Then the Vogl+25 H0 is rescaled by ⟨R⟩ and the U2 SN II input is replaced.
+  - inconclusive otherwise.
+- KILL of the programme: S1 fails, or fewer than 6 hosts are reachable.
+- Expected outcome (honest): S1 has maybe even odds, because the TARDIS-main IIP port is new and only validated at early iterations. Even on success, σ ≈ 0.03 may not separate (i) from (ii) (Δ = 0.068 ≈ 2.3σ).
