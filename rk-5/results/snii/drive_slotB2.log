@@ -1,0 +1,3 @@
+em_1: N=3 T_ph=[6565. 7204. 8062.] B-V=[0.551 0.233 0.114] target T=7755.0 B-V=0.180 needT=False needC=False
+em_1 bracketed (T_ph and colour)
+em_1: refine, next T_inner = 14020
