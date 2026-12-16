@@ -849,7 +849,7 @@ The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only 
 - **What it already says:** a full-spectrum-fitting EPM recovers the geometric distance of a SN II within about 6%. The 8% short bias that world (i) needs (Q ≈ 0.92) is disfavoured at only about 1.3σ.
 - **What S4 adds, unchanged:** a test of the specific Vogl-type tailored-EPM pipeline that underlies the H0 = 74.9 result, at a target precision of about 4%. The S4 readings and conditions stand as written.
 
-**SN II literature note (2026-12-16 09:52 UTC): SN 2023ixf (M101) and SN 2024ggi (NGC 3621).**
+**SN II literature note (2026-12-16 09:37 UTC; first written as "09:52", corrected): SN 2023ixf (M101) and SN 2024ggi (NGC 3621).**
 - **Li+25 (arXiv:2504.03856)** give an EPM distance to M101 of 6.35 (+0.31/−0.39) Mpc. Their EPM is *classical*: Eastman+96/Hamuy+01 dilution factors, Fe II 5169 velocities, BVI. Against the Cepheid distance of 6.85 ± 0.15 that gives R ≈ 0.93. Classical EPM with Eastman+96 dilution factors is known to run short, so this point is not evidence about *tailored* EPM. It is not added to the TSCT tailored-EPM set.
 - **Dessart+26 (arXiv:2604.05145)** model SN 2023ixf with CMFGEN through the photospheric phase, but adopt the 6.85 Mpc distance rather than deriving one.
 - **Zheng+25 (ApJ 988, 61; arXiv:2503.13974)** add SN 2023ixf to a light-curve-fitting sample and get H0 = 73.1 (+3.7/−3.5). That is a standard-candle route, not a geometric distance.
