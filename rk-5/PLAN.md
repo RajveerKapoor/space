@@ -893,3 +893,23 @@ The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only 
 - **Tailored EPM in 2026.** I found no follow-up to Vogl+25 (arXiv:2411.04968, A&A Oct 2025). The Local Distance Network report (arXiv:2510.23823) counts 19 published SNe II with modelling distances.
 - **G-step paleoclimate or solar-luminosity kill.** This is prior art: Banik, Desmond & Samaras (arXiv:2411.15301) take L⊙ ∝ G^5.6, which implies a glaciation about 130 Myr ago, plus a stellar-age argument. The orbital-radius term (a ∝ 1/G) only strengthens it. Not pursued.
 - **S5 data access.** WISeREP refuses automated access (HTTP 403). Optical photospheric spectra of SN 2023ixf are not in an open archive I can reach; there are NIR spectra on VizieR (arXiv:2507.11877) and raw data in the LT archive (PQ23A01). S5 is parked unless S1′ passes and a data route is found.
+
+**S1 retry, first result (2026-12-16 10:32 UTC): em_1_10771_x2 ends with conv = False.**
+- The run was 2× packets (1e6 per iteration, 4e6 final) and 12 iterations.
+- Per-iteration convergence (results/snii/conv_retry/em_1_10771_x2.conv.txt):
+  - t_rad: trad_frac reached 1.00 at iteration 7. The median change fell from 0.113 to 0.008 by iteration 11.
+  - W: W_frac was 0.97 at iteration 10 and 1.00 at iteration 11.
+  - That is only consec = 2 at the last check (iteration 11), against the 4 the flag requires.
+- So the failure is the iteration budget, as anticipated in S1′, not Monte Carlo noise.
+- **Pre-registered diagnostic (baseline 5e5/12 iterations → retry 1e6/12 iterations):**
+
+| | Baseline | Retry |
+|---|---|---|
+| T_ph | 6565 | 6571 |
+| v_ph | 6668 | 6654 |
+| B−V | 0.551 | 0.563 |
+| V−I | 0.631 | 0.636 |
+| Θ/v (model v) | 2.291 | 2.273 |
+
+  - That is a −0.8% change in Θ/v, about ten times smaller than the S1 tolerances.
+- cs_e1_9880_x2 was not converged at iteration 7 (W_frac 0.17). It is left to finish for its diagnostic. The S1 INFEASIBLE / S1′ decision is recorded when it ends.

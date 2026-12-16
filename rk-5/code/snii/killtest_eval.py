@@ -34,6 +34,9 @@ def obs_mags(e):
     return m, s
 
 
+S1P = "s1p" in sys.argv[1:]          # S1-prime mode: converged models from results/snii/models_s1p only
+
+
 def evaluate(tag, mdir):
     e = EPOCHS[tag]
     files = sorted(glob.glob(f"{mdir}/{tag}_*.npz"))
@@ -42,6 +45,8 @@ def evaluate(tag, mdir):
         d = np.load(f)
         if not np.isfinite(d["T_ph"]):
             continue
+        if S1P and not bool(d["converged"]):
+            continue          # S1-prime validity rule (PLAN.md): only TARDIS-converged models count
         # surface magnitudes use the model's OWN photospheric radius (v_ph_model * t_exp_model)
         mm = tf.model_surface_mags(d["lam"], d["Llam"], float(d["v_ph"]), float(d["t_exp"]), z=e["z"], ebv=e["ebv"])
         rows.append((float(d["T_ph"]), float(d["v_ph"]), float(d["T_inner"]), mm, bool(d["converged"]), float(d["wall"])))
@@ -107,7 +112,7 @@ def evaluate(tag, mdir):
 if __name__ == "__main__":
     out = {}
     for tag in EPOCHS:
-        mdir = f"{RES}/models" if tag.startswith("cs") else f"{RES}/models_em"
+        mdir = f"{RES}/models_s1p" if S1P else (f"{RES}/models" if tag.startswith("cs") else f"{RES}/models_em")
         r = evaluate(tag, mdir)
         if r:
             out[tag] = r
@@ -121,7 +126,7 @@ if __name__ == "__main__":
             print(f"  S1b {tag}: T_inner={b['T_inner']:.0f} T_ph={b['T_ph']:.0f} (V20/C23 {r['T_target']}) v_ph_model={b['v_ph_model']:.0f} "
                   f"r={b['r']:.3f} r_cons={b['r_consistent']:.3f} bands={ {k: round(v, 3) for k, v in b['r_band'].items()} } extrap={b['colour_extrapolation_mag']:.3f} "
                   f"V-I model={b['VI_model']:.3f} obs={b['VI_obs']:.3f}")
-    json.dump(out, open(f"{RES}/killtest_s1.json", "w"), indent=1, default=float)
+    json.dump(out, open(f"{RES}/killtest_s1p.json" if S1P else f"{RES}/killtest_s1.json", "w"), indent=1, default=float)
     for name, keys in (("PRIMARY S1b", ("cs_e1", "cs_e2", "cs_e3")), ("SECOND S1b", ("em_1", "em_2", "em_3"))):
         rb = [out[k]["s1b"]["r"] for k in keys if k in out and out[k]["s1b"]]
         if rb:
