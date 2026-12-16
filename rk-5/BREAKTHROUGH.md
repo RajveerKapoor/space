@@ -166,3 +166,113 @@ Band: DS = dead simple, M = middle, X = extremely complicated. "Out" marks hypot
 - **(v)** The SN II atmosphere route (H12), already running.
 
 Everything else is dead on first look, with the reason in the row.
+
+---
+
+## Phase 2: score and select (written 2026-12-16 11:02 UTC)
+
+### 2.1 Literature checks, 2024–2026 (prior work credited)
+
+**EDE family with SPT-3G D1.**
+- Khalife+25 ([2507.23355](https://arxiv.org/abs/2507.23355)): SPT alone gives f_EDE < 0.12 and 2.3σ residual tension; SPT + DESI gives 1.5σ.
+- The same paper reports 3.6σ for Planck + ACT + SPT (abstract-level reading).
+- Poulin+25 ([2505.08051](https://arxiv.org/abs/2505.08051)) gets below 2σ with ACT DR6 + DESI DR2, without SPT.
+- Bella, Poulin, Vagnozzi & Knox 2026 ([2604.13535](https://arxiv.org/abs/2604.13535)): two-field axion EDE relaxes the Planck NPIPE limits. They list SPT-3G and ACT DR6 as future work.
+- **The B-criterion test of two-field EDE with SPT-3G D1 + ACT DR6 + DESI DR2 is therefore open.**
+
+**Lepton asymmetry + N_eff.** Toda 2026 ([2610.39579](https://arxiv.org/abs/2610.39579)) finds H0 = 69.24 ± 0.92, which leaves the ladder at about 2.7σ. That fails (b). H16 dropped.
+
+**SN Ia spectroscopic twins.** Ruiz-Lapuente+ ([2312.10334](https://arxiv.org/abs/2312.10334); [2512.02391](https://arxiv.org/abs/2512.02391)) find twins H0 = 72.6 ± 1.3 ± 1.1. Spectroscopically matched calibrator and Hubble-flow pairs keep the high value. H9 reduces to a *spectroscopically invisible* offset; dropped as a separate attack, with credit.
+
+**Time-like physics change.**
+- G-step: paleoclimate argument of Banik, Desmond & Samaras ([2411.15301](https://arxiv.org/abs/2411.15301)).
+- α: the Oklo bounds, Damour & Dyson 1996 ([hep-ph/9606486](https://arxiv.org/abs/hep-ph/9606486)) and Fujii+98 ([hep-ph/9809549](https://arxiv.org/abs/hep-ph/9809549)).
+- I found no paper that maps *every* fundamental constant onto the SN Ia luminosity window and closes it with terrestrial, solar and stellar records.
+
+### 2.2 Scores
+
+| H | Novelty | Best case with public data | Cost | Explains α1 / α2 / α3 | Keep? |
+|---|---|---|---|---|---|
+| "Both right + new physics" no-go (H10, H26, H20, H27, H30 merged; class 𝒲_both) | generalises Banik+ from G to all constants and channels | ≫ 4σ for constant-driven physics; T1/twins/K3 for the rest | low | eliminates a world | **KEEP: attack C** |
+| Midpoint (b) via the E-family with SPT (H13 + H14; two-field EDE first) | gap (no SPT test of two-field EDE) | (b) solved, if every dataset is ≤ 2σ | high | α1 partly (ladder ≤ 1.9σ) / α2 yes / α3 no | **KEEP: attack B** |
+| Ladder-wrong world W_L, consequence test (H11 + H12 + the P1/P2 split) | the decision lever Challenger 2 identified (the α3 split) | ≥ 4σ kill of W_L, or (a) if a mechanism appears | moderate | α1 yes if positive / α2 yes / α3 needs EPM bias | **KEEP: attack A** |
+| H31 "no single cause" | meta-result | ≥ 4σ if A, B and C all kill | none | — | the union of A, B and C |
+| H1 external constants | low (Ivanov+20 for T0) | ≫ 4σ, narrow class | trivial | — | folded into C as an appendix |
+| H9 twins | prior art | — | — | — | dropped |
+| H10 L5t step | 3 attempts | ≤ 2.6σ | — | — | parked (its physics versions sit in C) |
+| H12 SN II atmospheres | — | 1.4σ (S4) | — | α3 | background only |
+| H13 single-field EDE | prior art | fails with SPT | — | — | folded into B |
+| H16 lepton asymmetry | prior art | 2.7σ residual | — | — | dropped |
+| H21 error floor | robustness in disguise | < 3σ | — | — | dropped |
+| all others | — | — | — | — | dead in Phase 1 |
+
+### 2.3 Why the chosen attack could be decisive
+
+A single cause of ΔM_B has to sit in **the ladder chain** (W_L), in **the r_d chain** (W_E), or in **neither**. "Neither" means both chains are correct and new physics changes the SNe or the light between them (W_both). These three worlds are a complete partition. Each attack takes one world, with a prior that deliberately favours it.
+- It must first look for a positive result ((a) for W_L, (b) for W_E, a (b)-type physics model for W_both).
+- If there is none, it must produce that world's strongest no-go.
+
+The possible outcomes:
+- **Two no-goes at ≥ 4σ:** the third world is the answer by elimination. That is a decisive (c) plus an identification.
+- **Three no-goes:** no single cause exists (H31). This is a decisive (c).
+- **A positive anywhere:** it goes to adversarial review.
+
+---
+
+## Phase 3: attack (pre-registrations; written 2026-12-16 11:02 UTC, before any Phase-3 computation)
+
+Each session must commit a refined pre-registration of its own **before** computing. It may tighten these conditions but not loosen them. Kill tests run first. After two failed approaches the angle changes, not the effort. Real data and real likelihoods only. Every claim goes to an adversarial reviewer.
+
+### Attack C: prior "both chains are right; the physics is new" (class 𝒲_both)
+
+**Definition.**
+- Anchor-based stellar distances to the calibrator hosts are correct to ≤ 2%.
+- r_d (from CMB/BBN within ΛCDM physics) and the BAO distances are correct to ≤ 1%.
+- So the ΔM_B = 0.172 ± 0.033 must be a real difference, between SNe in the calibrator volume (D < 40 Mpc, look-back < 0.13 Gyr) and Hubble-flow SNe (z > 0.023, look-back > 0.32 Gyr), in SN Ia luminosity or in photon propagation.
+
+**Sub-classes.**
+- C1: propagation (CDDR / photon number / grey dust / lensing).
+- C2: a time-like change in a fundamental constant or law (G, α, m_e/m_p, m_p, G_F, Λ_QCD, a new field), with the transition 0.13–0.32 Gyr ago.
+- C3: spatial or environmental physics (screening, local environment).
+- C4: we sit in a region where SN physics differs (local-volume physics).
+
+**Success (positive).** A mechanism that produces ΔL/L ≈ 15.6% for SNe Ia across the window, while every terrestrial, solar and stellar record of the last 0.4 Gyr allows it (each ≤ 2σ), with a falsifiable prediction.
+
+**Kill.** Every sub-class is excluded at ≥ 4σ.
+- For C2: compute, for each constant, the change needed in standardised L_Ia (with a cited sensitivity, e.g. L ∝ M_Ch^p and M_Ch ∝ (ħc/G)^{3/2}(μ_e m_p)^−2; for G, L_Ia ∝ G^−1.46 after standardisation, Wright & Li). Set that against the strongest record over the window: solar luminosity and Phanerozoic climate; Oklo and meteorite decay rates; isochrone vs white-dwarf ages of clusters older than 0.3 Gyr; helioseismology; lunar laser ranging only where it applies.
+
+**Kill test first.** C2 for G and m_p (the largest SN Ia sensitivities).
+
+### Attack B: prior "the CMB/BAO inference is wrong" (class 𝒲_E: pre-recombination physics)
+
+**Success ((b)).** A specific model in which every dataset is ≤ 2σ by leave-one-out Q_DMAP:
+- the full joint fit is Planck + ACT DR6 + SPT-3G D1 + DESI DR2 + Pantheon+ (DES-Y5 as a variant) + BBN + SH0ES M_B;
+- the ladder needs H0 ≳ 70.8 (≤ 2σ);
+- plus one prediction that differs from ΛCDM at ≥ 3σ for SO, SPT-3G full, CMB-S4 or DESI DR3.
+
+The global fit, including the ladder-free U2 and the clock (U1) data, is reported alongside.
+
+**Kill.** For every candidate tried (two-field axion EDE first, then NEDE or EDE plus one ingredient), Q_DMAP(ladder) ≥ 2σ, or any other dataset > 2σ. After two failed approaches, switch to the strongest possible E-family no-go.
+
+**Kill test first.** A MAP or profile (not a full MCMC) of the candidate with SPT-3G D1 included.
+
+### Attack A: prior "the ladder is wrong" (class 𝒲_L)
+
+**Required consequences.** W_L puts true H0 at about 68.5–69 and needs one of two sub-worlds.
+- **P1 sub-world:** host distances are about 7% short. Necessary consequences:
+  - the N4258 host-like transfer must fail (now −0.028 ± 0.043, which excludes the effect at 3.3σ);
+  - non-SN-II c×t distances must show R ≈ 1.07 (now 1.096 ± 0.065);
+  - SN II EPM must be about 14% short in hosts and about 9% short in the flow.
+- **P2 sub-world:** host distances are right, and calibrator SNe Ia carry an offset invisible in colour, stretch, mass, survey, spectra and redshift. Necessary consequences:
+  - the no-SN Hubble-flow routes (SBF/TF/FP) must be about 7% high, i.e. H0DN without SNe = 73.43 ± 1.80 must be biased (2.7σ now);
+  - SN II EPM must be about 8% short everywhere.
+
+**Success ((a)).** A specific ladder-side systematic with a physical mechanism, shown in two independent datasets, that brings the ladder within 2σ of CMB+BAO once corrected.
+
+**Kill.** Both sub-worlds excluded at ≥ 4σ by their necessary consequences, using public data. No re-measurement of known SH0ES numbers; only tests of consequences not yet tested.
+
+**Kill test first.** The single strongest new consequence test for each sub-world.
+
+### Agent X: break Challenger 2
+
+Find a test, on data public in December 2026, that separates W_L from W_E (or kills W_both) at ≥ 4σ, which results/challenger2/CHALLENGE.md missed. Report it with an explicit power calculation, or report a sharper proof that none exists.
