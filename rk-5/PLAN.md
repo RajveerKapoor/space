@@ -801,3 +801,39 @@ The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only 
 - Three headers above were first written with estimated times: S1 convergence "09:05", S2 decision "09:05" and S4 "09:35". The S4 estimate was in the future.
 - They are now corrected to the commit times: ca2cb1b at 09:01:10 and 243036d at 09:11:11.
 - **Disclosure for S4.** Before writing S4, I had inspected SN 1987A's early BVI colours and the metadata and wavelength coverage of its spectra, in order to choose epochs. No model had been run and no velocity measured. The Hβ/Hα velocities were first measured at about 09:14, after commit 243036d (code/snii/linevel.py).
+
+## T3: SBF-distance kill test of the SN-only time-like transition L5t (pre-registered 2026-12-16 09:20 UTC, before any SN − SBF residual was computed)
+
+**Question.** T1 found L5t (all SNe Ia nearer than D_t ≈ 50–60 Mpc brighter by about 0.17 mag) disfavoured but not killed: min Δχ²(B−A) = 6.8 with nominal PV, 3.7 with doubled PV. The limiting factor was the peculiar-velocity noise of redshift distances inside 60 Mpc. T3 adds SN Ia hosts with IR SBF distances, which carry no PV error, on both sides of D_t. Only the step *within* SBF hosts is used: the SBF zero point is a free nuisance, so the test does not depend on the Cepheid-based SBF calibration.
+
+**Scope (stated in advance).** T3 tests an SN-only luminosity transition. A universal G-step would also change SBF luminosities, so T3 does not test the GSM of 2408.03875, 2508.04395 and others. Credit: the SBF host sample and SN list are those of Garnavich+23 (arXiv 2204.12060), who used them to measure H0. I found no prior use of them to test a distance or lookback transition at about 50 Mpc.
+
+**Data (fixed now).**
+- SBF distances, Jensen+21 (arXiv 2105.08299) WFC3/IR table, total (m−M) errors. These errors are per-galaxy statistical plus population scatter, with no zero-point term. The hosts: IC 2597, NGC 383, 495, 524, 809, 890, 910, 1200, 1201, 1259, 1272, 1278, 2258, 2765, 2962, 3392, 4036, 4386, 5353, 5490, 5839, 6702, 6964, and ESO125-G006.
+- Fornax hosts, Garnavich+23 Table 1 WFC3/IR column: NGC 1380 31.465 ± 0.075, NGC 1404 31.453 ± 0.084, NGC 1316 31.200 ± 0.093.
+- SNe: every Pantheon+SH0ES row whose CID matches a Garnavich+23 SN, including PSNJ0107203 = SN 2015ar. All survey duplicates are kept, and the y-value is m_b_corr. In Pantheon+ there are 26 SNe across 24 hosts. Not in Pantheon+: 2000cx, 2003hv, 2006mr, 2015bo, 2016ajf, 2016arc, 2017hle.
+- Covariance: the released STAT+SYS submatrix for these rows, as in T1, plus σ_μ,host² added to every pair of rows in the same host. This includes duplicates and different SNe in the same host. The released diagonal includes a PV-like term for some z < 0.01 rows. That inflates those rows' errors, which is conservative, and it is kept as released.
+
+**Statistics.**
+- **T3 alone (SBF rows only).**
+  - Model A3: y = M + ε.
+  - Model B3(D_t): y = M + Δ_SBF·[D_SBF < D_t] + ε.
+  - I report Δ_SBF(D_t) ± σ and Δχ²_T3 = χ²_B3 − χ²_A3. D_t runs over the T1 grid where at least 3 SBF rows lie on each side.
+  - The L5t prediction is the step Δ_B(D_t) from T1 model B. I report pull = (Δ_B,T1 − Δ_SBF)/√(σ_B² + σ_SBF²) at D_t = 50, 52.5, 55, 57.5 and 60.
+- **Joint (decisive).** The rows are the T1 calibrators (Cepheid μ), the T1 non-calibrators with 0.003 < z < 0.15 (with SNe in SBF hosts removed), and the SBF rows (SBF μ). The covariance is the joint released submatrix plus the SBF host blocks.
+  - Model A: y = M + δ·[cal] + s·[SBF].
+  - Model B(D_t): y = M + Δ·[D < D_t] + s·[SBF], where D is the Cepheid, inverse-ladder (K2 geometry) or SBF distance as appropriate.
+  - The two models have the same number of parameters. Δχ²(D_t) = χ²_B − χ²_A on the T1 grid, run for PV scale 1 and 2. The PV scale applies only to the z-based rows.
+
+**Verdict on L5t (fixed now).** m is the minimum over D_t of the joint Δχ²(B−A).
+- KILLED: m ≥ 9 at both PV scales.
+- KILLED (nominal PV only): m ≥ 9 at PV×1 but < 9 at PV×2.
+- SURVIVES: m < 4 at PV×1.
+- INCONCLUSIVE: otherwise.
+- REVIVED: T3 alone shows a step with Δχ²_T3 ≤ −9 at some D_t in [40, 70] Mpc, with pull < 2 against the T1 step. This overrides the above, and the joint result is reported beside it.
+
+**Sensitivities (reported, not used for the verdict).**
+- Fornax with the ACS values (31.609, 31.503, 31.583) in place of IR.
+- NGC 1316 excluded: it is dusty, and its ACS and IR values differ at 3.4σ.
+- A diagonal-plus-blocks covariance: RAW² + 0.10² on the diagonal, 0.10² between duplicate rows of the same SN, and σ_μ,host² between rows in the same host.
+- SBF rows with D_SBF > 80 Mpc excluded (ESO125-G006).
