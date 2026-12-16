@@ -913,3 +913,10 @@ The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only 
 
   - That is a −0.8% change in Θ/v, about ten times smaller than the S1 tolerances.
 - cs_e1_9880_x2 was not converged at iteration 7 (W_frac 0.17). It is left to finish for its diagnostic. The S1 INFEASIBLE / S1′ decision is recorded when it ends.
+
+**S1 retry verdict (2026-12-16 10:35 UTC): S1 is INFEASIBLE as pre-registered; S1′ is triggered.**
+- cs_e1_9880_x2 had consec = 0 at its iteration-8 check. Only checks 9–11 remained, so at most 3 consecutive checks could pass, against the 4 the flag needs (TARDIS: `consecutive_converges_count >= hold_iterations + 1`). conv = False was therefore certain, and I stopped the run at 10:34.
+- The iteration-8 state is in results/snii/conv_retry/cs_e1_9880_x2.conv.txt: T_ph 6450, v_ph 3979, W_frac 0.20. The 12-iteration baseline ended at T_ph 6403, v_ph 3903.
+- Both retries end with conv = False, so S1 gives no PASS/KILL verdict. S1′ runs as pre-registered; both local runners are active, on em_1_10771 and em_1_13105.
+- The worker's "negative L" (cs_e2_10000) is a sign artefact: every stored spectrum has a descending wavelength grid, so the unsigned trapezoid integral is negative. Nothing else is affected.
+- From 10:40 UTC the project switches to "breakthrough mode" (user directive). S1′ and S4 keep running in the background but get no attention unless a selected hypothesis needs them. See BREAKTHROUGH.md.

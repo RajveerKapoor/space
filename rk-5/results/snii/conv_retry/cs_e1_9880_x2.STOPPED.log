@@ -1,0 +1,40 @@
+/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/__init__.py:17: UserWarning: Astropy is already imported externally. Astropy should be imported after TARDIS.
+  warnings.warn(
+Iterations:          0/? [00:00<?, ?it/s]
+Packets:             0/? [00:00<?, ?it/s][AInitializing tabulator and plotly panel extensions for widgets to work
+Defaulting to default panel comms.
+Defaulting to default panel comms.
+Unknown environment, skipping logger widget
+Unknown environment detected
+Iterations:          1/? [10:07<00:00, 607.27s/it]
+Packets:             0/? [10:07<?, ?it/s][AITER  1 trad_frac=0.40 med=0.0986 max=0.187 | W_frac=0.03 med=1.8526 max=5.270 | T_ph=8245 v_ph=4733 | consec=0 conv=0 t=626s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 18, initial cost 1.0766e+00, final cost 2.4621e-17, first-order optimality 8.43e-08.
+Iterations:          2/? [26:35<00:00, 831.40s/it]
+Packets:             0/? [26:35<?, ?it/s][AITER  2 trad_frac=0.30 med=0.1158 max=0.238 | W_frac=0.03 med=0.3425 max=2.050 | T_ph=6360 v_ph=4580 | consec=0 conv=0 t=1612s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 11, initial cost 2.8625e+00, final cost 7.2769e-19, first-order optimality 3.60e-07.
+Iterations:          3/? [38:11<00:00, 769.38s/it]
+Packets:             0/? [38:11<?, ?it/s][AITER  3 trad_frac=0.13 med=0.1141 max=0.164 | W_frac=0.33 med=0.0705 max=0.949 | T_ph=6480 v_ph=4446 | consec=0 conv=0 t=2313s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 12, initial cost 1.5807e+00, final cost 2.1446e-18, first-order optimality 6.00e-08.
+Iterations:          4/? [50:00<00:00, 745.59s/it]
+Packets:             0/? [50:00<?, ?it/s][AITER  4 trad_frac=0.10 med=0.0951 max=0.106 | W_frac=0.03 med=0.1308 max=0.493 | T_ph=6433 v_ph=4287 | consec=0 conv=0 t=3023s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 11, initial cost 3.2773e-01, final cost 1.7357e-17, first-order optimality 6.72e-08.
+Iterations:          5/? [1:01:02<00:00, 715.38s/it]
+Packets:             0/? [1:01:02<?, ?it/s][AITER  5 trad_frac=0.20 med=0.0648 max=0.070 | W_frac=0.10 med=0.1154 max=0.349 | T_ph=6438 v_ph=4162 | consec=0 conv=0 t=3674s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 8, initial cost 5.7194e-02, final cost 4.2132e-17, first-order optimality 3.64e-07.
+Iterations:          6/? [1:11:48<00:00, 692.00s/it]
+Packets:             0/? [1:11:48<?, ?it/s][AITER  6 trad_frac=0.87 med=0.0398 max=0.055 | W_frac=0.10 med=0.0978 max=0.287 | T_ph=6443 v_ph=4075 | consec=0 conv=0 t=4322s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 1.4420e-02, final cost 9.1719e-19, first-order optimality 9.27e-08.
+Iterations:          7/? [1:23:22<00:00, 692.55s/it]
+Packets:             0/? [1:23:22<?, ?it/s][AITER  7 trad_frac=1.00 med=0.0222 max=0.037 | W_frac=0.17 med=0.0652 max=0.263 | T_ph=6500 v_ph=4005 | consec=0 conv=0 t=5021s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 4.5908e-03, final cost 1.8505e-17, first-order optimality 5.43e-07.
+Iterations:          8/? [1:31:33<00:00, 628.54s/it]
+Packets:             0/? [1:31:33<?, ?it/s][AITER  8 trad_frac=1.00 med=0.0171 max=0.028 | W_frac=0.20 med=0.0581 max=0.209 | T_ph=6450 v_ph=3979 | consec=0 conv=0 t=5505s
+/tmp/claude-0/s/917648213917/scratchpad/mamba/tenv/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 2 leaked semaphore objects to clean up at shutdown: {'/mp-pinj43gf', '/mp-_whzcglz'}
+  warnings.warn(
