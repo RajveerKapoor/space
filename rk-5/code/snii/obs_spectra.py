@@ -46,3 +46,28 @@ if __name__ == "__main__":
         print(f"t={s['t']:5.1f} src={s['src']:6s} range={s['lam'].min():.0f}-{s['lam'].max():.0f} "
               f"v(FeII5169)={vmin(s['lam'], s['f'], z, 5169.0, 2500, 9000):6.0f} "
               f"v(Hb)={vmin(s['lam'], s['f'], z, 4861.3, 3000, 12000):6.0f}")
+
+
+def highpass(lam, f, width_AA=250.0):
+    """divide by a smooth pseudo-continuum (Gaussian smoothing in wavelength)."""
+    dl = np.median(np.diff(lam))
+    cont = gaussian_filter1d(f, max(width_AA / dl, 1))
+    return f / cont - 1.0
+
+
+def xcorr_velocity(lam_o, f_o, z, lam_m, f_m, v_ph_model, window=(4300, 6100), dvmax=3500, step=25):
+    """v_ph(obs) = v_ph(model) + dv, dv from cross-correlating high-passed spectra under a global Doppler shift.
+    Positive dv = observed features more blueshifted than the model's."""
+    lr = lam_o / (1 + z)
+    grid = np.arange(window[0], window[1], 2.0)
+    fo = np.interp(grid, lr, highpass(lr, f_o))
+    best = (-np.inf, 0.0)
+    cc = []
+    for dv in np.arange(-dvmax, dvmax + step, step):
+        lm = lam_m * (1 - dv / C)          # extra blueshift dv applied to the model
+        fm = np.interp(grid, lm, highpass(lam_m, f_m))
+        r = np.corrcoef(fo, fm)[0, 1]
+        cc.append((dv, r))
+        if r > best[0]:
+            best = (r, dv)
+    return v_ph_model + best[1], best[0], np.array(cc)

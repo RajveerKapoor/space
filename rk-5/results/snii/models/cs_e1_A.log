@@ -1,0 +1,17 @@
+/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/__init__.py:17: UserWarning: Astropy is already imported externally. Astropy should be imported after TARDIS.
+  warnings.warn(
+Iterations:          0/? [00:00<?, ?it/s]
+Packets:             0/? [00:00<?, ?it/s][AInitializing tabulator and plotly panel extensions for widgets to work
+Defaulting to default panel comms.
+Defaulting to default panel comms.
+Unknown environment, skipping logger widget
+Unknown environment detected
+Iterations:          1/? [02:27<00:00, 147.55s/it]
+Packets:             0/? [02:27<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 12, initial cost 1.2108e+00, final cost 5.8905e-17, first-order optimality 3.01e-07.
+Iterations:          2/? [07:30<00:00, 239.17s/it]
+Packets:             0/? [07:30<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 14, initial cost 2.7146e+00, final cost 4.6490e-16, first-order optimality 9.29e-06.
+Iterations:          3/? [12:34<00:00, 268.79s/it]
+Packets:             0/? [12:34<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 11, initial cost 1.6850e+00, final cost 5.3018e-17, first-order optimality 1.02e-04.
