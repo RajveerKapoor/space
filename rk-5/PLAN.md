@@ -754,3 +754,45 @@ The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only 
 - **M74 (SN 2013ej).** The TRGB values span 29.81 (JWST, 2503.10438) to 30.04 (Jang & Lee 14). Bose+15 also reports weak CSM interaction, which conflicts with the "normal SN II" pre-selection.
 - **Expected gain.** Assume tailored-EPM errors of ~8% and these ladder spreads, giving per-host R errors of ~10% (M74) and ~15% (M95). Adding both hosts changes σ(⟨R_SNII⟩) from 0.042 to about 0.037. That cannot move any reading of the TSCT. It would cost about 24 model-hours.
 - **Directive applied:** do not pursue demonstrably unproductive methods. S2 is dropped. The SN II line ends with S1, the cross-code reproduction of tailored-EPM Θ/v, and its verdict.
+
+## S4: geometric-anchor test of tailored EPM on SN 1987A (pre-registered 2026-12-16 09:35 UTC, before any SN 1987A model or velocity measurement)
+
+**Why this test.**
+- Every world-(i) scenario, including the G-step model, requires the ladder-free SN II tailored-EPM H0 (74.9 ± 1.9 stat, Vogl+25) to be biased high by about 8%. The TSCT host ratio R = 0.917 ± 0.042 points the same way, but its weight rests on ladder distances of non-calibrator galaxies that disagree with each other at the 10% level.
+- An absolute test needs an SN II whose distance is geometric. The only one with photospheric-phase data is SN 1987A in the LMC:
+  - its distance is set by detached eclipsing binaries, 49.59 ± 0.55 kpc (Pietrzyński+19);
+  - its explosion time is exact (neutrino burst, MJD 46849.816), so each epoch gives a distance with no t0 lever.
+- **Literature check (arXiv 2024–26).** No spectral-modelling ("tailored") EPM distance to SN 1987A was found. The older model-atmosphere EPM values (Eastman & Kirshner 1989, 49 ± 6 kpc; Schmidt+92) predate the modern method. SN 1987A is a blue-supergiant explosion, so a mismatch could be blamed on its peculiarity, but a match would be a real validation. The test is asymmetric in that sense, and that is stated here in advance.
+
+**Condition.** S4 is run only if S1 is FEASIBLE and PASSES. A PASS means my pipeline reproduces the published Θ/v, so a result on SN 1987A transfers to the method behind 74.9.
+
+**Inputs (fixed now).**
+- t0 = MJD 46849.816.
+- Photometry: Menzies+87 (SAAO; 1987MNRAS.227P..39M, Open Supernova Catalog source 47), BVI at the three epochs t = 2.05, 3.04 and 4.11 d. Observed B−V there is 0.23, 0.36 and 0.52.
+  - These are the primary epochs; the verdict uses only them.
+  - t = 5.04 d (B−V = 0.65, dereddened about 0.48, at the edge of the S1-validated colour range) is reported as secondary.
+- Extinction: E(B−V)_tot = 0.17, R_V = 3.1, CCM89. Sensitivities: E = 0.15 and 0.19, and R_V = 3.4 for the LMC part.
+- Velocity:
+  - The Pun+95 CTIO/IUE spectra at t = 2.18, 3.18, 4.18 and 7.18 d (dates known to the day; I adopt +0.2 d for mid-night CTIO and ±0.2 d as the error) give the observed Hβ absorption-minimum velocity. Hα is a check.
+  - A power law v(t) = a·t^(−b) fitted to these is evaluated at each photometric epoch.
+  - The model v* is iterated until the model's Hβ absorption-minimum velocity matches within 3%, at most 3 models per epoch.
+- Model:
+  - set-up as S1 (power-law density, Vogl+19 ρ*, τ_in ≈ 20, CNO-equilibrium H/He envelope, 19 elements);
+  - Z = 0.5 (LMC), with Z = 0.3 and 1.0 as sensitivities;
+  - n = 10, with 8 and 12 as sensitivities at t = 3.04 d only;
+  - T_inner colour-matched to the observed B−V (as in S1b), refined under the S1 interpolation rule.
+- Per-epoch distance: D_e = t_e · v_ph,model / Θ_e, with Θ_e from the BVI least-squares fit. This is the consistent statistic. The pre-registered S1 pairing does not apply here, because v comes from my own fit.
+- D_87A is the mean of the three primary epochs. σ is the larger of (scatter/√3) and (0.10/√3)·D. The 0.10 is the per-epoch Θ/v error Vogl+25 adopt.
+- Reference distance: D_ref = 49.59 ± 0.55 (DEB) ⊕ 0.7 kpc (position of SN 1987A relative to the LMC barycentre, inclined disc), giving ±0.9 kpc. Cross-checks:
+  - the light-echo distance to SN 1987A itself, 49.1 ± 2.2 kpc (2305.03456);
+  - the ring geometry, 51.4 ± 1.2 kpc (Panagia).
+
+**Readings (fixed now).** The statistic is Q = D_87A / D_ref.
+- CONSISTENT: |Q − 1| ≤ 2σ_Q. It is labelled "validated at ≤ 5%" only if, in addition, |Q − 1| ≤ 0.05.
+- EPM SHORT: Q < 1 − 2σ_Q. That supports the TSCT reading that EPM is biased short. In that case I report H0_EPM × Q, and the U2 SN II input is replaced.
+- EPM LONG: Q > 1 + 2σ_Q.
+- INFEASIBLE:
+  - the velocity iteration does not match within 3 models at some primary epoch;
+  - Hβ cannot be measured;
+  - the S1 convergence rule fails.
+- Whatever the outcome, Q is combined with the TSCT hosts, ⟨R⟩ is reported with and without SN 1987A, and the peculiarity caveat is stated.
