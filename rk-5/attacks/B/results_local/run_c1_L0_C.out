@@ -1,0 +1,132 @@
+Failed to import `candl_data` (see instructions here for installation: https://github.com/Lbalkenhol/candl_data).
+You can still use likelihoods from other data libraries.
+Warning: The FITS format without the 'sacc_ordering' column is deprecated
+Assuming data rows are in the correct order as it was before version 1.0.
+candl: internal priors will be applied on the following parameters:
+tau
+Tcal
+--------------------------------------------------------------------------------
+N_mscf != 0
+entering input_get_guess... 
+index_guess_long at start of switch = 0
+index_guess_long at start of switch = 2
+1344 reached background.c, freeing memory
+pre bad line 
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+post bad line 
+entering freeing section
+entering mscf territory in background_init
+[pybobyqa.util] Function eval 1 at point 1 has f = 2217.47346122647 at x = [...]
+[pybobyqa.solver] Initialising (coordinate directions)
+1344 reached background.c, freeing memory
+N_mscf != 0
+entering input_get_guess... 
+index_guess_long at start of switch = 0
+index_guess_long at start of switch = 2
+1344 reached background.c, freeing memory
+pre bad line 
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+post bad line 
+entering freeing section
+entering mscf territory in background_init
+[pybobyqa.util] Function eval 2 at point 2 has f = 2217.26317273057 at x = [...]
+1344 reached background.c, freeing memory
+N_mscf != 0
+entering input_get_guess... 
+index_guess_long at start of switch = 0
+index_guess_long at start of switch = 2
+1344 reached background.c, freeing memory
+pre bad line 
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+entering input_try_unknown_parameters... 
+input_try_unknown_parameters: unknown_parameters_size = 4, unknown_names_size = 2, N_mscf = 2
+here reached glorb?here reached glurb?here reached glarb?entering mscf territory in background_init
+1344 reached background.c, freeing memory
+post bad line 
+entering freeing section
+entering mscf territory in background_init
