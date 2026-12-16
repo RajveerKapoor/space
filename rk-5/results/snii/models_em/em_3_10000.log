@@ -15,3 +15,23 @@ Function evaluations 7, initial cost 6.8452e-01, final cost 8.3628e-17, first-or
 Iterations:          3/? [09:45<00:00, 210.53s/it]
 Packets:             0/? [09:45<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
 Function evaluations 7, initial cost 1.0465e+00, final cost 6.6509e-17, first-order optimality 4.29e-06.
+Iterations:          4/? [13:10<00:00, 208.58s/it]
+Packets:             0/? [13:10<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 4.7319e-01, final cost 1.7421e-17, first-order optimality 3.71e-06.
+Iterations:          5/? [16:21<00:00, 202.13s/it]
+Packets:             0/? [16:21<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 8.9521e-02, final cost 2.4525e-18, first-order optimality 3.97e-07.
+Iterations:          6/? [19:53<00:00, 205.29s/it]
+Packets:             0/? [19:53<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 3.9061e-02, final cost 3.2885e-18, first-order optimality 4.51e-08.
+Iterations:          7/? [23:18<00:00, 205.44s/it]
+Packets:             0/? [23:18<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 6.4317e-03, final cost 2.6552e-18, first-order optimality 1.62e-07.
+Iterations:          8/? [26:29<00:00, 200.63s/it]
+Packets:             0/? [26:29<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 3.8332e-03, final cost 4.9918e-19, first-order optimality 6.08e-07.
+Iterations:          9/? [29:53<00:00, 201.66s/it]
+Packets:             0/? [29:53<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 7.3856e-03, final cost 2.4459e-19, first-order optimality 2.42e-07.
+Iterations:          10/? [33:10<00:00, 200.40s/it]
+Packets:             0/? [33:10<?, ?it/s][A
