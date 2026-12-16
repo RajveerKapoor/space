@@ -12,6 +12,7 @@ jobs.txt lines: tag t_exp v_ph n Z T_target [T_inner_first]
 """
 import glob
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -25,6 +26,7 @@ from killtest_eval import EPOCHS, obs_mags  # noqa: E402
 PY = "/tmp/claude-0/s/917648213917/scratchpad/mamba/tenv/bin/python"
 RUN = "/home/user/space/rk-5/code/snii/iip_model.py"
 RES = "/home/user/space/rk-5/results/snii"
+LIVE = "/tmp/claude-0/s/917648213917/scratchpad/live_logs"
 MARGIN_T = 0.02      # aim 2% beyond the T_ph target
 MARGIN_C = 0.05      # aim 0.05 mag beyond the colour target
 
@@ -44,8 +46,12 @@ def run(tag, t, v, n, Z, Tin, outdir):
     out = os.path.join(outdir, f"{tag}_{int(round(Tin))}.npz")
     if os.path.exists(out):
         return
-    with open(out.replace(".npz", ".log"), "w") as lf:
+    # write the live log outside the repository, copy it in when the model ends (keeps the work tree clean while running)
+    live = os.path.join(LIVE, os.path.basename(out).replace(".npz", ".log"))
+    os.makedirs(LIVE, exist_ok=True)
+    with open(live, "w") as lf:
         subprocess.run([PY, RUN, str(t), str(v), str(n), str(Z), str(Tin), out], stdout=lf, stderr=subprocess.STDOUT)
+    shutil.copy(live, out.replace(".npz", ".log"))
 
 
 def secant(rows, key, target):

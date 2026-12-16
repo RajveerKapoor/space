@@ -60,6 +60,9 @@ def evaluate(tag, mdir):
                       np.polyval(np.polyfit(lT, mb, 1), np.log10(e["T"]))
     th, thb = tf.theta_from_mags(m_at, mo)
     th8, tov = tf.theta_units(th, e["v"])
+    vm = np.array([r[1] for r in rows])
+    v_at = vm[0] if len(rows) == 1 else (np.interp(np.log10(e["T"]), lT, vm) if lT.min() <= np.log10(e["T"]) <= lT.max()
+                                         else np.polyval(np.polyfit(lT, vm, 1), np.log10(e["T"])))
     bracket = len(rows) > 1 and lT.min() <= np.log10(e["T"]) <= lT.max()
     col_model = (m_at["B"] - m_at["V"], m_at["V"] - m_at["I"])
     col_obs = (mo["B"] - mo["V"], mo["V"] - mo["I"])
@@ -89,10 +92,11 @@ def evaluate(tag, mdir):
         th_b, thb_b = tf.theta_from_mags(m_b, mo)
         tov_b = tf.theta_units(th_b, e["v"])[1]
         s1b = dict(T_inner=10 ** x, T_ph=Tph_b, v_ph_model=vph_b, tov=tov_b, r=tov_b / e["tov"],
+                   r_consistent=tov_b / e["tov"] * e["v"] / vph_b,
                    r_band={b: tf.theta_units(thb_b[b], e["v"])[1] / e["tov"] for b in "BVI"},
                    colour_extrapolation_mag=extrap, incomplete=extrap > 0.10,
                    VI_model=m_b["V"] - m_b["I"], VI_obs=col_obs[1])
-    return dict(s1b=s1b, tag=tag, n_models=len(rows), bracketed=bracket, T_ph_models=[round(r[0]) for r in rows],
+    return dict(s1b=s1b, v_ph_model_at_T=v_at, r_consistent=tov / e["tov"] * e["v"] / v_at, tag=tag, n_models=len(rows), bracketed=bracket, T_ph_models=[round(r[0]) for r in rows],
                 v_ph_models=[round(r[1]) for r in rows], T_target=e["T"], v_target=e["v"],
                 theta_1e8=th8, tov_mine=tov, tov_pub=e["tov"], r=tov / e["tov"],
                 r_band={b: tf.theta_units(thb[b], e["v"])[1] / e["tov"] for b in "BVI"},
@@ -109,13 +113,13 @@ if __name__ == "__main__":
             out[tag] = r
             print(f"{tag}: N={r['n_models']} brk={r['bracketed']} Tph={r['T_ph_models']} (tgt {r['T_target']}) "
                   f"vph={r['v_ph_models']} (tgt {r['v_target']}) Theta/v mine={r['tov_mine']:.3f} pub={r['tov_pub']:.3f} "
-                  f"r={r['r']:.3f} bands={ {k: round(v, 3) for k, v in r['r_band'].items()} } "
+                  f"r={r['r']:.3f} r_cons={r['r_consistent']:.3f} (v_model {r['v_ph_model_at_T']:.0f}) bands={ {k: round(v, 3) for k, v in r['r_band'].items()} } "
                   f"B-V,V-I model={tuple(round(x, 3) for x in r['BV_VI_model_reddened'])} obs={tuple(round(x, 3) for x in r['BV_VI_obs'])}")
     for tag, r in out.items():
         b = r["s1b"]
         if b:
             print(f"  S1b {tag}: T_inner={b['T_inner']:.0f} T_ph={b['T_ph']:.0f} (V20/C23 {r['T_target']}) v_ph_model={b['v_ph_model']:.0f} "
-                  f"r={b['r']:.3f} bands={ {k: round(v, 3) for k, v in b['r_band'].items()} } extrap={b['colour_extrapolation_mag']:.3f} "
+                  f"r={b['r']:.3f} r_cons={b['r_consistent']:.3f} bands={ {k: round(v, 3) for k, v in b['r_band'].items()} } extrap={b['colour_extrapolation_mag']:.3f} "
                   f"V-I model={b['VI_model']:.3f} obs={b['VI_obs']:.3f}")
     json.dump(out, open(f"{RES}/killtest_s1.json", "w"), indent=1, default=float)
     for name, keys in (("PRIMARY S1b", ("cs_e1", "cs_e2", "cs_e3")), ("SECOND S1b", ("em_1", "em_2", "em_3"))):
