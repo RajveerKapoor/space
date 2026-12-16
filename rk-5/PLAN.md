@@ -855,3 +855,29 @@ The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only 
 - **Zheng+25 (ApJ 988, 61; arXiv:2503.13974)** add SN 2023ixf to a light-curve-fitting sample and get H0 = 73.1 (+3.7/−3.5). That is a standard-candle route, not a geometric distance.
 - **SN 2024ggi:** no EPM or tailored distance found.
 - **Gap:** a tailored-EPM distance to M101, the best-calibrated SH0ES host and also the host of the SN Ia calibrator 2011fe, does not exist. It is the natural next SN II test (candidate S5), but only if S1 passes. It has not been pre-registered yet. The early CSM interaction restricts it to plateau epochs, about 20 d or later.
+
+### S1′: conditional second approach to S1 (pre-registered 2026-12-16 09:50 UTC, before the S1 retry verdict is known)
+
+**What the diagnostics show so far.** These are diagnostics only. Neither retry has finished, and no verdict has been reached.
+- In the em_1_10771 2× retry, the median t_rad change per iteration falls from 0.113 (iteration 4) to 0.076, 0.052 and 0.034 (iterations 5–7). At iteration 7, every shell is within 5% (trad_frac = 1.00).
+- W lags behind, with median changes of 0.136, 0.105 and 0.072 (W_frac 0.23–0.30).
+- In a low-packet run (1e5, 20 iterations; scratchpad convdbg/), the dilute-blackbody t_rad estimate sits about 10–20% below the current outer-shell t_rad. Each damped step closes about half of that gap, while the estimate itself drifts down. This is a slow approach to a fixed point from the initial radiation field, not Monte Carlo noise.
+- v_ph drifts at the same time: 7481, 7476, 7418, 7241, 7101, 6965, 6888 km/s (iterations 1–7). The 12-iteration baseline ended at 6668.
+- In TypeIIPWorkflow, convergence is checked only at iterations 1–11 of a 12-iteration run, and the flag needs 4 consecutive converged checks. A model whose W settles at iteration 9 therefore fails the flag even when it is physically converged. **The likely failure mode is the iteration budget, not packet noise.**
+
+**Trigger.** S1′ runs only if the pre-registered retry rule makes S1 INFEASIBLE, that is, if both em_1_10771_x2 and cs_e1_9880_x2 end with conv=False. S1′ counts as the second approach to the pipeline-validation candidate. If S1′ also fails, the TARDIS tailored-EPM line is closed (directive 5), and S4 and S5 are cancelled with it.
+
+**Changes from S1. Nothing else changes: physics, set-up, T_inner choices, photometry, interpolation rule and verdict rule are all as in S1.**
+- iterations = 31: up to 30 convergence checks, with stop_if_converged = True, so the run stops after 4 consecutive converged checks and then does the final iteration.
+- Packets as in the S1 baseline: 5e5 per iteration and 2e6 for the final iteration.
+- nthreads = 2 per model, so that two models share the 4 local cores without oversubscription.
+
+**Validity.** A model counts only if TARDIS reports conv = True. S1′ is INFEASIBLE if 2 or more of its first 6 models fail to converge within 30 iterations.
+
+**Model set and order.**
+- Every baseline model that enters an S1 or S1b number is re-run at the same T_inner, starting with em_1 (10771, 13105, 14531, 14020), then cs_e1 (9880, 11293, 17490), em_2 (11500, 12010), cs_e2 (12500, 10000), cs_e3 (10500, 8400) and em_3 (10000).
+- Refinement then follows the S1 bracketing rule, with at most 6 models per epoch. The S1b colour-matched models are rebuilt from the converged set by the same interpolation.
+
+**Verdict.** As in S1: PASS if |⟨r⟩ − 1| ≤ 0.05 and every |r_e − 1| ≤ 0.10, with r_consistent reported alongside, and "pipeline equivalence not established" if r_prereg and r_consistent disagree.
+- Reported as a diagnostic: Δ(T_ph, v_ph, B−V, V−I, Θ/v) between each 12-iteration baseline model and its converged counterpart.
+- The 12-iteration S1 numbers are kept on record, but superseded.
