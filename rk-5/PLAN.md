@@ -643,7 +643,7 @@ An independent challenger was asked to attack the assessment, as the AION brief 
 - KILL of the programme: S1 fails, or fewer than 6 hosts are reachable.
 - Expected outcome (honest): S1 has maybe even odds, because the TARDIS-main IIP port is new and only validated at early iterations. Even on success, σ ≈ 0.03 may not separate (i) from (ii) (Δ = 0.068 ≈ 2.3σ).
 
-### S1b: colour-matched variant (pre-registered 2026-12-16 ~07:05 UTC, before any bracketing model has finished)
+### S1b: colour-matched variant (pre-registered 2026-12-16 06:53 UTC (commit f70fd78), before any bracketing model has finished)
 
 **Why it is added, and what is already known.**
 - Two models exist, both below target T_ph: cs_e1 (T_ph 6403) and em_1 (T_ph 6565).
