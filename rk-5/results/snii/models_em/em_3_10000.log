@@ -13,4 +13,5 @@ Function evaluations 8, initial cost 4.5808e-01, final cost 1.1112e-16, first-or
 Packets:             0/? [05:36<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
 Function evaluations 7, initial cost 6.8452e-01, final cost 8.3628e-17, first-order optimality 3.27e-05.
 Iterations:          3/? [09:45<00:00, 210.53s/it]
-Packets:             0/? [09:45<?, ?it/s][A
+Packets:             0/? [09:45<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 1.0465e+00, final cost 6.6509e-17, first-order optimality 4.29e-06.
