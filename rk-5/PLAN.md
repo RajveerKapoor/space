@@ -881,3 +881,9 @@ The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only 
 **Verdict.** As in S1: PASS if |⟨r⟩ − 1| ≤ 0.05 and every |r_e − 1| ≤ 0.10, with r_consistent reported alongside, and "pipeline equivalence not established" if r_prereg and r_consistent disagree.
 - Reported as a diagnostic: Δ(T_ph, v_ph, B−V, V−I, Θ/v) between each 12-iteration baseline model and its converged counterpart.
 - The 12-iteration S1 numbers are kept on record, but superseded.
+
+**S1′ scheduling note (2026-12-16 09:58 UTC).**
+- To save wall time, the worker session started S1′ speculatively at 09:58, on its idle cores, with queue_s1p_worker.txt (em_2, cs_e2, cs_e3, em_3).
+- The local half (em_1, cs_e1) starts when the em_1 2× retry finishes.
+- The S1′ outputs are not evaluated unless the S1 retry rule ends INFEASIBLE. If both retries converge, S1 continues as pre-registered, and the S1′ models are only reported as a convergence diagnostic.
+- Separately, worker model cs_e3_8400 (S1, 12 iterations) crashed with a thermal-balance closure error (relative_level_residual 9.6e-5 > 2e-8). cs_e3 therefore has a single valid model (10500), and any refinement will need a T_inner between 8400 and 10500.
