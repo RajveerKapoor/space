@@ -7,4 +7,31 @@ Defaulting to default panel comms.
 Unknown environment, skipping logger widget
 Unknown environment detected
 Iterations:          1/? [01:35<00:00, 95.65s/it]
-Packets:             0/? [01:35<?, ?it/s][A
+Packets:             0/? [01:35<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 10, initial cost 3.6531e-01, final cost 3.8817e-19, first-order optimality 1.17e-08.
+Iterations:          2/? [05:19<00:00, 170.92s/it]
+Packets:             0/? [05:19<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 8, initial cost 2.4578e-01, final cost 1.9982e-18, first-order optimality 1.99e-07.
+Iterations:          3/? [08:49<00:00, 188.92s/it]
+Packets:             0/? [08:49<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 4.8600e-01, final cost 2.2678e-17, first-order optimality 1.16e-06.
+Iterations:          4/? [11:49<00:00, 185.28s/it]
+Packets:             0/? [11:49<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 5.8762e-01, final cost 1.2986e-17, first-order optimality 2.92e-07.
+Iterations:          5/? [15:08<00:00, 190.19s/it]
+Packets:             0/? [15:08<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 2.0361e-01, final cost 9.8259e-18, first-order optimality 5.25e-07.
+Iterations:          6/? [18:05<00:00, 185.90s/it]
+Packets:             0/? [18:05<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 7.0490e-02, final cost 1.2273e-18, first-order optimality 7.42e-08.
+Iterations:          7/? [20:59<00:00, 181.89s/it]
+Packets:             0/? [20:59<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 2.3726e-02, final cost 1.8580e-17, first-order optimality 8.03e-07.
+Iterations:          8/? [24:17<00:00, 187.11s/it]
+Packets:             0/? [24:17<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 9.8877e-03, final cost 5.3539e-19, first-order optimality 2.19e-08.
+Iterations:          9/? [27:25<00:00, 187.33s/it]
+Packets:             0/? [27:25<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 3.6800e-03, final cost 3.4271e-19, first-order optimality 1.70e-07.
+Iterations:          10/? [30:38<00:00, 188.94s/it]
+Packets:             0/? [30:38<?, ?it/s][A
