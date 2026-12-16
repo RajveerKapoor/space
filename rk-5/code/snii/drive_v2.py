@@ -124,7 +124,7 @@ def main():
             print(f"{tag}: next T_inner = {Tin}", flush=True)
             run(tag, t, v, n, Z, Tin, outdir)
             rows = load(tag, outdir, e)
-        # ---- refinement phase (PLAN.md S1 interpolation-accuracy rule, 2026-12-16 ~08:35 UTC) ----
+        # ---- refinement phase (PLAN.md S1 interpolation-accuracy rule, 2026-12-16 08:05 UTC) ----
         while len(rows) < max(nmax, 6) and rows:
             pts = []
             for key, tgt, lim in (("lT", np.log(Tt), np.log(1.08)), ("bv", bv_obs, 0.15)):
