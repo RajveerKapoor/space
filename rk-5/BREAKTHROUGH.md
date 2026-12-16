@@ -276,3 +276,17 @@ The global fit, including the ladder-free U2 and the clock (U1) data, is reporte
 ### Agent X: break Challenger 2
 
 Find a test, on data public in December 2026, that separates W_L from W_E (or kills W_both) at ≥ 4σ, which results/challenger2/CHALLENGE.md missed. Report it with an explicit power calculation, or report a sharper proof that none exists.
+
+### Phase 3 launch log (2026-12-16 12:21 UTC)
+
+- **Attack C** (prior: both right, new physics): session_01E8DK3oqQPCZ1tQafDX31Lu.
+  - Created 11:04. It hit the shared account usage limit at once, and was restarted at 12:20 after the reset.
+- **Attack B** (prior: CMB/BAO wrong; (b) search, two-field EDE first): session_01E8DK3ne7wHpCY99gT8PgyB, created 12:21.
+- **Attack A** (prior: ladder wrong; P1/P2 sub-world consequences and the α3 split): session_01E8DK3n1oQ6Dqc34Eto4z12, created 12:21.
+- **Agent X** (break Challenger 2): in-process agent.
+  - Started 11:04 and stopped at the usage limit. Resumed 12:20.
+  - Output: results/challenger3/CHALLENGE3.md.
+- Each session writes only under rk-5/attacks/{A,B,C}/ and must push PREREG.md before any computation.
+- **Caveat:** the parallel sessions share one usage limit, so their wall-clock progress depends on it.
+- S1′ (SN II) continues in the background: two local runners, and the worker session.
+  - All worker S1′ models so far reach conv = True: em_2_11500 at 12 iterations, em_2_12010 at 13.
