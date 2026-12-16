@@ -15,6 +15,13 @@
 
 **Adversarial review:** results/review_u2/REVIEW.md. It reproduced all numbers; its corrections are applied (PLAN.md, "REVIEW_U2").
 
+**Challenger 2:** results/challenger2/CHALLENGE.md; summary in PLAN.md, "Challenger 2".
+- **Why nothing decides now.** By scale symmetry, only absolute standards can separate the two worlds: c×Δt rulers, microphysical clocks, and early-universe densities. The ladder-free value sits midway between the worlds, so even a perfect measurement of it would reject either one at only about 3.5σ.
+- **No hidden common mode** in the local measurements reaches the 5–6% needed.
+- **Same-galaxy test.** In galaxies that have both a c×t distance and a ladder distance, the c×t classes disagree with each other: SN II EPM gives 0.92 ± 0.04, the other methods 1.10 ± 0.07.
+- **What decides, and when.** The decisive data are LSST lensed SNe Ia, about 2029–2030. The cheapest step now is spectral-modelling distances for SNe II in at least 6 ladder hosts.
+- **Score.** (a), (b) and (c) are unmet with public data as of December 2026.
+
 **Headline figure:** figures/absolute_scale_triangle.png.
 
 ### Checkpoint 1 summary (kept)

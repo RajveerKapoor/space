@@ -545,3 +545,48 @@ The referee reimplemented U2 and reproduced every number exactly. Verdicts:
 - Banik+26, the source of clock class B, read their own ages as favouring a local void. That is a non-FLRW member of "world (i)".
 
 **Net score after review.** U1 and U2 are **checkpoints that narrow the solution space; they do not decide it.** Goals (a), (b) and (c) are all unmet.
+
+## Challenger 2 (2026-12-16; results/challenger2/CHALLENGE.md, ceiling.py → ceiling.out): the "no decisive test now" assessment survives
+
+An independent challenger was asked to attack the assessment, as the AION brief requires. It did not break it, and it made the reason exact.
+
+1. **Scale symmetry: only absolute standards discriminate.** Rescale every length, time and mass by s, with c and G fixed. Both worlds then predict identical values for every observable built from redshifts, angles, flux ratios, Doppler velocities, distance ratios, D/r_d, growth or dynamics. Peculiar velocities, lens distance ratios, twin SNe, Local Group timing and dipoles therefore cannot decide.
+
+   Only three kinds of standard can:
+   - c×Δt rulers: lens delays, GW sirens, EPM, VLBI, dust parallax;
+   - microphysical clocks: stellar ages, redshift drift;
+   - microphysical densities: BBN, σ_T, k_eq. These are the early-universe chain itself.
+
+   The concept is prior art (Greene & Cyr-Racine 2112.11567; Cyr-Racine, Ge & Knox 2107.13000; Bernal+21). Applying it to every candidate on the brief's list is new.
+2. **Precision ceiling.**
+   - The ladder-free data have σ ≈ 1.0–1.2. A 4σ decision needs σ ≤ 0.83 (if world (i)) or ≤ 1.06 (if world (ii)).
+   - It also needs the value to land on one world's prediction. It landed midway (69.3–70.3).
+   - At 70.3, even a *perfect* ladder-free measurement rejects (i) at only 3.6σ and (ii) at 3.5σ, because each world's prediction carries its own error.
+   - Across defensible selections the likelihood ratio runs from −3.3 to +3.9σ-equivalent.
+3. **No hidden common mode reaches 5–6%** (12 candidates tabulated).
+   - Everything that enters through redshifts or flows (frame, CMB dipole, flow model, Malmquist, lumpy H0) has zero effect on ΔM_B (K2).
+   - A local expansion excess at z < 0.023 is ≤ 4.7% at 2σ and affects O2 only.
+   - The Gaia zero point is a small same-sign common mode between the ladder and the GC clocks. DR4 is out (2 Dec 2026, arXiv:2612.03531), with GC parallaxes good to about 9 µas.
+4. **The costs of the two corners are about equal.**
+   - World (i) needs an SN-host-specific bias that leaves NGC 4258 alone, *plus* O2 about 2σ high.
+   - World (ii) needs the ladder-free family to be 2.2–2.9σ low, *plus* a model. EDE pays for SPT and Lyα; CGK pays for ages and BBN.
+
+**New measurement: the same-galaxy c×t vs ladder test (TSCT prototype).** R = D(c×t)/D(ladder) is predicted to be 1.068 in world (i) and 1.000 in world (ii).
+
+| c×t class | ⟨R⟩ | vs world (ii) | vs world (i) |
+|---|---|---|---|
+| kilonova, VLBI shock-front, dust parallax (3 galaxies) | 1.096 ± 0.065 | +1.5σ | +0.4σ |
+| SN II tailored EPM (M51, NGC 1637, NGC 6946) | 0.918 ± 0.042 | −1.9σ | −3.6σ |
+| all six | 0.971 ± 0.035 | −0.8σ | −2.8σ |
+
+- The two c×t classes disagree with each other at 2.3σ.
+- The verdict flips on the same input (SN II EPM) that moves U2.
+- A decision needs σ(⟨R⟩) ≤ 0.017, i.e. at least 9 homogeneous galaxies at 5% each.
+- The pre-registration of the homogeneous version (TSCT-H: consistency gate, power gate, success and kill rules) is in CHALLENGE.md §7. **Its power gate fails today**, so it is recorded and not run.
+
+**What decides, and when:**
+- **Primary:** LSST lensed SN Ia gold sample. SN Ia absolute magnitude from F·Δt² is free of H0, the mass sheet, the ladder and r_d; it needs 13 or more systems at 0.15 mag each. LSST started 29 June 2026 and should yield about 10 usable systems a year, so about 2029–2030.
+- **Supporting:** TDCOSMO at about 2% (≥ 2028); O5 sirens; PLATO and Gaia DR5 clocks.
+- **Cheapest step now:** tailored EPM for SNe II in ≥ 6 SH0ES/CCHP hosts (SN 2023ixf in M101, SN 2024ggi in NGC 3621, SN 2012aw in M95, …), plus homogeneous JWST TRGB for M51 and NGC 6946. This settles the SN II question that both U2 and TSCT turn on. No published spectral-modelling distance exists yet for those hosts.
+
+**Open item:** the TDCOSMO-2026 letter (2610.14881) quotes a no-SN combination 3.7σ from Planck and a ladder-free one 2.7σ from Planck. Their contents are unverified.

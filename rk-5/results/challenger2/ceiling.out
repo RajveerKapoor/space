@@ -1,0 +1,157 @@
+====================================================================================================
+A. Two-world likelihood ratio, ladder-free absolute scale (positive = favours world (i))
+====================================================================================================
+
+(i) BAO+BBN DESI DR2 68.5+-0.5  vs  (ii) O1+O2 73.18+-0.82
+  selection                                    H0   sig  pull(i) pull(ii) lnB(i:ii) sigma-eq
+  CMB-friendly (review)                     68.37  1.07    -0.11    -3.57     +6.49    +3.60
+  no masers (overlap with O2 removed)       69.06  1.22    +0.42    -2.80     +3.95    +2.81
+  baseline v2 (A_eff)                       69.28  1.17    +0.61    -2.73     +3.65    +2.70
+  both single-object EPMs out               69.54  1.23    +0.78    -2.46     +2.83    +2.38
+  neutral-b, no SN II                       69.57  1.11    +0.88    -2.62     +3.16    +2.51
+  symmetric, both EPMs in, sys=stat         70.31  1.11    +1.49    -2.08     +1.18    +1.54
+  neutral-b                                 70.34  1.04    +1.59    -2.14     +1.17    +1.53
+  neutral (KN with 250 km/s)                70.55  1.07    +1.74    -1.95     +0.53    +1.03
+  LF6 moderate ladder-friendly              71.02  1.09    +2.10    -1.58     -0.83    -1.28
+  LF3 ladder-friendly                       72.58  1.12    +3.33    -0.43     -5.32    -3.26
+
+(i) BAO+BBN DESI DR2 68.5+-0.5  vs  (ii) H0DN 73.50+-0.81
+  selection                                    H0   sig  pull(i) pull(ii) lnB(i:ii) sigma-eq
+  CMB-friendly (review)                     68.37  1.07    -0.11    -3.82     +7.43    +3.85
+  no masers (overlap with O2 removed)       69.06  1.22    +0.42    -3.03     +4.61    +3.04
+  baseline v2 (A_eff)                       69.28  1.17    +0.61    -2.97     +4.32    +2.94
+  both single-object EPMs out               69.54  1.23    +0.78    -2.69     +3.41    +2.61
+  neutral-b, no SN II                       69.57  1.11    +0.88    -2.86     +3.82    +2.77
+  symmetric, both EPMs in, sys=stat         70.31  1.11    +1.49    -2.32     +1.71    +1.85
+  neutral-b                                 70.34  1.04    +1.59    -2.40     +1.74    +1.86
+  neutral (KN with 250 km/s)                70.55  1.07    +1.74    -2.20     +1.04    +1.44
+  LF6 moderate ladder-friendly              71.02  1.09    +2.10    -1.83     -0.42    -0.91
+  LF3 ladder-friendly                       72.58  1.12    +3.33    -0.67     -5.19    -3.22
+
+(i) inverse ladder free-form 67.4+-1.0  vs  (ii) O1+O2 73.18+-0.82
+  selection                                    H0   sig  pull(i) pull(ii) lnB(i:ii) sigma-eq
+  CMB-friendly (review)                     68.37  1.07    +0.51    -3.57     +6.14    +3.50
+  no masers (overlap with O2 removed)       69.06  1.22    +0.91    -2.80     +3.43    +2.62
+  baseline v2 (A_eff)                       69.28  1.17    +1.07    -2.73     +3.06    +2.47
+  both single-object EPMs out               69.54  1.23    +1.21    -2.46     +2.22    +2.11
+  neutral-b, no SN II                       69.57  1.11    +1.30    -2.62     +2.49    +2.23
+  symmetric, both EPMs in, sys=stat         70.31  1.11    +1.79    -2.08     +0.47    +0.97
+  neutral-b                                 70.34  1.04    +1.87    -2.14     +0.45    +0.95
+  neutral (KN with 250 km/s)                70.55  1.07    +1.98    -1.95     -0.16    -0.57
+  LF6 moderate ladder-friendly              71.02  1.09    +2.28    -1.58     -1.44    -1.69
+  LF3 ladder-friendly                       72.58  1.12    +3.27    -0.43     -5.35    -3.27
+
+(i) inverse ladder free-form 67.4+-1.0  vs  (ii) H0DN 73.50+-0.81
+  selection                                    H0   sig  pull(i) pull(ii) lnB(i:ii) sigma-eq
+  CMB-friendly (review)                     68.37  1.07    +0.51    -3.82     +7.07    +3.76
+  no masers (overlap with O2 removed)       69.06  1.22    +0.91    -3.03     +4.10    +2.86
+  baseline v2 (A_eff)                       69.28  1.17    +1.07    -2.97     +3.73    +2.73
+  both single-object EPMs out               69.54  1.23    +1.21    -2.69     +2.80    +2.37
+  neutral-b, no SN II                       69.57  1.11    +1.30    -2.86     +3.15    +2.51
+  symmetric, both EPMs in, sys=stat         70.31  1.11    +1.79    -2.32     +1.00    +1.42
+  neutral-b                                 70.34  1.04    +1.87    -2.40     +1.02    +1.43
+  neutral (KN with 250 km/s)                70.55  1.07    +1.98    -2.20     +0.35    +0.83
+  LF6 moderate ladder-friendly              71.02  1.09    +2.28    -1.83     -1.03    -1.43
+  LF3 ladder-friendly                       72.58  1.12    +3.27    -0.67     -5.23    -3.23
+
+(i) CMB-SPA LCDM 67.19+-0.38  vs  (ii) O1+O2 73.18+-0.82
+  selection                                    H0   sig  pull(i) pull(ii) lnB(i:ii) sigma-eq
+  CMB-friendly (review)                     68.37  1.07    +1.04    -3.57     +6.00    +3.46
+  no masers (overlap with O2 removed)       69.06  1.22    +1.46    -2.80     +3.00    +2.45
+  baseline v2 (A_eff)                       69.28  1.17    +1.70    -2.73     +2.43    +2.21
+  both single-object EPMs out               69.54  1.23    +1.83    -2.46     +1.50    +1.73
+  neutral-b, no SN II                       69.57  1.11    +2.03    -2.62     +1.53    +1.75
+  symmetric, both EPMs in, sys=stat         70.31  1.11    +2.66    -2.08     -1.21    -1.56
+  neutral-b                                 70.34  1.04    +2.84    -2.14     -1.57    -1.77
+  neutral (KN with 250 km/s)                70.55  1.07    +2.96    -1.95     -2.30    -2.15
+  LF6 moderate ladder-friendly              71.02  1.09    +3.32    -1.58     -4.08    -2.86
+  LF3 ladder-friendly                       72.58  1.12    +4.56    -0.43    -10.13    -4.50
+
+(i) CMB-SPA LCDM 67.19+-0.38  vs  (ii) H0DN 73.50+-0.81
+  selection                                    H0   sig  pull(i) pull(ii) lnB(i:ii) sigma-eq
+  CMB-friendly (review)                     68.37  1.07    +1.04    -3.82     +6.93    +3.72
+  no masers (overlap with O2 removed)       69.06  1.22    +1.46    -3.03     +3.66    +2.71
+  baseline v2 (A_eff)                       69.28  1.17    +1.70    -2.97     +3.10    +2.49
+  both single-object EPMs out               69.54  1.23    +1.83    -2.69     +2.08    +2.04
+  neutral-b, no SN II                       69.57  1.11    +2.03    -2.86     +2.19    +2.09
+  symmetric, both EPMs in, sys=stat         70.31  1.11    +2.66    -2.32     -0.68    -1.17
+  neutral-b                                 70.34  1.04    +2.84    -2.40     -1.00    -1.41
+  neutral (KN with 250 km/s)                70.55  1.07    +2.96    -2.20     -1.80    -1.89
+  LF6 moderate ladder-friendly              71.02  1.09    +3.32    -1.83     -3.67    -2.71
+  LF3 ladder-friendly                       72.58  1.12    +4.56    -0.67    -10.01    -4.47
+
+====================================================================================================
+B. Best case for the present precision, and the precision needed for a 4-sigma decision
+====================================================================================================
+  sigma_lf=1.20: lands on (i) -> (ii) rejected at 3.22; lands on (ii) -> (i) rejected at 3.60; lands midway (70.84) -> (i) at 1.80, (ii) at 1.61
+  sigma_lf=1.10: lands on (i) -> (ii) rejected at 3.41; lands on (ii) -> (i) rejected at 3.87; lands midway (70.84) -> (i) at 1.94, (ii) at 1.71
+  sigma_lf=1.00: lands on (i) -> (ii) rejected at 3.62; lands on (ii) -> (i) rejected at 4.19; lands midway (70.84) -> (i) at 2.09, (ii) at 1.81
+  sigma_lf=0.80: lands on (i) -> (ii) rejected at 4.09; lands on (ii) -> (i) rejected at 4.96; lands midway (70.84) -> (i) at 2.48, (ii) at 2.04
+  sigma_lf=0.60: lands on (i) -> (ii) rejected at 4.61; lands on (ii) -> (i) rejected at 5.99; lands midway (70.84) -> (i) at 3.00, (ii) at 2.30
+  sigma_lf=0.40: lands on (i) -> (ii) rejected at 5.13; lands on (ii) -> (i) rejected at 7.31; lands midway (70.84) -> (i) at 3.65, (ii) at 2.56
+  sigma_lf=0.20: lands on (i) -> (ii) rejected at 5.54; lands on (ii) -> (i) rejected at 8.69; lands midway (70.84) -> (i) at 4.35, (ii) at 2.77
+  sigma_lf=0.00: lands on (i) -> (ii) rejected at 5.71; lands on (ii) -> (i) rejected at 9.36; lands midway (70.84) -> (i) at 4.68, (ii) at 2.85
+  truth=(i): sigma_lf needed for a 4-sigma rejection of the other world = 0.83 km/s/Mpc
+  truth=(ii): sigma_lf needed for a 4-sigma rejection of the other world = 1.06 km/s/Mpc
+  if the ladder-free value stays at 69.3: max rejection (sigma_lf -> 0) of (i) = 1.60, of (ii) = 4.73
+  if the ladder-free value stays at 70.3: max rejection (sigma_lf -> 0) of (i) = 3.60, of (ii) = 3.51
+
+====================================================================================================
+C. Clock arm: t0 predictions and the age precision needed
+====================================================================================================
+  world (ii) t0 = 12.76 +- 0.18 Gyr ; world (i) t0 = 13.69 +- 0.16 Gyr ; difference 0.93 Gyr
+  T=13.74 +- 0.37 (MSTO A+B, quadrature): Z(ii)=2.38, Z(i)=+0.13, one-sided LR(i:ii)=  51.3 -> 2.81 sigma-eq
+  T=13.74 +- 0.52 (MSTO A+B, linear (Z=1.9)): Z(ii)=1.78, Z(i)=+0.09, one-sided LR(i:ii)=  12.3 -> 2.24 sigma-eq
+  T=13.74 +- 0.65 (error scale x1.8 (GC-III vs VandenBerg)): Z(ii)=1.45, Z(i)=+0.08, one-sided LR(i:ii)=   6.4 -> 1.93 sigma-eq
+  4-sigma rejection of (ii) with T fixed at 13.74 needs total clock error <= 0.16 Gyr (1.2%)
+
+====================================================================================================
+D. Transfer-standard consistency test (same galaxy: c x t distance / ladder distance)
+====================================================================================================
+  predictions: world (i) R = H0_ladder/H0_true = 1.068 (range 1.086-1.068); world (ii) R = 1.000
+
+  per-galaxy ladder heterogeneity term added in quadrature: 0.00; c x t single-object systematic 0.05 on KN/ESM/dust
+    NGC 4993  kilonova EPM (Sneppen+23, stat)    R = 1.093 +- 0.087
+    M81       SN 1993J VLBI ESM (Bartel+07)      R = 1.062 +- 0.101
+    NGC 4151  dust parallax (Honig+14)           R = 1.203 +- 0.172
+    M51       SN 2005cs tailored EPM             R = 0.967 +- 0.064
+    NGC 1637  SN 1999em tailored EPM             R = 1.002 +- 0.098
+    NGC 6946  SN 2004et+2017eaw tailored EPM     R = 0.853 +- 0.055
+    non-SN-II c x t (KN, ESM, dust)          <R> = 1.096 +- 0.061  chi2=0.50/2  vs (ii): +1.55 sig  vs (i): +0.44 sig
+    SN II tailored EPM (M51, N1637, N6946)   <R> = 0.917 +- 0.038  chi2=2.72/2  vs (ii): -2.16 sig  vs (i): -3.94 sig
+    all six                                  <R> = 0.967 +- 0.033  chi2=9.29/5  vs (ii): -1.01 sig  vs (i): -3.11 sig
+    internal consistency of the c x t family (non-SN-II vs SN-II EPM): 2.46 sigma
+
+  per-galaxy ladder heterogeneity term added in quadrature: 0.03; c x t single-object systematic 0.05 on KN/ESM/dust
+    NGC 4993  kilonova EPM (Sneppen+23, stat)    R = 1.093 +- 0.093
+    M81       SN 1993J VLBI ESM (Bartel+07)      R = 1.062 +- 0.106
+    NGC 4151  dust parallax (Honig+14)           R = 1.203 +- 0.176
+    M51       SN 2005cs tailored EPM             R = 0.967 +- 0.070
+    NGC 1637  SN 1999em tailored EPM             R = 1.002 +- 0.102
+    NGC 6946  SN 2004et+2017eaw tailored EPM     R = 0.853 +- 0.061
+    non-SN-II c x t (KN, ESM, dust)          <R> = 1.096 +- 0.065  chi2=0.47/2  vs (ii): +1.49 sig  vs (i): +0.43 sig
+    SN II tailored EPM (M51, N1637, N6946)   <R> = 0.918 +- 0.042  chi2=2.31/2  vs (ii): -1.94 sig  vs (i): -3.57 sig
+    all six                                  <R> = 0.971 +- 0.035  chi2=8.08/5  vs (ii): -0.83 sig  vs (i): -2.77 sig
+    internal consistency of the c x t family (non-SN-II vs SN-II EPM): 2.30 sigma
+  NOTE: M51 ladder itself: Cepheid 7.59 vs TRGB 8.58 (13%); NGC 6946 TRGB 7.72 vs 6.95 (11%): the ladder distances of these non-calibrator galaxies are heterogeneous at ~10%.
+  4-sigma separation of R=1 from R=1.068 needs sigma(<R>) <= 0.017; with 5% per galaxy that is N >= 9 galaxies
+
+====================================================================================================
+E. Lensed SN Ia absolute magnitude from F * dt^2 (H0-free, mass-sheet-free)
+====================================================================================================
+  per-system sigma(M_B) = 0.15 mag -> N >= 13 systems for a 4-sigma separation of -19.425 vs -19.253
+  per-system sigma(M_B) = 0.25 mag -> N >= 34 systems for a 4-sigma separation of -19.425 vs -19.253
+  per-system sigma(M_B) = 0.35 mag -> N >= 67 systems for a 4-sigma separation of -19.425 vs -19.253
+  usable now (time delay >> error, SN Ia): SN H0pe, SN Encore -> sigma(M_B) ~ 0.2-0.3 combined -> <= 1 sigma
+
+====================================================================================================
+F. Hidden common modes: maximal effect (see CHALLENGE.md table for sources)
+====================================================================================================
+  Redshift frame / CMB dipole / flow model / Malmquist / lumpy-H0: enter only via redshifts; Delta M_B is built from calibrator geometric distances and BAO, K2 shows it constant for z_min=0.023..0.40 -> effect on Delta M_B: 0
+  Local expansion excess below z=0.023 (affects O2 SBF/masers only): T1 Delta_nc=0.04+-0.03 mag -> <= 4.7% (2 sigma)
+  MCP maser velocity-model spread 71.8-76.9 (Pesce+20) -> +-3.4% on the maser part of O2 (weight <= 40%) -> <= 1.4% on O2
+  d_L vs d_A confusion at z<=0.0015 (NGC 4258) -> <= 0.30%
+  Gravitational redshift +10..20 km/s at cz=5000 km/s -> <= 0.4%
+  Gaia parallax zp error 5 uas on a 300 uas MW Cepheid -> 1.7% (and R22 fits the zp: absorbed)
+  Gaia parallax zp error 5 uas on a 1000 uas MW Cepheid -> 0.5% (and R22 fits the zp: absorbed)
+  DR4 GC parallaxes: 9 uas per cluster, DR4-DR3 offset consistent with 0 (2612.03531); NGC 6397 (416 uas): 2.2% -> ~0.4 Gyr
