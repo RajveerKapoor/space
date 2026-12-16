@@ -1,0 +1,22 @@
+{
+ "model": "mfede",
+ "nfield": 2,
+ "free_theta": false,
+ "ladder": true,
+ "bbn": true,
+ "u2": false,
+ "ages": false,
+ "x0": {
+  "f1": 0.085,
+  "f2": 0.073,
+  "lzc1": 3.44,
+  "lzc2": 4.0,
+  "H0": 72.6,
+  "omega_cdm": 0.133,
+  "n_s": 0.988,
+  "omega_b": 0.02267
+ },
+ "tag": "C1_L1_pub",
+ "maxiter": 60,
+ "maxfev": 500
+}
