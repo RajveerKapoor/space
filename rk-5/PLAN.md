@@ -671,7 +671,7 @@ An independent challenger was asked to attack the assessment, as the AION brief 
 - S1 KILL and S1b PASS: the T_ph labels differ between codes, but the distance method reproduces. S2 may proceed with colour or spectrum matching. The S1 failure is reported prominently.
 - S1b KILL: no new distances from this pipeline, whatever S1 gives. The programme switches angle.
 
-### S1/S1b note on the statistic (written 2026-12-16 ~07:45 UTC, before any epoch is bracketed)
+### S1/S1b note on the statistic (written 2026-12-16 07:37 UTC, commit a45be82, before any epoch is bracketed)
 
 **The inconsistency.**
 - killtest_eval.py computes Θ = sqrt(f/S) with S = L/(4π R_m²), where R_m = v_ph,model × t_exp. That is the model's own photosphere.
@@ -688,7 +688,7 @@ An independent challenger was asked to attack the assessment, as the AION brief 
   - S1 r_prereg: cs_e1 0.945, em_1 0.902.
   - S1b r_prereg: cs_e1 0.907 (colour extrapolated by 0.37 mag), em_1 1.045.
 
-### S3 status from the host census (2026-12-16 ~08:00 UTC; results/snii/HOSTS.md), recorded before any S2 computation
+### S3 status from the host census (2026-12-16 07:39 UTC, commit cef9419; results/snii/HOSTS.md), recorded before any S2 computation
 - Reachable hosts meeting the pre-registered S2 data criteria: 3 published (NGC 1637, M51, NGC 6946) plus 2 new (M95/2012aw, M74/2013ej), so **N = 5 < 6**.
 - **Programme-level S3: KILLED by data availability.**
 - Every other candidate fails at least one pre-registered criterion. The candidates are:
@@ -698,3 +698,27 @@ An independent challenger was asked to attack the assessment, as the AION brief 
   - SN 2023ixf and SN 2024ggi;
   - the M61 pair.
 - S1/S1b continue as a stand-alone cross-code test of tailored EPM. Any S2 distances are exploratory and are labelled post-kill.
+
+### S1/S1b interpolation-accuracy rule (2026-12-16 08:05 UTC, commit a5f5545; applies uniformly to all six epochs)
+
+**Why.**
+- T_ph turned out to be a strongly nonlinear, jump-like function of T_inner near the H-ionization transition. For cs_e1, T_ph = 6595 K at T_inner 11293 and 8831 K at 17490.
+- A two-model bracket can therefore span a large T_ph interval. Linear interpolation across that interval is not accurate.
+
+**Rule.**
+- An epoch's interpolation counts as final only if the bracketing interval satisfies both:
+  - for S1, its T_ph span is ≤ 8%;
+  - for S1b, its observed-colour bracket span in B−V is ≤ 0.15 mag.
+- Otherwise a model is added at the secant point in ln T_inner. When the S1 and S1b points are within 3% of each other, their mean is used.
+- The budget is up to 6 models per epoch.
+
+**Reporting and verdict.**
+- Values from coarse brackets are reported as superseded.
+- The verdict uses the refined values. This holds whichever direction the refinement moves r.
+
+**Values seen at the time of writing (coarse brackets):**
+
+| Epoch | T_ph bracket | S1 r_prereg | S1 r_cons | S1b r_prereg | S1b r_cons | Final? |
+|---|---|---|---|---|---|---|
+| cs_e1 | 6595–8831 K, 34% | 1.124 | 1.233 | 0.940 | 0.988 | no, refine |
+| em_1 | 7204–8062 K, 12% | 1.003 | 1.021 | 1.029 | 1.048 | no, refine |

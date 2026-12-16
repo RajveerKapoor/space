@@ -124,6 +124,31 @@ def main():
             print(f"{tag}: next T_inner = {Tin}", flush=True)
             run(tag, t, v, n, Z, Tin, outdir)
             rows = load(tag, outdir, e)
+        # ---- refinement phase (PLAN.md S1 interpolation-accuracy rule, 2026-12-16 08:05 UTC) ----
+        while len(rows) < max(nmax, 6) and rows:
+            pts = []
+            for key, tgt, lim in (("lT", np.log(Tt), np.log(1.08)), ("bv", bv_obs, 0.15)):
+                xs_ = [r["x"] for r in rows]; ys_ = [r[key] for r in rows]
+                for k in range(len(rows) - 1):
+                    a, b_ = ys_[k], ys_[k + 1]
+                    if (a - tgt) * (b_ - tgt) <= 0 and a != b_:
+                        if abs(b_ - a) > lim:
+                            pts.append(xs_[k] + (tgt - a) / (b_ - a) * (xs_[k + 1] - xs_[k]))
+                        break
+            if not pts:
+                print(tag, "refined: all target brackets within tolerance", flush=True)
+                break
+            if len(pts) == 2 and abs(pts[0] - pts[1]) < np.log(1.03):
+                pts = [0.5 * (pts[0] + pts[1])]
+            Tin = round(float(np.exp(pts[0])) / 10) * 10
+            if any(abs(np.exp(r["x"]) - Tin) / Tin < 0.01 for r in rows):
+                Tin = round(float(np.exp(pts[-1])) / 10) * 10
+                if any(abs(np.exp(r["x"]) - Tin) / Tin < 0.01 for r in rows):
+                    print(tag, "refinement point already modelled; stop", flush=True)
+                    break
+            print(f"{tag}: refine, next T_inner = {Tin}", flush=True)
+            run(tag, t, v, n, Z, Tin, outdir)
+            rows = load(tag, outdir, e)
     print("ALL DONE", flush=True)
 
 

@@ -1,4 +1,4 @@
-# Census of SN II in ladder hosts against the pre-registered S2 data criteria (2026-12-16 ~08:00 UTC)
+# Census of SN II in ladder hosts against the pre-registered S2 data criteria (2026-12-16 07:39 UTC)
 
 **Criteria (PLAN.md §S, S2).** Each must be met:
 - ≥ 2 spectra in the first ~30 d;

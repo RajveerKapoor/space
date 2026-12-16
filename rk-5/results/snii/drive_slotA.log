@@ -1,0 +1,2 @@
+cs_e1: N=3 T_ph=[6403. 6595. 8831.] B-V=[ 0.607  0.479 -0.108] target T=7106.0 B-V=0.111 needT=False needC=False
+cs_e1 bracketed (T_ph and colour)

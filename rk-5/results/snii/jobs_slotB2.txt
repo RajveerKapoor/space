@@ -1,0 +1,3 @@
+# slot B refine (after slot B driver exits)
+em_1 9.67 7609 10.8 1.0 7755
+em_2 11.21 6553 10.6 1.0 6726

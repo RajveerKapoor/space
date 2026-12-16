@@ -1,0 +1,3 @@
+# slot A refine (after slot A driver exits)
+cs_e1 11.61 4816 11.16 1.0 7106
+em_3 22.00 5748 10.4 1.0 6334
