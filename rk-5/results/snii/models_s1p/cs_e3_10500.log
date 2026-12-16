@@ -1,0 +1,61 @@
+/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/__init__.py:17: UserWarning: Astropy is already imported externally. Astropy should be imported after TARDIS.
+  warnings.warn(
+Iterations:          0/? [00:00<?, ?it/s]
+Packets:             0/? [00:00<?, ?it/s][AInitializing tabulator and plotly panel extensions for widgets to work
+Defaulting to default panel comms.
+Defaulting to default panel comms.
+Unknown environment, skipping logger widget
+Unknown environment detected
+Iterations:          1/? [02:32<00:00, 152.07s/it]
+Packets:             0/? [02:32<?, ?it/s][AITER  1 trad_frac=0.43 med=0.0804 max=0.147 | W_frac=0.03 med=2.4179 max=4.895 | T_ph=8901 v_ph=3645 | consec=0 conv=0 t=159s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 9, initial cost 3.3494e-01, final cost 1.0825e-16, first-order optimality 1.69e-07.
+Iterations:          2/? [07:18<00:00, 231.39s/it]
+Packets:             0/? [07:18<?, ?it/s][AITER  2 trad_frac=0.40 med=0.0835 max=0.226 | W_frac=0.07 med=0.5162 max=1.735 | T_ph=6219 v_ph=3625 | consec=0 conv=0 t=445s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 9, initial cost 4.6906e-01, final cost 1.6214e-17, first-order optimality 9.09e-07.
+Iterations:          3/? [12:08<00:00, 257.87s/it]
+Packets:             0/? [12:08<?, ?it/s][AITER  3 trad_frac=0.13 med=0.1025 max=0.178 | W_frac=0.40 med=0.0667 max=0.650 | T_ph=6556 v_ph=3576 | consec=0 conv=0 t=734s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 8, initial cost 4.7532e-01, final cost 1.2481e-18, first-order optimality 7.82e-07.
+Iterations:          4/? [16:38<00:00, 262.76s/it]
+Packets:             0/? [16:38<?, ?it/s][AITER  4 trad_frac=0.10 med=0.1002 max=0.123 | W_frac=0.17 med=0.1256 max=0.256 | T_ph=6520 v_ph=3493 | consec=0 conv=0 t=1005s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 8, initial cost 5.3251e-01, final cost 2.9459e-18, first-order optimality 1.79e-06.
+Iterations:          5/? [21:11<00:00, 266.38s/it]
+Packets:             0/? [21:11<?, ?it/s][AITER  5 trad_frac=0.13 med=0.0749 max=0.085 | W_frac=0.20 med=0.1161 max=0.157 | T_ph=6472 v_ph=3437 | consec=0 conv=0 t=1278s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 2.3444e-01, final cost 8.7950e-18, first-order optimality 2.18e-06.
+Iterations:          6/? [25:33<00:00, 264.86s/it]
+Packets:             0/? [25:33<?, ?it/s][AITER  6 trad_frac=0.33 med=0.0533 max=0.071 | W_frac=0.23 med=0.1024 max=0.132 | T_ph=6504 v_ph=3378 | consec=0 conv=0 t=1539s
+`ftol` termination condition is satisfied.
+Function evaluations 63, initial cost 1.9562e-01, final cost 2.3111e-02, first-order optimality 1.84e-06.
+Traceback (most recent call last):
+  File "/home/user/space/rk-5/code/snii/conv_diag.py", line 90, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/space/rk-5/code/snii/conv_diag.py", line 66, in main
+    wf.run()
+    ~~~~~~^^
+  File "/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/workflows/type_iip_workflow.py", line 1262, in run
+    self.solve_thermal_balance()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/workflows/type_iip_workflow.py", line 1005, in solve_thermal_balance
+    ) = thermal_balance_solver.solve(
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        initial_guess,
+        ^^^^^^^^^^^^^^
+        lower_bound,
+        ^^^^^^^^^^^^
+        upper_bound,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/plasma/equilibrium/thermal_balance.py", line 615, in solve
+    self.validate_evaluation(evaluation)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/plasma/equilibrium/thermal_balance.py", line 567, in validate_evaluation
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: Thermal-balance solution failed final closure: relative_level_residual=2.174e-03 exceeds 2.000e-08
