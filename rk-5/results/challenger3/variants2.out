@@ -1,0 +1,21 @@
+[SS off, T1 penalty 6.8] realized over 108 configurations (sigma-eq, positive favours W_E):
+   W_E vs W_L (all):        -3.57 .. +3.83  (>=4: 0, <=-4: 0)
+   W_E vs W_L (P2, P1g):    -2.49 .. +4.66  (>=4: 8, <0: 15)
+   W_E vs W_both (best):    -2.43 .. +3.64  (>=4: 0, <0: 22); best W_both member ['B-gain']
+   W_E vs B-gain:           -2.43 .. +3.64
+   Asimov (BAO+BBN): E-CGK true -> reject B-gain 4.11, P2 3.96, P1x 3.40; B-gain true (no penalty) -> reject best W_E 3.46 (P>=4sig 0.28)
+   Asimov (CMB-SPA): E-CGK true -> reject B-gain 4.92, P2 5.29, P1x 4.49; B-gain true (no penalty) -> reject best W_E 3.03 (P>=4sig 0.13)
+[SS on , T1 penalty 6.8] realized over 108 configurations (sigma-eq, positive favours W_E):
+   W_E vs W_L (all):        -3.57 .. +3.83  (>=4: 0, <=-4: 0)
+   W_E vs W_L (P2, P1g):    -2.46 .. +4.86  (>=4: 12, <0: 13)
+   W_E vs W_both (best):    -2.43 .. +3.64  (>=4: 0, <0: 22); best W_both member ['B-gain']
+   W_E vs B-gain:           -2.43 .. +3.64
+   Asimov (BAO+BBN): E-CGK true -> reject B-gain 4.11, P2 4.57, P1x 3.40; B-gain true (no penalty) -> reject best W_E 3.46 (P>=4sig 0.28)
+   Asimov (CMB-SPA): E-CGK true -> reject B-gain 4.92, P2 6.20, P1x 4.49; B-gain true (no penalty) -> reject best W_E 3.03 (P>=4sig 0.13)
+[SS on , T1 penalty 3.7] realized over 108 configurations (sigma-eq, positive favours W_E):
+   W_E vs W_L (all):        -3.57 .. +3.83  (>=4: 0, <=-4: 0)
+   W_E vs W_L (P2, P1g):    -2.46 .. +4.86  (>=4: 12, <0: 13)
+   W_E vs W_both (best):    -3.00 .. +3.19  (>=4: 0, <0: 38); best W_both member ['B-gain']
+   W_E vs B-gain:           -3.00 .. +3.19
+   Asimov (BAO+BBN): E-CGK true -> reject B-gain 3.71, P2 4.57, P1x 3.40; B-gain true (no penalty) -> reject best W_E 3.46 (P>=4sig 0.28)
+   Asimov (CMB-SPA): E-CGK true -> reject B-gain 4.59, P2 6.20, P1x 4.49; B-gain true (no penalty) -> reject best W_E 3.03 (P>=4sig 0.13)

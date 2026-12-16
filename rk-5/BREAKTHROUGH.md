@@ -308,3 +308,31 @@ Each weak point names its own decisive future data:
 - photon-free Hubble-flow distances at ≤ 2%;
 - more SNe Ia in TRGB/JAGB/SBF hosts;
 - SO / SPT-3G full CMB damping-tail and TE.
+
+### Agent X (Challenger 3) result and corrections (recorded 2026-12-16 13:14 UTC)
+
+Agent X finished: results/challenger3/CHALLENGE3.md. Verdict: **Challenger 2 survives, and in sharpened form.** No test on data public in December 2026 separates W_L from W_E at ≥ 4σ.
+
+**The scale-dual theorem.** W_L-P1x (every non-anchor stellar distance 6.8% short) and W_E-CGK (the exact Cyr-Racine–Ge–Knox scaling) agree on every relative observable and on every dimensionless early observable. B-gain, attack C's S2, is the W_both copy of the same dual. Only four kinds of evidence break the duality:
+- absolute rulers, as in U2;
+- one-sided clocks;
+- non-stellar distances to non-anchor galaxies (2 public);
+- the CGK microphysics, which has no complete model (arXiv:2611.38373).
+
+**Joint likelihood.** 9 blocks, 4 profiled nuisances, 108 configurations and 5 anchor-correlation models.
+- Realized result: −3.8 to +3.8σ-eq. The sign flips (56 configurations favour W_E, 52 favour W_L), and the U2 selection decides it.
+- Rejecting W_E-CGK at 4σ needs the combined non-ladder absolute arms at σ ≤ 0.69 km/s/Mpc. Today they are about 1.0–1.5.
+
+**Corrections, checked arithmetically by the coordinator; they supersede the earlier figures:**
+1. **N4258 against P1.**
+   - The measured −0.028 ± 0.043 against P1's prediction −0.143 gives **2.7σ** with s fixed and **2.2σ** with s's ±0.029 carried.
+   - The "3.3σ" quoted in this file (Phase 1 and the Attack A section), in Challenger 2 and in attack A is the best-case power, not the realized rejection.
+   - N4258 cannot see P1x, because N4258 is itself an anchor.
+2. **Attack A's same-scale test against P2.**
+   - With the prediction's own error carried, −0.172 ± 0.033 gives **2.6σ**, and the correct P2 prediction at h = 68.5, −0.141 ± 0.027, gives **2.2σ**. These replace the 3.31σ.
+   - The interim scoreboard above is corrected accordingly: **𝒲_L's sub-worlds are disfavoured at about 2.2–2.7σ each, not 3.3σ.**
+3. **H0DN V13 ("no SNe Ia") is SBF plus megamasers**, not SBF/TF/FP (2510.23823, Table 4). Its maser part is already in U2, so it is not an independent witness. Attack C's S1 dilemma (2.64σ from V13) is therefore partly double-counted with U2.
+4. **Challenger 2's arXiv:2612.03531 citation** for globular-cluster parallaxes could not be verified: the paper is about Gaia DR4 classical pulsators.
+
+**Prior art Agent X flagged, which is relevant to the decisive U2 lever:**
+- Pantos & Perivolaropoulos, arXiv:2601.00650: H0 = 69.37 ± 0.34 from 88 sound-horizon-free measurements. The precision they claim is below the 0.69 needed. Their independence and systematics treatment is not vetted here, and it must be before any use.
