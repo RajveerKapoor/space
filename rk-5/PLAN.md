@@ -838,7 +838,7 @@ The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only 
 - A diagonal-plus-blocks covariance: RAW² + 0.10² on the diagonal, 0.10² between duplicate rows of the same SN, and σ_μ,host² between rows in the same host.
 - SBF rows with D_SBF > 80 Mpc excluded (ESO125-G006).
 
-**T3 result (2026-12-16 09:33 UTC): INCONCLUSIVE.**
+**T3 result (2026-12-16 09:23 UTC; the header first read "09:33", a typo corrected in the next commit): INCONCLUSIVE.**
 - Joint min Δχ²(B−A): 5.53 at D_t = 55 with PV×1; 1.27 with PV×2.
 - SBF-only step at 55 Mpc: 0.082 ± 0.090. Pull against the T1 step: 0.39.
 - REVIVED: no.
