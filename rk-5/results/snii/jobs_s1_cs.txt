@@ -1,0 +1,5 @@
+# S1 primary (Csornyei+23 Table 5, SN 2005cs, t0 = MJD 53548.73, Z = 1)
+cs_e1 11.61 4816 11.16 1.0 7106
+cs_e2 14.21 4223 13.47 1.0 6279
+cs_e3 19.12 3694 13.63 1.0 5998
+# S1 second check (Vogl+20, SN 1999em, model t_exp from Dessart & Hillier 06, Z = 1)
