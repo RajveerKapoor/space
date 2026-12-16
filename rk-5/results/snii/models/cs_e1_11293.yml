@@ -1,0 +1,78 @@
+tardis_config_version: v1.0
+supernova:
+  luminosity_requested: 5e42 erg/s
+  time_explosion: 11.61 day
+atom_data: /tmp/claude-0/s/917648213917/scratchpad/trd/repo/atom_data/christians_atomdata_converted_04Dec25.h5
+model:
+  structure:
+    density:
+      exponent: -11.16
+      rho_0: 5.361324e-14 g/cm^3
+      time_0: 11.61 day
+      type: power_law
+      v_0: 4816.0 km/s
+    type: specific
+    velocity:
+      num: 30
+      start: 3445.883 km/s
+      stop: 9133.353 km/s
+  abundances:
+    type: uniform
+    H: 0.5496017591883721
+    He: 0.43506209982751687
+    Al: 5.5685898881062384e-05
+    Ar: 7.348074727826114e-05
+    C: 0.00022266177460969562
+    Ca: 6.420732312026838e-05
+    Co: 4.217338976481965e-06
+    Cr: 1.6620699341041955e-05
+    Fe: 0.0012931914315046252
+    Mg: 0.0007085559486932654
+    N: 0.010386557245739107
+    Na: 2.925587797528486e-05
+    Ne: 0.001257746821988231
+    Ni: 7.132927194554725e-05
+    O: 0.0001744658441517901
+    S: 0.0003094867362735823
+    Sc: 4.65013258304177e-08
+    Si: 0.0006655074956385484
+    Ti: 3.1240266685256575e-06
+plasma:
+  disable_electron_scattering: false
+  ionization: nebular
+  excitation: dilute-lte
+  radiative_rates_type: dilute-blackbody
+  line_interaction_type: macroatom
+  initial_t_inner: 11293.0 K
+  continuum_interaction:
+    species:
+    - H I
+    enable_adiabatic_cooling: false
+    markov_chain:
+      mode: partial
+      elements:
+      - H
+      - He
+      include_thermal_pool: true
+      include_ionization_pool: true
+  link_t_rad_t_electron: 1.0
+  w_epsilon: 1.0
+montecarlo:
+  seed: 23111963
+  no_of_packets: 500000.0
+  last_no_of_packets: 2000000.0
+  iterations: 12
+  enable_full_relativity: true
+  convergence_strategy:
+    type: damped
+    damping_constant: 0.5
+    threshold: 0.05
+    fraction: 0.8
+    hold_iterations: 3
+    t_inner:
+      damping_constant: 0.5
+    stop_if_converged: false
+spectrum:
+  start: 500 angstrom
+  stop: 25000 angstrom
+  num: 12500

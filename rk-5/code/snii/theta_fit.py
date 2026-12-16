@@ -54,6 +54,8 @@ def synmag(lam, flam, band, F=None, V=None):
 def model_surface_mags(lam, Llam, v_ph_kms, t_d, z=0.0, ebv=0.0, Rv=3.1, bands="BVI"):
     """Apparent magnitudes of the model for Theta = 1 rad (i.e. flux = surface brightness S)."""
     R = v_ph_kms * 1e5 * t_d * 86400.0
+    o = np.argsort(lam)                      # TARDIS returns wavelengths in decreasing order
+    lam, Llam = np.asarray(lam)[o], np.asarray(Llam)[o]
     S = Llam / (4 * np.pi * R ** 2)
     lo = lam * (1 + z); So = S / (1 + z)
     So = So * 10 ** (-0.4 * ebv * Rv * ccm89(lo, Rv))
