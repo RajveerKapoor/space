@@ -844,3 +844,7 @@ The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only 
 - REVIVED: no.
 - Sensitivities: see RESULTS.md §5i. None meets the kill rule at both PV scales.
 - L5t is parked after three attempts (directive 5).
+
+**S4 literature correction (2026-12-16 09:27 UTC).** The S4 pre-registration said there was no tailored or spectral-modelling distance to SN 1987A. That holds only for 2024–26. Mitchell, Baron, Branch et al. 2002 (astro-ph/0204012, ApJ 574, 293) applied SEAM, with PHOENIX full-spectrum fits, to SN 1987A. They found μ_LMC = 18.5 ± 0.2 in the abstract, and 18.46 ± 0.12 as the value quoted in the LMC-distance review astro-ph/0310673. That is D ≈ 49.2 ± 2.7 kpc, or Q ≈ 0.99 ± 0.055 against D_ref. It is credited as prior art.
+- **What it already says:** a full-spectrum-fitting EPM recovers the geometric distance of a SN II within about 6%. The 8% short bias that world (i) needs (Q ≈ 0.92) is disfavoured at only about 1.3σ.
+- **What S4 adds, unchanged:** a test of the specific Vogl-type tailored-EPM pipeline that underlies the H0 = 74.9 result, at a target precision of about 4%. The S4 readings and conditions stand as written.
