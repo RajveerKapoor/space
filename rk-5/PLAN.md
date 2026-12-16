@@ -723,7 +723,7 @@ An independent challenger was asked to attack the assessment, as the AION brief 
 | cs_e1 | 6595–8831 K, 34% | 1.124 | 1.233 | 0.940 | 0.988 | no, refine |
 | em_1 | 7204–8062 K, 12% | 1.003 | 1.021 | 1.029 | 1.048 | no, refine |
 
-### S1 convergence disclosure and pre-registered retry (written 2026-12-16 09:05 UTC, before any retry has run)
+### S1 convergence disclosure and pre-registered retry (2026-12-16 09:01 UTC, commit ca2cb1b; the retries were launched right after this commit)
 
 **What I found.**
 - Every finished S1 model reports TARDIS's own flag `converged = False`. That covers 11 models, including all of the first six: em_1_10771, cs_e1_9880, cs_e1_11293, em_1_13105, em_1_14531 and cs_e1_17490.
@@ -744,7 +744,7 @@ An independent challenger was asked to attack the assessment, as the AION brief 
   - If both pass, em_1_13105, cs_e1_11293, em_1_14531 and cs_e1_17490 are retried in turn, until either two failures (INFEASIBLE) or five successes.
 - **Diagnostic only, not part of any verdict:** how much T_ph, the BVI colours and Θ/v change between the 5e5 model and its 2× retry. This tells whether the baseline numbers can be used at all.
 
-### S2 decision (written 2026-12-16 09:05 UTC, before any S2 computation): not run
+### S2 decision (2026-12-16 09:01 UTC, commit ca2cb1b; before any S2 computation): not run
 
 The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only as an exploratory extension. On checking the ladder distances of the two new hosts, it is not worth its cost:
 
@@ -755,7 +755,7 @@ The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only 
 - **Expected gain.** Assume tailored-EPM errors of ~8% and these ladder spreads, giving per-host R errors of ~10% (M74) and ~15% (M95). Adding both hosts changes σ(⟨R_SNII⟩) from 0.042 to about 0.037. That cannot move any reading of the TSCT. It would cost about 24 model-hours.
 - **Directive applied:** do not pursue demonstrably unproductive methods. S2 is dropped. The SN II line ends with S1, the cross-code reproduction of tailored-EPM Θ/v, and its verdict.
 
-## S4: geometric-anchor test of tailored EPM on SN 1987A (pre-registered 2026-12-16 09:35 UTC, before any SN 1987A model or velocity measurement)
+## S4: geometric-anchor test of tailored EPM on SN 1987A (pre-registered 2026-12-16 09:11 UTC, commit 243036d; before any SN 1987A model or velocity measurement)
 
 **Why this test.**
 - Every world-(i) scenario, including the G-step model, requires the ladder-free SN II tailored-EPM H0 (74.9 ± 1.9 stat, Vogl+25) to be biased high by about 8%. The TSCT host ratio R = 0.917 ± 0.042 points the same way, but its weight rests on ladder distances of non-calibrator galaxies that disagree with each other at the 10% level.
@@ -796,3 +796,8 @@ The host census already KILLED programme-level S3 (N = 5 < 6). S2 was kept only 
   - Hβ cannot be measured;
   - the S1 convergence rule fails.
 - Whatever the outcome, Q is combined with the TSCT hosts, ⟨R⟩ is reported with and without SN 1987A, and the peculiarity caveat is stated.
+
+**Timestamp correction (2026-12-16 09:15 UTC).**
+- Three headers above were first written with estimated times: S1 convergence "09:05", S2 decision "09:05" and S4 "09:35". The S4 estimate was in the future.
+- They are now corrected to the commit times: ca2cb1b at 09:01:10 and 243036d at 09:11:11.
+- **Disclosure for S4.** Before writing S4, I had inspected SN 1987A's early BVI colours and the metadata and wavelength coverage of its spectra, in order to choose epochs. No model had been run and no velocity measured. The Hβ/Hα velocities were first measured at about 09:14, after commit 243036d (code/snii/linevel.py).
