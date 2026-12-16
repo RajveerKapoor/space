@@ -687,3 +687,14 @@ An independent challenger was asked to attack the assessment, as the AION brief 
 - Interim numbers already seen at this point (extrapolated, not bracketed, so not results):
   - S1 r_prereg: cs_e1 0.945, em_1 0.902.
   - S1b r_prereg: cs_e1 0.907 (colour extrapolated by 0.37 mag), em_1 1.045.
+
+### S3 status from the host census (2026-12-16 ~08:00 UTC; results/snii/HOSTS.md), recorded before any S2 computation
+- Reachable hosts meeting the pre-registered S2 data criteria: 3 published (NGC 1637, M51, NGC 6946) plus 2 new (M95/2012aw, M74/2013ej), so **N = 5 < 6**.
+- **Programme-level S3: KILLED by data availability.**
+- Every other candidate fails at least one pre-registered criterion. The candidates are:
+  - the de Jaeger+22 calibrators;
+  - the H0DN SN II list;
+  - SN 2014bc in the maser anchor NGC 4258;
+  - SN 2023ixf and SN 2024ggi;
+  - the M61 pair.
+- S1/S1b continue as a stand-alone cross-code test of tailored EPM. Any S2 distances are exploratory and are labelled post-kill.
