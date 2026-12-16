@@ -1,0 +1,349 @@
+{
+ "M_ext": {
+  "EPM_blackbody": [
+   {
+    "T": 5000,
+    "dlnD_EPM_per_+0.05E": 0.0249,
+    "T_fit": 5189
+   },
+   {
+    "T": 6000,
+    "dlnD_EPM_per_+0.05E": 0.0284,
+    "T_fit": 6283
+   },
+   {
+    "T": 7000,
+    "dlnD_EPM_per_+0.05E": 0.0328,
+    "T_fit": 7400
+   },
+   {
+    "T": 8000,
+    "dlnD_EPM_per_+0.05E": 0.0379,
+    "T_fit": 8544
+   },
+   {
+    "T": 10000,
+    "dlnD_EPM_per_+0.05E": 0.0496,
+    "T_fit": 10923
+   }
+  ],
+  "TRGB_dlnD_per_+0.05E": -0.0397,
+  "max_|dlnR|_for_|dE|=0.05": 0.0893,
+  "verdict": "REJECT (extinction cannot move R(N6946) by >= 0.10)"
+ },
+ "M_het": {
+  "choices": [
+   {
+    "snii_choice": [
+     "Cepheid 7.59",
+     "JAGB 11.38",
+     "TRGB Anand+18 7.72"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "Ceph 3.60",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.884,
+    "sR_SNII": 0.038,
+    "R_other": 1.111,
+    "sR_other": 0.066,
+    "split_sigma": 2.98
+   },
+   {
+    "snii_choice": [
+     "Cepheid 7.59",
+     "JAGB 11.38",
+     "TRGB Anand+18 7.72"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "TRGB 3.73",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.884,
+    "sR_SNII": 0.038,
+    "R_other": 1.096,
+    "sR_other": 0.065,
+    "split_sigma": 2.82
+   },
+   {
+    "snii_choice": [
+     "Cepheid 7.59",
+     "JAGB 11.38",
+     "TRGB Anand+18 7.72"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "TRGB 3.85",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.884,
+    "sR_SNII": 0.038,
+    "R_other": 1.082,
+    "sR_other": 0.064,
+    "split_sigma": 2.66
+   },
+   {
+    "snii_choice": [
+     "Cepheid 7.59",
+     "JAGB 11.38",
+     "TRGB EDD 6.95"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "Ceph 3.60",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.939,
+    "sR_SNII": 0.041,
+    "R_other": 1.111,
+    "sR_other": 0.066,
+    "split_sigma": 2.22
+   },
+   {
+    "snii_choice": [
+     "Cepheid 7.59",
+     "JAGB 11.38",
+     "TRGB EDD 6.95"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "TRGB 3.73",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.939,
+    "sR_SNII": 0.041,
+    "R_other": 1.096,
+    "sR_other": 0.065,
+    "split_sigma": 2.05
+   },
+   {
+    "snii_choice": [
+     "Cepheid 7.59",
+     "JAGB 11.38",
+     "TRGB EDD 6.95"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "TRGB 3.85",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.939,
+    "sR_SNII": 0.041,
+    "R_other": 1.082,
+    "sR_other": 0.064,
+    "split_sigma": 1.88
+   },
+   {
+    "snii_choice": [
+     "Cepheid 7.59",
+     "JAGB 11.38",
+     "mean 7.34"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "Ceph 3.60",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.918,
+    "sR_SNII": 0.042,
+    "R_other": 1.111,
+    "sR_other": 0.066,
+    "split_sigma": 2.47
+   },
+   {
+    "snii_choice": [
+     "Cepheid 7.59",
+     "JAGB 11.38",
+     "mean 7.34"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "TRGB 3.73",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.918,
+    "sR_SNII": 0.042,
+    "R_other": 1.096,
+    "sR_other": 0.065,
+    "split_sigma": 2.3
+   },
+   {
+    "snii_choice": [
+     "Cepheid 7.59",
+     "JAGB 11.38",
+     "mean 7.34"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "TRGB 3.85",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.918,
+    "sR_SNII": 0.042,
+    "R_other": 1.082,
+    "sR_other": 0.064,
+    "split_sigma": 2.14
+   },
+   {
+    "snii_choice": [
+     "TRGB 8.58",
+     "JAGB 11.38",
+     "TRGB Anand+18 7.72"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "Ceph 3.60",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.851,
+    "sR_SNII": 0.036,
+    "R_other": 1.111,
+    "sR_other": 0.066,
+    "split_sigma": 3.45
+   },
+   {
+    "snii_choice": [
+     "TRGB 8.58",
+     "JAGB 11.38",
+     "TRGB Anand+18 7.72"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "TRGB 3.73",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.851,
+    "sR_SNII": 0.036,
+    "R_other": 1.096,
+    "sR_other": 0.065,
+    "split_sigma": 3.29
+   },
+   {
+    "snii_choice": [
+     "TRGB 8.58",
+     "JAGB 11.38",
+     "TRGB Anand+18 7.72"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "TRGB 3.85",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.851,
+    "sR_SNII": 0.036,
+    "R_other": 1.082,
+    "sR_other": 0.064,
+    "split_sigma": 3.14
+   },
+   {
+    "snii_choice": [
+     "TRGB 8.58",
+     "JAGB 11.38",
+     "TRGB EDD 6.95"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "Ceph 3.60",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.896,
+    "sR_SNII": 0.039,
+    "R_other": 1.111,
+    "sR_other": 0.066,
+    "split_sigma": 2.81
+   },
+   {
+    "snii_choice": [
+     "TRGB 8.58",
+     "JAGB 11.38",
+     "TRGB EDD 6.95"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "TRGB 3.73",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.896,
+    "sR_SNII": 0.039,
+    "R_other": 1.096,
+    "sR_other": 0.065,
+    "split_sigma": 2.65
+   },
+   {
+    "snii_choice": [
+     "TRGB 8.58",
+     "JAGB 11.38",
+     "TRGB EDD 6.95"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "TRGB 3.85",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.896,
+    "sR_SNII": 0.039,
+    "R_other": 1.082,
+    "sR_other": 0.064,
+    "split_sigma": 2.49
+   },
+   {
+    "snii_choice": [
+     "TRGB 8.58",
+     "JAGB 11.38",
+     "mean 7.34"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "Ceph 3.60",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.876,
+    "sR_SNII": 0.039,
+    "R_other": 1.111,
+    "sR_other": 0.066,
+    "split_sigma": 3.06
+   },
+   {
+    "snii_choice": [
+     "TRGB 8.58",
+     "JAGB 11.38",
+     "mean 7.34"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "TRGB 3.73",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.876,
+    "sR_SNII": 0.039,
+    "R_other": 1.096,
+    "sR_other": 0.065,
+    "split_sigma": 2.9
+   },
+   {
+    "snii_choice": [
+     "TRGB 8.58",
+     "JAGB 11.38",
+     "mean 7.34"
+    ],
+    "other_choice": [
+     "SBF 40.7",
+     "TRGB 3.85",
+     "Cepheid 15.8"
+    ],
+    "R_SNII": 0.876,
+    "sR_SNII": 0.039,
+    "R_other": 1.082,
+    "sR_other": 0.064,
+    "split_sigma": 2.75
+   }
+  ],
+  "split_sigma_range": [
+   1.88,
+   3.45
+  ],
+  "verdict": "split robust to ladder choice (>= 1.5 sigma for all)"
+ }
+}

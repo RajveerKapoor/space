@@ -1,0 +1,117 @@
+{
+ "D1_counts": {
+  "C": 20,
+  "N": 15
+ },
+ "D1_nominal": {
+  "name": "D1 nominal",
+  "Delta": -0.0682,
+  "sigma": 0.0444,
+  "z_P2": 2.33,
+  "z_0": -1.54,
+  "MC": -19.2748,
+  "MN": -19.343,
+  "chi2": 43.92,
+  "dof": 33,
+  "sigma_extra": 0.0
+ },
+ "D1_sigma_extra": {
+  "name": "D1 sigma_extra",
+  "Delta": -0.0652,
+  "sigma": 0.0541,
+  "z_P2": 1.98,
+  "z_0": -1.2,
+  "MC": -19.2726,
+  "MN": -19.3378,
+  "chi2": 33.0,
+  "dof": 33,
+  "sigma_extra": 0.0813
+ },
+ "D2_rows": 28,
+ "D2_hosts": 20,
+ "D2_sigma_extra": {
+  "name": "D2 sigma_extra",
+  "Delta": 0.0885,
+  "sigma": 0.0774,
+  "z_P2": 3.37,
+  "z_0": 1.14,
+  "MS": -19.1841
+ },
+ "D2_nominal": {
+  "name": "D2 nominal",
+  "Delta": 0.0907,
+  "sigma": 0.075,
+  "z_P2": 3.5,
+  "z_0": 1.21,
+  "MS": -19.1841
+ },
+ "combined_nominal": {
+  "name": "combined nominal",
+  "Delta": -0.0353,
+  "sigma": 0.0413,
+  "z_P2": 3.31,
+  "z_0": -0.85
+ },
+ "D2far_nominal": {
+  "name": "D2 D>40Mpc nominal",
+  "Delta": 0.0919,
+  "sigma": 0.0781,
+  "z_P2": 3.38,
+  "z_0": 1.18,
+  "n": 21
+ },
+ "combined_sigma_extra": {
+  "name": "combined sigma_extra",
+  "Delta": -0.0231,
+  "sigma": 0.0492,
+  "z_P2": 3.03,
+  "z_0": -0.47
+ },
+ "D2far_sigma_extra": {
+  "name": "D2 D>40Mpc sigma_extra",
+  "Delta": 0.0897,
+  "sigma": 0.0804,
+  "z_P2": 3.26,
+  "z_0": 1.12,
+  "n": 21
+ },
+ "sensitivities": {
+  "D1_byhost": {
+   "name": "D1_byhost",
+   "Delta": -0.0535,
+   "sigma": 0.0488,
+   "z_P2": 2.43,
+   "z_0": -1.1
+  },
+  "D1_noN1316": {
+   "name": "D1_noN1316",
+   "Delta": -0.0226,
+   "sigma": 0.0481,
+   "z_P2": 3.1,
+   "z_0": -0.47
+  },
+  "D1_A22": {
+   "name": "D1_A22",
+   "Delta": -0.0227,
+   "sigma": 0.046,
+   "z_P2": 3.24,
+   "z_0": -0.49
+  },
+  "D2_no_pergal_0.04": {
+   "name": "D2 no 0.04",
+   "Delta": 0.0909,
+   "sigma": 0.0743,
+   "z_P2": 3.54,
+   "z_0": 1.22
+  },
+  "D2_cepheid_scale": {
+   "name": "D2 Cepheid scale",
+   "Delta": 0.0839,
+   "sigma": 0.1068,
+   "z_P2": 2.4,
+   "z_0": 0.79
+  }
+ },
+ "verdict_P2sel": "INCONCLUSIVE",
+ "verdict_P2vol": "not killed"
+}
