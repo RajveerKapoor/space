@@ -22,4 +22,22 @@ Function evaluations 10, initial cost 5.1795e-01, final cost 1.1347e-17, first-o
 Packets:             0/? [31:10<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
 Function evaluations 8, initial cost 1.2358e-01, final cost 6.3679e-19, first-order optimality 5.72e-08.
 Iterations:          6/? [38:24<00:00, 405.08s/it]
-Packets:             0/? [38:24<?, ?it/s][A
+Packets:             0/? [38:24<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 11, initial cost 3.2041e-02, final cost 6.7818e-19, first-order optimality 4.38e-08.
+Iterations:          7/? [45:07<00:00, 404.61s/it]
+Packets:             0/? [45:07<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 2.4930e-02, final cost 2.4631e-18, first-order optimality 2.96e-07.
+Iterations:          8/? [50:25<00:00, 376.98s/it]
+Packets:             0/? [50:25<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 7.8565e-03, final cost 2.6455e-17, first-order optimality 9.67e-07.
+Iterations:          9/? [54:29<00:00, 335.33s/it]
+Packets:             0/? [54:29<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 11, initial cost 8.3064e-03, final cost 5.6585e-19, first-order optimality 2.47e-09.
+Iterations:          10/? [1:00:01<00:00, 334.47s/it]
+Packets:             0/? [1:00:01<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 8.2019e-04, final cost 7.1300e-19, first-order optimality 1.93e-08.
+Iterations:          11/? [1:04:57<00:00, 322.59s/it]
+Packets:             0/? [1:04:57<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 1.0283e-03, final cost 1.7918e-18, first-order optimality 3.97e-08.
+Iterations:          12/? [1:14:54<00:00, 406.17s/it]
+Packets:             0/? [1:14:54<?, ?it/s][ADONE t=14.21 v*=4223.0 n=13.47 Z=1.0 Tin=10000.0 -> v_ph=3578 T_ph=6416 tau_in=11.1 L=-1.047e+41 wall=4523s conv=False

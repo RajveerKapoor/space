@@ -6,3 +6,35 @@ Defaulting to default panel comms.
 Defaulting to default panel comms.
 Unknown environment, skipping logger widget
 Unknown environment detected
+Iterations:          1/? [08:14<00:00, 494.04s/it]
+Packets:             0/? [08:14<?, ?it/s][A`xtol` termination condition is satisfied.
+Function evaluations 36, initial cost 6.8890e+01, final cost 1.0423e-02, first-order optimality 5.95e-01.
+Traceback (most recent call last):
+  File "/home/user/space/rk-5/code/snii/iip_model.py", line 102, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/space/rk-5/code/snii/iip_model.py", line 81, in main
+    wf.run()
+    ~~~~~~^^
+  File "/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/workflows/type_iip_workflow.py", line 1262, in run
+    self.solve_thermal_balance()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/workflows/type_iip_workflow.py", line 1005, in solve_thermal_balance
+    ) = thermal_balance_solver.solve(
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        initial_guess,
+        ^^^^^^^^^^^^^^
+        lower_bound,
+        ^^^^^^^^^^^^
+        upper_bound,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/plasma/equilibrium/thermal_balance.py", line 615, in solve
+    self.validate_evaluation(evaluation)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/plasma/equilibrium/thermal_balance.py", line 567, in validate_evaluation
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: Thermal-balance solution failed final closure: relative_level_residual=9.637e-05 exceeds 2.000e-08
