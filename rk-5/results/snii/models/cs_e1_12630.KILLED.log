@@ -1,0 +1,23 @@
+/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/__init__.py:17: UserWarning: Astropy is already imported externally. Astropy should be imported after TARDIS.
+  warnings.warn(
+Iterations:          0/? [00:00<?, ?it/s]
+Packets:             0/? [00:00<?, ?it/s][AInitializing tabulator and plotly panel extensions for widgets to work
+Defaulting to default panel comms.
+Defaulting to default panel comms.
+Unknown environment, skipping logger widget
+Unknown environment detected
+Iterations:          1/? [01:39<00:00, 99.29s/it]
+Packets:             0/? [01:39<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 4.0244e-01, final cost 6.4250e-19, first-order optimality 5.50e-08.
+Iterations:          2/? [04:40<00:00, 147.53s/it]
+Packets:             0/? [04:40<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 5, initial cost 5.3595e-02, final cost 6.5684e-17, first-order optimality 1.74e-07.
+Iterations:          3/? [07:20<00:00, 153.18s/it]
+Packets:             0/? [07:20<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 3.9476e-02, final cost 2.3456e-18, first-order optimality 1.51e-08.
+Iterations:          4/? [10:01<00:00, 156.22s/it]
+Packets:             0/? [10:01<?, ?it/s][AStopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 7, initial cost 2.8579e-02, final cost 1.6581e-19, first-order optimality 9.82e-09.
+Iterations:          5/? [13:05<00:00, 166.19s/it]
+Packets:             0/? [13:05<?, ?it/s][A/tmp/claude-0/s/917648213917/scratchpad/mamba/tenv/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 2 leaked semaphore objects to clean up at shutdown: {'/mp-dqu_2m4h', '/mp-58g1d2n3'}
+  warnings.warn(
