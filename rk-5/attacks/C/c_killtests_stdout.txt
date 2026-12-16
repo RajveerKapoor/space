@@ -1,0 +1,115 @@
+Q = 0.1584 +- 0.0304
+C2 alpha_Oklo      Z_worst = 5.21
+C2 alpha_ESPRESSO  Z_worst = 5.16
+C2 alpha_Re187     Z_worst = 5.18
+C2 mu_methanol     Z_worst = 5.21
+C2 Xq_Oklo         Z_worst = 5.21
+C2 GF_Re187        Z_worst = 2.86
+G_F by s: {'-2.1': 4.08, '-4.0': 2.86, '-1.0': 4.79, '1.0': 5.29, '2.1': 5.05, '4.0': 4.31}
+climate min Z: {'G': 4.493889393146625, 'm_p': 3.672225714681241}
+  G   s=+1.00 n_sun=4.0 dlnX=+0.1584 S_old/S=2.587 dF=+378 net=348 ECSneed=0.27 Z=11.6 runaway=True
+  G   s=+1.00 n_sun=5.6 dlnX=+0.1584 S_old/S=3.333 dF=+556 net=526 ECSneed=0.18 Z=13.5 runaway=True
+  G   s=-1.00 n_sun=4.0 dlnX=-0.1584 S_old/S=0.387 dF=-146 net=131 ECSneed=0.71 Z=7.1 runaway=False
+  G   s=-1.00 n_sun=5.6 dlnX=-0.1584 S_old/S=0.300 dF=-167 net=151 ECSneed=0.61 Z=7.7 runaway=False
+  G   s=+1.46 n_sun=4.0 dlnX=+0.1085 S_old/S=1.918 dF=+219 net=189 ECSneed=0.49 Z=8.8 runaway=True
+  G   s=+1.46 n_sun=5.6 dlnX=+0.1085 S_old/S=2.281 dF=+305 net=275 ECSneed=0.34 Z=10.5 runaway=True
+  G   s=-1.46 n_sun=4.0 dlnX=-0.1085 S_old/S=0.522 dF=-114 net=99 ECSneed=0.94 Z=5.8 runaway=False
+  G   s=-1.46 n_sun=5.6 dlnX=-0.1085 S_old/S=0.438 dF=-134 net=118 ECSneed=0.78 Z=6.6 runaway=False
+  G   s=+1.50 n_sun=4.0 dlnX=+0.1056 S_old/S=1.885 dF=+211 net=181 ECSneed=0.51 Z=8.6 runaway=True
+  G   s=+1.50 n_sun=5.6 dlnX=+0.1056 S_old/S=2.231 dF=+293 net=263 ECSneed=0.35 Z=10.3 runaway=True
+  G   s=-1.50 n_sun=4.0 dlnX=-0.1056 S_old/S=0.531 dF=-112 net=96 ECSneed=0.96 Z=5.7 runaway=False
+  G   s=-1.50 n_sun=5.6 dlnX=-0.1056 S_old/S=0.448 dF=-131 net=116 ECSneed=0.80 Z=6.5 runaway=False
+  G   s=+2.00 n_sun=4.0 dlnX=+0.0792 S_old/S=1.608 dF=+145 net=115 ECSneed=0.80 Z=6.5 runaway=True
+  G   s=+2.00 n_sun=5.6 dlnX=+0.0792 S_old/S=1.826 dF=+197 net=167 ECSneed=0.55 Z=8.2 runaway=True
+  G   s=-2.00 n_sun=4.0 dlnX=-0.0792 S_old/S=0.622 dF=-90 net=75 ECSneed=1.24 Z=4.5 runaway=False
+  G   s=-2.00 n_sun=5.6 dlnX=-0.0792 S_old/S=0.548 dF=-108 net=92 ECSneed=1.00 Z=5.5 runaway=False
+  m_p s=+2.00 n_sun=4.0 dlnX=+0.0792 S_old/S=2.208 dF=+288 net=258 ECSneed=0.36 Z=10.2 runaway=True
+  m_p s=+2.00 n_sun=5.6 dlnX=+0.0792 S_old/S=2.845 dF=+439 net=409 ECSneed=0.23 Z=12.3 runaway=True
+  m_p s=-2.00 n_sun=4.0 dlnX=-0.0792 S_old/S=0.453 dF=-130 net=115 ECSneed=0.81 Z=6.5 runaway=False
+  m_p s=-2.00 n_sun=5.6 dlnX=-0.0792 S_old/S=0.351 dF=-154 net=139 ECSneed=0.67 Z=7.4 runaway=False
+  m_p s=+2.92 n_sun=4.0 dlnX=+0.0543 S_old/S=1.720 dF=+172 net=142 ECSneed=0.65 Z=7.4 runaway=True
+  m_p s=+2.92 n_sun=5.6 dlnX=+0.0543 S_old/S=2.047 dF=+249 net=219 ECSneed=0.42 Z=9.5 runaway=True
+  m_p s=-2.92 n_sun=4.0 dlnX=-0.0543 S_old/S=0.581 dF=-100 net=84 ECSneed=1.10 Z=5.1 runaway=False
+  m_p s=-2.92 n_sun=5.6 dlnX=-0.0543 S_old/S=0.489 dF=-122 net=106 ECSneed=0.87 Z=6.1 runaway=False
+  m_p s=+4.00 n_sun=4.0 dlnX=+0.0396 S_old/S=1.486 dF=+116 net=86 ECSneed=1.08 Z=5.1 runaway=True
+  m_p s=+4.00 n_sun=5.6 dlnX=+0.0396 S_old/S=1.687 dF=+164 net=134 ECSneed=0.69 Z=7.2 runaway=True
+  m_p s=-4.00 n_sun=4.0 dlnX=-0.0396 S_old/S=0.673 dF=-78 net=62 ECSneed=1.48 Z=3.7 runaway=False
+  m_p s=-4.00 n_sun=5.6 dlnX=-0.0396 S_old/S=0.593 dF=-97 net=82 ECSneed=1.13 Z=4.9 runaway=False
+G evasion: {'dlnS_allowed': 0.2583672722756027, 'dlnG_allowed': 0.03399569372047404, 's_needed_to_evade': 4.6599388646269215}
+SN-only dilemma: {
+ "nominalPV": {
+  "p_T1": 0.00911578725250831,
+  "z_T1": 2.6076809620810595,
+  "z_noSN": 2.6389684969308966,
+  "fisher_X": 18.974673897265568,
+  "p": 0.0007950000152158235,
+  "Z": 3.3545297589110588,
+  "GF_combined_posthoc_Z": 4.104491509882639
+ },
+ "doubledPV": {
+  "p_T1": 0.05441246799160144,
+  "z_T1": 1.9235384061671343,
+  "z_noSN": 2.6389684969308966,
+  "fisher_X": 15.401502806616865,
+  "p": 0.003936977377431092,
+  "Z": 2.883167737481754,
+  "GF_combined_posthoc_Z": 3.7306785504072
+ }
+}
+width: {
+ "N_cal": 43,
+ "N_hf": 434,
+ "x1_cal": [
+  -0.023213077082037806,
+  0.10457895161039155
+ ],
+ "x1_hf": [
+  -0.10503921404370602,
+  0.05009849553783451
+ ],
+ "dx1_obs_raw": [
+  -0.08182613696166821,
+  0.11595954628698338
+ ],
+ "x1_hf_massmatched": [
+  -0.2233774956921325,
+  0.060094486515246015
+ ],
+ "dx1_obs_massmatched": [
+  -0.2001644186100947,
+  0.12061552316953113
+ ],
+ "dx1_pred_G146": -0.8416776933877886,
+ "Z_raw": 6.552729643712092,
+ "Z_massmatched": 5.318662622521772
+}
+width Z vs s_M: {'-2.00': (-0.418, np.float64(1.5)), '-1.50': (-0.554, np.float64(2.18)), '-0.97': (-0.842, np.float64(3.1)), '-0.50': (-1.578, np.float64(3.95)), '+0.50': (1.849, np.float64(5.87)), '+0.97': (0.913, np.float64(5.38)), '+1.00': (0.888, np.float64(5.35)), '+1.50': (0.584, np.float64(4.82)), '+2.00': (0.435, np.float64(4.36))}
+  G   s=+1.00 n=4.0 Zclim=11.6 dx1pred=-1.21 Zwidth=3.7 Zcomb=11.9
+  G   s=+1.00 n=5.6 Zclim=13.5 dx1pred=-1.21 Zwidth=3.7 Zcomb=13.8
+  G   s=-1.00 n=4.0 Zclim=7.1 dx1pred=+1.36 Zwidth=5.7 Zcomb=8.9
+  G   s=-1.00 n=5.6 Zclim=7.7 dx1pred=+1.36 Zwidth=5.7 Zcomb=9.4
+  G   s=+1.46 n=4.0 Zclim=8.8 dx1pred=-0.84 Zwidth=3.1 Zcomb=9.0
+  G   s=+1.46 n=5.6 Zclim=10.5 dx1pred=-0.84 Zwidth=3.1 Zcomb=10.7
+  G   s=-1.46 n=4.0 Zclim=5.8 dx1pred=+0.91 Zwidth=5.4 Zcomb=7.6
+  G   s=-1.46 n=5.6 Zclim=6.6 dx1pred=+0.91 Zwidth=5.4 Zcomb=8.3
+  G   s=+1.50 n=4.0 Zclim=8.6 dx1pred=-0.82 Zwidth=3.0 Zcomb=8.8
+  G   s=+1.50 n=5.6 Zclim=10.3 dx1pred=-0.82 Zwidth=3.0 Zcomb=10.5
+  G   s=-1.50 n=4.0 Zclim=5.7 dx1pred=+0.89 Zwidth=5.4 Zcomb=7.5
+  G   s=-1.50 n=5.6 Zclim=6.5 dx1pred=+0.89 Zwidth=5.4 Zcomb=8.2
+  G   s=+2.00 n=4.0 Zclim=6.5 dx1pred=-0.62 Zwidth=2.4 Zcomb=6.6
+  G   s=+2.00 n=5.6 Zclim=8.2 dx1pred=-0.62 Zwidth=2.4 Zcomb=8.3
+  G   s=-2.00 n=4.0 Zclim=4.5 dx1pred=+0.66 Zwidth=5.0 Zcomb=6.4
+  G   s=-2.00 n=5.6 Zclim=5.5 dx1pred=+0.66 Zwidth=5.0 Zcomb=7.2
+  m_p s=+2.00 n=4.0 Zclim=10.2 dx1pred=-0.82 Zwidth=3.0 Zcomb=10.4
+  m_p s=+2.00 n=5.6 Zclim=12.3 dx1pred=-0.82 Zwidth=3.0 Zcomb=12.5
+  m_p s=-2.00 n=4.0 Zclim=6.5 dx1pred=+0.89 Zwidth=5.4 Zcomb=8.2
+  m_p s=-2.00 n=5.6 Zclim=7.4 dx1pred=+0.89 Zwidth=5.4 Zcomb=8.9
+  m_p s=+2.92 n=4.0 Zclim=7.4 dx1pred=-0.57 Zwidth=2.2 Zcomb=7.5
+  m_p s=+2.92 n=5.6 Zclim=9.5 dx1pred=-0.57 Zwidth=2.2 Zcomb=9.4
+  m_p s=-2.92 n=4.0 Zclim=5.1 dx1pred=+0.60 Zwidth=4.9 Zcomb=6.7
+  m_p s=-2.92 n=5.6 Zclim=6.1 dx1pred=+0.60 Zwidth=4.9 Zcomb=7.6
+  m_p s=+4.00 n=4.0 Zclim=5.1 dx1pred=-0.42 Zwidth=1.5 Zcomb=5.0
+  m_p s=+4.00 n=5.6 Zclim=7.2 dx1pred=-0.42 Zwidth=1.5 Zcomb=7.0
+  m_p s=-4.00 n=4.0 Zclim=3.7 dx1pred=+0.44 Zwidth=4.4 Zcomb=5.4
+  m_p s=-4.00 n=5.6 Zclim=4.9 dx1pred=+0.44 Zwidth=4.4 Zcomb=6.3
+min combined: {'G': 6.448631310206823, 'm_p': 4.959922055203824}
