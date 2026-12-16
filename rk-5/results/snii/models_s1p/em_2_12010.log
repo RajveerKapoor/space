@@ -1,0 +1,62 @@
+/tmp/claude-0/s/917648213917/scratchpad/trd/tardis/tardis/__init__.py:17: UserWarning: Astropy is already imported externally. Astropy should be imported after TARDIS.
+  warnings.warn(
+Iterations:          0/? [00:00<?, ?it/s]
+Packets:             0/? [00:00<?, ?it/s][AInitializing tabulator and plotly panel extensions for widgets to work
+Defaulting to default panel comms.
+Defaulting to default panel comms.
+Unknown environment, skipping logger widget
+Unknown environment detected
+Iterations:          1/? [01:38<00:00, 98.18s/it]
+Packets:             0/? [01:38<?, ?it/s][AITER  1 trad_frac=0.33 med=0.0986 max=0.157 | W_frac=0.03 med=1.6495 max=4.418 | T_ph=9973 v_ph=6456 | consec=0 conv=0 t=103s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 3.6364e-01, final cost 4.8560e-18, first-order optimality 1.57e-07.
+Iterations:          2/? [04:40<00:00, 147.94s/it]
+Packets:             0/? [04:40<?, ?it/s][AITER  2 trad_frac=0.40 med=0.1110 max=0.241 | W_frac=0.07 med=0.2203 max=1.620 | T_ph=6425 v_ph=6441 | consec=0 conv=0 t=285s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 5, initial cost 6.7856e-02, final cost 8.4384e-17, first-order optimality 2.68e-06.
+Iterations:          3/? [07:26<00:00, 156.09s/it]
+Packets:             0/? [07:26<?, ?it/s][AITER  3 trad_frac=0.17 med=0.0928 max=0.205 | W_frac=0.27 med=0.1582 max=0.484 | T_ph=6964 v_ph=6440 | consec=0 conv=0 t=451s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 5.6919e-02, final cost 1.1105e-19, first-order optimality 9.66e-09.
+Iterations:          4/? [10:23<00:00, 164.40s/it]
+Packets:             0/? [10:23<?, ?it/s][AITER  4 trad_frac=0.13 med=0.0994 max=0.154 | W_frac=0.27 med=0.1850 max=0.261 | T_ph=6836 v_ph=6432 | consec=0 conv=0 t=628s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 5, initial cost 2.8069e-02, final cost 9.6633e-17, first-order optimality 2.02e-06.
+Iterations:          5/? [13:15<00:00, 167.04s/it]
+Packets:             0/? [13:15<?, ?it/s][AITER  5 trad_frac=0.17 med=0.0944 max=0.110 | W_frac=0.10 med=0.2139 max=0.228 | T_ph=6854 v_ph=6407 | consec=0 conv=0 t=800s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 5.6062e-02, final cost 3.7084e-19, first-order optimality 6.71e-08.
+Iterations:          6/? [16:19<00:00, 172.85s/it]
+Packets:             0/? [16:19<?, ?it/s][AITER  6 trad_frac=0.23 med=0.0781 max=0.086 | W_frac=0.10 med=0.1922 max=0.219 | T_ph=6766 v_ph=6361 | consec=0 conv=0 t=984s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 7.0563e-02, final cost 4.1423e-19, first-order optimality 6.44e-08.
+Iterations:          7/? [19:17<00:00, 174.43s/it]
+Packets:             0/? [19:17<?, ?it/s][AITER  7 trad_frac=0.90 med=0.0454 max=0.053 | W_frac=0.13 med=0.1102 max=0.136 | T_ph=6738 v_ph=6311 | consec=0 conv=0 t=1162s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 3.5010e-02, final cost 2.1170e-18, first-order optimality 8.40e-08.
+Iterations:          8/? [22:24<00:00, 178.30s/it]
+Packets:             0/? [22:24<?, ?it/s][AITER  8 trad_frac=1.00 med=0.0371 max=0.048 | W_frac=0.23 med=0.0829 max=0.117 | T_ph=6746 v_ph=6259 | consec=0 conv=0 t=1348s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 3.2395e-02, final cost 2.1730e-19, first-order optimality 2.50e-08.
+Iterations:          9/? [25:36<00:00, 182.60s/it]
+Packets:             0/? [25:36<?, ?it/s][AITER  9 trad_frac=1.00 med=0.0217 max=0.034 | W_frac=0.37 med=0.0618 max=0.090 | T_ph=6723 v_ph=6234 | consec=0 conv=0 t=1540s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 1.6583e-02, final cost 1.5795e-18, first-order optimality 2.39e-08.
+Iterations:          10/? [28:39<00:00, 182.82s/it]
+Packets:             0/? [28:39<?, ?it/s][AITER 10 trad_frac=1.00 med=0.0098 max=0.018 | W_frac=1.00 med=0.0246 max=0.040 | T_ph=6706 v_ph=6209 | consec=1 conv=0 t=1723s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 6, initial cost 4.7576e-03, final cost 4.0205e-19, first-order optimality 2.62e-08.
+Iterations:          11/? [31:46<00:00, 184.01s/it]
+Packets:             0/? [31:46<?, ?it/s][AITER 11 trad_frac=1.00 med=0.0095 max=0.019 | W_frac=0.97 med=0.0189 max=0.051 | T_ph=6697 v_ph=6197 | consec=2 conv=0 t=1911s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 5, initial cost 7.0760e-03, final cost 2.7096e-18, first-order optimality 2.90e-07.
+Iterations:          12/? [34:39<00:00, 180.73s/it]
+Packets:             0/? [34:39<?, ?it/s][AITER 12 trad_frac=1.00 med=0.0064 max=0.018 | W_frac=0.97 med=0.0143 max=0.051 | T_ph=6691 v_ph=6190 | consec=3 conv=0 t=2083s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 5, initial cost 2.3982e-03, final cost 9.3470e-18, first-order optimality 4.17e-07.
+Iterations:          13/? [37:43<00:00, 181.70s/it]
+Packets:             0/? [37:43<?, ?it/s][AITER 13 trad_frac=1.00 med=0.0059 max=0.013 | W_frac=1.00 med=0.0170 max=0.038 | T_ph=6689 v_ph=6176 | consec=4 conv=1 t=2267s
+Stopped because `callback` function raised `StopIteration` or returned `True`
+Function evaluations 5, initial cost 2.1304e-03, final cost 3.9460e-19, first-order optimality 2.69e-08.
+Iterations:          14/? [43:54<00:00, 238.90s/it]
+Packets:             0/? [43:54<?, ?it/s][ADONE t=11.21 v*=6553.0 n=10.6 Z=1.0 Tin=12010.0 -> v_ph=6171 T_ph=6687 tau_in=16.3 L=-2.838e+41 wall=2664s conv=True
