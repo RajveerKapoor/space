@@ -61,3 +61,10 @@ The PRIMAT-rate tension is reported as a disclosed systematic. It is not a crite
   - the midpoint profile `C1_mid708`;
   - the global fit (+U2 + ages), with and without the ladder.
 - `run_killtest.sh` runs the kill test two fits at a time. `summarize.py` computes the ladder Q_DMAP from the lowest χ² pair found.
+
+## Environment log
+
+- 2026-12-16: the user approved and ran the mAxiCLASS build (commit b5a3af98, `make -j4 libclass.a class` in /home/user/ext/maxiclass_build), exit 0.
+  - The Makefile has OMPFLAG = -pthread, so CLASS runs single-threaded.
+  - The Python wrapper (classy) is not built yet.
+  - Still pending approval: the classy wrapper build, spt_candl_data plus the Cobaya data fetch, and the ACT DR6 lite data.
