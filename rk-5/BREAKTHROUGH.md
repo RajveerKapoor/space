@@ -290,3 +290,21 @@ Find a test, on data public in December 2026, that separates W_L from W_E (or ki
 - **Caveat:** the parallel sessions share one usage limit, so their wall-clock progress depends on it.
 - S1′ (SN II) continues in the background: two local runners, and the worker session.
   - All worker S1′ models so far reach conv = True: em_2_11500 at 12 iterations, em_2_12010 at 13.
+
+### Phase 3 interim scoreboard (2026-12-16 12:59 UTC)
+
+| World | Session | Status | Strongest result |
+|---|---|---|---|
+| 𝒲_L (ladder wrong) | A | **not killed** | P1 is excluded at 3.3σ by the N4258 host-like transfer. P2 is excluded at 3.31σ by a new same-scale calibrator-vs-non-calibrator SN Ia test (blind SBF arm 3.50σ). A 50/50 P1/P2 mixture is disfavoured at only ≈ 2.7σ. No ladder-side mechanism was found. The α3 split (SN II EPM vs other absolute methods) survives every choice of host distance, at 1.9–3.5σ. |
+| 𝒲_both (both right, new physics) | C | **survives at 1.9σ (doubled PV) to 2.6σ (nominal)** | The surviving escape is S2, a band-limited grey photon-gain epoch about 0.16–0.20 Gyr ago, with no known mechanism. Constant-driven physics is killed at ≥ 4.5σ: α, μ and X_q through Oklo, methanol and ¹⁸⁷Re; G and m_p through solar climate. One exception is an m_p corner at 3.7σ. G_F survives at a worst case of 2.9σ. The SN-only offset S1 sits at 2.9–3.4σ. |
+| 𝒲_E (r_d chain wrong) | B, **run in the coordinator session** with the user's approval, because B's container refused the build | C1 two-field EDE kill test running (attacks/B/KILLTEST_local.md) | mAxiCLASS is validated: single-field EDE matches CAMB within 0.30 χ² (pass). ΛCDM is off by 1.09, which fails the 0.5 tolerance; the offset is a code-level ACT difference whose direction favours the candidate, so a kill stands while a pass needs calibration. |
+
+**Elimination logic (state now).** No world is killed at ≥ 4σ, so neither a single-cause elimination nor a (c) "no single cause" result is reached yet. The weakest points of the three no-go arguments are:
+- 𝒲_L: P1/P2 mixtures;
+- 𝒲_both: S2;
+- 𝒲_E: the C1/C2 multi-field EDE pending.
+
+Each weak point names its own decisive future data:
+- photon-free Hubble-flow distances at ≤ 2%;
+- more SNe Ia in TRGB/JAGB/SBF hosts;
+- SO / SPT-3G full CMB damping-tail and TE.
