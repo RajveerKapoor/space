@@ -68,3 +68,21 @@ The PRIMAT-rate tension is reported as a disclosed systematic. It is not a crite
   - The Makefile has OMPFLAG = -pthread, so CLASS runs single-threaded.
   - The Python wrapper (classy) is not built yet.
   - Still pending approval: the classy wrapper build, spt_candl_data plus the Cobaya data fetch, and the ACT DR6 lite data.
+
+## BBN standard-rates arm: verification attempt (2026-12-16)
+
+- I could not find the PREREG value N(0.02236, 0.00036) as a printed BBN-only number. It stays dropped, as PREREG requires.
+- The nearest verified number is the LUNA d(p,γ) result of Mossa et al. 2020 (Nature 587, 210): Ω_b h² = 0.02233 ± 0.00036. Pisanti et al. (arXiv:2011.11537) give an empirical-rate value of 0.02235 ± 0.00037.
+- I report the Mossa number as an extra BBN variant. It is not a criterion: it was chosen after the fact, so it cannot be used to pass a model.
+- Against Bella+'s two-field posterior means, this LUNA arm gives:
+  - 0.4σ for PD, 100ω_b = 2.248 ± 0.017;
+  - 0.9σ for PDH0, 2.267 ± 0.017.
+
+## DES-Y5 variant prep
+
+`des_y5.py` drops in for the SN χ²:
+- It profiles the offset analytically.
+- Its covariance is covsys_000 + diag(MUERR_FINAL²), as in Cobaya.
+- With DES-Y5, the ladder enters as a prior H0 ~ N(73.04, 1.04), because an M_B prior is undefined on the DES-Y5 magnitude scale.
+
+It needs the sn_data DESY5 files, which come from the fetch that is still pending approval. Not yet run.
