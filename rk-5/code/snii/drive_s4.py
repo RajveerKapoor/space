@@ -18,7 +18,8 @@ import theta_fit as tf  # noqa: E402
 from linevel import vmin  # noqa: E402
 
 PY = "/tmp/claude-0/s/917648213917/scratchpad/mamba/tenv/bin/python"
-RUN = "/home/user/space/rk-5/code/snii/iip_model.py"
+RUN = "/home/user/space/rk-5/code/snii/conv_diag.py"   # S1-prime settings: <=30 checks, stop when converged
+RUN_ARGS = ["5e5", "31", "2e6", "1", "2"]               # packets, iterations, last packets, stop_if_converged, nthreads
 RES = "/home/user/space/rk-5/results/snii"
 MDIR = f"{RES}/models_87a"
 LIVE = "/tmp/claude-0/s/917648213917/scratchpad/live_logs"
@@ -63,8 +64,8 @@ def model_rows(tag):
     rows = []
     for f in sorted(glob.glob(f"{MDIR}/{tag}_*.npz")):
         d = np.load(f)
-        if not np.isfinite(d["T_ph"]):
-            continue
+        if not np.isfinite(d["T_ph"]) or not bool(d["converged"]):
+            continue          # S1-prime validity rule: only TARDIS-converged models count
         mm = tf.model_surface_mags(d["lam"], d["Llam"], float(d["v_ph"]), float(d["t_exp"]), ebv=EBV, Rv=RV)
         th, thb = tf.theta_from_mags(mm, {b: e[b] for b in "BVI"})
         R = float(d["v_ph"]) * float(d["t_exp"]) * 86400.0          # km
@@ -130,7 +131,7 @@ def run(tag, wait_pid=0):
         print(f"{tag}: next v*={vs} T_inner={Tin} (v_obs={v_obs(e['t']):.0f})", flush=True)
         live = f"{LIVE}/{os.path.basename(out).replace('.npz', '.log')}"
         with open(live, "w") as lf:
-            subprocess.run([PY, RUN, str(e["t"]), str(vs), str(N), str(Z), str(Tin), out], stdout=lf, stderr=subprocess.STDOUT)
+            subprocess.run([PY, RUN, str(e["t"]), str(vs), str(N), str(Z), str(Tin), out, *RUN_ARGS], stdout=lf, stderr=subprocess.STDOUT)
         shutil.copy(live, out.replace(".npz", ".log"))
 
 
