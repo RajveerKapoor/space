@@ -670,3 +670,20 @@ An independent challenger was asked to attack the assessment, as the AION brief 
 - S1 PASS and S1b PASS: pipeline credible; go to S2.
 - S1 KILL and S1b PASS: the T_ph labels differ between codes, but the distance method reproduces. S2 may proceed with colour or spectrum matching. The S1 failure is reported prominently.
 - S1b KILL: no new distances from this pipeline, whatever S1 gives. The programme switches angle.
+
+### S1/S1b note on the statistic (written 2026-12-16 ~07:45 UTC, before any epoch is bracketed)
+
+**The inconsistency.**
+- killtest_eval.py computes Θ = sqrt(f/S) with S = L/(4π R_m²), where R_m = v_ph,model × t_exp. That is the model's own photosphere.
+- It then forms Θ/v with the published v_ph.
+- The consistent pairing is Θ/v_ph,model = t_exp × sqrt(4π f/L) = t_exp / D_lum,model. In it, the photospheric radius cancels, and only the model luminosity at the observed flux matters.
+- The pre-registered statistic therefore equals r_prereg = r_consistent × (v_ph,model / v_pub).
+- The two agree when the model photosphere lands at the input velocity. My models miss it by up to ~10% (v_ph/v* = 0.81–0.98, set by partial recombination).
+
+**How it will be reported.**
+- The pre-registered r_prereg (S1, S1b) gives the formal verdict.
+- r_consistent = D_pub/D_mine per epoch is reported next to it, labelled as a post-hoc correction of a definitional inconsistency.
+- It is not used to overturn a pre-registered KILL. If the two disagree on PASS/KILL, the verdict is "pipeline equivalence not established". The disagreement itself measures how sensitive tailored EPM is to where the photosphere is placed.
+- Interim numbers already seen at this point (extrapolated, not bracketed, so not results):
+  - S1 r_prereg: cs_e1 0.945, em_1 0.902.
+  - S1b r_prereg: cs_e1 0.907 (colour extrapolated by 0.37 mag), em_1 1.045.
