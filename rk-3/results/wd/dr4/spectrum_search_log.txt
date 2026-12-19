@@ -1,0 +1,24 @@
+Archival spectrum search log for WD J1840+3950 (Gaia DR4 2098419251579450880)
+Target position used: ra = 280.24731 deg, dec = +39.83378 deg (Gaia DR4 gaia_source)
+Search date: 19 Dec 2026
+
+1. SDSS DR18 SkyServer, SQL search, dbo.fGetNearbySpecObjEq(ra, dec, radius):
+   - radius 1.0 arcmin -> 0 spectra
+   - radius 2.0 arcmin -> 0 spectra
+   Query used: SELECT COUNT(*) FROM dbo.fGetNearbySpecObjEq(280.24731,39.83378,2.0)
+   Endpoint: https://skyserver.sdss.org/dr18/SkyServerWS/SearchTools/SqlSearch
+   Result: no SDSS spectrum of this object exists in DR18.
+
+2. LAMOST: no reachable query route from the build machine.
+   - https://www.lamost.org/dr10/v2.0/spectra/search?... returns the single-page-app shell (159 bytes), not data.
+   - http://vo.lamost.org/ does not resolve.
+   - https://nadc.china-vo.org/tap/sync timed out.
+   LAMOST holdings for this object are therefore unverified, not ruled out.
+
+3. Gaia DR4 RVS:
+   - DataLink RETRIEVAL_TYPE=RVS returns HTTP 500 for this source: no mean RVS spectrum.
+   - RETRIEVAL_TYPE=EPOCH_PARAMETERS_RVS_SINGLE returns 40 transit rows, all with rv_validity_flag = false
+     and NaN radial_velocity (see wd_j1840_epoch_rv.csv). No usable RV.
+
+Conclusion: no archival spectrum was obtainable. The brown dwarf / double white dwarf question
+cannot be settled from spectroscopy with the sources reachable here.
