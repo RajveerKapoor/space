@@ -2691,3 +2691,40 @@ interpretation therefore depends on them. KMTNet then provided image stamps of t
 - **Proposal 2** (AO imaging of the field) withdrawn.
 - **Lesson for DR4 Level-3 θE:** for faint sources in crowded fields, check leave-one-scan-out stability and the
   epoch photometry before using the catalogue value. Gaia's own tentative dark-lens list uses the same Level-3 values.
+
+## 53. GJ 3426 b: its deepest transit is an asteroid (2026-12-21)
+
+Prompted by a question about confirming GJ 3426 b. Scripts and outputs: `asteroid_check/` (see its README).
+
+- **The Sector 20 event at BTJD 1850.566 is an asteroid.** In the TESS-SPOC S20 target pixels a point source
+  (T ~ 16.7) crosses the stamp at 27.6"/h from -5.7 h to +0.8 h. It first raises the aperture flux
+  (+4,000-4,700 ppm), then raises the background estimate (SAP_BKG +813 ppm of the star in transit, 6.6 sigma
+  against the same statistic elsewhere in S20), which makes the 2,228 ppm "transit". The S20 row of
+  `results/candidates/TIC252947361/background_test_ffi.json` had flagged it at 2.6 sigma (bkg 711 +- 275 ppm), but
+  with only two in-transit cadences it carried little weight.
+- **Identified as (244436) 2002 RT7** (a 3.09 au, e 0.38, i 14 deg; r 1.92 au, Delta 0.99 au at the event). All
+  154,741 Gaia DR3 orbits were propagated to the event; the 42 within 4 deg were integrated with planetary
+  perturbations. Only 2002 RT7 matches: rate (-27.9, -8.8)"/h vs (-26.1, -8.9)"/h observed, a constant 7.0' offset
+  (scatter 0.05') that is TESS's parallax (implies TESS 3.0e5 km from Earth's centre), DR3 and DR4 orbits agree to
+  0.15', and Gaia DR4 photometry predicts T ~ 16.65 (33 e/s) vs 21-35 e/s observed. A JPL Horizons query with TESS
+  as observer (@-95) would remove the parallax offset exactly; ssd.jpl.nasa.gov is not reachable from the sandbox.
+- **What is left of the signal.** Masking 1850.28-1850.60: BLS (10-45 d, S20/47/60 TESS-SPOC) still peaks at
+  14.1141 d but SNR 7.97 -> 6.09; inverted + sector-shifted nulls (40) have median max SNR 6.48, 90th pct 6.79;
+  sector-shifted only, median 6.17. Fixed-period depth of the three remaining transits 612 +- 136 ppm (S47 from
+  2-min), ~0.55 R_earth. Aliases P/2, P/3, P/4 at new epochs: 7 +- 137, -7 +- 124, 28 +- 90 ppm. Free fit
+  (`ephem3.py`): P = 14.11443 +- 0.00031 d, T0 = 2584.5251 +- 0.0151, depth 600-740 ppm, duration unconstrained.
+  Next windows (1 sigma 1.3 h): 2026-12-30 18:51, 2027-01-13 21:35, 01-28 00:20, 02-11 03:05 UTC.
+- **Independent data.** S60 predicted transits: scattered-light ramp and data gap. MEarth-North DR11 (tel02+tel03,
+  2011-2018, 6,973 visits): -0.74 +- 1.10 mmag at the ephemeris, uninformative. Gaia DR4: RUWE 1.06, no NSS or
+  acceleration solution, RV -55.24 +- 0.23 km/s constant over 30 transits. TESS does not revisit through S134.
+  Not in CARMENES DR1. Not a TOI/CTOI, not in the NASA Exoplanet Archive (checked 2026-12-21).
+- **Status: GJ 3426.01 is a sub-threshold candidate**, no longer a "likely planet". The paper
+  (`paper_planets/hz_candidates.tex`) now has eight likely planets and a new Section 6 on GJ 3426.
+- **Other candidates, same checks** (56 in-sample transits of the eight table candidates and L 37-12): no other
+  transit coincides with a moving source. TIC 4301086 has an asteroid crossing its aperture 8-10 h after the S46
+  transit (no overlap). TIC 198554292 S22: one-cadence transient in the background pixels at the deepest
+  in-transit point (about half that transit's depth). L 37-12: TESS-SPOC background 4-5 sigma high at 3 of 8
+  transits (S11, S37, S64), no moving source. The background test is uninformative at 20 of 56 transits
+  (scattered light or no data in transit).
+- Lesson: every few-transit candidate needs a moving-object check. GJ 3426 is 26 deg from the ecliptic and S20 saw
+  it ~10 days from opposition.

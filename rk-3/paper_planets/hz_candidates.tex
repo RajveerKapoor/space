@@ -17,14 +17,16 @@ mission's own searches. I searched the 30-minute TESS-SPOC light curves of 166\,
 for transits at habitable-zone periods, after removing every TOI, community TOI, confirmed planet, SPOC
 threshold-crossing event and catalogued eclipsing binary. Of 3\,159 signals that passed screening and match
 no known signal, 244 passed automatic vetting. Each was then tested in independent reductions of the same photons,
-in later \emph{TESS} data, at the pixel level, against the background estimate, and statistically with
-\texttt{TRICERATOPS}. Nine habitable-zone signals survive as ``likely planets''. The most notable is a
-$0.64\pm0.06\,R_\oplus$ candidate receiving $0.98\,S_\oplus$ around the M4.5 dwarf GJ~3426, 10.6~pc away. Its
-false-positive probability is 0.046, or 0.014 with \emph{Gaia}-based companion limits. Others are a
-$1.59^{+0.19}_{-0.17}\,R_\oplus$ candidate at $0.78\,S_\oplus$ around LP~409-42 (35~pc), and a
+in later \emph{TESS} data, at the pixel level, against the background estimate, for moving objects, and
+statistically with \texttt{TRICERATOPS}. Eight habitable-zone signals survive as ``likely planets''. They include
+a $1.59^{+0.19}_{-0.17}\,R_\oplus$ candidate at $0.78\,S_\oplus$ around LP~409-42 (35~pc), and a
 $1.87^{+0.25}_{-0.21}\,R_\oplus$ candidate at $1.32\,S_\oplus$ whose predicted transits were recovered in
-2024--25 data that the search never used. \FAabstract\ None of these is a confirmed planet. I give ephemerides
-for ground-based follow-up.
+2024--25 data that the search never used. A ninth, a $0.64\,R_\oplus$ candidate at $0.98\,S_\oplus$ around the
+M4.5 dwarf GJ~3426 only 10.6~pc away, was demoted: its deepest transit was made by the main-belt asteroid
+(244436)~2002~RT7 crossing the pixels used to estimate the background. Without that event the signal falls to
+$612\pm136$~ppm at the same period, below the search threshold, and GJ~3426 remains only a sub-threshold
+candidate. \FAabstract\ None of these is a confirmed planet. I give ephemerides for ground-based follow-up, and
+recommend a moving-object check for every few-transit \emph{TESS} candidate.
 \end{abstract}
 
 \section{Introduction}
@@ -108,6 +110,11 @@ survive this test.
 search never saw.
 \item \textbf{Background.} The depth was compared in background-subtracted and raw flux. A dip produced by
 over-subtracting the background shows up in the background estimate, not in the raw photons.
+\item \textbf{Moving objects.} Added after GJ~3426 (Section~\ref{sec:gj3426}) and applied to the final
+candidates. Residual images around each predicted transit were searched for a source moving across a
+$15\times15$-pixel cutout, and the TESS-SPOC background estimate in transit was compared with the same statistic
+elsewhere in the sector. An asteroid crossing the pixels used for the background makes the background estimate
+too high, so the star appears to dim.
 \item \textbf{Pixel-level location.} Per-sector difference images were made around each predicted transit, and
 the fitted position of the dip was compared with every \emph{Gaia}~DR3 star nearby \citep{GaiaDR3}.
 \item \textbf{Statistical validation.} \texttt{TRICERATOPS} \citep{Giacalone2021} was run with nearby stars
@@ -142,18 +149,20 @@ bumps, which the box search ignores, so every detection is a false alarm. \FAtex
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{build/fig_lightcurves.pdf}
-\caption{TESS-SPOC 30-minute photometry of the nine habitable-zone ``likely planets'', folded on each
-candidate's ephemeris (grey) and binned to 30 minutes (black). The red line and band show the median transit model
-and its 68\% range from the MCMC chain. TIC~30438054 is folded on the search period, which its 2024--25 transits
-confirm.}
+\caption{TESS-SPOC 30-minute photometry of the habitable-zone candidates, folded on each candidate's
+ephemeris (grey) and binned to 30 minutes (black). The red line and band show the median transit model and its
+68\% range from the MCMC chain. TIC~30438054 is folded on the search period, which its 2024--25 transits confirm.
+The GJ~3426 panel still includes the Sector 20 event that Section~\ref{sec:gj3426} attributes to an asteroid.}
 \label{fig:lc}
 \end{figure}
 
-Table~\ref{tab:cands} lists the nine signals in the habitable zone that the \citet{Giacalone2021} scheme classes
+Table~\ref{tab:cands} lists the eight signals in the habitable zone that the \citet{Giacalone2021} scheme classes
 as ``likely planets'': FPP~$<0.5$ and NFPP~$<10^{-3}$. That classification assumes the dip is astrophysical;
 Section~4 shows that at these signal-to-noise ratios several of them may be noise. Figures~\ref{fig:lc}
-and~\ref{fig:ri} show them. All nine are new: on 2026 December~3 none of the hosts appears in the TOI or community-TOI lists or in the NASA Exoplanet
-Archive.
+and~\ref{fig:ri} show them. All eight are new: on 2026 December~3 none of the hosts appears in the TOI or
+community-TOI lists or in the NASA Exoplanet Archive (GJ~3426 was still absent from all three on December~21).
+GJ~3426, the ninth and most notable signal in the first version of this paper, is now a sub-threshold candidate
+and is discussed separately in Section~\ref{sec:gj3426}.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -167,7 +176,6 @@ contrast curve.}
 \toprule
 Candidate & $P$ (d) & $T_0$ & $R_p$ ($R_\oplus$) & $S$ ($S_\oplus$) & $T_{\rm eff}$ (K) & $R_\star$ ($R_\odot$) & $d$ (pc) & $T$ & $N_{\rm tr}$ & FPP / NFPP \\
 \midrule
-GJ 3426 (TIC 252947361)  & 14.11451(16) & 2584.5203(71) & $0.64\pm0.06$ & 0.98 & 3247 & 0.20 & 10.6 & 10.7 & 4 & 0.046 [0.014] / 0 \\
 LP 409-42 (TIC 306404119) & 21.48463(23) & 3218.1735(60) & $1.59^{+0.19}_{-0.17}$ & 0.78 & 3260 & 0.26 & 35.3 & 12.7 & 4 & 0.167 [0.122] / 0 \\
 TIC 30438054  & 7.38928(20) & 2312.305(10) & $1.87^{+0.25}_{-0.21}$ & 1.32 & 2993 & 0.16 & 32.7 & 14.0 & 6+6 & 0.065 / 0.0002 \\
 TIC 52176526  & 21.87321(33) & 2492.9101(76) & $2.46^{+0.21}_{-0.19}$ & 0.93 & 3268 & 0.30 & 70 & 13.8 & 6 & 0.041 / 0 \\
@@ -181,26 +189,6 @@ TIC 198554292 & 75.08145(60) & 2893.4427(51) & $7.7^{+7.3}_{-4.1}$\,$^g$ & 0.41 
 \multicolumn{11}{l}{For TIC 30438054, ``6+6'' means six in-sample transits and six recovered in Sectors 101--102.}
 \end{tabular}
 \end{table}
-
-\paragraph{GJ 3426 (TIC 252947361).} GJ~3426 (G~107-48) is a dM4.5 dwarf 10.61~pc away (\emph{Gaia} parallax
-$94.22\pm0.03$~mas, RUWE 1.19). It has no \emph{Gaia} neighbour brighter than $G=18.7$ within $60''$.
-\begin{itemize}
-\item \textbf{Signal.} Four transits in Sectors 20 and 47 give a $930\pm120$~ppm, 1.3-h dip every 14.1145~d.
-Sector 60 contains no transit.
-\item \textbf{Independent reductions.} All three see it: my photometry $786\pm148$~ppm, QLP $1\,044\pm128$~ppm
-and SPOC two-minute $557\pm161$~ppm (Sector 47 only).
-\item \textbf{Background and location.} The dip is present in raw flux at $7.4\sigma$ and lies on the target
-($-1.0\pm3.0''$ E, $+2.3\pm2.9''$ N). Every \emph{Gaia} star within $80''$ is excluded.
-\item \textbf{Fit.} The fit gives $R_p=0.64\pm0.06\,R_\oplus$, between Mars and Venus in size, and a stellar
-density of $20.9\pm5.8\,\rho_\odot$, matching the TIC value of 21.9.
-\item \textbf{Habitable zone.} The insolation, $0.98\,S_\oplus$, puts it in the optimistic habitable zone at
-almost exactly Earth's irradiation.
-\item \textbf{Validation.} The FPP is 0.046 without a contrast curve. With the \emph{Gaia}-based curve it is
-0.014, at the formal validation threshold of 0.015. That threshold was defined with ground-based high-resolution
-imaging, so this is not a validation: one adaptive-optics or speckle image is what GJ~3426 still needs.
-\item \textbf{Caveat.} The individual events are only 1--6$\sigma$, and the second Sector-47 transit is weak in two
-of the three reductions.
-\end{itemize}
 
 \paragraph{LP 409-42 (TIC 306404119).} A $1.59^{+0.19}_{-0.17}\,R_\oplus$ candidate at $0.78\,S_\oplus$, inside the
 conservative habitable zone, around an M dwarf 35~pc away.
@@ -231,10 +219,13 @@ in background swings, so the background test could not be applied.
 photometry.
 \item \textbf{TIC 4301086, 444060135 and 198554292:} the transits are much shorter than central ones, so the fits
 prefer near-grazing geometries and radii of 3--15~$R_\oplus$. These are temperate sub-Neptunes or giants, not
-rocky planets.
+rocky planets. In TIC~198554292's Sector 22 transit, a one-cadence transient in the background pixels falls on
+the deepest in-transit point; about half of that transit's depth is made in the background estimate.
 \end{itemize}
 Nine more signals in the habitable zone are kept as candidates with a decisive caveat (for example an astrometric
-binary host, or NFPP just above $10^{-3}$). Six more lie outside it. Both groups, and every rejected signal, are
+binary host, or NFPP just above $10^{-3}$). One of them, L~37-12 (TIC~449671564), shows a $4$--$5\sigma$
+excess in the TESS-SPOC background estimate at three of its eight transits, with no moving source visible, so part
+of its signal is made in the background estimate. Six more lie outside the habitable zone. Both groups, and every rejected signal, are
 documented in the repository.
 
 \begin{figure}[t]
@@ -243,19 +234,108 @@ documented in the repository.
 \caption{Radius against insolation for the candidates: red for $R_p<3.5\,R_\oplus$, orange squares for the
 near-grazing cases. Grey points are known planets of stars cooler than 4\,000~K (NASA Exoplanet Archive). The
 shading marks the optimistic (light) and conservative (dark) habitable zone of a 3\,200~K star
-\citep{Kopparapu2014}; the boundaries shift slightly with each host's temperature. $\oplus$ marks the Earth.}
+\citep{Kopparapu2014}; the boundaries shift slightly with each host's temperature. $\oplus$ marks the Earth.
+GJ~3426 is plotted at its original radius; without the asteroid event it is $\approx0.55$--$0.6\,R_\oplus$ and a
+sub-threshold candidate (Section~\ref{sec:gj3426}).}
 \label{fig:ri}
 \end{figure}
+
+\section{GJ 3426: a transit made by an asteroid}
+\label{sec:gj3426}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{build/fig_gj3426_asteroid.pdf}
+\caption{The Sector 20 event of GJ~3426 at BTJD 1850.566, in the TESS-SPOC 30-minute target pixels. Top left:
+background-subtracted aperture flux. The flux first rises while the asteroid is on the target's pixels, then
+dips. Bottom left: the background subtracted from the aperture, which rises when the asteroid reaches the
+background pixels; that rise is the dip above. Right: the brightest residual pixel in each cadence (colour: hours
+from the predicted mid-transit) on the mean image, with the photometric aperture outlined. The track matches the
+main-belt asteroid (244436)~2002~RT7.}
+\label{fig:ast}
+\end{figure}
+
+GJ~3426 (G~107-48, TIC~252947361) is a dM4.5 dwarf 10.61~pc away (\emph{Gaia} parallax $94.22\pm0.03$~mas). In
+the first version of this paper it was the most notable candidate: four transits in Sectors 20 and 47 gave a
+$930\pm120$~ppm, 1.3-h dip every 14.1145~d, a $0.64\pm0.06\,R_\oplus$ planet receiving $0.98\,S_\oplus$. Had it
+been real, it would have been the nearest known transiting planet with Earth-like insolation; the nearest today
+is Gliese~12~b at 12.2~pc. Its first transit is not a transit (Figure~\ref{fig:ast}).
+
+\paragraph{The asteroid.}
+\begin{itemize}
+\item \textbf{What the pixels show.} A point source enters the TESS-SPOC pixel stamp 5.7~h before the predicted
+mid-time of the Sector 20 event and crosses it at 1.4 pixels ($27.6''$) per hour until 0.8~h after. While it is on
+the target's pixels the aperture flux rises by 4\,000--4\,700~ppm. When it reaches the pixels used for the
+background, the background estimate rises, and subtracting it makes the star appear to dim. In transit the
+background estimate is 813~ppm of the star's flux above its local trend, 6.6 times the scatter of the same
+statistic elsewhere in the sector. The ``transit'' depth at this event, 2\,228~ppm, is 2--5 times that of the
+other three.
+\item \textbf{Which asteroid.} I propagated all 154\,741 \emph{Gaia}~DR3 asteroid orbits \citep{Tanga2023} to the
+time of the event, then integrated the 42 that came within $4^\circ$ of the star with perturbations from the
+planets. Only (244436)~2002~RT7 moves as observed: $-27.9''$ and $-8.8''$ per hour in right ascension and
+declination, against $-26.1''$ and $-8.9''$ measured. Its predicted geocentric track lies a constant $7.0'$ from the
+observed one (scatter $0.05'$). Its \emph{Gaia}~DR3 and DR4 orbits agree to $0.15'$, so the offset is not orbit
+error. At the asteroid's distance of 0.99~au, $7.0'$ is the parallax of an observer $3.0\times10^5$~km from Earth's
+centre, within the reach of \emph{TESS}'s orbit (apogee $\approx3.7\times10^5$~km). From its \emph{Gaia}~DR4
+photometry the asteroid should have had $G\approx17.1$, or $T\approx16.65$ ($\approx33$~e$^-$\,s$^{-1}$); the
+moving source adds 21--35~e$^-$\,s$^{-1}$.
+\item \textbf{Why the original tests missed it.} The background test of Section~3 did flag this event, at
+$2.6\sigma$. But with only two in-transit cadences its weight in the combined test was small, and the asteroid's
+flux bump before the event also raised the baseline of the raw-flux test. The pixel-location test measures where
+the dip is, and the dip is centred on the target because the background is subtracted from every aperture pixel
+equally.
+\end{itemize}
+
+\paragraph{What is left.}
+\begin{itemize}
+\item \textbf{Blind search.} With 1850.28--1850.60 masked, a box search of the TESS-SPOC light curves of Sectors 20,
+47 and 60 over 10--45~d still peaks at 14.114~d, but with SNR 6.09 instead of 7.97. That is below the search
+threshold (7.3) and below the median of the highest peak in 40 inverted, sector-shifted versions of the same light
+curves (6.48; 90th percentile 6.79). In a blind search the remaining signal would not have been found.
+\item \textbf{At the known period.} The three remaining transits give $612\pm136$~ppm ($4.5\sigma$; Sector 47 from
+the two-minute data), or about $0.55\,R_\oplus$. A fit with period, epoch and duration free gives 600--740~ppm.
+Both numbers are biased upward, because the period was found with the asteroid event included. The duration is not
+constrained (0.8--1.8~h), so the transit shape cannot test whether the signal is astrophysical.
+\item \textbf{Aliases.} At the extra epochs that $P/2$, $P/3$ and $P/4$ predict, the depths are $7\pm137$,
+$-7\pm124$ and $28\pm90$~ppm, so if the signal is real those periods are excluded. Periods of $719.8/n$~d linking
+only Sectors 20 and 47 are not.
+\item \textbf{The other three transits} show no moving source and a normal background estimate.
+\item \textbf{Independent data do not help.} Sector 60's two predicted transits fall in scattered light and a data
+gap. MEarth-North light curves from 2011--2018 \citep{Berta2012} give $-0.7\pm1.1$~mmag at the propagated ephemeris,
+against $\approx0.7$~mmag expected. \emph{Gaia}~DR4 shows a single star: RUWE 1.06, no orbital or acceleration
+solution, and a constant radial velocity over 30 epochs. \emph{TESS} does not return to GJ~3426 through Sector 134.
+\end{itemize}
+GJ~3426.01 is therefore a sub-threshold candidate: a 600--740~ppm, $\approx1.3$-h dip every 14.1144~d that the
+\emph{TESS} data neither confirm nor exclude. From the three remaining transits, $P=14.11443\pm0.00031$~d and
+$T_0=2584.5251\pm0.0151$ (BJD$-2457000$), which predicts its 2027 transits to $\pm1.3$~h ($1\sigma$;
+Table~\ref{tab:eph}).
+
+\paragraph{The other candidates.} I applied both moving-object checks to the 56 in-sample transits of the eight
+candidates in Table~\ref{tab:cands} and of L~37-12. No other transit coincides with a moving source. An asteroid
+does cross TIC~4301086's aperture in Sector 46, 8--10~h after the predicted transit, without overlapping it. The two
+background artefacts found, in TIC~198554292 and L~37-12, are described in Section~5. The background test is
+uninformative at 20 of the 56 transits: 18 fall in strong scattered light (most of those of TIC~257023960,
+219066321 and 444060135) and two have no data in transit.
+
+\paragraph{The lesson.} GJ~3426 lies $26^\circ$ from the ecliptic, and Sector 20 observed it within about ten days
+of opposition, when main-belt asteroids cross a TESS pixel in under an hour and stay on a pixel stamp for several
+hours. One such crossing supplied a quarter of the signal of a four-transit candidate and survived independent
+reductions, the background test, pixel location and \texttt{TRICERATOPS}. Its signature, a flux bump and a dip a
+few hours apart, is easy to test for. I recommend a moving-object check for every \emph{TESS} candidate with few
+transits, and a check against known asteroid orbits for any transit that shows one.
 
 \section{What confirmation needs}
 
 \begin{itemize}
 \item \textbf{Ground-based transits.} A transit at the predicted time, on the target and achromatic, is the next
 step for every candidate, and the only one that also tests whether the signal is noise. A clean non-detection
-over the full window is as informative: it removes the candidate. Table~\ref{tab:eph} lists the next windows. The timing uncertainties are 0.2--1.2~h now
+over the full window is as informative: it removes the candidate. Table~\ref{tab:eph} lists the next windows. The timing uncertainties are 0.2--1.3~h now
 and grow by 0.1--0.25~h per year.
-\item \textbf{High-resolution imaging.} Validation of GJ~3426 needs it; its \texttt{TRICERATOPS} FPP is already at
-the threshold.
+\item \textbf{GJ~3426.} The question is now whether the signal exists at all. A 600--740~ppm, 1.3-h transit
+needs about 200~ppm or better per 10-minute bin over a window of about $\pm2.6$~h around the predicted time: a 2--4-m
+telescope for one transit, or several transits with a 1-m telescope. The star ($T=10.7$, $V=13.4$, $J=9.1$) is bright
+enough. A transit at the predicted time would make it a strong candidate again; a clean non-detection over the full
+window at that precision removes it. High-resolution imaging is only worth doing after a transit is seen.
 \item \textbf{Radial velocities.} They are hard but possible for some. For an Earth-like composition the expected
 semi-amplitudes are $\sim0.2$~m\,s$^{-1}$ for GJ~3426 and 1.5--3.4~m\,s$^{-1}$ for LP~409-42. For TIC~30438054
 and 219066321 they are 3--12~m\,s$^{-1}$, within reach of near-infrared spectrographs on large telescopes.
@@ -268,13 +348,15 @@ return to GJ~3426 or LP~409-42 before about Sector 130. It does return to TIC~21
 \centering\footnotesize
 \caption{Next predicted mid-transit times (UTC), from each fit's posterior ($P$--$T_0$ correlation included).
 $T_{14}$ (first to fourth contact) and the depth at mid-transit, unbinned, are posterior medians. The
-ExoFOP-format file in the repository gives all parameters with uncertainties.}
+ExoFOP-format file in the repository gives all parameters with uncertainties. $^a$~Sub-threshold candidate (Section~\ref{sec:gj3426}): ephemeris from the three transits that
+remain, and the depth range of the fixed-period and free fits.}
 \label{tab:eph}
 \input{build/ephem_table}
 \end{table}
 
 \paragraph{Data availability.} \emph{TESS} data are available from MAST. The search, vetting and fitting code,
-the per-candidate diagnostics, the false-alarm test and the transit predictions to 2028 are at
+the per-candidate diagnostics, the false-alarm test, the moving-object checks and the asteroid identification
+(\texttt{rk-3/asteroid\_check/}) and the transit predictions to 2028 are at
 \url{https://github.com/RajveerKapoor/space}, under \texttt{rk-3/}. The research log (\texttt{rk-3/LOG.md})
 records every signal examined and every test result.
 
@@ -285,13 +367,15 @@ NASA's Science Mission Directorate. I acknowledge the use of public \emph{TESS} 
 curves. This research has made use of the Exoplanet Follow-up Observation Program (ExoFOP) website and of the NASA
 Exoplanet Archive, both operated by the California Institute of Technology under contract with NASA. This work has
 made use of data from the ESA mission \emph{Gaia}, processed by the \emph{Gaia} Data Processing and Analysis
-Consortium (DPAC). I thank the maintainers of the \texttt{nyu-planet-finders} Parquet mirror. The analysis software
+Consortium (DPAC), including its Solar System object orbits and photometry. This work used public light
+curves from the MEarth Project. I thank the maintainers of the \texttt{nyu-planet-finders} Parquet mirror. The analysis software
 was developed with the assistance of an AI coding assistant (Claude, Anthropic). The author is responsible for the
 content.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1pt}\small
 \bibitem[Akeson et al.(2013)]{Akeson2013} Akeson, R.~L., Chen, X., Ciardi, D., et al. 2013, PASP, 125, 989
+\bibitem[Berta et al.(2012)]{Berta2012} Berta, Z.~K., Irwin, J., Charbonneau, D., Burke, C.~J., \& Falco, E.~E. 2012, AJ, 144, 145
 \bibitem[Brasseur et al.(2019)]{Brasseur2019} Brasseur, C.~E., Phillip, C., Fleming, S.~W., Mullally, S.~E., \& White, R.~L. 2019, Astrocut, ascl:1905.007
 \bibitem[Burke et al.(2020)]{Burke2020} Burke, C.~J., Levine, A., Fausnaugh, M., et al. 2020, TESS-Point, ascl:2003.001
 \bibitem[Caldwell et al.(2020)]{Caldwell2020} Caldwell, D.~A., Tenenbaum, P., Twicken, J.~D., et al. 2020, RNAAS, 4, 201
@@ -314,6 +398,7 @@ content.
 \bibitem[Ricker et al.(2015)]{Ricker2015} Ricker, G.~R., Winn, J.~N., Vanderspek, R., et al. 2015, JATIS, 1, 014003
 \bibitem[Rodriguez et al.(2020)]{Rodriguez2020} Rodriguez, J.~E., Vanderburg, A., Zieba, S., et al. 2020, AJ, 160, 117
 \bibitem[Stassun et al.(2019)]{Stassun2019} Stassun, K.~G., Oelkers, R.~J., Paegert, M., et al. 2019, AJ, 158, 138
+\bibitem[Tanga et al.(2023)]{Tanga2023} Tanga, P., Pauwels, T., Mignard, F., et al. 2023, A\&A, 674, A12
 \bibitem[Thompson et al.(2018)]{Thompson2018} Thompson, S.~E., Coughlin, J.~L., Hoffman, K., et al. 2018, ApJS, 235, 38
 \end{thebibliography}
 
